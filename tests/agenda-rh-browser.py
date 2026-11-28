@@ -7,6 +7,14 @@ def check(name,ok):
  results.append({**scope,'case':name,'passed':bool(ok)});print(json.dumps(results[-1]),flush=True);assert ok,name
 def state(p):return p.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',K)
 def action(p,a):return p.locator('[data-agenda-action="'+a+'"]')
+def newform(p):
+ # no tablet o diálogo anterior pode ainda estar a fechar: confirma que o formulário abriu e tenta de novo uma vez
+ for i in range(2):
+  action(p,'new').click()
+  try:p.locator('#agendaForm [name=ownerId]').wait_for(state='visible',timeout=5000);return
+  except Exception:
+   if i:raise
+   p.wait_for_timeout(500)
 # Relógio fixo (20/10/2026) antes das datas sintéticas: a agenda pede confirmação para marcações no passado.
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
@@ -31,7 +39,7 @@ with sync_playwright() as pw:
       try:p.locator('#agendaForm [name=ownerId]').wait_for(state='visible',timeout=3000)
       except Exception:action(p,'new').click()  # o primeiro clique pode chegar antes de a Agenda acabar de desenhar
       p.locator('#agendaForm [name=ownerId]').select_option('agenda_peer');p.locator('#agendaForm [name=clinicId]').select_option('agenda-a');p.locator('#agendaForm [name=title]').fill('SYN Appointment');p.locator('#agendaForm [name=date]').fill('2026-10-23');p.locator('#agendaForm [name=time]').fill('10:00');p.locator('#agendaForm [name=location]').fill('SYN Sala São João');p.locator('#agendaForm [name=description]').fill('SYN no patient information');p.locator('#agendaForm [type=submit]').click();expect(p.locator('#agendaDialog')).not_to_be_visible();expect(action(p,'detail').filter(has_text='SYN Appointment')).to_be_visible();row=next(x for x in state(p)['agendaEvents'] if x['title']=='SYN Appointment');check('create from real form persists owner clinic author',row['ownerId']=='agenda_peer' and row['clinicId']=='agenda-a' and row['createdBy']==actor)
-      action(p,'new').click();p.locator('#agendaForm [name=ownerId]').select_option('agenda_peer');p.locator('#agendaForm [name=clinicId]').select_option('agenda-a');p.locator('#agendaForm [name=title]').fill('SYN overlap');p.locator('#agendaForm [name=date]').fill('2026-10-23');p.locator('#agendaForm [name=time]').fill('10:15');p.locator('#agendaForm [type=submit]').click();expect(p.locator('[data-agenda-conflict]')).to_be_visible();check('overlap requires explicit confirmation without a partial save',len(state(p)['agendaEvents'])==4);p.locator('#agendaDialog .modal-head button').click()
+      newform(p);p.locator('#agendaForm [name=ownerId]').select_option('agenda_peer');p.locator('#agendaForm [name=clinicId]').select_option('agenda-a');p.locator('#agendaForm [name=title]').fill('SYN overlap');p.locator('#agendaForm [name=date]').fill('2026-10-23');p.locator('#agendaForm [name=time]').fill('10:15');p.locator('#agendaForm [type=submit]').click();expect(p.locator('[data-agenda-conflict]')).to_be_visible();check('overlap requires explicit confirmation without a partial save',len(state(p)['agendaEvents'])==4);p.locator('#agendaDialog .modal-head button').click()
       action(p,'detail').filter(has_text='SYN Appointment').click();action(p,'edit').click();check('scope cannot be silently reassigned',p.locator('#agendaForm [name=ownerId]').is_disabled() and p.locator('#agendaForm [name=clinicId]').is_disabled());p.locator('#agendaForm [name=date]').fill('2026-10-24');p.locator('#agendaForm [name=time]').fill('11:00');p.locator('#agendaForm [name=title]').fill('SYN Rescheduled');p.locator('#agendaForm [type=submit]').click();expect(action(p,'detail').filter(has_text='SYN Rescheduled')).to_be_visible();row=next(x for x in state(p)['agendaEvents'] if x['id']==row['id']);check('reschedule preserves prior content and history',len(row['history'])==2 and row['history'][1]['action']=='reschedule' and row['history'][1]['before']['title']=='SYN Appointment')
       search=p.locator('#agendaFilters [name=search]');total=action(p,'detail').count()
       for term in ['resched','SYN RESCHEDULED','syn agenda a','sala sao joao','SYN agenda_peer','  syn rescheduled  ']:

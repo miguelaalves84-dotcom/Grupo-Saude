@@ -53,18 +53,26 @@
     if(ct?.vacationEntitled === false) return 0;
     const base=Number(h.vacationDays ?? h.annualVacationDays ?? ct?.vacationDays ?? 22);
     const admission=h.admissionDate || p.admissionDate;
-    if(!admission || admission < year+'-01-01') return Math.max(0,base);
-    if(admission > year+'-12-31') return 0;
-    const total=range(year+'-01-01',year+'-12-31').length;
-    return Math.round(Math.max(0,base)*range(admission,year+'-12-31').length/total*100)/100;
+    let computed;
+    if(!admission || admission < year+'-01-01') computed=Math.max(0,base);
+    else if(admission > year+'-12-31') computed=0;
+    else {const total=range(year+'-01-01',year+'-12-31').length;computed=Math.round(Math.max(0,base)*range(admission,year+'-12-31').length/total*100)/100}
+    const a=adjustments(s,id,year);
+    return Math.max(0,Math.round(((a.correct ?? computed)+a.extra+a.carried)*100)/100);
   }
+  /* Ajustes feitos pelo CEO/Administração (Mapas da equipa → Saldos de férias):
+     correct = direito corrigido (substitui o calculado); grant = dias concedidos (somam); carry = dias transitados do ano anterior (último conta). */
+  function adjustments(s,id,year){const list=(s.vacationAdmin?.adjustments||[]).filter(x=>String(x.employeeId)===String(id)&&String(x.year)===String(year)&&!x.revokedAt).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+    const correct=list.filter(x=>x.kind==='correct').at(-1),carry=list.filter(x=>x.kind==='carry').at(-1);
+    return {correct:correct?Number(correct.days):null,extra:list.filter(x=>x.kind==='grant').reduce((n,x)=>n+Number(x.days||0),0),carried:carry?Number(carry.days):0,list}}
   function balance(s, id, year=new Date().getFullYear()) {
     const approved=new Set(), pending=new Set();
     for(const x of s.leave || []) if(owner(x)===String(id) && vacation(x) && active(x)) for(const d of workDays(s,x).filter(d=>d.startsWith(String(year)))) (norm(x.status)==='APROVADO'?approved:pending).add(d);
     for(const d of approved) pending.delete(d);
     const entitled=entitlement(s,id,year),today=new Date().toISOString().slice(0,10),enjoyed=[...approved].filter(d=>d<today).length;
     /* saldo como no VitalSoft: gozadas, marcadas (aprovadas por gozar), por gozar, por marcar; pendentes à parte */
-    return {year:String(year),entitled,approved:approved.size,used:approved.size,pending:pending.size,available:Math.max(0,entitled-approved.size),unreserved:Math.max(0,entitled-approved.size-pending.size),enjoyed,booked:approved.size-enjoyed,toEnjoy:Math.max(0,entitled-enjoyed),toBook:Math.max(0,entitled-approved.size)};
+    const adj=adjustments(s,id,year);
+    return {year:String(year),entitled,extra:adj.extra,carried:adj.carried,corrected:adj.correct!==null,base:Math.round((entitled-adj.extra-adj.carried)*100)/100,approved:approved.size,used:approved.size,pending:pending.size,available:Math.max(0,entitled-approved.size),unreserved:Math.max(0,entitled-approved.size-pending.size),enjoyed,booked:approved.size-enjoyed,toEnjoy:Math.max(0,entitled-enjoyed),toBook:Math.max(0,entitled-approved.size)};
   }
   function context(s, x, requested=days(x), cid=clinic(s,x), requestDays=requested) {
     if(!canTeam(s)||!canRead(s,x)||!teamPerson(s,owner(x),cid)) return {clinicId:cid,team:[],absences:[],coverage:[],conflicts:[]};
@@ -216,5 +224,5 @@
   function proofStatus(x,at=new Date().toISOString()){if(vacation(x)||change(x))return null;if(x.document?.name)return{state:x.proofReviewStatus||'Comprovativo entregue — por validar',due:null};const civil=x.start||x.days?.[0]||x.dates?.[0]||x.date,start=x.absenceAt||(/^\d{4}-\d{2}-\d{2}$/.test(civil||'')?(typeof GSAttendanceCore!=='undefined'?GSAttendanceCore.instant(civil,'00:00'):civil+'T00:00:00Z'):null)||x.at||x.createdAt;if(!start||!Number.isFinite(Date.parse(start)))return{state:'Data por confirmar',due:null};const due=new Date(Date.parse(start)+48*3600000).toISOString();return{state:Date.parse(at)>Date.parse(due)?'Pendente de análise RH — comprovativo em atraso':'Comprovativo por entregar',due}}
   function attachProof(id,file,reason,expected){const s=read(),x=(s.leave||[]).find(x=>String(x.id)===String(id));if(!x||!canRead(s,x)||!(canReview(s)||owner(x)===String(s.currentUser)&&permission(s,'leaveRequest')))throw Error('Sem autorização para anexar comprovativo.');if(vacation(x)||change(x))throw Error('Utilize os documentos da ficha para este processo.');if(expected&&JSON.stringify(s)!==expected)throw Error('A sessão ou os dados mudaram. Reabra o pedido.');if(!file?.name||file.size>3*1024*1024||!file.hash||!file.synthetic||!/^data:(application\/pdf|image\/(png|jpeg));base64,/.test(file.dataUrl||''))throw Error('Selecione comprovativo sintético válido até 3 MB.');if(x.document?.hash===file.hash)throw Error('Comprovativo já associado.');if(x.document&&!String(reason||'').trim())throw Error('Justifique a substituição do comprovativo.');const at=new Date().toISOString();x.documentVersions||=[];if(x.document)x.documentVersions.push(clone(x.document));x.document=file;x.proofReviewStatus='Comprovativo entregue — por validar';x.proofUploadedAt=at;x.proofUploadedBy=String(s.currentUser);s.audit||=[];s.audit.unshift({id:uid('proof'),at,by:String(s.currentUser),module:'RH',action:'Comprovativo anexado',recordId:x.id,detail:String(reason||''),employeeId:owner(x),after:{name:file.name,hash:file.hash,status:x.proofReviewStatus}});write(s);return clone(x)}
   function reviewProof(id,status,reason){const s=read(),x=(s.leave||[]).find(x=>String(x.id)===String(id));if(!x||!canRead(s,x)||!canReview(s))throw Error('Revisão exclusiva RH autorizado.');if(!x.document||!['Validado','Rejeitado'].includes(status)||!String(reason||'').trim())throw Error('Comprovativo, decisão e motivo obrigatórios.');if(x.proofReviewStatus===status)throw Error('Decisão já registada.');const before=x.proofReviewStatus,at=new Date().toISOString();x.proofReviewStatus=status;x.proofReviewedBy=String(s.currentUser);x.proofReviewedAt=at;s.audit||=[];s.audit.unshift({id:uid('proof-review'),at,by:String(s.currentUser),module:'RH',action:'Comprovativo '+status,recordId:id,detail:String(reason),before:{proofReviewStatus:before},after:{proofReviewStatus:status}});notify(s,x,'Comprovativo '+status+' — consultar a decisão RH');write(s);return clone(x)}
-  window.HRLeaveV4={reviewProof,proofStatus,attachProof,read,person,owner,clinic,clinics,norm,change,vacation,sick,active,canRead,canReview,canTeam,canEdit,permission,date,range,days,workDays,working,holidays,balance,context,snapshot,requestChange,validateChange,createVacation,decide,reverse,editSick};
+  window.HRLeaveV4={reviewProof,proofStatus,attachProof,read,person,owner,clinic,clinics,norm,change,vacation,sick,active,canRead,canReview,canTeam,canEdit,permission,date,range,days,workDays,working,holidays,balance,entitlement,adjustments,context,snapshot,requestChange,validateChange,createVacation,decide,reverse,editSick};
 })();

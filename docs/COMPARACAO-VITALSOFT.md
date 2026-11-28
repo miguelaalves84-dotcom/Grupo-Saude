@@ -42,3 +42,24 @@ Concluídas as 12 partes, publicadas no endereço de testes, com testes automát
 12 Documentos por contrato e função.
 Notas: nome e email da conta não se alteram pelo perfil (vêm da conta central); comprovativo da saída extraordinária
 só no modo de dados partilhados (o serviço central de ponto ainda não guarda ficheiros).
+
+## Pessoas e Assiduidade (28/11/2026)
+Fonte: capturas de Pessoas (colaboradores, departamentos, unidades, datas comemorativas, organograma, utilizadores)
+e de Assiduidade (painel de ponto, mapa de horários, saídas extraordinárias, férias, saldos, mapa de ausências, feriados).
+
+### Decisões
+- **Quem vê os mapas** (horários, ausências, ponto): CEO e Administração veem tudo; Administrativas só a sua clínica.
+- **Saldos de férias**: só CEO e Administração veem e alteram (conceder dias, corrigir o direito, transitar saldos,
+  férias coletivas). Cada alteração fica no histórico com motivo.
+- **Férias coletivas**: só contratos de trabalho (a termo e sem termo) das clínicas escolhidas; prestadores de serviços
+  ficam de fora; quem já tem ausência nesses dias ou não tem saldo é saltado (aparece a lista).
+- **Datas comemorativas** (aniversário e anos de contrato): mensagem só à própria pessoa, **por email**, às 08:00, texto
+  editável. O email de saída ainda está por definir — até lá nada é enviado; a lista dos próximos 30 dias mostra o que será enviado.
+- **Pessoas**: «tudo o que melhore o nosso» — aviso de cédulas em falta com lembrete semanal no sino, «Reporta a» e ações
+  em massa, utilizadores com último acesso e ligação para nova palavra-passe (definida sempre pela própria pessoa).
+
+### Onde está
+- Menu **Gestão → Mapas da equipa**: separadores Horários (semana), Ausências, Saldos de férias (só CEO/Administração) e Ponto
+  (indicadores, por clínica, por colaborador, saídas extraordinárias, «Registar em nome de…» só CEO/Administração). Excel e Imprimir.
+- Menu **Recursos Humanos → Pessoas (gestão)**: Colaboradores (filtros cédula / ficha incompleta / nunca entrou, ações em massa),
+  Datas comemorativas, Utilizadores.

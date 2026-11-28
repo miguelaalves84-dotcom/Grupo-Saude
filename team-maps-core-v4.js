@@ -10,6 +10,7 @@ const clinicsOf=p=>[...new Set([...(p.clinics||[]),...(p.clinicIds||[]),p.clinic
 const allClinics=s=>(s.clinics||[]).filter(c=>c&&c.active!==false).map(c=>String(c.id));
 /* acesso do utilizador atual */
 function access(s){const me=person(s,s.currentUser),role=N(me.role||me.kind);if(me.active===false)return{ok:false,full:false,clinics:[]};
+ /* a permissão «Mapas da equipa» pode ser retirada em Permissões */const perm=globalThis.RoleAccessAdminV4?.permission;if(perm&&String(s.currentUser)!=='u1'){let ok=true;try{ok=perm(s,'teamMaps')!==false}catch{}if(!ok)return{ok:false,full:false,clinics:[],role}}
  if(String(s.currentUser)==='u1'||role==='CEO'||role==='ADMINISTRACAO')return{ok:true,full:true,clinics:allClinics(s),role};
  if(role==='ADMINISTRATIVA'){const mine=clinicsOf(me),cl=allClinics(s).filter(c=>mine.includes(c));return{ok:cl.length>0,full:false,clinics:cl,role}}
  return{ok:false,full:false,clinics:[],role}}

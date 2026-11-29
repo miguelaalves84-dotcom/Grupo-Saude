@@ -12,6 +12,8 @@ for(const name of assets){
 }
 fs.rmSync(output,{recursive:true,force:true});fs.mkdirSync(output);
 for(const name of [...assets,'_headers'].filter(name=>fs.existsSync(path.join(root,name))))fs.copyFileSync(path.join(root,name),path.join(output,name));
+// Bibliotecas de terceiros (pdf.js, pdf-lib) carregadas só quando são precisas; licenças incluídas.
+if(fs.existsSync(path.join(root,'vendor'))){fs.mkdirSync(path.join(output,'vendor'));for(const name of fs.readdirSync(path.join(root,'vendor')).filter(n=>/\.(m?js|md|txt)$/.test(n)))fs.copyFileSync(path.join(root,'vendor',name),path.join(output,'vendor',name))}
 // Velocidade: cada ficheiro JS/CSS fica com uma impressão digital do conteúdo (?v=…). O navegador pode guardá-lo
 // em cache sem voltar a perguntar; quando o ficheiro muda, a impressão muda e o novo é descarregado.
 const crypto=require('node:crypto'),hashes={};

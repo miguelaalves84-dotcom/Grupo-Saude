@@ -63,3 +63,17 @@ e de Assiduidade (painel de ponto, mapa de horários, saídas extraordinárias, 
   (indicadores, por clínica, por colaborador, saídas extraordinárias, «Registar em nome de…» só CEO/Administração). Excel e Imprimir.
 - Menu **Recursos Humanos → Pessoas (gestão)**: Colaboradores (filtros cédula / ficha incompleta / nunca entrou, ações em massa),
   Datas comemorativas, Utilizadores.
+
+## Vencimentos e Segurança e Saúde no Trabalho (29/11/2026)
+### Decisões
+- **Contabilidade**: período de 26 do mês anterior a 25; Excel com dias/horas trabalhados, horas esperadas, banco +/−, férias,
+  licença sem vencimento, faltas justificadas/injustificadas, a descontar, baixa (dias seguidos), por resolver, duodécimos e
+  observações (admissões/saídas); pacote ZIP com o Excel e os comprovativos. Um pacote por contabilidade de cada clínica
+  (nome + email definidos por clínica). «Enviar por email» fica pronto quando o email de saída estiver definido.
+- **Recibos em lote**: o programa encontra a pessoa pelo NIF lido no PDF e pelo nome do ficheiro (NIF, n.º ou nome);
+  um PDF com todos é separado por pessoa. A última confirmação é do CEO/Administração (botão «Confirmo e publico»).
+- **Contratos**: lista (tipo, início, fim, estado, renovações), a expirar (60 dias), renovar (aviso dos limites legais do termo
+  certo: 3 renovações / 2 anos), terminar, contrato assinado anexado e gerar contrato a partir de modelo editável.
+- **Medicina do Trabalho**: periodicidade automática pela Lei 102/2009 (bienal; anual para menores de 18 e maiores de 50),
+  editável pelo médico do trabalho; só contratos de trabalho; painel e lista só para CEO e Administração.
+- **Documentos da empresa**: «X de Y tomaram conhecimento», lista de quem falta, «Lembrar quem falta» e lembrete semanal no sino.

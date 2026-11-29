@@ -77,3 +77,16 @@ e de Assiduidade (painel de ponto, mapa de horários, saídas extraordinárias, 
 - **Medicina do Trabalho**: periodicidade automática pela Lei 102/2009 (bienal; anual para menores de 18 e maiores de 50),
   editável pelo médico do trabalho; só contratos de trabalho; painel e lista só para CEO e Administração.
 - **Documentos da empresa**: «X de Y tomaram conhecimento», lista de quem falta, «Lembrar quem falta» e lembrete semanal no sino.
+
+## Desenvolvimento (29/11/2026)
+### Decisões
+- **Onboarding**: editor de modelos (Admissão e Rescisão), a começar com as 15 tarefas do VitalSoft: obrigatória, categoria
+  (RH, Conformidade, Gestor, TI, Geral), responsável, dia relativo à admissão (negativo = antes do 1.º dia) e «só para» funções.
+  O acolhimento usa o modelo ativo; a saída acrescenta as tarefas do modelo Rescisão.
+- **Recrutamento**: quadro de arrastar com 4 colunas (Novas → Entrevista → Proposta → Admitido) e «Recusado / Desistiu»;
+  vagas por clínica; painel (vagas abertas, candidatos, candidaturas ativas, entrevistas marcadas). Mover usa o fluxo que já existia.
+- **Avaliador de entrevistas**: com IA como sugestão e decisão sempre humana. Grelha 1–5 por critério com peso → nota A/B/C.
+  A sugestão por IA fica desligada até se escolher o fornecedor, pôr a chave no servidor e haver aviso de privacidade aos candidatos.
+- **Formação**: plano anual (rascunho só para CEO/Administração até ser comunicado; o ano seguinte parte do anterior),
+  catálogo + atribuir, e o colaborador pode **submeter** uma formação feita com certificado (não vê mais nada); a gestão valida
+  e as horas contam para as 40 h.

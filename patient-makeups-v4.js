@@ -31,7 +31,7 @@ function sweep(){const s=R(),c=ctx(s);if(!c.can||c.readOnly||!window.GSMakeups||
 function mount(force){const root=$('operationContent');if(!root)return;const next=html(),old=root.querySelector('[data-pm]');if(!next){old?.remove();return}
  if(old){if(!force&&old.dataset.sig===String(next.length)&&!old.contains(document.activeElement))return;if(old.contains(document.activeElement)&&!force)return}
  const tpl=document.createElement('template');tpl.innerHTML=next;const el=tpl.content.firstElementChild;el.dataset.sig=String(next.length);
- if(old){old.replaceWith(el);return}const anchor=root.querySelector('form[data-workflow="absence"]');const host=anchor?.closest('.card,section,details')||anchor;if(host&&host.parentElement)host.after(el);else root.appendChild(el)}
+ if(old){old.replaceWith(el);return}const anchor=root.querySelector('form[data-workflow="absence"]');const host=anchor?.closest('.card,section,details')||anchor;if(host&&host.parentElement){host.after(el);return}/* O histórico (fechado) fica sempre por último. */const hist=root.querySelector('[data-history-search]')?.closest('details');const top=hist&&[...root.children].find(c=>c.contains(hist));if(top)top.before(el);else root.appendChild(el)}
 function act(fn,ok){const s=R();try{msg='';const r=fn(s);W(s);if(ok)toast(typeof ok==='function'?ok(r):ok)}catch(e){msg=e.message||String(e)}mount(true)}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pm-toggle],[data-pm-absence],[data-pm-makeup],[data-pm-remove],[data-pm-unmake]');if(!b||!b.closest('[data-pm]'))return;e.preventDefault();
  if('pmToggle' in b.dataset){showForm=!showForm;msg='';return mount(true)}

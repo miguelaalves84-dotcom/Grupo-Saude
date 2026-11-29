@@ -90,3 +90,15 @@ e de Assiduidade (painel de ponto, mapa de horários, saídas extraordinárias, 
 - **Formação**: plano anual (rascunho só para CEO/Administração até ser comunicado; o ano seguinte parte do anterior),
   catálogo + atribuir, e o colaborador pode **submeter** uma formação feita com certificado (não vê mais nada); a gestão valida
   e as horas contam para as 40 h.
+
+## Comunicação e Proteção de dados (29/11/2026)
+### Decisões
+- **Proteção de dados** (só CEO e Administração): encarregado (até 3 pessoas, contactos visíveis a toda a equipa), pedidos dos
+  titulares com prazo de 30 dias e resposta registada (nada é apagado automaticamente), consentimentos, documento de informação
+  (arts. 13.º/14.º) ligado a Documentos da empresa, prazos de conservação editáveis (propostas de partida, «a confirmar»).
+- **Registo de acessos**: consultas e alterações de dados sensíveis de outra pessoa (ficha, contrato, exportações) e tentativas
+  recusadas; só se acrescenta, nunca se apaga nem altera; conservado 2 anos; só a gestão lê.
+- **Privacidade e RGPD** (cada colaborador): contactos do encarregado, os seus consentimentos, pedidos ao RH e exportar os seus dados.
+- **Inquéritos**: «Repetir todos os anos em…» — no mês escolhido abre a nova edição e fecha a anterior (resultados por ano).
+- **Modelos de declarações**: ativo/inativo, nome e texto de abertura com campos automáticos; os dados próprios de cada
+  declaração continuam a ser acrescentados e validados.

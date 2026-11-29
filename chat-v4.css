@@ -5,3 +5,5 @@ html[data-theme=dark] .chat-unread{color:#10232c}
 
 /* Acessibilidade: contraste 4,5:1 no filtro ativo (tema claro) */
 html:not([data-theme=dark]) .chat-list-filters button.on{color:#06666b}
+
+/* Renovação de cache: 2026-11-29 (força o navegador a ir buscar esta versão) */

@@ -18,3 +18,5 @@
  .finance-form{grid-template-columns:1fr}.finance-tabs button{flex:1 1 45%}.finance-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
  .finance-filters{align-items:stretch}.finance-filters button{flex:1}.finance-workspace .card{padding:16px}
 }
+
+/* Renovação de cache: 2026-11-29 (força o navegador a ir buscar esta versão) */

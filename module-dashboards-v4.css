@@ -35,3 +35,5 @@ body:not(.reference-dashboard) .workspace-location{display:block;flex:1 0 220px;
 @media (max-width:640px){.module-dashboard-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.module-dashboard-filters label,.module-dashboard-filters label:first-child{max-width:none;min-width:0;display:grid;gap:4px}.module-dashboard-filters button{grid-column:1/-1}}
 .module-dashboard-filters input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;width:100%;max-width:100%;box-sizing:border-box;text-align:left;font-size:16px}
 .module-dashboard-filters input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+
+/* Renovação de cache: 2026-11-29 (força o navegador a ir buscar esta versão) */

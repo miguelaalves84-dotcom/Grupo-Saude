@@ -229,3 +229,5 @@ th{background:var(--soft);color:var(--muted)}
 /* Janelas sem caixa interna própria (ecrãs novos) ficam com a mesma margem das antigas (.modal-body = 18px). */
 #modal>#modalBody:not(:has(>.modal-body)){padding:12px 18px 18px}
 @media (max-width:640px){#modal>#modalBody:not(:has(>.modal-body)){padding:10px 12px 16px}}
+
+/* Renovação de cache: 2026-11-29 (força o navegador a ir buscar esta versão) */

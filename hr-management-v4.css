@@ -63,3 +63,5 @@
 #hr[data-hr-context=candidates] .candidate-toolbar .candidate-mobile-picker{display:none}
 #hr[data-hr-context=candidates] .candidate-empty[hidden]{display:none}
 @media(max-width:640px){#hr[data-hr-context=candidates] .candidate-toolbar .candidate-stage-filter{display:none}#hr[data-hr-context=candidates] .candidate-toolbar .candidate-mobile-picker{display:grid}#hr[data-hr-context=candidates] .candidate-board{grid-template-columns:minmax(0,1fr);overflow-x:hidden}#hr[data-hr-context=candidates] .candidate-column:not([data-mobile-active=true]){display:none}#hr[data-hr-context=candidates] .candidate-card-list{max-height:none;overflow:visible}#hr[data-hr-context=candidates] .candidate-open{min-height:80px}#hr[data-hr-context=candidates] .candidate-column{min-height:0}}
+
+/* Renovação de cache: 2026-11-29 (força o navegador a ir buscar esta versão) */

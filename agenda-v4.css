@@ -111,3 +111,5 @@ html[data-theme=dark] .agenda-kind{color:#001322}
 /* Renovações (só gestão): vermelho, para chamar a atenção. */
 :root{--ag-renewal:var(--danger,#b42318)}html[data-theme=dark]{--ag-renewal:var(--danger,#f8b4bc)}
 .dot-renewal{background:var(--ag-renewal)}.agenda-event.agenda-kind-renewal{border-left-color:var(--ag-renewal);background:var(--danger-bg,#fdecea)}.agenda-kind-renewal.agenda-kind{background:var(--ag-renewal)}
+
+/* Renovação de cache: 2026-11-29 (força o navegador a ir buscar esta versão) */

@@ -28,3 +28,5 @@ input[type="date"],input[type="time"],input[type="month"],input[type="datetime-l
 /* Etiquetas sempre por cima do campo (texto, números, listas), para leitura consistente em todos os ecrãs.
    Caixas de seleção e botões de opção mantêm a etiqueta ao lado. */
 label:has(> input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])),label:has(> select),label:has(> textarea){display:grid;gap:4px;align-content:start}
+
+/* Renovação de cache: 2026-11-29 (força o navegador a ir buscar esta versão) */

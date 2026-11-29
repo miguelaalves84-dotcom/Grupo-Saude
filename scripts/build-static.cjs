@@ -19,6 +19,11 @@ if(fs.existsSync(path.join(root,'vendor'))){fs.mkdirSync(path.join(output,'vendo
 const crypto=require('node:crypto'),hashes={};
 const fingerprint=name=>hashes[name]||(hashes[name]=crypto.createHash('sha256').update(fs.readFileSync(path.join(output,name))).digest('hex').slice(0,10));
 let tagged=0;
+// Estilos importados dentro de outro CSS (@import) também levam impressão digital; antes ficavam sem versão e o navegador
+// podia guardar uma resposta antiga (ou de erro) durante muito tempo.
+for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.css'))){const file=path.join(output,name),css=fs.readFileSync(file,'utf8');
+ const next=css.replace(/@import url\("([^"#?:]+\.css)(?:\?[^"]*)?"\)/g,(m,asset)=>fs.existsSync(path.join(output,asset))?(tagged++,`@import url("${asset}?v=${fingerprint(asset)}")`):m);
+ if(next!==css)fs.writeFileSync(file,next)}
 for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.html'))){
  const file=path.join(output,name),html=fs.readFileSync(file,'utf8');
  const next=html.replace(/((?:src|href)=")([^"#?:]+\.(?:js|css))(?:\?[^"]*)?"/g,(m,pre,asset)=>{if(!fs.existsSync(path.join(output,asset)))return m;tagged++;return pre+asset+'?v='+fingerprint(asset)+'"'});

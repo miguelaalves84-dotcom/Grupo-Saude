@@ -40,6 +40,8 @@
    if(r.status===401){stop('A sessão terminou. Inicie sessão de novo para continuar a gravar no servidor.');return}
    const d=await r.json();if(!r.ok)throw Error(d.error||'Falha ao gravar');
    for(const x of d.done||[]){const [k,sk]=x.key.split('/');revs[x.key]=x.rev;seq=Math.max(seq,x.seq||0);setPath(base,k,sk,sk===undefined?cur[k]:cur[k]?.[sk],sk!==undefined&&!(cur[k]&&sk in cur[k]))}
+   /* Conta de acesso que acompanha a ficha do colaborador: avisa quando não foi possível dar/cortar o acesso. */
+   {const acc=(d.done||[]).filter(x=>x.access&&['conflict','denied','error'].includes(x.access.status));if(acc.length)notice('Acesso ao programa não atualizado: '+acc.map(x=>{const e=cur.employees?.[x.key.split('/')[1]];return(e?.name||'colaborador')+' — '+(x.access.reason||x.access.status)}).join('; ')+'.','warn');const ok=(d.done||[]).filter(x=>['created','disabled'].includes(x.access?.status));if(ok.length)notice(ok.map(x=>{const e=cur.employees?.[x.key.split('/')[1]];return(e?.name||'Colaborador')+(x.access.status==='created'?': já pode entrar com o Google do email da ficha':': acesso ao programa cortado')}).join('; ')+'.','ok')}
    let changedLocal=false;const local=readLocal();
    for(const c of d.conflicts||[]){const [k,sk]=c.key.split('/');revs[c.key]=c.rev;setPath(base,k,sk,c.value);setPath(local,k,sk,c.value);changedLocal=true}
    for(const k of d.denied||[]){if(k in base){local[k]=clone(base[k])}else delete local[k];changedLocal=true}

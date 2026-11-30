@@ -7,7 +7,7 @@ return{of,label,labels:L}})();
 /* Grupo Saúde V4 — ficha mestre RH 360 */
 (()=>{'use strict';
 const K='grupo_saude_v4_demo_2',R=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch{return{}}},W=s=>localStorage.setItem(K,JSON.stringify(s));
-const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),U=()=>`u_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
+const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),U=()=>(window.crypto?.randomUUID?.()||`u_${Date.now()}_${Math.random().toString(36).slice(2,7)}`);
 let newDraft=null;
 function editState(s){if(newDraft&&String(newDraft._createdBy)===String(s.currentUser)&&canEdit()&&!s.users.some(p=>String(p.id)===String(newDraft.id)))s.users.push(newDraft);return s}
 function S(){const s=R();s.users=s.users||[];s.employees=s.employees||{};s.clinics=s.clinics||[];s.jobRoles=s.jobRoles||[];s.contractTypes=s.contractTypes||[];s.employeeDocuments=s.employeeDocuments||{};s.leave=s.leave||[];s.hrTraining=s.hrTraining||[];s.hrEquipment=s.hrEquipment||[];s.hrExpenses=s.hrExpenses||[];s.hrPerformance=s.hrPerformance||[];return s}

@@ -10,6 +10,8 @@
  const SPLIT=new Set(['days','employees','clinicSpecialties','clinicCalendars']);
  const root=document.documentElement,ss=(()=>{try{return sessionStorage}catch{return null}})();
  const origSet=Storage.prototype.setItem;
+ /* Se a página recarregou a meio de um «Ver como», repõe a área do CEO antes de qualquer módulo ler os dados. */
+ try{const snap=ss?.getItem('gs-viewas-snapshot');if(snap){origSet.call(localStorage,K,snap);ss.removeItem('gs-viewas-snapshot');ss.removeItem('gs-viewas-label')}}catch{}
  const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const readLocal=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch{return{}}};
  const writeLocal=s=>origSet.call(localStorage,K,JSON.stringify(s));
@@ -27,7 +29,8 @@
    out.push({key:k,value:b===undefined?null:b,rev:revs[k]||0})}
   return out}
  function setPath(obj,key,sub,value,deleted){if(sub===undefined){if(deleted)delete obj[key];else obj[key]=clone(value);return}obj[key]=obj[key]&&typeof obj[key]==='object'?obj[key]:{};if(deleted)delete obj[key][sub];else obj[key][sub]=clone(value)}
- async function push(){if(!active)return;if(busy){again=true;return}busy=true;try{const cur=readLocal();
+ /* «Ver como» do CEO: enquanto está a ver outra área nada é enviado nem recebido (só leitura). */const viewing=()=>{try{return !!ss?.getItem('gs-viewas-snapshot')}catch{return false}};
+ async function push(){if(!active||viewing())return;if(busy){again=true;return}busy=true;try{const cur=readLocal();
    /* Blocos que este perfil não pode gravar (o servidor recusaria): normalmente arrumações automáticas dos módulos; ficam só neste aparelho e não são enviados. */
    const ro=[...new Set(diff(cur,true).map(c=>c.key).filter(k=>!mayWrite(k)))];if(ro.length)console.info('[GSServerSync] não enviado (sem permissão):',ro.join(', '));
    const changes=diff(cur);if(!changes.length)return;
@@ -41,25 +44,36 @@
    if(changedLocal){writeLocal(local);rerender();if(d.conflicts?.length)notice('Outra pessoa alterou os mesmos dados ao mesmo tempo. Foram carregados os dados mais recentes do servidor.','warn');if(d.denied?.length)notice('Sem permissão para gravar: '+[...new Set(d.denied)].join(', ')+'. A alteração foi anulada.','warn')}
    saveMeta()}catch(e){notice('Sem ligação ao servidor. As alterações ficam neste aparelho e são enviadas quando voltar a ligação.','warn')}finally{busy=false;if(again){again=false;schedule()}}}
  function schedule(){clearTimeout(timer);timer=setTimeout(push,700)}
- async function pull(){if(!active||busy)return;try{const r=await fetch(API+'&since='+seq,{credentials:'same-origin',cache:'no-store'});if(r.status===401)return stop('A sessão terminou.');const d=await r.json();if(!r.ok)return;
+ async function pull(){if(!active||busy||viewing())return;try{const r=await fetch(API+'&since='+seq,{credentials:'same-origin',cache:'no-store'});if(r.status===401)return stop('A sessão terminou.');const d=await r.json();if(!r.ok)return;
    const local=readLocal(),pending=new Set(diff(local).map(c=>c.key));let changed=false;
    for(const [k,v] of Object.entries(d.state||{})){if(LOCAL.has(k)||k==='__deleted')continue;if(SPLIT.has(k)){for(const [sk,sv] of Object.entries(v||{})){if(pending.has(k)&&!eq(base[k]?.[sk],local[k]?.[sk]))continue;setPath(base,k,sk,sv);setPath(local,k,sk,sv);changed=true}}else{if(pending.has(k)&&isList(v)&&isList(local[k]||[])){const old=new Map((base[k]||[]).map(x=>[String(x.id),x])),mine=new Map((local[k]||[]).map(x=>[String(x.id),x])),out=[];for(const x of v){const id=String(x.id);if(mine.has(id)&&!eq(old.get(id),mine.get(id)))out.push(mine.get(id));else if(!old.has(id)||mine.has(id))out.push(x)}for(const [id,x] of mine)if(!old.has(id)&&!v.some(y=>String(y.id)===id))out.push(x);base[k]=clone(v);local[k]=out;changed=true;continue}if(pending.has(k))continue;base[k]=clone(v);local[k]=clone(v);changed=true}}
    for(const p of d.state?.__deleted||[]){const [k,sk]=p.split('/');setPath(base,k,sk,null,true);setPath(local,k,sk,null,true);changed=true}
    Object.assign(revs,d.revisions||{});seq=Math.max(seq,d.seq||0);saveMeta();if(changed){writeLocal(local);rerender()}}catch{}}
  function rerender(){const typing=document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);if(typing||document.querySelector('dialog[open]'))return notice('Há dados novos de outros utilizadores; a página atualiza quando terminar o que está a escrever.');try{const v=document.querySelector('.view.active')?.id;if(window.App?.showView&&v)window.App.showView(v)}catch{}document.dispatchEvent(new CustomEvent('gs:state-changed'))}
- function saveMeta(){try{origSet.call(localStorage,META,JSON.stringify({seq,revs}))}catch{}}
+ function saveMeta(){try{origSet.call(localStorage,META,JSON.stringify({seq,revs,at:Date.now()}))}catch{}}
  function stop(msg){active=false;root.dataset.sync='';ss?.removeItem(FLAG);notice(msg,'warn')}
- async function boot(){root.dataset.syncBoot='pending';let session;try{const r=await fetch('/api/auth?action=session',{credentials:'same-origin',cache:'no-store'});if(!r.ok)throw 0;session=await r.json();if(session.mfaRequired){location.assign('/account.html?next=/');return}if(!session.user?.id)throw 0}catch{if(ss?.getItem(FLAG)==='1'){ss.removeItem(FLAG);root.dataset.sync='';location.reload();return}root.dataset.syncBoot='done';return}
+ /* Abertura rápida: se este aparelho já tem os dados do MESMO utilizador (há menos de 12 h), o programa abre logo com eles
+   e atualiza em segundo plano, sem recarregar a página. Os dois pedidos ao servidor (sessão e dados) seguem em paralelo. */
+ function wipeLocal(){try{localStorage.removeItem(K);localStorage.removeItem(META);ss?.removeItem(FLAG)}catch{}}
+ window.addEventListener('gs-session-ended',()=>{wipeLocal()});
+ async function boot(){const local0=readLocal();let meta0={};try{meta0=JSON.parse(localStorage.getItem(META)||'{}')||{}}catch{}
+  const fast=local0.authMode==='real'&&!!local0.authenticatedSubject&&Date.now()-Number(meta0.at||0)<12*3600e3;
+  root.dataset.syncBoot=fast?'done':'pending';if(fast)root.dataset.syncStale='1';
+  const sp=fetch('/api/auth?action=session',{credentials:'same-origin',cache:'no-store'}),ap=fetch(API+'&since=0',{credentials:'same-origin',cache:'no-store'});ap.catch(()=>{});
+  let session;try{const r=await sp;if(!r.ok)throw 0;session=await r.json();if(session.mfaRequired){location.assign('/account.html?next=/');return}if(!session.user?.id)throw 0}catch{if(fast||local0.authMode==='real'){/* sessão terminou: não deixar dados no aparelho */wipeLocal();root.dataset.sync='';location.reload();return}if(root.dataset.launch==='1'){wipeLocal();location.replace('/account.html?next=%2F');return}if(ss?.getItem(FLAG)==='1'){ss.removeItem(FLAG);root.dataset.sync='';location.reload();return}root.dataset.syncBoot='done';return}
+  if(fast&&String(session.user.id)!==String(local0.authenticatedSubject)){wipeLocal();location.reload();return}
   root.dataset.sync='server';const first=ss?.getItem(FLAG)!=='1';ss?.setItem(FLAG,'1');
-  const r=await fetch(API+'&since=0',{credentials:'same-origin',cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok){notice('O servidor recusou os dados: '+(d.error||r.status)+'. A aplicação continua em demonstração.','warn');ss?.removeItem(FLAG);root.dataset.sync='';return}
+  const r=await ap;const d=await r.json().catch(()=>({}));if(!r.ok){notice('O servidor recusou os dados: '+(d.error||r.status)+'. A aplicação continua em demonstração.','warn');ss?.removeItem(FLAG);root.dataset.sync='';return}
   const local=readLocal(),next={};for(const k of LOCAL)if(k in local)next[k]=local[k];
   for(const [k,v] of Object.entries(d.state||{}))if(k!=='__deleted')next[k]=v;
+  /* Base de dados nova (lançamento): blocos que ainda não existem no servidor começam vazios, com a forma que o programa espera. */
+  for(const [k,v] of Object.entries(local))if(!LOCAL.has(k)&&!(k in next)&&v&&typeof v==='object')next[k]=Array.isArray(v)?[]:{};
   const u=d.user||{},users=Array.isArray(next.users)?next.users:[];if(!users.some(x=>String(x.id)===String(u.id)))users.push({id:u.id,name:u.name,role:u.role,kind:u.role,clinics:u.clinics||[],active:true});next.users=users;
   next.currentUser=String(u.id);next.ceoRealUser=String(u.id);next.authenticatedSubject=String(u.id);next.authMode='real';const mine=(u.clinics||[]).map(String);if(!next.opClinic||!(next.clinics||[]).some(c=>String(c.id)===String(next.opClinic))||(mine.length&&!mine.includes(String(next.opClinic))))next.opClinic=mine[0]||(next.clinics||[])[0]?.id||'';
   base=clone(next);for(const k of LOCAL)delete base[k];revs=d.revisions||{};seq=d.seq||0;writable=new Set(d.writable||[]);if(writable.has('settings')||writable.has('clinics'))writable.add('__settings');bootAt=Date.now();saveMeta();
   const changed=localStorage.getItem(K)!==JSON.stringify(next);writeLocal(next);active=true;
-  const banner=document.querySelector('aside.notice');if(banner)banner.textContent='Ligado ao servidor de testes como '+(u.name||'utilizador')+' · '+(u.role||'')+'. As alterações são gravadas no servidor.';
-  if(first&&changed){/* Recarrega já com os dados novos, sem mostrar o programa antigo a desaparecer: o ecrã de carregamento fica visível. */try{ss?.setItem('gs-boot-reloading','1')}catch{}const t=document.getElementById('gsBootText');if(t)t.textContent='A atualizar com os dados mais recentes…';root.classList.add('gs-booting');location.reload();return}root.dataset.syncBoot='done';
+  const banner=document.querySelector('aside.notice');if(banner&&root.dataset.launch!=='1')banner.textContent='Ligado ao servidor de testes como '+(u.name||'utilizador')+' · '+(u.role||'')+'. As alterações são gravadas no servidor.';
+  delete root.dataset.syncStale;if(fast){if(changed){try{document.dispatchEvent(new CustomEvent('gs:state-changed'));document.dispatchEvent(new CustomEvent('gs:user-changed'));window.App?.renderAll?.()}catch{}}}else if(first&&changed){/* Recarrega já com os dados novos, sem mostrar o programa antigo a desaparecer: o ecrã de carregamento fica visível. */try{ss?.setItem('gs-boot-reloading','1')}catch{}const t=document.getElementById('gsBootText');if(t)t.textContent='A atualizar com os dados mais recentes…';root.classList.add('gs-booting');location.reload();return}root.dataset.syncBoot='done';
   setInterval(pull,20000);addEventListener('focus',pull);addEventListener('online',schedule);schedule()}
  /* Qualquer gravação do estado (por qualquer módulo) é enviada ao servidor. */
  Storage.prototype.setItem=function(k,v){origSet.call(this,k,v);if(active&&this===localStorage&&k===K)schedule()};

@@ -51,3 +51,29 @@ const V='44444444-4444-4444-8444-444444444444',W='55555555-5555-4555-8555-555555
  const rw=P.rewriteIds({employees:{'u_1_a':{id:'u_1_a',reportsTo:'u_1_a'}},list:[{employeeId:'u_1_a',note:'u_1_a_x'}]},new Map([['u_1_a',V]]));
  ok('migração: troca o código em chaves e valores, sem tocar em textos parecidos',rw.employees[V]?.id===V&&rw.employees[V].reportsTo===V&&rw.list[0].employeeId===V&&rw.list[0].note==='u_1_a_x');
  console.log('access-provision: OK')})().catch(e=>{console.error(e);process.exit(1)});
+/* Ficha antiga gravada pelo programa (qualquer versão): o servidor converte o código e cria a conta. */
+(async()=>{const St=require('../lib/app-state-service'),fake=require('./appstate-fake-db.cjs');const app=fake({});
+ const acc=(()=>{const db={users:[],employees:[],user_clinics:[],clinics:[{id:'c-a'}],audit:[]};return db})();
+ const P2=require('../lib/access-provision');
+ /* liga a base simulada do estado partilhado às tabelas de contas (mesmas regras do teste acima) */
+ const users=[],emps=[],uc=[];
+ const q=async(t,p=[])=>{const n=t.replace(/\s+/g,' ').trim();
+  if(n.startsWith('select id,lower(email) email,role,active,auth_subject from users where id=$1'))return users.filter(u=>u.id===p[0]);
+  if(n.startsWith('select 1 from users where lower(email)=$1 and id<>$2'))return users.filter(u=>u.email===p[0]&&u.id!==p[1]);
+  if(n.startsWith('select 1 from users where lower(email)=$1'))return users.filter(u=>u.email===p[0]);
+  if(n.startsWith('insert into users'))return users.push({id:p[0],email:p[1],name:p[2],role:p[3],active:true}),[];
+  if(n.startsWith('insert into employees'))return emps.push({user_id:p[0]}),[];
+  if(n.startsWith('select id from clinics'))return[{id:'c-a'}].filter(c=>p[0].includes(c.id));
+  if(n.startsWith('delete from user_clinics'))return[];
+  if(n.startsWith('insert into user_clinics'))return uc.push(p),[];
+  if(n.startsWith("insert into audit_log(actor_id,module,action,entity_type,entity_id,detail) values($1,'Acessos'"))return[];
+  return app.s.query(t,p)};
+ const s={query:q,people:async()=>[]},ceo={id:'11111111-1111-4111-8111-111111111111',name:'CEO',role:'CEO',active:true,permissions:{hrManage:true,settings:true}};
+ const old='u_1796068418729_yikob',vera={id:old,name:'Vera Monteiro',email:'vera.monteiro@gmail.com',role:'ADMINISTRATIVA',clinics:['c-a'],active:true};
+ const r=await St.write(s,ceo,{changes:[{key:'employees',sub:old,value:vera,rev:0},{key:'users',value:[{id:old,name:'Vera Monteiro'}],rev:0},{key:'leave',value:[{id:'l1',employeeId:old}],rev:0}]});
+ const d=r.done.find(x=>x.key==='employees/'+old),nid=d?.access?.migratedTo;
+ assert.ok(nid&&P2.UUID.test(nid)&&d.access.status==='created','ficha antiga convertida e com conta: '+JSON.stringify(d?.access));console.log('✓ ficha antiga gravada: servidor converte o código e cria a conta');
+ const rd=await St.read(s,ceo,0);assert.ok(rd.state.employees[nid]&&!rd.state.employees[old]&&rd.state.users.some(u=>u.id===nid)&&rd.state.leave[0].employeeId===nid&&users[0].id===nid);console.log('✓ código novo em todo o estado (ficha, utilizadores, férias)');
+ const r2=await St.write(s,{...ceo,id:'22222222-2222-4222-8222-222222222222',role:'Técnico/a',permissions:{hrManage:true}},{changes:[{key:'employees',sub:'u_9_zzzzz',value:{...vera,email:'outra.pessoa@gmail.com'},rev:0}]});
+ assert.ok(!r2.done.some(x=>x.access?.migratedTo),'só CEO/Administração convertem');console.log('✓ só o CEO/Administração convertem fichas');
+ console.log('access-provision (servidor): OK')})().catch(e=>{console.error(e);process.exit(1)});

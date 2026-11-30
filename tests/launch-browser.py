@@ -32,6 +32,11 @@ with sync_playwright() as pw:
    check('ver como função: só leitura (nada enviado)',calls['post']==before and 'Médico' in p.locator('#gsViewAsBar').inner_text())
    p.locator('[data-va-other]').click();p.locator('[data-va-person="adm-real"]').click();p.wait_for_timeout(300)
    check('ver como pessoa',p.evaluate(f"JSON.parse(localStorage.getItem('{K}')).currentUser")=='adm-real' and not p.locator('#gsViewAsOpen').is_visible())
+   # separador novo (ou fechado a meio do «Ver como»): abre sempre na conta de quem entrou, sem Agente de Testes
+   q=c.new_page();q.goto(URL);q.wait_for_function(ready,timeout=40000);q.wait_for_function("!document.documentElement.dataset.syncStale",timeout=20000);q.wait_for_timeout(2500)
+   check('novo separador abre como o CEO (não fica na pessoa vista)',q.evaluate(f"(s=>s.currentUser==='ceo-real'&&!s.ceoViewingAs&&!s.users.some(u=>u.virtualView))(JSON.parse(localStorage.getItem('{K}')))") and 'SYN CEO Real' in q.locator('.nav-profile strong').first.inner_text())
+   check('Agente de Testes desligado com login real',q.locator('#gsTestAgentButton').count()==0 and not q.locator('#shortcut_testAgent').is_visible() and not q.evaluate("JSON.stringify(JSON.parse(localStorage.getItem('"+K+"')).employees||{}).includes('TESTE AGENTE')"))
+   q.close()
    p.locator('[data-va-leave]').click();p.wait_for_timeout(300)
    check('voltar repõe a área do CEO e descarta o que se mexeu',p.evaluate(f"(s=>s.currentUser==='ceo-real'&&!s.requests.some(r=>r.id==='x-durante')&&!s.users.some(u=>u.virtualView))(JSON.parse(localStorage.getItem('{K}')))"))
    if w==390:p.evaluate("document.querySelector('#gsSignOut').click()")

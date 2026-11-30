@@ -12,6 +12,8 @@
  const origSet=Storage.prototype.setItem;
  /* Se a página recarregou a meio de um «Ver como», repõe a área do CEO antes de qualquer módulo ler os dados. */
  try{const snap=ss?.getItem('gs-viewas-snapshot');if(snap){origSet.call(localStorage,K,snap);ss.removeItem('gs-viewas-snapshot');ss.removeItem('gs-viewas-label')}}catch{}
+  /* Com login real abre sempre na conta de quem entrou: um «Ver como» deixado a meio (separador fechado) ou uma troca de utilizador de testes não ficam presos. */
+  try{const s0=JSON.parse(localStorage.getItem(K)||'{}')||{};if(s0.authMode==='real'&&s0.authenticatedSubject&&(s0.ceoViewingAs||String(s0.currentUser)!==String(s0.authenticatedSubject)||(s0.users||[]).some(u=>u?.virtualView))){s0.currentUser=String(s0.authenticatedSubject);s0.ceoRealUser=String(s0.authenticatedSubject);delete s0.ceoViewingAs;s0.users=(s0.users||[]).filter(u=>!u?.virtualView);origSet.call(localStorage,K,JSON.stringify(s0))}}catch{}
  const clone=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x)),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const readLocal=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch{return{}}};
  const writeLocal=s=>origSet.call(localStorage,K,JSON.stringify(s));
@@ -30,7 +32,7 @@
   return out}
  function setPath(obj,key,sub,value,deleted){if(sub===undefined){if(deleted)delete obj[key];else obj[key]=clone(value);return}obj[key]=obj[key]&&typeof obj[key]==='object'?obj[key]:{};if(deleted)delete obj[key][sub];else obj[key][sub]=clone(value)}
  /* «Ver como» do CEO: enquanto está a ver outra área nada é enviado nem recebido (só leitura). */const viewing=()=>{try{return !!ss?.getItem('gs-viewas-snapshot')}catch{return false}};
- async function push(){if(!active||viewing())return;if(busy){again=true;return}busy=true;try{const cur=readLocal();
+ async function push(){if(!active||viewing()||readLocal().ceoViewingAs)return;if(busy){again=true;return}busy=true;try{const cur=readLocal();
    /* Blocos que este perfil não pode gravar (o servidor recusaria): normalmente arrumações automáticas dos módulos; ficam só neste aparelho e não são enviados. */
    const ro=[...new Set(diff(cur,true).map(c=>c.key).filter(k=>!mayWrite(k)))];if(ro.length)console.info('[GSServerSync] não enviado (sem permissão):',ro.join(', '));
    const changes=diff(cur);if(!changes.length)return;
@@ -69,7 +71,7 @@
   /* Base de dados nova (lançamento): blocos que ainda não existem no servidor começam vazios, com a forma que o programa espera. */
   for(const [k,v] of Object.entries(local))if(!LOCAL.has(k)&&!(k in next)&&v&&typeof v==='object')next[k]=Array.isArray(v)?[]:{};
   const u=d.user||{},users=Array.isArray(next.users)?next.users:[];if(!users.some(x=>String(x.id)===String(u.id)))users.push({id:u.id,name:u.name,role:u.role,kind:u.role,clinics:u.clinics||[],active:true});next.users=users;
-  next.currentUser=String(u.id);next.ceoRealUser=String(u.id);next.authenticatedSubject=String(u.id);next.authMode='real';const mine=(u.clinics||[]).map(String);if(!next.opClinic||!(next.clinics||[]).some(c=>String(c.id)===String(next.opClinic))||(mine.length&&!mine.includes(String(next.opClinic))))next.opClinic=mine[0]||(next.clinics||[])[0]?.id||'';
+  next.users=next.users.filter(x=>!x?.virtualView);delete next.ceoViewingAs;next.currentUser=String(u.id);next.ceoRealUser=String(u.id);next.authenticatedSubject=String(u.id);next.authMode='real';const mine=(u.clinics||[]).map(String);if(!next.opClinic||!(next.clinics||[]).some(c=>String(c.id)===String(next.opClinic))||(mine.length&&!mine.includes(String(next.opClinic))))next.opClinic=mine[0]||(next.clinics||[])[0]?.id||'';
   base=clone(next);for(const k of LOCAL)delete base[k];revs=d.revisions||{};seq=d.seq||0;writable=new Set(d.writable||[]);if(writable.has('settings')||writable.has('clinics'))writable.add('__settings');bootAt=Date.now();saveMeta();
   const changed=localStorage.getItem(K)!==JSON.stringify(next);writeLocal(next);active=true;
   const banner=document.querySelector('aside.notice');if(banner&&root.dataset.launch!=='1')banner.textContent='Ligado ao servidor de testes como '+(u.name||'utilizador')+' · '+(u.role||'')+'. As alterações são gravadas no servidor.';

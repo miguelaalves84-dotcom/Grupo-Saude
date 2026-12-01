@@ -27,3 +27,8 @@ const env={GS_BACKUP_MAIL_ENABLED:'true',GS_BACKUP_MAIL_USER:'gruposaude.backup@
  const pr=await Chat.purgeExpired(cs,Date.now(),{backupFile:async(_e,f)=>{if(f.filename==='b.pdf')throw Error('falhou');return{sent:true}}});
  ok('limpeza do chat: só apaga os anexos com cópia enviada',pr.removed===1&&deleted.join()==='chatfile:a');
  console.log('backup-mail: OK')})().catch(e=>{console.error(e);process.exit(1)});
+/* Verificação das caixas (CEO): entra e sai, motivo claro, nunca a palavra-passe */
+(async()=>{const M=require('../lib/mail-check-service'),assert=require('assert');const env={GS_DOCS_MAIL_USER:'gruposaude.documentos@gmail.com',GS_DOCS_MAIL_APP_PASSWORD:'abcdabcdabcdabcd',GS_BACKUP_MAIL_USER:'gruposaude.backup@gmail.com',GS_BACKUP_MAIL_APP_PASSWORD:'efghefghefghefgh'};
+ const r=await M.check(env,{imap:async()=>{},smtp:async c=>{if(/backup/.test(c.user))throw{responseText:'535-5.7.8 Username and Password not accepted'}}});
+ assert.ok(r.documentos.estado==='OK'&&r.backup.estado==='Com problemas'&&/recusada/.test(r.backup.enviar)&&!JSON.stringify(r).includes('efgh')&&!JSON.stringify(r).includes('abcd'));console.log('✓ verificação das caixas: ok / motivo claro, sem mostrar palavras-passe');
+ const n=await M.check({},{});assert.ok(n.documentos.estado==='Sem endereço configurado');console.log('mail-check: OK')})().catch(e=>{console.error(e);process.exit(1)});

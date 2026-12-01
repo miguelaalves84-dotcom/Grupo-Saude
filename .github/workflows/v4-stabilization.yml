@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
+      # A leitura de PDFs da caixa de documentos usa uma biblioteca (pdfjs-dist): instalar as dependências do lockfile.
+      - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build
   browser:

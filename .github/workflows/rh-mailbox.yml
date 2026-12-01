@@ -25,6 +25,15 @@ jobs:
           code=$(curl -sS -o out.json -w '%{http_code}' --max-time 90 -X POST -H 'content-type: application/json' -H "x-gs-cron: $SECRET" --data '{}' "${BASE%/}/api/v4-extensions?resource=rh-mail-run")
           node -e 'const r=JSON.parse(require("fs").readFileSync("out.json","utf8")||"{}");console.log(JSON.stringify({status:r.status,recebidos:r.received,novos:r.created,enviados:(r.sent||[]).length,falhas:(r.failed||[]).length}))' || true
           test "$code" = "200"
+      - name: Caixa de documentos (faturas e recibos de vencimento)
+        env:
+          SECRET: ${{ secrets.GS_RH_MAIL_CRON_SECRET }}
+          BASE: ${{ vars.GS_RH_MAIL_URL }}
+        run: |
+          if [ -z "$SECRET" ] || [ -z "$BASE" ]; then echo "Por configurar — nada a fazer."; exit 0; fi
+          code=$(curl -sS -o docs.json -w '%{http_code}' --max-time 90 -X POST -H 'content-type: application/json' -H "x-gs-cron: $SECRET" --data '{}' "${BASE%/}/api/v4-extensions?resource=docs-mail-run")
+          node -e 'const r=JSON.parse(require("fs").readFileSync("docs.json","utf8")||"{}");console.log(JSON.stringify({status:r.status,emails:r.messages,colocados:(r.placed||[]).length,na_fila:(r.queued||[]).length}))' || true
+          test "$code" = "200"
       - name: Notificações no telemóvel (tarefas do Assistente)
         env:
           SECRET: ${{ secrets.GS_RH_MAIL_CRON_SECRET }}

@@ -26,3 +26,21 @@ const fr=`FATURA-RECIBO N.º FR ATSIRE01FR/12\nData: 30-11-2026\nNIF do prestado
  ok('ciclo: recibo e fatura colocados automaticamente; digitalização e foto na fila',r.placed.length===2&&r.queued.length===2&&placed[0].kind==='payslip'&&placed[1].kind==='invoice'&&placed.every(d=>d.confirmed===true));
  ok('desligada sem configuração',(await D.run(s,{},{})).status==='Desligado');
  console.log('docs-mail: OK')})().catch(e=>{console.error(e);process.exit(1)});
+/* Agradecimento (só colaboradores) e aviso «foi pago» pela caixa de documentos */
+(async()=>{const D=require('../lib/docs-mail-service'),PM=require('../lib/finance-payment-email'),assert=require('assert');const ok=(m,c)=>{assert.ok(c,m);console.log('✓',m)};
+ const people=[{id:'p1',name:'Vera Monteiro',email:'Vera.Monteiro@gmail.com',active:true},{id:'p2',name:'CEO',role:'CEO',active:true,email:'fraga.gruposaude@gmail.com'}];
+ const sent=[],s={people:async()=>people,query:async(q)=>/appstate:clinics/.test(q)?[]:[]};
+ const env={GS_DOCS_MAIL_ENABLED:'true',GS_DOCS_MAIL_USER:'gruposaude.documentos@gmail.com',GS_DOCS_MAIL_APP_PASSWORD:'abcdabcdabcdabcd'};
+ const r=await D.run(s,env,{queue:{ingest:async(_s,_a,d)=>({item:{id:d.sourceKey,revision:0}}),classify:async()=>{}},pdfText:async()=>'',paymentRun:async()=>[],smtp:async(c,m)=>{sent.push(m)},
+  imapFetch:async()=>({maxUid:3,messages:[{uid:1,messageId:'<a@x>',fromAddress:'vera.monteiro@gmail.com',attachments:[{filename:'recibo.pdf',mime:'application/pdf',data:Buffer.from('%PDF')}]},{uid:2,messageId:'<b@x>',fromAddress:'promo@loja.pt',attachments:[]},{uid:3,messageId:'<c@x>',fromAddress:'gruposaude.documentos@gmail.com',attachments:[]}]})});
+ ok('agradecimento só ao colaborador (não a desconhecidos nem à própria caixa)',r.thanked===1&&sent.length===1&&sent[0].to==='vera.monteiro@gmail.com');
+ ok('texto: obrigado, caixa automática, dúvidas para fraga.gruposaude@gmail.com; respostas vão para lá',/Olá Vera/.test(sent[0].text)&&/1 documento\b/.test(sent[0].text)&&/não é lida por ninguém/.test(sent[0].text)&&/fraga\.gruposaude@gmail\.com/.test(sent[0].text)&&sent[0].replyTo==='fraga.gruposaude@gmail.com'&&sent[0].inReplyTo==='<a@x>');
+ /* aviso de pagamento */
+ const mails=[],rows={mail:{id:'m1',payment_id:'pay1',user_id:'u1',recipient:'rui@gmail.com',status:'Queued',payload:{name:'Rui Técnico',valueCents:73600,date:'2026-12-05',description:'Fatura FR ATSIRE01FR/12'}}};
+ const q=async(sql,p)=>{if(/from finance_payment_mail where payment_id/.test(sql))return[rows.mail];if(/select status from current_account_entries/.test(sql))return[{status:'Pago'}];if(/update finance_payment_mail set status='Sending'/.test(sql))return[rows.mail];if(/from employees where user_id/.test(sql))return[{data:{hr:{iban:'PT50000201231234567890154',billingProfiles:[{from:'2026-01-01',company:{iban:'PT50003506510000123456789'}}]}}}];if(/value from app_settings/.test(sql))return[];return[]};
+ const s2={query:q,db:{batch:async(b)=>{mails.push(b[0].params);return[]}},event:()=>({sql:'',params:[]})};
+ const env2={...env,__docsSmtp:async(c,m)=>{mails.push(m);return{id:'smtp-1'}}};
+ const res=await PM.send(s2,{id:'ceo',role:'CEO',active:true,permissions:{financeManage:true,account:true}},'pay1',env2);
+ const m=mails.find(x=>x.subject);
+ ok('aviso «foi pago» sai pela caixa de documentos com documento, valor e só os 4 últimos dígitos do IBAN',res.status==='Sent'&&m&&/Fatura FR ATSIRE01FR\/12/.test(m.text)&&/736,00 €/.test(m.text)&&/05\/12\/2026/.test(m.text)&&/terminado em 6789/.test(m.text)&&!/PT500035/.test(m.text)&&m.replyTo==='fraga.gruposaude@gmail.com');
+ console.log('docs-mail (respostas e pagamentos): OK')})().catch(e=>{console.error(e);process.exit(1)});

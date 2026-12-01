@@ -1,7 +1,7 @@
 /* Ecrã «Hoje» e navegação (barra inferior no telemóvel, «Hoje» no menu).
    Só apresenta dados já autorizados pelos módulos existentes (pendências, pedidos, agenda, indicadores). */
 (()=>{'use strict';
-const K='grupo_saude_v4_demo_2',R=()=>JSON.parse(localStorage.getItem(K)||'{}'),$=id=>document.getElementById(id),
+const K='grupo_saude_v4_demo_2',R=()=>(window.GSStateView?window.GSStateView():JSON.parse(localStorage.getItem(K)||'{}')),$=id=>document.getElementById(id),
 E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=n=>window.WorkspaceShellV4?.icon?WorkspaceShellV4.icon(n):'';
 const can=v=>{try{return !!window.RoleAccessAdminV4?.guard(v)}catch{return false}};
@@ -22,11 +22,11 @@ function row(t,ic,title,sub,attr,go='Ver'){return `<button type="button" class="
 /* «O seu dia» — lista curta, por perfil, do que é preciso fazer hoje; cada linha leva diretamente ao sítio.
    Administrativas/gestão: abrir e fechar cada clínica, emails do fecho por tratar. Call Center: tarefas do dia e emails.
    Quem marca ponto: entrada de hoje. Só mostra o que o perfil pode fazer (mesmas permissões dos menus). */
-function myDay(s,a,today){const out=[],lisbon=t=>{try{return new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Lisbon'})}catch{return String(t).slice(0,10)}};
+let lisbonFmt=null;function myDay(s,a,today){const out=[],lisbon=t=>{try{lisbonFmt ||= new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'});return lisbonFmt.format(new Date(t))}catch{return String(t).slice(0,10)}};
  if(a&&can('clock')&&!/^CEO$/i.test(String(a.role||''))){const mine=(s.timeEntries||[]).filter(x=>String(x.user||x.userId||x.employeeId||'')===String(a.id)&&lisbon(x.at)===today&&/entrada|saída|saida/i.test(String(x.type||'')));const ins=mine.filter(x=>/entrada/i.test(x.type)).length,outs=mine.length-ins;
   out.push(ins?{done:outs>=ins,t:outs>=ins?'Ponto de hoje fechado':'Entrada marcada · falta a saída',sub:'Livro de ponto',attr:'data-today-view="clock"',go:outs>=ins?'Ver':'Marcar'}:{done:false,t:'Marcar a entrada',sub:'Livro de ponto',attr:'data-today-view="clock"',go:'Marcar'})}
  if(can('operation')&&window.GSOperationCore){let cl=[];try{cl=(window.AccessScopeV4?.activeClinics?.(s)||s.clinics||[]).filter(c=>c.active!==false&&c.id!=='administracao'&&(!window.AccessScopeV4||AccessScopeV4.canClinic(c.id,'operation',s)))}catch{}
-  for(const c of cl.slice(0,6)){const d=(s.days||{})[today+'_'+c.id],name=c.name||c.id;let em=0;try{em=(GSOperationCore.pendingEmails(JSON.parse(JSON.stringify(s)),c.id,today)||[]).length}catch{}
+  for(const c of cl.slice(0,6)){const d=(s.days||{})[today+'_'+c.id],name=c.name||c.id;let em=0;try{em=(GSOperationCore.pendingEmails({days:s.days||{}},c.id,today)||[]).length}catch{}
    if(!d?.open?.saved)out.push({done:false,t:'Abrir a clínica · '+name,sub:'Equipa, listas de espera e tarefas da abertura',attr:`data-today-op="${E(c.id)}"`,go:'Abrir',ic:'clinic'});
    else if(!d.closed)out.push({done:false,warn:true,t:'Fechar o dia · '+name,sub:'Abertura feita'+(em?' · '+em+(em===1?' email por tratar':' emails por tratar'):''),attr:`data-today-op="${E(c.id)}"`,go:'Fechar',ic:'clinic'});
    else out.push({done:true,t:'Dia fechado · '+name,sub:em?em+(em===1?' email ainda por tratar':' emails ainda por tratar'):'Tudo concluído',attr:`data-today-op="${E(c.id)}"`,go:'Ver'})}}

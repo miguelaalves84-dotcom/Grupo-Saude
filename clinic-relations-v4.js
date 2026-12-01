@@ -18,6 +18,6 @@ function openSpecs(){const s=sync(),cs=activeClinics(s),specs=(s.masterSpecialti
 function patch(){sync();if(window.V4Integrations)window.V4Integrations.manageClinicSpecialties=openSpecs}
 window.ClinicRelationsV4={sync,syncEmployee,setSpec,openSpecs};document.addEventListener('DOMContentLoaded',()=>setTimeout(patch,400));document.addEventListener('gs-v4-config-updated',()=>setTimeout(patch,0));
 /* Qualquer gravação local feita pelo RH é detetada e sincronizada imediatamente. */
-const originalSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){originalSet.apply(this,arguments);if(k===K&&!window.__gsRelSync){window.__gsRelSync=true;queueMicrotask(()=>{try{sync()}finally{window.__gsRelSync=false}})}};
+let relSynced=null;const originalSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){originalSet.apply(this,arguments);if(k===K&&!window.__gsRelSync){window.__gsRelSync=true;queueMicrotask(()=>{try{/* só volta a arrumar se os dados mudaram desde a última arrumação (evita reler e regravar tudo a cada gravação) */const raw=localStorage.getItem(K);if(raw!==relSynced){sync();relSynced=localStorage.getItem(K)}}finally{window.__gsRelSync=false}})}};
 
 })();

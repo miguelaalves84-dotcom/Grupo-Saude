@@ -1,12 +1,18 @@
 /* Canonical attendance rules. Existing events remain immutable; corrections are approved projections. */
 (function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./access-policy-core-v4'):root.GSAccessPolicy);if(typeof module==='object'&&module.exports)module.exports=api;else root.GSAttendanceCore=api})(typeof globalThis==='undefined'?this:globalThis,P=>{'use strict';
 const copy=x=>JSON.parse(JSON.stringify(x)),fail=(m,status=400)=>{throw Object.assign(Error(m),{status,attendanceDomain:true})},owner=x=>String(x.user||x.userId||x.employeeId||''),clinic=x=>String(x.clinic||x.clinicId||''),normal=['Entrada','Saída para almoço','Regresso do almoço','Saída'],temporary=['Saída temporária','Regresso de saída temporária'],MOTIVES=['Consulta médica','Ausência extraordinária','Pessoal','Outro'];
-function day(at=new Date().toISOString()){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(at)).map(x=>[x.type,x.value]));return parts.year+'-'+parts.month+'-'+parts.day}
+let lisbonDay=null;function day(at=new Date().toISOString()){lisbonDay ||= new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'});const parts=Object.fromEntries(lisbonDay.formatToParts(new Date(at)).map(x=>[x.type,x.value]));return parts.year+'-'+parts.month+'-'+parts.day}
 function date(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||'')||new Date(v+'T12:00Z').toISOString().slice(0,10)!==v)fail('Data inválida.');return v}
 function minute(t){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t||''))fail('Hora inválida.');return Number(t.slice(0,2))*60+Number(t.slice(3))}
 function localTime(at){return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(at))}
 function instant(d,time){date(d);minute(time);let n=Date.parse(d+'T'+time+':00Z');for(let i=0;i<3;i++){const delta=(Date.parse(day(new Date(n).toISOString())+'T'+localTime(new Date(n).toISOString())+':00Z')-Date.parse(d+'T'+time+':00Z'));if(!delta)break;n-=delta}const result=new Date(n).toISOString();if(day(result)!==d||localTime(result)!==time)fail('Hora inexistente na mudança de hora.');return result}
-function people(s){return[...new Map([...(s.users||[]),...Object.entries(s.employees||{}).map(([id,p])=>({...p,id:p.id||id}))].map(p=>[String(p.id),{...(s.users||[]).find(x=>String(x.id)===String(p.id)),...p,hr:{...(s.users||[]).find(x=>String(x.id)===String(p.id))?.hr,...p.hr}}])).values()]}
+/* Lista única de pessoas (contas + fichas). Antes procurava cada pessoa em todas as outras (muito lento com muitos colaboradores);
+   agora usa um índice e só guarda o resultado para a leitura partilhada GSStateView (só leitura); dados que vão ser alterados são sempre recalculados. */
+const peopleCache=new WeakMap();
+function people(s){if(!s||typeof s!=='object')return[];const shared=typeof window!=='undefined'&&window.GSStateView?.is?.(s),hit=shared&&peopleCache.get(s);if(hit)return hit.list.slice();
+ const byId=new Map();for(const x of (s.users||[]))if(x&&!byId.has(String(x.id)))byId.set(String(x.id),x);
+ const list=[...new Map([...(s.users||[]),...Object.entries(s.employees||{}).map(([id,p])=>({...p,id:p.id||id}))].map(p=>{const u=byId.get(String(p.id));return[String(p.id),{...u,...p,hr:{...u?.hr,...p.hr}}]})).values()];
+ if(shared)peopleCache.set(s,{list});return shared?list.slice():list}
 function assigned(p){return[...new Set([...(p.clinics||[]),...(p.clinicIds||[]),p.clinic,p.clinicId].filter(Boolean).map(String))]}
 function can(a,k){return a?.active===true&&(a.permissions?.[k]===undefined?P.defaults(P.norm(a.role)).includes(k):a.permissions[k]===true)}
 function manager(a){return a?.active===true&&['CEO','ADMINISTRAÇÃO'].includes(P.norm(a.role))&&can(a,'hrManage')&&can(a,'clock')}

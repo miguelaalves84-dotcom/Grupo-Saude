@@ -9,7 +9,13 @@
  const LOCAL=new Set(['currentUser','ceoRealUser','ceoViewingAs','opClinic','opDate','opPhase','version','security','accessLogs','notificationPrefs','gsTestBatches','fictitiousSeedV1','demoCatalogFixV1','demoPilotPortimaoV1','testBaseSeededV1','syntheticClerkClinicRepair','syntheticProfileClinicRepairs','documentCatalogMigration','authenticatedSubject','authMode']);
  const SPLIT=new Set(['days','employees','clinicSpecialties','clinicCalendars']);
  const root=document.documentElement,ss=(()=>{try{return sessionStorage}catch{return null}})();
- const origSet=Storage.prototype.setItem;
+ const origSet=Storage.prototype.setItem,origGet=Storage.prototype.getItem;let lastSet=null;
+ /* Leitura partilhada, só para ler: com muitos dados (1 MB ou mais) descodificar tudo a cada pergunta tornava a abertura
+    muito lenta (centenas de vezes). Quem só lê para desenhar o ecrã usa esta cópia, que só é refeita quando os dados mudam.
+    Nunca alterar o objeto devolvido; para gravar, ler com JSON.parse e gravar como sempre. */
+ const view={raw:null,val:{}};
+ window.GSStateView=()=>{let raw;try{raw=origGet.call(localStorage,K)||'{}'}catch{return{}}if(raw!==view.raw){try{view.val=JSON.parse(raw)}catch{view.val={}}view.raw=raw}return view.val};
+ window.GSStateView.is=s=>s===view.val&&view.raw!==null;
  /* Se a página recarregou a meio de um «Ver como», repõe a área do CEO antes de qualquer módulo ler os dados. */
  try{const snap=ss?.getItem('gs-viewas-snapshot');if(snap){origSet.call(localStorage,K,snap);ss.removeItem('gs-viewas-snapshot');ss.removeItem('gs-viewas-label')}}catch{}
   /* Com login real abre sempre na conta de quem entrou: um «Ver como» deixado a meio (separador fechado) ou uma troca de utilizador de testes não ficam presos. */
@@ -80,7 +86,8 @@
   delete root.dataset.syncStale;if(fast){if(changed){try{document.dispatchEvent(new CustomEvent('gs:state-changed'));document.dispatchEvent(new CustomEvent('gs:user-changed'));window.App?.renderAll?.()}catch{}}}else if(first&&changed){/* Recarrega já com os dados novos, sem mostrar o programa antigo a desaparecer: o ecrã de carregamento fica visível. */try{ss?.setItem('gs-boot-reloading','1')}catch{}const t=document.getElementById('gsBootText');if(t)t.textContent='A atualizar com os dados mais recentes…';root.classList.add('gs-booting');location.reload();return}root.dataset.syncBoot='done';
   setInterval(pull,20000);addEventListener('focus',pull);addEventListener('online',schedule);schedule()}
  /* Qualquer gravação do estado (por qualquer módulo) é enviada ao servidor. */
- Storage.prototype.setItem=function(k,v){origSet.call(this,k,v);if(active&&this===localStorage&&k===K)schedule()};
+ /* Gravar exatamente o mesmo texto não muda nada: não se escreve (na abertura, cerca de 9 em cada 10 gravações eram iguais e custavam segundos num tablet). */
+ Storage.prototype.setItem=function(k,v){if(this===localStorage&&k===K){const t=String(v);if(t===lastSet&&origGet.call(this,k)===t)return;origSet.call(this,k,t);lastSet=t;if(active)schedule();return}origSet.call(this,k,v)};
  window.GSServerSync={get active(){return active},push,pull,diff:c=>diff(c||readLocal()),_test:{setBase:b=>{base=clone(b)},isList}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

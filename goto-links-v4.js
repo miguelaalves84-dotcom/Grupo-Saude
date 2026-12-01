@@ -20,7 +20,7 @@ function open(target){const [kind,id,field]=String(target||'').split(':');try{
  }catch(e){alert(e.message)}return false}
 /* Avisos em texto (ex.: erros da abertura) → botões «Corrigir» para o sítio certo. */
 const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function people(){try{const s=JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')||'{}');const m=new Map();for(const p of [...(s.users||[]),...Object.values(s.employees||{})])if(p?.name)m.set(String(p.id),p.name);return{s,list:[...m].map(([id,name])=>({id,name}))}}catch{return{s:{},list:[]}}}
+function people(){try{const s=(window.GSStateView?window.GSStateView():JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')||'{}'));const m=new Map();for(const p of [...(s.users||[]),...Object.values(s.employees||{})])if(p?.name)m.set(String(p.id),p.name);return{s,list:[...m].map(([id,name])=>({id,name}))}}catch{return{s:{},list:[]}}}
 function suggest(msg){const t=norm(msg),{s,list}=people(),out=[],who=list.filter(p=>p.name&&t.includes(norm(p.name))).sort((a,b)=>b.name.length-a.name.length)[0];
  if(who&&/capacidade/.test(t))out.push(['employee:'+who.id+':capacity','Configurar a capacidade na ficha de '+who.name]);
  else if(who&&/cedula/.test(t))out.push(['employee:'+who.id+':license','Preencher a cédula na ficha de '+who.name]);
@@ -41,7 +41,7 @@ function scan(root){for(const el of [...(root.matches?.(SEL)?[root]:[]),...root.
    passam a ser ligações para a ficha; avisos de dados em falta ganham «Corrigir →». */
 const ROLES=/^(ceo|administra[cç][aã]o|administrativa|call center|tecnico|técnico|medico|médico|todas|todos)$/i;
 let IDX={sig:'',map:new Map()};
-function index(){let s;try{s=JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')||'{}')}catch{s={}}const ppl=[...(s.users||[]),...Object.values(s.employees||{})],cs=s.clinics||[],cands=s.candidates||[],sig=ppl.length+':'+cs.length+':'+cands.length+':'+ppl.map(p=>p.name).join('|').length+':'+cs.map(c=>c.name).join('|').length+':'+cands.map(c=>c.name).join('|').length;if(sig===IDX.sig)return IDX.map;const m=new Map();
+function index(){let s;try{s=(window.GSStateView?window.GSStateView():JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')||'{}'))}catch{s={}}const ppl=[...(s.users||[]),...Object.values(s.employees||{})],cs=s.clinics||[],cands=s.candidates||[],sig=ppl.length+':'+cs.length+':'+cands.length+':'+ppl.map(p=>p.name).join('|').length+':'+cs.map(c=>c.name).join('|').length+':'+cands.map(c=>c.name).join('|').length;if(sig===IDX.sig)return IDX.map;const m=new Map();
  for(const c of cands)if(c?.name&&String(c.name).trim().length>=5&&!ROLES.test(c.name.trim()))m.set(c.name.trim(),'candidate:'+c.id);
  for(const c of cs)if(c?.name&&String(c.id)!=='administracao'&&String(c.name).trim().length>=4&&!ROLES.test(c.name.trim()))m.set(c.name.trim(),'clinic:'+c.id);
  for(const p of ppl)if(p?.name&&p.id!=null&&String(p.name).trim().length>=5&&/\s/.test(String(p.name).trim())&&!ROLES.test(p.name.trim()))m.set(p.name.trim(),'employee:'+p.id);

@@ -52,4 +52,14 @@ test('day periods: each update records what happened since the last; close propo
  assert.throws(()=>run(s,'row',{rowId:doc.rowId,field:'booked',value:Number(doc.currentBooked)+5}),/abertura já foi guardada/);
  const before=Number(tech.capacity)-Number(tech.currentBooked);s=run(s,'row',{rowId:tech.rowId,field:'slotsTomorrow',value:4});assert.equal(current(s).open.professionals.find(p=>p.rowId===tech.rowId).slotsTomorrow,4,'technician vacancies still update during the day');
 });
+test('Fisiatria: soma Fisioterapia+Carta+Altas+Outra tem de ser igual às consultas realizadas; indicadores por período e médico',()=>{let s=opened();s.masterSpecialties=[{id:'sp-fis',name:'Fisiatria (MFR)'}];s.users.find(u=>u.id==='doctor').specialtyIds=['sp-fis'];
+ assert.ok(D.physiatrist(s,'doctor'));assert.ok(!D.physiatrist(s,'tech'));
+ const rows=extra=>current(s).open.professionals.filter(p=>p.employeeId&&p.selected!==false).map(p=>({rowId:p.rowId,finalBooked:p.kind==='doctor'?10:12,done:p.kind==='doctor'?8:10,missed:1,cancelled:0,rescheduled:0,...(p.rowId==='doctor:consultations'?extra:{})}));
+ const base={privateSessions:{answer:false},emails:{answer:true},counts:{suspended:0,waitClicloud:0}};
+ assert.throws(()=>run(s,'closeData',{...base,professionals:rows({physio:5,letter:1,discharge:1,other:''})}),/Fisiatria — .*= 7, mas as consultas realizadas são 8/);
+ assert.throws(()=>run(s,'closeData',{...base,professionals:rows({})}),/= 0, mas as consultas realizadas são 8/);
+ s=run(s,'closeData',{...base,professionals:rows({physio:5,letter:1,discharge:1,other:1})});const q=current(s).close.professionals.find(x=>x.rowId==='doctor:consultations');assert.deepEqual([q.physiatry,q.physio,q.letter,q.discharge,q.other],[true,5,1,1,1]);
+ const other=current(s).close.professionals.find(x=>x.rowId!=='doctor:consultations');assert.ok(!('physio' in other)&&!other.physiatry,'outras linhas não levam campos de Fisiatria');
+ const st=D.physiatryStats(s,['a'],{period:'month'});assert.equal(st.length,1);assert.equal(st[0].done,8);assert.equal(st[0].physio,5);assert.equal(Math.round(st[0].physioPct),63);assert.equal(D.physiatryStats(s,['b']).length,0);
+ s.users.find(u=>u.id==='doctor').specialtyIds=[];const s2=run(s,'closeData',{...base,professionals:rows({physio:99})});assert.ok(!current(s2).close.professionals.find(x=>x.rowId==='doctor:consultations').physiatry,'sem Fisiatria não pede nem guarda os campos')});
 console.log(JSON.stringify({passed,scope:'Synthetic shared operation domain: no remote resources or data'}));

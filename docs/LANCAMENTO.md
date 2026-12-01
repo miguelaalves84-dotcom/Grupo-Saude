@@ -21,7 +21,8 @@ Estado: **preparado, não lançado**. Nada muda em gruposaude.online sem ordem e
 3. **Base de dados de produção** — nova (não reutilizar a de testes). Requer autorização expressa.
 4. **Importar `dados-limpos.json`** para a base de produção. Requer autorização expressa.
 5. **Contas reais** — criar/convidar as contas reais (Google ou email + palavra-passe com 2 passos). As 6 contas de ensaio não passam.
-6. **Variáveis do servidor de produção** — ligação à base, identidade, email de saída (por definir), sem chaves da Meta até haver app verificada.
+6. **Interruptor de produção** — o servidor recusa tudo em produção, a não ser que o projeto de produção tenha `GS_PRODUCTION_APPROVED=gruposaude-v4` e `GS_V4_ENVIRONMENT=production` (e `GS_SECURITY_ENVIRONMENT=production`). A base de identidade tem de ser `gs_v4_producao` (Neon UE, TLS verify-full, papel `gs_prod_runtime`), com a marca «production» na tabela `gs_security_environment`. A base de testes é recusada em produção e a de produção é recusada em testes.
+6b. **Variáveis do servidor de produção** — ligação à base, identidade, email de saída (por definir), sem chaves da Meta até haver app verificada.
 7. **Publicar** no projeto de produção e ligar o domínio `gruposaude.online` (o DNS é feito pelo utilizador).
 8. **Verificar ao vivo**: entrar como CEO, «Ver como» cada função, terminar sessão, abrir num telemóvel, confirmar que não aparece nada fictício.
 9. **Leitura automática das caixas, de 10 em 10 minutos (GitHub, gratuito)** — caixa de documentos (faturas e recibos), caixa de recrutamento e notificações no telemóvel. Já está feito em `.github/workflows/rh-mailbox.yml`; começa a correr sozinho quando o código chegar ao ramo principal. A Vercel gratuita só permite agendamentos 1 vez por dia, por isso não se usa a Vercel para isto.

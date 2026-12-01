@@ -1,10 +1,12 @@
-/* Login obrigatório em todos os endereços. Os dados simulados (sem login) só existem no servidor local de testes
-   (localhost/127.0.0.1), onde ?modo=lancamento ensaia o comportamento real e ?modo=demo volta aos dados simulados.
+/* Login obrigatório em todos os endereços. Os dados simulados (sem login) só existem nos ambientes de testes
+   (servidor local e pré-visualizações automáticas por commit), onde ?modo=lancamento ensaia o comportamento real e ?modo=demo volta aos dados simulados.
    - Sem demonstração: sem sessão, vai para o ecrã de entrada; a faixa «Está a ver a demonstração» desaparece.
    - «Terminar sessão» sempre à mão quando há sessão real; ao terminar, os dados saem deste aparelho. */
 (()=>{'use strict';const root=document.documentElement;let ss=null;try{ss=sessionStorage}catch{}
  try{const m=new URL(location.href).searchParams.get('modo');if(m==='lancamento')ss?.setItem('gs-launch-preview','1');if(m==='demo')ss?.removeItem('gs-launch-preview')}catch{}
- const local=/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname),launch=!local||ss?.getItem('gs-launch-preview')==='1';
+ /* Ambientes só de testes: o servidor local e as pré-visualizações automáticas da Cloudflare de cada commit
+    («<código>.grupo-saude.pages.dev»: cópias estáticas, sem servidor nem dados reais). O endereço principal fica com login. */
+ const local=/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname)||/^[a-z0-9-]+\.grupo-saude\.pages\.dev$/i.test(location.hostname),launch=!local||ss?.getItem('gs-launch-preview')==='1';
  if(launch){root.dataset.launch='1';const st=document.createElement('style');st.textContent='html[data-launch="1"] aside.notice{display:none!important}html[data-launch="1"] #ceoAreaBox,html[data-launch="1"] .nav-session-note{display:none!important}.nav-profile .gs-signout{width:100%;margin-top:6px}';document.head.appendChild(st)}
  window.GSLaunch={get on(){return launch},get local(){return local&&!launch}};
  async function signOut(){try{await fetch('/api/auth?action=signOut',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:'{}'})}catch{}

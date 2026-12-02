@@ -32,7 +32,7 @@ function fit(sheet){let size=9.5;sheet.style.fontSize=size+'pt';const inner=shee
  /* muitos profissionais: em vez de cortar, a folha inteira encolhe para caber */
  if(sheet.scrollHeight>max+1&&inner){inner.style.zoom=String(Math.max(.5,(max-2)/sheet.scrollHeight));if(sheet.scrollHeight>max+1)inner.style.zoom=String(Math.max(.4,Number(inner.style.zoom)*(max-2)/sheet.scrollHeight))}return size}
 async function openHtml(html,opts={}){const d=dialog();cleanup();const token={html:true,landscape:!!opts.landscape,name:opts.name||'Folha'};current=token;const pages=d.querySelector('.gs-docview-pages');d.querySelector('#gsDocViewerTitle').textContent=token.name;d.querySelector('[data-dv-print]').hidden=false;d.querySelector('[data-dv-download]').hidden=true;if(!d.open)d.showModal();
- const wrap=document.createElement('div');wrap.className='gs-sheet-wrap';const sheet=document.createElement('div');sheet.className='gs-sheet'+(token.landscape?' gs-sheet-land':'');sheet.innerHTML=html;wrap.appendChild(sheet);pages.replaceChildren(wrap);token.size=fit(sheet);
+ const wrap=document.createElement('div');wrap.className='gs-paper-wrap';const sheet=document.createElement('div');sheet.className='gs-paper'+(token.landscape?' gs-paper-land':'');sheet.innerHTML=html;wrap.appendChild(sheet);pages.replaceChildren(wrap);token.size=fit(sheet);
  const scale=()=>{const w=pages.clientWidth-24,natural=sheet.offsetWidth;const k=Math.min(1,w/natural);sheet.style.transform=`scale(${k})`;wrap.style.height=Math.ceil(sheet.offsetHeight*k)+'px';wrap.style.width=Math.ceil(natural*k)+'px'};scale();token.resize=scale;window.addEventListener('resize',scale);token.sheet=sheet;info(token.size<6?'Letra pequena: há muitos profissionais neste dia.':'');return true}
 async function print(){const t=current;if(!t)return;
  if(t.html){document.getElementById('gsPrintPages')?.remove();const box=document.createElement('div');box.id='gsPrintPages';const copy=t.sheet.cloneNode(true);copy.style.transform='';box.appendChild(copy);document.body.appendChild(box);const page=document.createElement('style');page.id='gsPageSize';page.textContent=`@page{size:A4 ${t.landscape?'landscape':'portrait'};margin:8mm}`;document.head.appendChild(page);document.documentElement.classList.add('gs-printing');
@@ -58,15 +58,15 @@ const css=document.createElement('style');css.textContent=`
 .gs-docview-msg{padding:24px;text-align:center}
 @media (max-width:640px){.gs-docview{border-radius:0;height:100dvh;width:100vw}}
 #gsPrintPages{display:none}
-.gs-sheet-wrap{position:relative;overflow:hidden;margin:0 auto}
-.gs-sheet{position:absolute;left:0;top:0;transform-origin:0 0;width:194mm;height:281mm;overflow:hidden;background:#fff;color:#000;padding:2mm 3mm 2mm 2.5mm;text-indent:0;box-shadow:0 2px 10px rgba(0,0,0,.15);font-family:Arial,Helvetica,sans-serif;line-height:1.25}
-.gs-sheet{width:194mm!important;height:281mm!important;max-width:none!important;max-height:none!important}.gs-sheet.gs-sheet-land{width:281mm!important;height:194mm!important}
-.gs-sheet *{box-sizing:border-box}
-.gs-sheet table{table-layout:fixed;width:100%!important;min-width:0!important;margin:0!important;background:#fff!important}
-.gs-sheet th,.gs-sheet td{font-size:1em!important;padding:.1em .2em!important;min-width:0!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;white-space:normal;overflow:hidden;color:#000!important;background:transparent}
-.gs-sheet th{background:#f0f0f0!important}
-.gs-sheet h1,.gs-sheet h2,.gs-sheet div,.gs-sheet span{letter-spacing:0;color:#000}
-@media print{html.gs-printing,html.gs-printing body{padding:0!important;margin:0!important;background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important;display:block!important;zoom:1!important;transform:none!important}html.gs-printing #gsPrintPages{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;position:static!important}html.gs-printing #gsPrintPages .gs-sheet{width:194mm!important;height:281mm!important;max-width:none!important;max-height:none!important;min-width:0!important}html.gs-printing #gsPrintPages .gs-sheet.gs-sheet-land{width:281mm!important;height:194mm!important}html.gs-printing #gsPrintPages .gs-sheet{position:static;box-shadow:none;transform:none!important;page-break-inside:avoid;break-inside:avoid;page-break-after:avoid}}
+.gs-paper-wrap{position:relative;overflow:hidden;margin:0 auto}
+.gs-paper{position:absolute;left:0;top:0;transform-origin:0 0;width:194mm;height:281mm;overflow:hidden;background:#fff;color:#000;padding:2mm 3mm 2mm 2.5mm;text-indent:0;box-shadow:0 2px 10px rgba(0,0,0,.15);font-family:Arial,Helvetica,sans-serif;line-height:1.25}
+.gs-paper{width:194mm!important;height:281mm!important;max-width:none!important;max-height:none!important}.gs-paper.gs-paper-land{width:281mm!important;height:194mm!important}
+.gs-paper *{box-sizing:border-box}
+.gs-paper table{table-layout:fixed;width:100%!important;min-width:0!important;margin:0!important;background:#fff!important}
+.gs-paper th,.gs-paper td{font-size:1em!important;padding:.1em .2em!important;min-width:0!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;white-space:normal;overflow:hidden;color:#000!important;background:transparent}
+.gs-paper th{background:#f0f0f0!important}
+.gs-paper h1,.gs-paper h2,.gs-paper div,.gs-paper span{letter-spacing:0;color:#000}
+@media print{html.gs-printing,html.gs-printing body{padding:0!important;margin:0!important;background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important;display:block!important;zoom:1!important;transform:none!important}html.gs-printing #gsPrintPages{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;position:static!important}html.gs-printing #gsPrintPages .gs-paper{width:194mm!important;height:281mm!important;max-width:none!important;max-height:none!important;min-width:0!important}html.gs-printing #gsPrintPages .gs-paper.gs-paper-land{width:281mm!important;height:194mm!important}html.gs-printing #gsPrintPages .gs-paper{position:static;box-shadow:none;transform:none!important;page-break-inside:avoid;break-inside:avoid;page-break-after:avoid}}
 @media print{html.gs-printing body>*:not(#gsPrintPages){display:none!important}html.gs-printing #gsPrintPages{display:block!important}#gsPrintPages img{display:block;width:100%;height:auto;page-break-after:always;break-after:page}#gsPrintPages img:last-child{page-break-after:auto;break-after:auto}}`;document.head?.appendChild?.(css);
 window.GSDocViewer={open,openHtml,print,previewable,_state:()=>current};
 })();

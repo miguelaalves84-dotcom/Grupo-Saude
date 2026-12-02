@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
  try:
   for device,vp in [('computador',{'width':1280,'height':860}),('telemóvel',{'width':390,'height':844})]:
-   opts={'viewport':vp,'has_touch':device!='computador','is_mobile':device!='computador'}
+   opts={'viewport':vp,'has_touch':device!='computador','is_mobile':device!='computador','service_workers':'block'}
    if VIDEO and device=='computador':opts.update(record_video_dir=VIDEO,record_video_size=vp)
    c=b.new_context(**opts);p=c.new_page();errs=[];p.on('pageerror',lambda e:errs.append(str(e)[:200]))
    p.goto(URL);p.wait_for_function('window.GSDocViewer');p.wait_for_timeout(300)

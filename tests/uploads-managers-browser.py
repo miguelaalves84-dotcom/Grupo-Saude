@@ -18,7 +18,7 @@ def fetched(p,action):
   with p.expect_download(timeout=5000) as d:p.evaluate(action)
   return d.value.suggested_filename or True
  except Exception:
-  opened=p.evaluate("window.__opened");p.wait_for_timeout(1500);prev=p.locator('dialog[open] iframe[src^="blob:"],dialog[open] img[src^="blob:"],dialog[open] iframe[src^="data:"],dialog[open] img[src^="data:"],#modalBody a[href^="data:"],dialog[open] a[href^="blob:"]').count()
+  opened=p.evaluate("window.__opened");p.wait_for_timeout(1500);prev=p.locator('#gsDocViewer[open],dialog[open] iframe[src^="blob:"],dialog[open] img[src^="blob:"],dialog[open] iframe[src^="data:"],dialog[open] img[src^="data:"],#modalBody a[href^="data:"],dialog[open] a[href^="blob:"]').count()
   if opened and opened[-1].startswith(('data:','blob:')):return 'janela'
   if prev:return 'pré-visualização'
   print('alerts',p.evaluate("window.__alerts"),p.evaluate("[...document.querySelectorAll('dialog[open]')].map(d=>d.id+':'+d.innerText.slice(0,200))"),p.evaluate("[...document.querySelectorAll('[role=status],.toast,.rhm-toast')].map(x=>x.innerText).join('|')"),flush=True);return False

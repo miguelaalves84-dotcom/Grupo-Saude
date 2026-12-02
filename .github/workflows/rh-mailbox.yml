@@ -1,0 +1,54 @@
+name: Caixa de recrutamento e notificações
+# De 10 em 10 minutos pede ao servidor para ler a caixa de candidaturas, enviar os emails em fila
+# e enviar as notificações no telemóvel das tarefas do Assistente.
+# Nota: o GitHub só corre agendamentos a partir do ramo principal; até lá, use «Verificar agora» no programa.
+# Sem segredo: o GitHub assina um bilhete (OIDC) que prova que o pedido vem deste repositório, ramo main e deste ficheiro;
+# o servidor verifica a assinatura. Endereço: variável GS_RH_MAIL_URL ou, por omissão, https://gruposaude.online.
+# (Continua a aceitar o segredo GS_RH_MAIL_CRON_SECRET, se existir.)
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  id-token: write
+concurrency:
+  group: rh-mailbox
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verificar caixa e enviar emails
+        env:
+          SECRET: ${{ secrets.GS_RH_MAIL_CRON_SECRET }}
+          BASE: ${{ vars.GS_RH_MAIL_URL || 'https://gruposaude.online' }}
+        run: |
+          OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=gruposaude-cron" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{process.stdout.write(JSON.parse(s).value||"")}catch{}})')
+          echo "::add-mask::$OIDC"
+          if [ -z "$OIDC" ] && [ -z "$SECRET" ]; then echo "Sem bilhete do GitHub nem segredo — nada a fazer."; exit 0; fi
+          code=$(curl -sS -o out.json -w '%{http_code}' --max-time 90 -X POST -H 'content-type: application/json' -H "x-gs-cron: $SECRET" -H "x-gs-oidc: $OIDC" --data '{}' "${BASE%/}/api/v4-extensions?resource=rh-mail-run")
+          node -e 'const r=JSON.parse(require("fs").readFileSync("out.json","utf8")||"{}");console.log(JSON.stringify({status:r.status,recebidos:r.received,novos:r.created,enviados:(r.sent||[]).length,falhas:(r.failed||[]).length}))' || true
+          test "$code" = "200"
+      - name: Caixa de documentos (faturas e recibos de vencimento)
+        env:
+          SECRET: ${{ secrets.GS_RH_MAIL_CRON_SECRET }}
+          BASE: ${{ vars.GS_RH_MAIL_URL || 'https://gruposaude.online' }}
+        run: |
+          OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=gruposaude-cron" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{process.stdout.write(JSON.parse(s).value||"")}catch{}})')
+          echo "::add-mask::$OIDC"
+          if [ -z "$OIDC" ] && [ -z "$SECRET" ]; then echo "Sem bilhete do GitHub nem segredo — nada a fazer."; exit 0; fi
+          code=$(curl -sS -o docs.json -w '%{http_code}' --max-time 90 -X POST -H 'content-type: application/json' -H "x-gs-cron: $SECRET" -H "x-gs-oidc: $OIDC" --data '{}' "${BASE%/}/api/v4-extensions?resource=docs-mail-run")
+          node -e 'const r=JSON.parse(require("fs").readFileSync("docs.json","utf8")||"{}");console.log(JSON.stringify({status:r.status,emails:r.messages,colocados:(r.placed||[]).length,na_fila:(r.queued||[]).length}))' || true
+          test "$code" = "200"
+      - name: Notificações no telemóvel (tarefas do Assistente)
+        env:
+          SECRET: ${{ secrets.GS_RH_MAIL_CRON_SECRET }}
+          BASE: ${{ vars.GS_RH_MAIL_URL || 'https://gruposaude.online' }}
+        run: |
+          OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=gruposaude-cron" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{process.stdout.write(JSON.parse(s).value||"")}catch{}})')
+          echo "::add-mask::$OIDC"
+          if [ -z "$OIDC" ] && [ -z "$SECRET" ]; then echo "Sem bilhete do GitHub nem segredo — nada a fazer."; exit 0; fi
+          code=$(curl -sS -o push.json -w '%{http_code}' --max-time 90 -X POST -H 'content-type: application/json' -H "x-gs-cron: $SECRET" -H "x-gs-oidc: $OIDC" --data '{}' "${BASE%/}/api/v4-extensions?resource=push-run")
+          node -e 'const r=JSON.parse(require("fs").readFileSync("push.json","utf8")||"{}");console.log(JSON.stringify({status:r.status,pessoas:r.users,enviadas:r.sent,falhas:r.failed,retirados:r.removed}))' || true
+          test "$code" = "200"

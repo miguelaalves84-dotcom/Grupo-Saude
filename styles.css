@@ -241,3 +241,18 @@ th{background:var(--soft);color:var(--muted)}
 .phys-seg{display:inline-block;height:12px}
 .phys-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem}.phys-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .phys-physio{background:#0f766e}.phys-letter{background:#2563eb}.phys-discharge{background:#9333ea}.phys-other{background:#94a3b8}
+/* «Complete a sua ficha» (1.º acesso) */
+#firstFillDialog{position:fixed;inset:0;margin:auto;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line,#d8dee6);border-radius:16px;background:var(--surface,#fff);color:inherit;box-shadow:0 20px 60px rgba(15,23,42,.28);overflow:auto}
+#firstFillDialog::backdrop{background:rgba(15,23,42,.55)}
+#firstFillDialog form{display:flex;flex-direction:column;gap:14px;padding:20px 22px 0}
+#firstFillDialog h2{margin:0;font-size:20px}
+#firstFillDialog .meta{margin:0;color:var(--muted,#5b6472);line-height:1.45}
+#firstFillDialog fieldset{border:1px solid var(--line,#d8dee6);border-radius:12px;padding:10px 14px 14px;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px 14px}
+#firstFillDialog legend{font-weight:700;padding:0 6px}
+#firstFillDialog label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}
+#firstFillDialog input{min-height:44px;width:100%;box-sizing:border-box;font:inherit;font-weight:400}
+#firstFillDialog .error{margin:0;color:#b42318;font-weight:600}
+#firstFillDialog .error:empty{display:none}
+#firstFillDialog .actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:10px;padding:12px 0 18px;background:var(--surface,#fff);border-top:1px solid var(--line,#d8dee6)}
+#firstFillDialog .actions button{min-height:44px;padding:0 18px}
+@media (max-width:640px){#firstFillDialog form{padding:16px 14px 0}#firstFillDialog fieldset{grid-template-columns:1fr}}

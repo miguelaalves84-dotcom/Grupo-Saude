@@ -26,6 +26,8 @@ with sync_playwright() as pw:
   p.evaluate(f"()=>{{const s=JSON.parse(localStorage.getItem('{K}'));s.currentUser='u1';localStorage.setItem('{K}',JSON.stringify(s))}}")
   p.evaluate("document.dispatchEvent(new CustomEvent('gs:user-changed'))");p.wait_for_timeout(400);items=p.evaluate("(AttentionUIV4.items()||[]).filter(x=>x.kind==='incomplete-profile').map(x=>x.title)")
   check('CEO tem «Ficha incompleta» com os campos em falta',any('Ficha incompleta' in t and 'falta' in t for t in items))
+  p.evaluate("App.showView('today')");p.wait_for_timeout(400);need=p.locator('.today-need').inner_text()
+  check('no Hoje as fichas incompletas ficam numa só linha',('fichas de colaboradores incompletas' in need) and need.count('Ficha incompleta:')==0)
   check('sem erros na página',not errs)
  finally:b.close()
 print(json.dumps({'passed':len(results),'scope':'Primeiro preenchimento da ficha'}))

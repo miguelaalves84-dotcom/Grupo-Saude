@@ -2,12 +2,15 @@ name: Comercial (IA) — respostas, envios e pesquisa semanal
 # De hora a hora: lê as respostas na caixa comercial e envia os emails que o CEO aprovou.
 # A pesquisa de novas empresas com IA só corre uma vez por semana (o servidor decide quando toca).
 # Nota: o GitHub só corre agendamentos a partir do ramo principal.
-# Precisa de: secret GS_RH_MAIL_CRON_SECRET (igual ao do Vercel) e variável GS_RH_MAIL_URL (endereço do programa).
+# Sem segredo: o GitHub assina um bilhete (OIDC) que prova que o pedido vem deste repositório, ramo main e deste ficheiro;
+# o servidor verifica a assinatura. Endereço: variável GS_RH_MAIL_URL ou, por omissão, https://gruposaude.online.
+# (Continua a aceitar o segredo GS_RH_MAIL_CRON_SECRET, se existir.)
 on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
-permissions: {}
+permissions:
+  id-token: write
 concurrency:
   group: commercial
   cancel-in-progress: false
@@ -19,10 +22,12 @@ jobs:
       - name: Respostas, envios e pesquisa semanal
         env:
           SECRET: ${{ secrets.GS_RH_MAIL_CRON_SECRET }}
-          BASE: ${{ vars.GS_RH_MAIL_URL }}
+          BASE: ${{ vars.GS_RH_MAIL_URL || 'https://gruposaude.online' }}
         run: |
-          if [ -z "$SECRET" ] || [ -z "$BASE" ]; then echo "Por configurar (secret ou variável em falta) — nada a fazer."; exit 0; fi
-          code=$(curl -sS -o out.json -w '%{http_code}' --max-time 300 -X POST -H 'content-type: application/json' -H "x-gs-cron: $SECRET" --data '{}' "${BASE%/}/api/v4-extensions?resource=commercial-run")
+          OIDC=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=gruposaude-cron" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{process.stdout.write(JSON.parse(s).value||"")}catch{}})')
+          echo "::add-mask::$OIDC"
+          if [ -z "$OIDC" ] && [ -z "$SECRET" ]; then echo "Sem bilhete do GitHub nem segredo — nada a fazer."; exit 0; fi
+          code=$(curl -sS -o out.json -w '%{http_code}' --max-time 300 -X POST -H 'content-type: application/json' -H "x-gs-cron: $SECRET" -H "x-gs-oidc: $OIDC" --data '{}' "${BASE%/}/api/v4-extensions?resource=commercial-run")
           node -e 'const r=JSON.parse(require("fs").readFileSync("out.json","utf8")||"{}");console.log(JSON.stringify({respostas:r.received,enviados:r.sent,falhas:r.failed,semResposta:r.aged,pesquisa:r.scan,erro:r.error}))' || true
           if [ "$code" = "503" ]; then echo "Módulo comercial ainda não ligado no servidor."; exit 0; fi
           test "$code" = "200"

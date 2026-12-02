@@ -26,10 +26,8 @@ Estado: **preparado, não lançado**. Nada muda em gruposaude.online sem ordem e
 7. **Publicar** no projeto de produção e ligar o domínio `gruposaude.online` (o DNS é feito pelo utilizador).
 8. **Verificar ao vivo**: entrar como CEO, «Ver como» cada função, terminar sessão, abrir num telemóvel, confirmar que não aparece nada fictício.
 9. **Leitura automática das caixas, de 10 em 10 minutos (GitHub, gratuito)** — caixa de documentos (faturas e recibos), caixa de recrutamento e notificações no telemóvel. Já está feito em `.github/workflows/rh-mailbox.yml`; começa a correr sozinho quando o código chegar ao ramo principal. A Vercel gratuita só permite agendamentos 1 vez por dia, por isso não se usa a Vercel para isto.
-   - Inventar uma frase-segredo longa (40 ou mais letras e números, sem espaços) e guardá-la **igual** em dois sítios:
-     - Vercel (projeto de produção) › Settings › Environment Variables › `GS_RH_MAIL_CRON_SECRET`;
-     - GitHub › Settings › Secrets and variables › Actions › **Secrets** › `GS_RH_MAIL_CRON_SECRET`.
-   - GitHub › Settings › Secrets and variables › Actions › **Variables** › `GS_RH_MAIL_URL` = `https://gruposaude.online`.
+   - **Sem segredo:** o GitHub assina um bilhete (OIDC) a dizer que o pedido vem deste repositório, do ramo `main` e do ficheiro `rh-mailbox.yml`; o servidor confirma a assinatura (`lib/github-oidc.cjs`). Não é preciso criar segredos nem variáveis. O endereço é `https://gruposaude.online` por omissão (pode mudar-se com a variável `GS_RH_MAIL_URL`).
+   - Basta o ficheiro `.github/workflows/rh-mailbox.yml` estar no ramo `main`.
    - Confirmar em GitHub › Actions › «Caixa de recrutamento e notificações» › Run workflow: os 3 passos ficam verdes.
    - Caixas de documentos e de backup: as mesmas variáveis do ambiente de testes (`GS_DOCS_MAIL_*`, `GS_BACKUP_MAIL_*`) no projeto de produção; confirmar com `/api/v4-extensions?resource=mail-check` (sessão de CEO): as duas com «OK».
    - Cópias na caixa de backup: ficam guardadas até o CEO as apagar (o programa nunca as apaga).

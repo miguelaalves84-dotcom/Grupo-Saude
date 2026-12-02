@@ -28,5 +28,9 @@ const results=[];async function check(name,fn){O._reset();assert.ok(await fn(),n
  await check('o ficheiro comercial só serve para o comercial',async()=>{const c=token({workflow_ref:O.REPO+'/.github/workflows/commercial.yml@refs/heads/main'});return await v(c,'commercial-run')&&!await v(c,'rh-mail-run')});
  await check('recurso desconhecido é recusado',async()=>!await v(token(),'appstate'));
  await check('lixo e falha a obter as chaves não rebentam',async()=>!await v('a.b.c')&&!await O.verify(token(),'rh-mail-run',{now:NOW,fetcher:async()=>({ok:false})}));
+ await check('caixa de documentos sem Financeiro no servidor: responde «Não configurado» (não falha o agendamento)',async()=>{const H=require('../api/v4-extensions.js');let code=0,body=null;const res={setHeader(){},status(c){code=c;return this},json(b){body=b;return this}};
+  await H({method:'POST',query:{resource:'docs-mail-run'},headers:{'x-gs-cron':'s'.repeat(40)},body:{}},res,{context:async()=>({}),env:{GS_RH_MAIL_CRON_SECRET:'s'.repeat(40),VERCEL_ENV:'production'}});return code===200&&body.status==='Não configurado'});
+ await check('pedido sem segredo nem bilhete não corre a caixa',async()=>{const H=require('../api/v4-extensions.js');let code=0,body=null;const res={setHeader(){},status(c){code=c;return this},json(b){body=b;return this}};
+  await H({method:'POST',query:{resource:'docs-mail-run'},headers:{'x-gs-oidc':'a.b.c'},body:{}},res,{context:async()=>{throw Object.assign(Error('x'),{authStatus:401})},env:{VERCEL_ENV:'production'}});return code!==200});
  console.log(JSON.stringify({passed:results.length,scope:'Agendamentos assinados pelo GitHub'}))
 })().catch(e=>{console.error(e);process.exit(1)});

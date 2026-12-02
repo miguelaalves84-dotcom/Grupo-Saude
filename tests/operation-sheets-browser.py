@@ -47,7 +47,7 @@ with sync_playwright() as pw:
   page.evaluate('''()=>{const k="grupo_saude_v4_demo_2",s=JSON.parse(localStorage.getItem(k)),d=s.days[s.opDate+"_"+s.opClinic],base=d.open.professionals;for(let i=0;i<9;i++)for(const c of ["consultations","techniques","treatments"])base.push({rowId:"x"+i+":"+c,employeeId:"x"+i,name:"Médico Extra "+i,kind:"doctor",category:c,selected:true,openingBooked:5});for(let i=0;i<8;i++)base.push({rowId:"t"+i+":treatments",employeeId:"t"+i,name:"Técnico Extra "+i,kind:"therapist",category:"treatments",selected:true,openingBooked:20,capacity:20});localStorage.setItem(k,JSON.stringify(s))}''')
   diag=page.evaluate("(()=>{try{OperationSheetsV4.dayHtml(JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')));return 'ok'}catch(e){return 'ERRO: '+e.message}})()");print('DIAG',diag,flush=True)
   page.evaluate('OperationSheetsV4.openDay()')
-  try:page.wait_for_selector('#gsDocViewer[open] .gs-paper',timeout=20000)
+  try:page.wait_for_selector('#gsDocViewer[open] .gs-paper',timeout=20000,state='attached')
   except Exception:print('DIALOGS',page.evaluate("[...document.querySelectorAll('dialog[open]')].map(d=>d.id+':'+d.innerText.slice(0,200))"),errs,flush=True);raise
   page.wait_for_timeout(300)
   ck('muitos profissionais (37 linhas): continua numa só face, sem cortar',fits(page) and 'Técnico Extra 7' in page.locator('#gsDocViewer .gs-paper').inner_text())

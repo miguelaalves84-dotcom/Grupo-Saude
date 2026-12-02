@@ -1,5 +1,5 @@
 name: Caixa de recrutamento e notificações
-# De 10 em 10 minutos pede ao servidor para ler a caixa de candidaturas, enviar os emails em fila
+# De 10 em 10 minutos pede ao servidor para ler a caixa de candidaturas, enviar os emails em fila.
 # e enviar as notificações no telemóvel das tarefas do Assistente.
 # Também lê a caixa de documentos (faturas/recibos → «Documentos por classificar») e, 1×/dia, retira os PDFs com 6 meses
 # depois de enviar a cópia para a caixa de backup.

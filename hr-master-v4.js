@@ -71,16 +71,18 @@ function create(){if(!canEdit())return alert('Apenas CEO e Administração podem
 const roleOf=s=>String((window.AccessScopeV4?.actor?.(s)||{}).role||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
 function canRemove(id){const s=R();return canEdit()&&['CEO','ADMINISTRACAO'].includes(roleOf(s))&&String(id)!==String(s.currentUser)&&String(id)!==String(s.ceoRealUser||'')&&!document.documentElement.classList.contains('gs-viewing-as')}
 function remove(id){if(!canRemove(id))return alert('Sem autorização para apagar esta ficha.');const s=R(),e=s.employees?.[id]||(s.users||[]).find(u=>String(u.id)===String(id))||{};
- if(!confirm('Apagar a ficha de '+(e.name||'este colaborador')+'?\n\nO acesso ao programa é cortado. Para manter o histórico prefira desmarcar «Colaborador ativo».'))return;
- if(s.employees)delete s.employees[id];s.users=(s.users||[]).filter(u=>String(u.id)!==String(id));W(s);
+ if(!confirm('Apagar a ficha de '+(e.name||'este colaborador')+'?\n\nO acesso ao programa é cortado e os documentos da ficha seguem para a caixa de backup antes de serem apagados.'))return;
+ dropDocs(s,id);if(s.employees)delete s.employees[id];s.users=(s.users||[]).filter(u=>String(u.id)!==String(id));W(s);
  try{document.getElementById('modal')?.close()}catch{}try{closeWorkspace()}catch{}document.dispatchEvent(new CustomEvent('gs:state-changed'));window.App?.renderAll?.()}
 /* Arquivar ficha (só o CEO): a pessoa sai das listas do dia a dia e perde o acesso ao programa; a ficha fica guardada.
    Desarquivar repõe o estado anterior e o acesso. */
+/* Documentos da ficha saem do programa quando a ficha é arquivada/apagada: o servidor envia cada ficheiro para a caixa de backup antes de o apagar. */
+function dropDocs(s,id){if(s.employeeDocuments&&s.employeeDocuments[id])delete s.employeeDocuments[id];const e=s.employees?.[id];if(e?.hr?.documents)e.hr.documents=[];for(const u of (s.users||[]))if(String(u.id)===String(id)&&u.hr?.documents)u.hr.documents=[]}
 function canArchive(id){const s=R();return canEdit()&&roleOf(s)==='CEO'&&String(id)!==String(s.currentUser)&&String(id)!==String(s.ceoRealUser||'')&&!document.documentElement.classList.contains('gs-viewing-as')}
 function isArchived(s,id){return !!(s.employees?.[id]?.archived)}
 function setArchived(id,on){if(!canArchive(id))return alert('Só o CEO pode arquivar fichas.');const s=R(),e=s.employees?.[id];if(!e)return alert('Ficha não encontrada.');
- if(on){if(e.archived)return;if(!confirm('Arquivar a ficha de '+(e.name||'este colaborador')+'?\n\nSai das listas e perde o acesso ao programa. A ficha e os documentos ficam guardados e pode desarquivar a qualquer momento.'))return;
-  e.archived={at:new Date().toISOString(),by:String(s.currentUser||''),prev:{active:e.active!==false,status:e.status||''}};e.active=false;e.status='Arquivado'}
+ if(on){if(e.archived)return;if(!confirm('Arquivar a ficha de '+(e.name||'este colaborador')+'?\n\nSai das listas e perde o acesso ao programa. Os documentos da ficha seguem para a caixa de backup e são apagados do programa. Pode desarquivar a ficha a qualquer momento (volta sem os documentos).'))return;
+  e.archived={at:new Date().toISOString(),by:String(s.currentUser||''),prev:{active:e.active!==false,status:e.status||''}};e.active=false;e.status='Arquivado';dropDocs(s,id)}
  else{if(!e.archived)return;if(!confirm('Desarquivar a ficha de '+(e.name||'este colaborador')+'? Volta às listas e, se tiver email e função, volta a ter acesso.'))return;
   const prev=e.archived.prev||{};e.active=prev.active!==false;e.status=prev.status&&prev.status!=='Arquivado'?prev.status:(e.active?'Ativo':'Inativo');delete e.archived}
  for(const u of (s.users||[]))if(String(u.id)===String(id)){u.active=e.active;u.status=e.status}

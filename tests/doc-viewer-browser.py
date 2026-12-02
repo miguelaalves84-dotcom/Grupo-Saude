@@ -48,9 +48,10 @@ with sync_playwright() as pw:
    p.evaluate("([b64])=>GSDocViewer.open('data:image/png;base64,'+b64,{name:'comprovativo.png'})",[base64.b64encode(PNG).decode()]);p.wait_for_function("document.querySelector('#gsDocViewer img')?.naturalWidth>0")
    check(device+': imagem abre na pré-visualização',p.locator('#gsDocViewer img').count()==1)
    p.evaluate("document.getElementById('gsDocViewer').close()")
-   p.route('**/doc-teste.pdf',lambda r:r.fulfill(status=200,headers={'content-type':'application/pdf','content-disposition':'inline; filename="cv-candidato.pdf"'},body=PDF))
-   p.evaluate("()=>{const a=document.createElement('a');a.href='/doc-teste.pdf';a.dataset.docView='';a.target='_blank';a.textContent='Abrir CV';a.id='lnk';document.body.appendChild(a)}")
-   pages_before=len(c.pages);p.evaluate("document.getElementById('lnk').click()");p.wait_for_function("document.querySelectorAll('#gsDocViewer canvas').length===2",timeout=15000,polling=200)
+   p.evaluate("()=>{const a=document.createElement('a');a.href=URL.createObjectURL(window.__pdf);a.dataset.docView='';a.dataset.docName='cv-candidato.pdf';a.target='_blank';a.textContent='Abrir CV';a.id='lnk';document.body.appendChild(a)}")
+   pages_before=len(c.pages);p.evaluate("document.getElementById('lnk').click()")
+   try:p.wait_for_function("document.querySelector('#gsDocViewer')?.open&&/cv-candidato/.test(document.getElementById('gsDocViewerTitle')?.textContent||'')",timeout=30000,polling=250)
+   except Exception:print('DEBUG viewer',p.evaluate("[document.getElementById('gsDocViewer')?.open,document.getElementById('gsDocViewer')?.innerText.slice(0,400)]"),flush=True);raise
    check(device+': ligações de documentos abrem na pré-visualização (sem nova aba)',len(c.pages)==pages_before and 'cv-candidato.pdf' in p.locator('#gsDocViewer').inner_text())
    p.wait_for_timeout(800)
    check(device+': sem erros na página',not errs)

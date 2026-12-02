@@ -12,9 +12,14 @@ with sync_playwright() as p:
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(URL)
+        page.wait_for_load_state('networkidle');page.wait_for_timeout(800)  # o site publicado pode recarregar uma vez ao instalar a cache
         page.wait_for_function('window.AttentionUIV4 && window.WorkspaceShellV4')
         page.evaluate('''([key,actor])=>{const s=JSON.parse(localStorage.getItem(key));s.currentUser=actor;s.ceoViewingAs=actor==='u1'?null:actor;s.financeV2={invoices:[{id:'browser-invoice',employeeId:'test_med',status:'Pendente',revision:0,number:'DEMO'}],payslips:[],entries:[],events:[]};localStorage.setItem(key,JSON.stringify(s))}''', [KEY, actor])
-        page.reload()
+        for _try in range(3):
+            try:page.reload();break
+            except Exception:
+                if _try==2:raise
+                page.wait_for_timeout(1500)
         page.wait_for_function('window.AttentionUIV4 && document.getElementById("attentionToggle")')
         manager = actor in ['u1', 'test_admin']
         assert page.evaluate('AttentionUIV4.items().some(x=>x.entityId==="browser-invoice")') == manager

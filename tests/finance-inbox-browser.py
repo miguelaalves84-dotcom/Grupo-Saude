@@ -35,7 +35,8 @@ with sync_playwright() as pw:
   if VIDEO:opts.update(record_video_dir=VIDEO,record_video_size={'width':1280,'height':860})
   c=b.new_context(**opts);p=c.new_page();errs=[];p.on('pageerror',lambda e:errs.append(str(e)[:200]))
   p.route('**/api/v4-extensions?resource=findoc-*',handle)
-  p.goto(URL);p.wait_for_function('window.FinanceInboxV4&&window.FinanceDemoV4&&window.CEOReservedAreaV4');p.wait_for_timeout(400)
+  p.goto(URL);p.wait_for_load_state('networkidle');p.wait_for_timeout(800)  # a página pode recarregar uma vez ao arrancar
+  p.wait_for_function('window.FinanceInboxV4&&window.FinanceDemoV4&&window.CEOReservedAreaV4');p.wait_for_timeout(400)
   p.evaluate(f"""()=>{{const s=JSON.parse(localStorage.getItem('{K}'));s.authMode='real';s.currentUser='u1';delete s.ceoViewingAs;localStorage.setItem('{K}',JSON.stringify(s))}}""")
   p.evaluate("FinanceInboxV4.refresh()");p.wait_for_timeout(500);p.evaluate("App.showView('today')");p.wait_for_timeout(500)
   check('no Hoje aparece «2 documentos por classificar»','2 documentos por classificar' in p.locator('body').inner_text())

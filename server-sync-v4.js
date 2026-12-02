@@ -31,8 +31,8 @@
  function isList(v){return Array.isArray(v)&&v.every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&x.id!=null)}
  /* Diferenças entre o que o servidor tem (base) e o estado local atual. */
  function diff(cur,all){const out=[];const keys=new Set([...Object.keys(cur),...Object.keys(base)]);
-  for(const k of keys){if(LOCAL.has(k)||k.startsWith('__'))continue;if(!all&&!mayWrite(k))continue;const a=base[k],b=cur[k];if(eq(a,b))continue;
-   if(SPLIT.has(k)){const A=a&&typeof a==='object'?a:{},B=b&&typeof b==='object'?b:{};for(const sk of new Set([...Object.keys(A),...Object.keys(B)])){if(eq(A[sk],B[sk]))continue;out.push(sk in B?{key:k,sub:sk,value:B[sk]}:{key:k,sub:sk,deleted:true})}continue}
+  for(const k of keys){if(LOCAL.has(k)||k.startsWith('__'))continue;/* exceção: a própria ficha (1.º preenchimento) segue sempre; o servidor só aceita se for preencher campos vazios */const own=k==='employees'&&!all&&!mayWrite(k);if(!all&&!mayWrite(k)&&!own)continue;const a=base[k],b=cur[k];if(eq(a,b))continue;
+   if(SPLIT.has(k)){const A=a&&typeof a==='object'?a:{},B=b&&typeof b==='object'?b:{};for(const sk of new Set([...Object.keys(A),...Object.keys(B)])){if(eq(A[sk],B[sk]))continue;if(own&&(String(sk)!==String(cur.authenticatedSubject||'')||!(sk in B)))continue;out.push(sk in B?{key:k,sub:sk,value:B[sk]}:{key:k,sub:sk,deleted:true})}continue}
    if(isList(b)&&(a===undefined||isList(a))){const old=new Map((a||[]).map(x=>[String(x.id),x])),now=new Set(b.map(x=>String(x.id)));out.push({key:k,list:{upsert:b.filter(x=>!eq(old.get(String(x.id)),x)),remove:[...old.keys()].filter(id=>!now.has(id))}});continue}
    out.push({key:k,value:b===undefined?null:b,rev:revs[k]||0})}
   return out}

@@ -24,6 +24,19 @@ let tagged=0;
 for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.css'))){const file=path.join(output,name),css=fs.readFileSync(file,'utf8');
  const next=css.replace(/@import url\("([^"#?:]+\.css)(?:\?[^"]*)?"\)/g,(m,asset)=>fs.existsSync(path.join(output,asset))?(tagged++,`@import url("${asset}?v=${fingerprint(asset)}")`):m);
  if(next!==css)fs.writeFileSync(file,next)}
+// Velocidade: os scripts seguidos de cada página são juntos num só ficheiro (menos ~180 pedidos ao abrir o programa).
+// A ordem mantém-se; os ficheiros originais continuam em dist. O atributo data-files diz o que está dentro.
+// Ficam de fora os que precisam de ser carregados à parte (defer/async, inline, ou que leem o seu próprio <script>).
+{const vm=require('node:vm'),SOLO=new Set(['local-test-only-v4.js']);let n=0;
+ for(const name of fs.readdirSync(output).filter(x=>x.endsWith('.html'))){const file=path.join(output,name),html=fs.readFileSync(file,'utf8');
+  const next=html.replace(/(?:<script src="[^"#?:]+\.js(?:\?[^"]*)?"><\/script>\s*){2,}/g,run=>{
+   const list=[...run.matchAll(/<script src="([^"#?:]+\.js)(?:\?[^"]*)?"><\/script>/g)].map(m=>m[1]);
+   const groups=[];let cur=[];for(const f of list){if(SOLO.has(f)||!fs.existsSync(path.join(output,f))){if(cur.length)groups.push(cur);groups.push([f,true]);cur=[]}else cur.push(f)}if(cur.length)groups.push(cur);
+   return groups.map(g=>{if(g[1]===true||g.length<2)return g.filter(x=>x!==true).map(f=>`<script src="${f}"></script>`).join('');
+    const code=g.map(f=>`/* ${f} */\n`+fs.readFileSync(path.join(output,f),'utf8')).join('\n;\n');
+    new vm.Script(code,{filename:'bundle'});/* falha a construção se, juntos, os ficheiros não compilarem */
+    const bn=`gs-bundle-${path.basename(name,'.html')}-${++n}.js`;fs.writeFileSync(path.join(output,bn),code);return `<script src="${bn}" data-files="${g.join(' ')}"></script>`}).join('')});
+  if(next!==html)fs.writeFileSync(file,next)}}
 for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.html'))){
  const file=path.join(output,name),html=fs.readFileSync(file,'utf8');
  const next=html.replace(/((?:src|href)=")([^"#?:]+\.(?:js|css))(?:\?[^"]*)?"/g,(m,pre,asset)=>{if(!fs.existsSync(path.join(output,asset)))return m;tagged++;return pre+asset+'?v='+fingerprint(asset)+'"'});

@@ -24,10 +24,19 @@ for asset in ['app.js', 'finance-ui-v4.js', 'deployment-version-v4.js']:
     if actual != expected:
         raise RuntimeError(f'Preview asset differs from tested commit: {asset}')
     print('PASS Cloudflare asset:', asset, hashlib.sha256(actual).hexdigest()[:16])
-raw_identity = read(base + '/api/version')
-try:
-    identity = json.loads(raw_identity)
-except ValueError:
+# Logo após a publicação, as funções da Cloudflare podem demorar uns segundos a ficar ativas (até lá o endereço
+# devolve a página). Tenta durante ~2 minutos antes de falhar.
+import time
+identity = None
+for attempt in range(12):
+    raw_identity = read(base + '/api/version?t=%d' % attempt)
+    try:
+        identity = json.loads(raw_identity)
+        break
+    except ValueError:
+        print('Cloudflare /api/version ainda sem funções (tentativa %d), a aguardar…' % (attempt + 1), flush=True)
+        time.sleep(10)
+if identity is None:
     # Mostra o que a Cloudflare devolveu (sem segredos: é um endereço público) para se perceber a causa.
     raise RuntimeError('Cloudflare /api/version did not return JSON (%d bytes): %r' % (len(raw_identity), raw_identity[:300]))
 expected_sha = os.environ['GS_PREVIEW_COMMIT']

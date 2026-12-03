@@ -53,6 +53,9 @@ jobs:
       - name: Verify preinstalled matching Chromium (no apt/browser download)
         run: python -c "import os; from playwright.sync_api import sync_playwright; p=sync_playwright().start(); assert os.path.isfile(p.chromium.executable_path); p.stop()"
       - run: npm run build
+        env:
+          # Estes testes trocam ficheiros JS antigos um a um (comparação antes/depois): precisam dos scripts separados.
+          GS_NO_BUNDLE: ${{ (matrix.suite == 'executive-design-browser' || matrix.suite == 'search-browser') && '1' || '' }}
       - name: Start synthetic static build on loopback
         run: python -m http.server 8765 --directory dist --bind 127.0.0.1 > /tmp/gs-http.log 2>&1 &
       - name: Chromium against synthetic local build only

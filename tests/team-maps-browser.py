@@ -44,6 +44,8 @@ with sync_playwright() as pw:
    txt=p.locator('#modalBody').inner_text()
    check('ponto: indicadores e saída extraordinária com motivo','Horas trabalhadas' in txt and 'Consulta médica' in txt and 'Dias sem picagem' in txt)
    check('linha do técnico com 4 registos',p.locator('tr[data-tc-row="test_tec"] td').first.inner_text()=='4')
+   # os dados de demonstração podem ter uma baixa do médico a cobrir hoje (o ponto fica, e bem, bloqueado): tira-a para este caso
+   p.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.leave=(s.leave||[]).filter(x=>!(/baixa/i.test(x.type||'')&&[x.employeeId,x.userId,x.user,x.owner].map(String).includes('test_med')));localStorage.setItem(k,JSON.stringify(s))}",'grupo_saude_v4_demo_2')
    p.locator('[data-tc-form]').first.click();f=p.locator('form[data-tc-record]');f.locator('[name=employee]').select_option('test_med');f.locator('[name=time]').fill('00:01');f.locator('[name=reason]').fill('SYN telemóvel sem bateria');f.locator('button[type=submit]').click()
    check('registar em nome do médico',p.evaluate("JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')).timeEntries.some(x=>x.user==='test_med'&&x.managerEntry&&x.recordedBy==='u1')"))
    p.screenshot(path=str(OUT/f'team-maps-clock-{device}.png'))

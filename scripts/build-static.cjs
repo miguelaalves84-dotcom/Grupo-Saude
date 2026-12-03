@@ -27,7 +27,7 @@ for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.css'))){const fi
 // Velocidade: os scripts seguidos de cada página são juntos num só ficheiro (menos ~180 pedidos ao abrir o programa).
 // A ordem mantém-se; os ficheiros originais continuam em dist. O atributo data-files diz o que está dentro.
 // Ficam de fora os que precisam de ser carregados à parte (defer/async, inline, ou que leem o seu próprio <script>).
-{const vm=require('node:vm'),SOLO=new Set(['local-test-only-v4.js']);let n=0;
+if(process.env.GS_NO_BUNDLE!=='1'){const vm=require('node:vm'),SOLO=new Set(['local-test-only-v4.js']);let n=0;
  for(const name of fs.readdirSync(output).filter(x=>x.endsWith('.html'))){const file=path.join(output,name),html=fs.readFileSync(file,'utf8');
   const next=html.replace(/(?:<script src="[^"#?:]+\.js(?:\?[^"]*)?"><\/script>\s*){2,}/g,run=>{
    const list=[...run.matchAll(/<script src="([^"#?:]+\.js)(?:\?[^"]*)?"><\/script>/g)].map(m=>m[1]);

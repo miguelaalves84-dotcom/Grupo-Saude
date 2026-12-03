@@ -4,7 +4,7 @@
    O servidor lê a caixa e envia; aqui só se mostra e se guardam os textos (chave partilhada «rhMail»). */
 (()=>{'use strict';if(window.RhMailboxV4)return;
 const K='grupo_saude_v4_demo_2',E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KINDS=[['received','Agradecimento (CV recebido)'],['interview','Entrevista marcada'],['rejection','Recusa']],KIND=Object.fromEntries(KINDS);
+const KINDS=[['received','Agradecimento (CV recebido)'],['interview','Entrevista marcada'],['reminder','Lembrete (véspera, 10h)'],['offer','Proposta'],['hired','Boas-vindas (admitido)'],['rejection','Recusa']],KIND=Object.fromEntries(KINDS);
 const read=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch{return{}}},write=s=>{localStorage.setItem(K,JSON.stringify(s));try{window.GSServerSync?.push?.()}catch{}};
 const can=()=>!!window.RoleAccessAdminV4?.can('hrManage');
 const when=at=>{if(!at)return'—';const d=new Date(at);return isNaN(d)?E(at):d.toLocaleString('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
@@ -21,7 +21,7 @@ function html(){const s=read(),box=s.rhMail||{},i=info,[cls,txt]=label(i,box),tp
  <div class="rhm-tabs" role="tablist">${KINDS.map(([k,l])=>`<button type="button" role="tab" aria-selected="${k===tab}" data-rhm-tab="${k}">${E(l)}</button>`).join('')}</div>
  <label>Assunto<input id="rhmSubject" value="${E(tpl.subject??def.subject??'')}"></label>
  <label>Texto<textarea id="rhmText" rows="9">${E(tpl.text??def.text??'')}</textarea></label>
- <p class="rhm-help">Palavras que o programa substitui: <code>{nome}</code>${tab==='interview'?' <code>{data}</code> <code>{hora}</code> <code>{local}</code> <code>{notas}</code>':''}.</p>
+ <p class="rhm-help">Palavras que o programa substitui: <code>{nome}</code>${tab==='interview'||tab==='reminder'?' <code>{data}</code> <code>{hora}</code> <code>{local}</code>'+(tab==='interview'?' <code>{notas}</code>':''):''}${tab==='offer'?' <code>{funcao}</code>':''}.</p>
  <div class="rhm-row"><button type="button" class="primary" data-rhm="save">Guardar texto</button><button type="button" class="secondary" data-rhm="reset" ${tpl.subject||tpl.text?'':'disabled'}>Repor texto original</button></div>
  <h3>Histórico de envios</h3>
  ${log.length?`<div class="table-wrap"><table class="rhm-log"><thead><tr><th>Quando</th><th>Candidato</th><th>Email</th><th>Estado</th></tr></thead><tbody>${log.map(r=>`<tr><td>${when(r.at)}</td><td>${E(names.get(String(r.candidateId))||r.to)}<br><small>${E(r.to)}</small></td><td>${E(KIND[r.kind]||r.kind)}</td><td>${r.status==='Falhou'?`<span class="rhm-err">Falhou</span>${r.error?`<br><small>${E(r.error)}</small>`:''}<br><button type="button" class="secondary" data-rhm-retry="${E(r.candidateId)}" data-kind="${E(r.kind)}">Tentar de novo</button>`:'✓ Enviado'}</td></tr>`).join('')}</tbody></table></div>`:'<p>Ainda não foi enviado nenhum email.</p>'}

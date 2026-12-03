@@ -53,7 +53,7 @@ with sync_playwright() as pw:
                 f = pan.locator('[data-hrl-form=add-task][data-emp=test_med]'); f.locator('[name=title]').fill('SYN visita às clínicas'); f.locator('button').click(); p.wait_for_timeout(250)
                 check('managers add tasks to a plan', state(p)['hrOnboarding']['test_med']['tasks'][-1]['title'] == 'SYN visita às clínicas')
                 p.evaluate("App.showView('today')"); p.wait_for_timeout(300)
-                check('«Hoje» groups late onboarding tasks per person', 'Acolhimento de Médico Teste:' in p.locator('.today-need').inner_text() and 'tarefas em atraso' in p.locator('.today-need').inner_text())
+                check('«Hoje» shows onboarding progress per person until the required tasks are done', 'Onboarding de Médico Teste:' in p.locator('.today-need').inner_text() and 'em atraso' in p.locator('.today-need').inner_text())
                 # A3: saída
                 p.evaluate("HRLifecycleV4.openSection('lifecycle')"); p.wait_for_timeout(500); pan = p.locator('#rh-panel-lifecycle'); of = pan.locator('[data-hrl-form=start-offboarding]')
                 of.locator('[name=employeeId]').select_option('test_tec'); of.locator('[name=lastDay]').fill('2026-12-10'); of.locator('[name=vacationDaysLeft]').fill('6'); of.locator('button').click(); p.wait_for_timeout(300)

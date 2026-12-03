@@ -35,7 +35,7 @@ with sync_playwright() as pw:
    p.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.patientMakeups[0].endDate='2020-01-01';localStorage.setItem(k,JSON.stringify(s))}",K);p.evaluate('PatientMakeupsV4.sweep()')
    check('linha apagada 15 dias após o fim do tratamento',state(p,"s.patientMakeups.length")==0)
    check('sem deslocação horizontal',not p.evaluate('document.documentElement.scrollWidth>innerWidth'))
-   p.locator('[data-pm]').screenshot(path=str(OUT/f'pm-{w}.png'))
+   p.screenshot(path=str(OUT/f'pm-{w}.png'))  # página inteira: o painel pode voltar a desenhar-se durante a captura
    p.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.patientMakeups=[{id:'x1',clinicId:'zz-outra',name:'De outra clínica',process:'',notes:'',absences:['2026-11-01'],makeups:[],endDate:null}];localStorage.setItem(k,JSON.stringify(s))}",K)
    become(p,'test_med');p.wait_for_timeout(300);op(p)
    check('médico não vê a tabela',p.locator('[data-pm]').count()==0)

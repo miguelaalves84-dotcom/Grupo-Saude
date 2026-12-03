@@ -12,7 +12,12 @@ with sync_playwright() as pw:
   p.goto(URL);p.wait_for_function('window.HRMasterV4&&window.CEOReservedAreaV4&&window.EmployeeDocumentsV4');p.evaluate("CEOReservedAreaV4.select('u1')");p.wait_for_timeout(600)
   emp='test_admin'
   p.evaluate("id=>HRMasterV4.open(id)",emp);p.wait_for_timeout(400);check('CEO vê «Arquivar ficha»',p.locator('[data-hr-archive]').count()==1)
-  p.locator('[data-hr-archive]').click();p.wait_for_timeout(400);e=state(p)['employees'][emp]
+  p.locator('[data-hr-archive]').click();p.wait_for_timeout(600)
+  check('«Arquivar» pede primeiro a lista de saída (não arquiva logo)',p.locator('#empOnbDialog form[data-eo-exit]').count()==1 and not state(p)['employees'][emp].get('archived'))
+  p.locator('#empOnbDialog form[data-eo-exit] button[type=submit]').click();p.wait_for_function("id=>!!JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')).hrOffboarding?.[id]",arg=emp);p.wait_for_timeout(300)
+  for t in state(p)['hrOffboarding'][emp]['tasks']:
+   p.locator(f"#eo_offboarding_{t['id']}").check();p.wait_for_timeout(200)
+  p.locator('#empOnbDialog [data-eo-finish]').click();p.wait_for_timeout(800);e=state(p)['employees'][emp]
   check('ficha arquivada fica inativa (perde acesso) e guardada',bool(e.get('archived')) and e.get('active') is False and e.get('status')=='Arquivado')
   p.evaluate("V4ClinicHR.showEmployees()");p.wait_for_timeout(500);row=p.locator(f'[data-rh-employee-id="{emp}"]')
   check('arquivada não aparece na lista por omissão',not row.is_visible())

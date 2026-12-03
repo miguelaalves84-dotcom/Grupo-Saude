@@ -122,7 +122,7 @@ jobs:
           PGHOST: 127.0.0.1
           PGDATABASE: gs_v4_synthetic
           PGPASSWORD: synthetic-ci-only
-      - run: node tests/interviews-complaints-postgres.cjs && node tests/operation-postgres.cjs && node tests/marketing-postgres.cjs && node tests/stock-catalog-postgres.cjs && node tests/supplier-companies-postgres.cjs && node tests/stock-closing-postgres.cjs && node tests/attendance-postgres.cjs && node tests/employee-documents-postgres.cjs && node tests/administrative-rosters-postgres.cjs && node tests/rh-followup-postgres.cjs && node tests/hr-development-postgres.cjs && node tests/payroll-export-postgres.cjs && node tests/finance-cash-postgres.cjs && node tests/agenda-postgres.cjs && node tests/chat-postgres.cjs && node tests/hr-portal-postgres.cjs
+      - run: node tests/interviews-complaints-postgres.cjs && node tests/operation-postgres.cjs && node tests/marketing-postgres.cjs && node tests/stock-catalog-postgres.cjs && node tests/supplier-companies-postgres.cjs && node tests/stock-closing-postgres.cjs && node tests/attendance-postgres.cjs && node tests/employee-documents-postgres.cjs && node tests/administrative-rosters-postgres.cjs && node tests/rh-followup-postgres.cjs && node tests/hr-development-postgres.cjs && node tests/payroll-export-postgres.cjs && node tests/finance-cash-postgres.cjs && node tests/agenda-postgres.cjs && node tests/chat-postgres.cjs && node tests/hr-portal-postgres.cjs && node tests/error-log-postgres.cjs
         env:
           CI: 'true'
           PGHOST: 127.0.0.1

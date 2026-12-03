@@ -19,3 +19,8 @@ def answer_emails(page,value='true'):
  """Fecho: pergunta obrigatória «Todos os emails lidos e resolvidos?» (Sim por omissão)."""
  sel=page.locator('#emailsPanel [data-emails-answer]')
  if sel.count() and not sel.input_value():sel.select_option(value)
+ answer_doctor_message(page)
+def answer_doctor_message(page,value='true'):
+ """Fecho: pergunta obrigatória «Mensagem enviada aos médicos que amanhã dão consultas?» (Sim por omissão)."""
+ sel=page.locator('#doctorMessagePanel [data-doctor-message-answer]')
+ if sel.count() and not sel.input_value():sel.select_option(value)

@@ -38,7 +38,7 @@ with sync_playwright() as pw:
   ck('dia: vagas dos técnicos e listas de espera/suspensos',all(x in t for x in ['Vagas — técnico','H = hoje','A = amanhã','Lista de espera fisioterapia','Lista de suspensos fisioterapia']))
   ck('dia: marcação de novas consultas por intervalo e especialidade','Marcação de novas consultas' in t and '08h–10h' in t and 'Sessão de Fisioterapia Particular' in t)
   ck('dia: seguros, SGTD, pedidos não marcados, faltas por turno',all(x in t for x in ['seguros para faturar','SGTD','sem vaga','sem profissional','Turno da tarde de 20/10','Turno da manhã de 21/10','Contactados']))
-  ck('dia: fecho (sessão particular, emails, lasers, material, produtos)',all(x in t for x in ['Sessão particular de fisioterapia extra horário','emails lidos e resolvidos','Lasers','Material','Consumo diário de produtos']))
+  ck('dia: fecho (sessão particular, emails, lasers, material, produtos)',all(x in t for x in ['Sessão particular de fisioterapia extra horário','emails lidos e resolvidos','médicos de amanhã','Lasers','Material','Consumo diário de produtos']))
   ck('dia: folha de caixa (Caixa e Caixa RP)',all(x in t for x in ['Folha de caixa','Total (€)','Multibanco (€)','A depositar (€)','Valor depositado (€)','Data do depósito','Caixa Rubrica Ponderada']))
   ck('dia: cabe numa só face A4',fits(page))
   page.evaluate("()=>{window.print=()=>{}}");page.locator('#gsDocViewer [data-dv-print]').click()

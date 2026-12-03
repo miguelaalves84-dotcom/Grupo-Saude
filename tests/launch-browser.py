@@ -26,6 +26,7 @@ with sync_playwright() as pw:
    p.goto(URL);p.wait_for_function(ready,timeout=40000)
    navs.clear();calls.update(session=0,state=0);p.reload();p.wait_for_function(ready,timeout=40000);p.wait_for_function("!document.documentElement.dataset.syncStale",timeout=20000)
    check('segunda abertura não recarrega e pede sessão e dados uma só vez',len(navs)==1 and calls['session']==1 and calls['state']==1)
+   if w<=700 and not p.locator('#gsViewAsOpen').is_visible():p.locator('#topbarMore').click();p.wait_for_timeout(300)  # telemóvel: «Ver como» fica no «⋯»
    check('utilizador real e botões CEO',p.evaluate(f"JSON.parse(localStorage.getItem('{K}')).currentUser")=='ceo-real' and p.locator('#gsViewAsOpen').is_visible() and p.locator('#gsSignOut').count()==1)
    p.locator('#gsViewAsOpen').click();p.locator('[data-va-role="MEDICO/A"]').click();p.wait_for_selector('#gsViewAsBar')
    before=calls['post'];p.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.requests.push({id:'x-durante',clinic:'c-a'});localStorage.setItem(k,JSON.stringify(s))}",K);p.wait_for_timeout(1500)

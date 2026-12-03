@@ -11,7 +11,8 @@ const norm=r=>{const n=String(r||'').normalize('NFD').replace(/[̀-ͯ]/g,'').tri
 const manager=a=>a?.active!==false&&!a?.readOnly&&['CEO','ADMINISTRAÇÃO'].includes(norm(a?.role));
 const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
 const date=(d,label='Data')=>{d=String(d||'').slice(0,10);if(!isDate(d))fail(label+' inválida.');return d};
-function people(s){const m=new Map();for(const p of [...(s.users||[]),...Object.values(s.employees||{})])if(p&&p.id!=null){const k=String(p.id),o=m.get(k)||{};m.set(k,{...o,...p,hr:{...(o.hr||{}),...(p.hr||{})}})}return[...m.values()]}
+const __notPartner=p=>String(p?.role||p?.kind||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase()!=='SOCIO'; /* perfil Sócio não é colaborador */function people(s){return __people0(s).filter(__notPartner)}
+function __people0(s){const m=new Map();for(const p of [...(s.users||[]),...Object.values(s.employees||{})])if(p&&p.id!=null){const k=String(p.id),o=m.get(k)||{};m.set(k,{...o,...p,hr:{...(o.hr||{}),...(p.hr||{})}})}return[...m.values()]}
 const person=(s,id)=>people(s).find(p=>String(p.id)===String(id));
 const need=(s,id)=>{const p=person(s,id);if(!p)fail('Colaborador indisponível.',404);return p};
 function audit(s,a,action,entityId,detail){s.audit||=[];s.audit.unshift({at:new Date().toISOString(),by:String(a?.id||''),module:'RH',action,entityId:String(entityId||''),detail:detail||''})}

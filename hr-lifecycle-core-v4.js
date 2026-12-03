@@ -7,7 +7,8 @@ const manager=a=>a?.active!==false&&['CEO','ADMINISTRAÇÃO'].includes(norm(a?.r
 const guard=a=>{if(!manager(a)||a.readOnly)fail('Reservado a CEO e Administração.',403)};
 const day=v=>String(v||'').slice(0,10),addDays=(d,n)=>{const t=new Date(day(d)+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
 const ISO=/^\d{4}-\d{2}-\d{2}$/;
-function people(s){const m=new Map();for(const p of [...(s.users||[]),...Object.values(s.employees||{})])if(p&&p.id!=null){const k=String(p.id),o=m.get(k)||{};m.set(k,{...o,...p,hr:{...(o.hr||{}),...(p.hr||{})}})}return[...m.values()]}
+const __notPartner=p=>String(p?.role||p?.kind||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase()!=='SOCIO'; /* perfil Sócio não é colaborador */function people(s){return __people0(s).filter(__notPartner)}
+function __people0(s){const m=new Map();for(const p of [...(s.users||[]),...Object.values(s.employees||{})])if(p&&p.id!=null){const k=String(p.id),o=m.get(k)||{};m.set(k,{...o,...p,hr:{...(o.hr||{}),...(p.hr||{})}})}return[...m.values()]}
 const person=(s,id)=>people(s).find(p=>String(p.id)===String(id));
 const clinicsOf=p=>[...new Set([...(p?.clinics||[]),...(p?.clinicIds||[]),p?.clinic,p?.clinicId].filter(Boolean).map(String))];
 function audit(s,a,action,entityId,detail){s.audit||=[];s.audit.unshift({id:'hrl_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),by:String(a.id),module:'RH',action,entityId:String(entityId||''),detail:text(detail,300)})}

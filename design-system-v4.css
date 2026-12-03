@@ -599,3 +599,13 @@ button.ag-cell:focus{outline:2px solid var(--primary,#176b5b);outline-offset:-2p
 /* Telemóvel: letra mínima de 12px e alvos de toque de 44px (campos, botões e secções que abrem). */
 @media (max-width:700px){main .pill,main .meta,main small,main .badge,.operation-steps small,.today-kpi small,main .cp-sub{font-size:12px}main input:not([type=checkbox]):not([type=radio]),main select,main textarea,main button,main .primary,main .secondary,main summary{min-height:44px}main summary{display:flex;align-items:center}main input[type=checkbox],main input[type=radio]{min-width:24px;min-height:24px}}
 @media (max-width:700px){main .today-kpi em,main .executive-kpi span{font-size:12px}main th{font-size:12px!important}main .ux-context-help>summary,main .ux-action-group>summary,main .employee-action-menu>summary{min-height:44px}}
+/* Auditoria no telemóvel: cada registo em 2 linhas — a ação (com o detalhe) em cima; data, autor e módulo numa linha pequena por baixo. */
+@media(max-width:760px){
+  #auditContent .audit-line{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:10px 0}
+  #auditContent .audit-line>span:nth-child(3){order:-1;flex-basis:100%;min-width:0}
+  #auditContent .audit-line>span:nth-child(3) .meta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #auditContent .audit-line>span:nth-child(1),#auditContent .audit-line>span:nth-child(2){font-size:12px;color:var(--muted)}
+  #auditContent .audit-line>span:nth-child(2){display:inline-flex;align-items:center;gap:6px;min-width:0}
+  #auditContent .audit-line>span:nth-child(2) b{font-weight:600;color:var(--muted)}
+  #auditContent .audit-line>span:nth-child(2) br{display:none}
+}

@@ -15,7 +15,8 @@ function access(s){const me=person(s,s.currentUser),role=N(me.role||me.kind);if(
  if(role==='ADMINISTRATIVA'){const mine=clinicsOf(me),cl=allClinics(s).filter(c=>mine.includes(c));return{ok:cl.length>0,full:false,clinics:cl,role}}
  return{ok:false,full:false,clinics:[],role}}
 function guard(s,needFull=false){const a=access(s);if(!a.ok)fail('Mapas da equipa: acesso reservado ao CEO, Administração e Administrativas.');if(needFull&&!a.full)fail('Só o CEO e a Administração podem ver e alterar saldos de férias.');return a}
-function people(s,a,clinicId=''){if(clinicId&&!a.clinics.includes(String(clinicId)))fail('Clínica não autorizada.');const want=clinicId?[String(clinicId)]:a.clinics,ids=[...new Set([...(s.users||[]).map(p=>String(p.id)),...Object.keys(s.employees||{})])];
+const __notPartner=p=>String(p?.role||p?.kind||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase()!=='SOCIO'; /* perfil Sócio não é colaborador */function people(s,a,clinicId=''){return __people0(s,a,clinicId).filter(__notPartner)}
+function __people0(s,a,clinicId=''){if(clinicId&&!a.clinics.includes(String(clinicId)))fail('Clínica não autorizada.');const want=clinicId?[String(clinicId)]:a.clinics,ids=[...new Set([...(s.users||[]).map(p=>String(p.id)),...Object.keys(s.employees||{})])];
  return ids.map(id=>person(s,id)).filter(p=>p.active!==false&&!p._new&&N(p.role||p.kind)!=='CEO'&&String(p.id)!=='u1'&&clinicsOf(p).some(c=>want.includes(c))).map(p=>({...p,clinicList:clinicsOf(p).filter(c=>want.includes(c))})).sort((x,y)=>String(x.name||'').localeCompare(String(y.name||''),'pt-PT'))}
 /* datas */
 const D=d=>{if(!ISO.test(String(d)))fail('Data inválida.');return new Date(d+'T12:00:00Z')};

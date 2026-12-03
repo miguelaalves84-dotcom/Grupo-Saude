@@ -25,7 +25,7 @@ async function runtimeRole(db,runtimePassword){
  await db.query(`REVOKE ALL ON DATABASE ${ident(DB)} FROM PUBLIC`);await db.query(`GRANT CONNECT ON DATABASE ${ident(DB)} TO ${ident(RUNTIME)}`)}
 async function schema(db,root){
  const has=(await db.query("select to_regclass('public.gs_security_environment') t")).rows[0].t;
- if(!has){await db.query(fs.readFileSync(path.join(root,'db/schema.sql'),'utf8'));for(const n of ['finance-v4-002.sql','finance-v4-003.sql','finance-v4-004.sql','finance-v4-005.sql','finance-v4-006.sql'])await db.query(fs.readFileSync(path.join(root,'db/migrations',n),'utf8'));await db.query(productionSecurityMigration(root))}
+ if(!has){await db.query(fs.readFileSync(path.join(root,'db/schema.sql'),'utf8'));for(const n of ['finance-v4-002.sql','finance-v4-003.sql','finance-v4-004.sql','finance-v4-005.sql','finance-v4-006.sql','partner-role-001.sql'])await db.query(fs.readFileSync(path.join(root,'db/migrations',n),'utf8'));await db.query(productionSecurityMigration(root))}
  if((await db.query("select environment from gs_security_environment where id='isolation'")).rows[0]?.environment!=='production')throw Error('PRODUCTION_MARKER_MISSING');
  return{applied:!has}}
 async function grants(db){const r=ident(RUNTIME);

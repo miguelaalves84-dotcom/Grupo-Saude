@@ -11,7 +11,7 @@ module.exports=({core,test,assert})=>{
   assert.equal((html.match(/class="card candidate-column"/g)||[]).length,5);
   for(const value of ['+ Candidato / CV','candidateStageFilter','data-interview-open="synthetic-candidate"','data-candidate-move','SYN Candidatura'])assert(html.includes(value),value);
   assert(!html.includes('Backoffice RH'));assert(!html.includes('Áreas de gestão de colaboradores'));assert.equal(JSON.stringify(row),before);
-  assert(e.context.V4ClinicHR.showEmployees());assert.equal(e.elements.get('hr').dataset.hrContext,'employees');assert.equal(title.textContent,'Colaboradores');assert.equal(description.textContent,'Colaboradores e gestão de pessoas');assert(e.elements.get('hrContent').innerHTML.includes('employee-list-panel'));
+  assert(e.context.V4ClinicHR.showEmployees());assert.equal(e.elements.get('hr').dataset.hrContext,'employees');assert.equal(title.textContent,'Colaboradores');assert.equal(description.textContent,'Fichas, férias, documentos e aprovações');assert(e.elements.get('hrContent').innerHTML.includes('employee-list-panel'));
  });
  test('candidates: approvals and institutional backoffice never inject into recruitment; retained for employees',()=>{
   const e=core();assert(e.context.V4ClinicHR.showCandidates());e.run('approvals-center-v4.js');e.context.ApprovalsV4.sync();

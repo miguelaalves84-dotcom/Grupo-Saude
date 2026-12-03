@@ -8,7 +8,7 @@ const ss=(()=>{try{return sessionStorage}catch{return null}})();
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch{return{}}};
 const norm=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().trim();
-const LABELS={'CEO':'CEO','ADMINISTRAÇÃO':'Administração','ADMINISTRATIVA':'Administrativa','MEDICO/A':'Médico/a','TECNICO/A':'Técnico/a','BASICO':'Básico','CALL CENTER':'Call Center'};
+const LABELS={'CEO':'CEO','ADMINISTRAÇÃO':'Administração','ADMINISTRATIVA':'Administrativa','MEDICO/A':'Médico/a','TECNICO/A':'Técnico/a','BASICO':'Básico','CALL CENTER':'Call Center','SÓCIO':'Sócio'};
 const viewing=()=>!!ss?.getItem(SNAP);
 function people(s){const seen=new Set(),out=[];for(const p of [...(s.users||[]),...Object.entries(s.employees||{}).map(([id,e])=>({...e,id:e.id||id}))]){const id=String(p.id||'');if(!id||seen.has(id)||p.active===false||p.virtualView)continue;seen.add(id);out.push({id,name:p.name||p.fullName||id,role:p.role||p.kind||'BASICO'})}return out}
 function realId(s){return s.authMode==='real'?String(s.ceoRealUser||s.authenticatedSubject||''):'u1'}

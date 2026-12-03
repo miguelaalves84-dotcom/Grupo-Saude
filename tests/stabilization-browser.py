@@ -8,6 +8,8 @@ def stage_select(page):
     if picker.count() and picker.is_visible():
         current=page.evaluate("()=>document.querySelector('.candidate-card')?.closest('.candidate-column')?.dataset.stage||''")
         if current and picker.input_value()!=current:picker.select_option(current)
+    offer=page.locator('#candidateOfferBar [data-offer=skip]')
+    if offer.count() and offer.is_visible():offer.click()  # pergunta «Enviar o email Proposta?» depois de mover: responder «Não»
     closed=page.locator('.candidate-card-actions:not([open]) > summary')
     if closed.count():closed.first.click()
     return page.locator('[data-candidate-target]')

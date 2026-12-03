@@ -48,6 +48,29 @@ with sync_playwright() as pw:
   p.wait_for_timeout(800)
   d.locator('[data-cp-op]').first.click();p.wait_for_timeout(700)
   check('«Ver» leva à Operação dessa clínica',not d.is_visible() and p.evaluate("document.querySelector('[data-view=operation].active,#operation:not([hidden])')!==null||location.hash.includes('operation')||document.getElementById('opClinic')!==null"))
+  # Evolução: 7 dias / mês com comparação ao mesmo período do ano anterior
+  p.evaluate("document.getElementById('ceoPanel')?.open||CeoPanelV4.open()");p.wait_for_timeout(600)
+  check('evolução sem dados do ano anterior: avisa e não inventa comparação','Ainda não há registos no programa' in d.inner_text() and d.locator('.cp-sw-prev').count()==0)
+  TR=f"""()=>{{const K='{K}',s=JSON.parse(localStorage.getItem(K));const fmt=new Intl.DateTimeFormat('en-CA',{{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}}),today=fmt.format(new Date());const a=(s.clinics||[]).filter(c=>c.active!==false&&c.id!=='administracao')[0];
+   const prof=(id,cat)=>({{rowId:id+':'+cat,employeeId:id,name:'P '+id,category:cat,selected:true}});const ly=CeoPanelV4.lastYear(today);
+   s.days[ly+'_'+a.id]={{date:ly,clinic:a.id,closed:true,open:{{saved:true,professionals:[prof('e1','consultations')]}},close:{{saved:true,professionals:[{{rowId:'e1:consultations',done:20,missed:1,cancelled:2}}]}}}};
+   localStorage.setItem(K,JSON.stringify(s));return{{today,ly}}}}"""
+  ty=p.evaluate(TR);p.evaluate("CeoPanelV4.open()");p.wait_for_timeout(700)
+  tr=p.evaluate(f"CeoPanelV4.trend(JSON.parse(localStorage.getItem('{K}')),'{ty['today']}','7d')")
+  check('7 dias: totais do período e do ano anterior (27 vs 20)',tr['tot']['done']==27 and tr['totPrev']['done']==20 and tr['hasPrev'] and len(tr['dates'])==7)
+  k=d.locator('.cp-trend-kpis .cp-k').first.inner_text()
+  check('indicador com variação: realizados ▲ 35% melhor','27' in k and '35%' in k and 'melhor' in k)
+  check('faltas: subir é «pior» (4 vs 1)','pior' in d.locator('.cp-trend-kpis .cp-k').nth(1).inner_text())
+  check('legenda com os dois anos e gráficos desenhados',d.locator('.cp-sw-prev').count()==1 and d.locator('.cp-now path').count()==1 and d.locator('.cp-prev path').count()==1 and d.locator('.cp-bar-now').count()>=2)
+  d.locator('.cp-hit').scroll_into_view_if_needed();p.wait_for_timeout(200);box=d.locator('.cp-hit').bounding_box();p.mouse.move(box['x']+box['width']-3,box['y']+box['height']/2);p.wait_for_timeout(200)
+  check('passar o rato no gráfico mostra o dia e o mesmo dia do ano anterior',d.locator('[data-cp-line] .cp-tip').is_visible() and ty['ly'].split('-')[0] in d.locator('[data-cp-line] .cp-tip').inner_text())
+  p.wait_for_timeout(800);d.locator('[data-cp-mode=month]').click();p.wait_for_timeout(400)
+  trm=p.evaluate(f"CeoPanelV4.trend(JSON.parse(localStorage.getItem('{K}')),'{ty['today']}','month')")
+  check('mês até ao dia: começa no dia 1 e compara com as mesmas datas do ano anterior',d.locator('[data-cp-mode=month]').get_attribute('aria-pressed')=='true' and trm['dates'][0].endswith('-01') and trm['prev'][0]==str(int(trm['dates'][0][:4])-1)+trm['dates'][0][4:] and len(trm['dates'])==int(ty['today'][8:]))
+  d.locator('details.cp-table summary').click();p.wait_for_timeout(200)
+  check('«Ver em tabela» mostra os números de cada dia',d.locator('details.cp-table tbody tr').count()==len(trm['dates']))
+  check('29 de fevereiro compara com 28 de fevereiro do ano anterior',p.evaluate("CeoPanelV4.lastYear('2028-02-29')")=='2027-02-28')
+  p.wait_for_timeout(600);p.evaluate("document.getElementById('ceoPanel').close()")
   # outro perfil
   other=p.evaluate(f"""()=>{{const s=JSON.parse(localStorage.getItem('{K}'));const u=(s.users||[]).find(u=>u.active!==false&&!/^CEO$/i.test(u.role||'')&&String(u.id)!=='u1');if(!u)return null;s.currentUser=u.id;localStorage.setItem('{K}',JSON.stringify(s));return u.role}}""")
   p.evaluate("App.renderAll?.();App.showView('today')");p.wait_for_timeout(600)

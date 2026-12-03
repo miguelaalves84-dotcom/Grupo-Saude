@@ -107,3 +107,8 @@ function enhance(){const root=document.getElementById('hrContent');if(!root)retu
  const clip=i=>{const v=String(i.value||'');const digits=v.replace(/\D/g,'');if(digits.length<=9)return;let n=0,out='';for(const ch of v){if(/\d/.test(ch)){if(n>=9)continue;n++}out+=ch}i.value=out.replace(/[.,]$/,'')};
  document.addEventListener('input',e=>{if(e.target?.matches?.(sel))clip(e.target)},true);
  new MutationObserver(()=>{for(const i of document.querySelectorAll(sel)){if(!i.dataset.max9){i.dataset.max9='1';if(!i.max)i.max='999999999';clip(i)}}}).observe(document.documentElement,{childList:true,subtree:true});})();
+/* — Área pessoal: atualizada a partir da ficha (antes em hr-form-fix-v4.js) — */
+/* RH sincroniza áreas por identidade, sem substituir listas nem polling. */
+(()=>{'use strict';const K='grupo_saude_v4_demo_2',R=()=>JSON.parse(localStorage.getItem(K)||'{}');
+function sync(){const s=R();s.users||=[];s.employees||={};for(const [id,e] of Object.entries(s.employees)){if(!e||e._new)continue;const old=s.users.find(u=>String(u.id)===String(id));const area={...old,...e,id:String(id),employeeId:String(id),role:e.role||e.kind||old?.role||'BASICO',hr:{...old?.hr,...e.hr}};if(old)Object.assign(old,area);else s.users.push(area)}localStorage.setItem(K,JSON.stringify(s));window.dispatchEvent(new CustomEvent('gs:reserved-areas-updated'));return s.users}
+document.addEventListener('gs:employee-saved',sync);document.addEventListener('DOMContentLoaded',sync);window.HRReservedAccessLinkV4={sync};})();

@@ -7,7 +7,8 @@
 (()=>{'use strict';if(window.GSDocViewer)return;
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAX_PAGES=40;let pdfjs=null,current=null;
-async function lib(){if(!pdfjs){pdfjs=await import(new URL('vendor/pdf.min.mjs',location.href).href);pdfjs.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.mjs',location.href).href}return pdfjs}
+/* O leitor de PDF fica guardado no aparelho (cache de 1 ano): ao trocar os ficheiros em vendor/, mudar PDFV. */
+const PDFV='1';async function lib(){if(!pdfjs){pdfjs=await import(new URL('vendor/pdf.min.mjs?v='+PDFV,location.href).href);pdfjs.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.mjs?v='+PDFV,location.href).href}return pdfjs}
 const sniff=b=>b[0]===37&&b[1]===80&&b[2]===68&&b[3]===70?'application/pdf':b[0]===255&&b[1]===216?'image/jpeg':b[0]===137&&b[1]===80?'image/png':b[8]===87&&b[9]===69&&b[10]===66&&b[11]===80?'image/webp':'';
 async function toBlob(src){if(src instanceof Blob)return src;const s=String(src||'');if(s.startsWith('data:')){const m=/^data:([^;,]+)?(;base64)?,(.*)$/s.exec(s);if(!m)throw Error('Documento inválido.');const bytes=m[2]?Uint8Array.from(atob(m[3]),c=>c.charCodeAt(0)):new TextEncoder().encode(decodeURIComponent(m[3]));return new Blob([bytes],{type:m[1]||''})}
  const r=await fetch(s,{credentials:'same-origin',cache:'no-store'});if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||'Documento indisponível.')}const name=decodeURIComponent((/filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(r.headers.get('content-disposition')||'')||[])[1]||'');const b=await r.blob();b.gsName=name;return b}

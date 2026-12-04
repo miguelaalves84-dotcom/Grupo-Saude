@@ -36,7 +36,7 @@
       ]
     },
     {
-      "source": "/((?!.*\\.(?:js|css)$).*)",
+      "source": "/((?!.*\\.(?:m?js|css)$).*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(js|css)",
+      "source": "/(.*)\\.(m?js|css)",
       "headers": [
         {
           "key": "Cache-Control",

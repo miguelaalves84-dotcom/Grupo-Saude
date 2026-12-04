@@ -8,6 +8,7 @@ def check(name,value):
 USER={'id':'ceo-real','name':'SYN CEO Real','role':'CEO','clinics':['c-a','c-b']}
 STATE={'clinics':[{'id':'c-a','name':'SYN Clínica A','active':True},{'id':'c-b','name':'SYN Clínica B','active':True}],'users':[{**USER,'active':True},{'id':'adm-real','name':'SYN Administrativa','role':'ADMINISTRATIVA','active':True,'clinics':['c-a']}],'requests':[{'id':'rq1','clinic':'c-a','name':'SYN Utente','stage':'Novo pedido','created':'2026-11-30T09:00:00Z'}]}
 calls={'session':0,'state':0,'post':0}
+# Separador já com sessão aberta (a regra «separador novo pede a entrada» tem teste próprio: session-guard-browser).
 def handler(route,req):
  u=req.url
  if 'action=session' in u:calls['session']+=1;return route.fulfill(status=200,content_type='application/json',body=json.dumps({'user':USER}))
@@ -21,7 +22,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
  try:
   for w,h in [(1280,800),(390,844)]:
-   scope={'width':w};c=b.new_context(viewport={'width':w,'height':h});c.route('**/api/**',handler);p=c.new_page();errs=[];p.on('pageerror',lambda e:errs.append(str(e)));p.on('dialog',lambda d:d.accept())
+   scope={'width':w};c=b.new_context(viewport={'width':w,'height':h});c.route('**/api/**',handler);c.add_init_script("try{sessionStorage.setItem('gs-tab-open','1')}catch(e){}");p=c.new_page();errs=[];p.on('pageerror',lambda e:errs.append(str(e)));p.on('dialog',lambda d:d.accept())
    navs=[];p.on('framenavigated',lambda f:navs.append(f.url) if f==p.main_frame else None)
    p.goto(URL);p.wait_for_function(ready,timeout=40000)
    navs.clear();calls.update(session=0,state=0);p.reload();p.wait_for_function(ready,timeout=40000);p.wait_for_function("!document.documentElement.dataset.syncStale",timeout=20000)
@@ -47,7 +48,7 @@ with sync_playwright() as pw:
    check('sem erros',not errs);c.close()
   scope={'mode':'launch'};c=b.new_context();p=c.new_page();p.route('**/api/**',lambda r,q:r.fulfill(status=401,content_type='application/json',body='{}'));p.goto(URL+'?modo=lancamento');p.wait_for_url('**/account.html**',timeout=15000)
   check('lançamento sem sessão vai para a entrada',True);c.close()
-  c=b.new_context();c.route('**/api/**',handler);p=c.new_page();p.goto(URL+'?modo=lancamento');p.wait_for_function(ready,timeout=40000)
+  c=b.new_context();c.route('**/api/**',handler);c.add_init_script("try{sessionStorage.setItem('gs-tab-open','1')}catch(e){}");p=c.new_page();p.goto(URL+'?modo=lancamento');p.wait_for_function(ready,timeout=40000)
   check('lançamento com sessão sem faixa de demonstração',p.evaluate("document.documentElement.dataset.launch")=='1' and not p.locator('aside.notice').is_visible());c.close()
   c=b.new_context();p=c.new_page();p.route('**/api/**',lambda r,q:r.fulfill(status=401,content_type='application/json',body='{}'));p.goto(URL+'?modo=demo');p.wait_for_timeout(1500)
   check('endereço de testes continua com demonstração',p.locator('aside.notice').is_visible() and 'index' in p.url);c.close()

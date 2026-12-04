@@ -8,12 +8,12 @@
     («<código>.grupo-saude.pages.dev»: cópias estáticas, sem servidor nem dados reais). O endereço principal fica com login. */
  const local=/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname)||/^[a-z0-9-]+\.grupo-saude\.pages\.dev$/i.test(location.hostname),launch=!local||ss?.getItem('gs-launch-preview')==='1';
  if(launch){root.dataset.launch='1';const st=document.createElement('style');st.textContent='html[data-launch="1"] aside.notice{display:none!important}html[data-launch="1"] #ceoAreaBox,html[data-launch="1"] .nav-session-note{display:none!important}.nav-profile .gs-signout{width:100%;margin-top:6px}';document.head.appendChild(st)}
- window.GSLaunch={get on(){return launch},get local(){return local&&!launch}};
- async function signOut(){try{await fetch('/api/auth?action=signOut',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:'{}'})}catch{}
+ window.GSLaunch={get on(){return launch},get local(){return local&&!launch},signOut:r=>signOut(r)};
+ async function signOut(reason){try{await fetch('/api/auth?action=signOut',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:'{}'})}catch{}
   /* A partir daqui nenhum módulo volta a gravar os dados neste aparelho antes de sair da página. */
   const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(this===localStorage&&(k==='grupo_saude_v4_demo_2'||k==='gs-sync-meta-v1'))return;return set.call(this,k,v)};
   try{localStorage.removeItem('grupo_saude_v4_demo_2');localStorage.removeItem('gs-sync-meta-v1');ss?.removeItem('gs-sync-server');ss?.removeItem('gs-viewas-snapshot');ss?.removeItem('gs-viewas-label')}catch{}
-  location.replace('/account.html?next=%2F')}
+  location.replace('/account.html?next=%2F'+(reason?'&motivo='+encodeURIComponent(reason):''))}
  function mount(){if(root.dataset.sync!=='server'){document.getElementById('gsSignOut')?.remove();return}const ex=document.getElementById('gsSignOut');if(ex&&(ex.closest('.nav-profile')||!document.querySelector('.nav-profile')))return;ex?.remove();
   const where=document.querySelector('.sidebar-user,.user-card,#sidebarUser')||document.querySelector('aside.sidebar, nav#nav')?.parentElement||document.body;
   const b=document.createElement('button');b.id='gsSignOut';b.type='button';b.className='secondary nav-auth-link gs-signout';b.textContent='Terminar sessão';b.addEventListener('click',()=>{if(confirm('Terminar a sessão neste aparelho? Os dados deixam de ficar guardados aqui.'))signOut()});

@@ -66,7 +66,7 @@
    e atualiza em segundo plano, sem recarregar a página. Os dois pedidos ao servidor (sessão e dados) seguem em paralelo. */
  function wipeLocal(){try{localStorage.removeItem(K);localStorage.removeItem(META);ss?.removeItem(FLAG)}catch{}}
  window.addEventListener('gs-session-ended',()=>{wipeLocal()});
- async function boot(){const local0=readLocal();let meta0={};try{meta0=JSON.parse(localStorage.getItem(META)||'{}')||{}}catch{}
+ async function boot(){/* espera pela regra da sessão (separador novo / 30 min sem uso) antes de pedir ou mostrar dados */await window.GSSessionGuard?.ready;const local0=readLocal();let meta0={};try{meta0=JSON.parse(localStorage.getItem(META)||'{}')||{}}catch{}
   const fast=local0.authMode==='real'&&!!local0.authenticatedSubject&&Date.now()-Number(meta0.at||0)<12*3600e3;
   root.dataset.syncBoot=fast?'done':'pending';if(fast)root.dataset.syncStale='1';
   const sp=fetch('/api/auth?action=session',{credentials:'same-origin',cache:'no-store'}),ap=fetch(API+'&since=0',{credentials:'same-origin',cache:'no-store'});ap.catch(()=>{});

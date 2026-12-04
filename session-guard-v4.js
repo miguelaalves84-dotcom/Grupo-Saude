@@ -10,7 +10,7 @@
  const local=/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname)||/^[a-z0-9-]+\.grupo-saude\.pages\.dev$/i.test(location.hostname);
  let preview=false;try{const m=new URL(location.href).searchParams.get('modo');preview=m==='lancamento'||(m!=='demo'&&ss?.getItem('gs-launch-preview')==='1')}catch{}
  let release;const state={on:!local||preview,decided:'',signOuts:0,ready:new Promise(r=>release=r)};window.GSSessionGuard=state;if(!state.on){release();return}
- const account=/\/account\.html$/i.test(location.pathname);
+ const account=/\/account(\.html)?\/?$/i.test(location.pathname);
  const get=(s,k)=>{try{return s?.getItem(k)}catch{return null}},put=(s,k,v)=>{try{s?.setItem(k,v)}catch{}};
  const last=()=>+(get(ls,KA)||0),mark=()=>put(ls,KA,String(Date.now()));
  let bc=null;try{bc=new BroadcastChannel('gs-tabs')}catch{}

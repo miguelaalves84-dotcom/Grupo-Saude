@@ -58,6 +58,11 @@ with sync_playwright() as pw:
   p.goto(BASE+'/index.html');settle(p);n=len(outs);p.close()
   r=ctx.new_page();r.goto(BASE+'/index.html?modo=lancamento');to_account(r)
   check('fechar o separador e abrir outro: pede a entrada',len(outs)>n and 'motivo=separador' in r.url)
+  # no endereço real o ecrã de entrada é /account (sem .html): tem de aparecer e não ficar escondido
+  acc=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','account.html'),encoding='utf-8').read().replace('<head>','<head><base href="'+BASE+'/">',1)
+  ctx.route(re.compile(r'.*/account\?.*'),lambda r:r.fulfill(status=200,content_type='text/html',body=acc))
+  a2=ctx.new_page();a2.goto(BASE+'/account?modo=lancamento&next=%2F&motivo=separador');a2.wait_for_selector('#sessionEndedNotice');time.sleep(1)
+  check('ecrã de entrada em /account (sem .html) aparece',a2.evaluate("getComputedStyle(document.documentElement).visibility")!='hidden' and '/account?' in a2.url and a2.locator('#sessionEndedNotice').is_visible());a2.close()
   # sem modo de lançamento (servidor local de testes): não faz nada
   c2=br.new_context();d=c2.new_page();d.goto(BASE+'/index.html?modo=demo');d.wait_for_function('window.GSSessionGuard');time.sleep(0.5)
   check('ambiente de testes sem login: não interfere',d.evaluate('GSSessionGuard.on')==False and 'index.html' in d.url);c2.close()

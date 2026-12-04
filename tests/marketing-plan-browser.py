@@ -57,6 +57,10 @@ with sync_playwright() as pw:
                 with p.expect_download() as dl: img.locator('[data-mki-png]').click()
                 f = OUT / f'post-{device}-{theme}.png'; dl.value.save_as(str(f)); hd = f.read_bytes()[:24]
                 check('square post downloads as 1080×1080 PNG and is logged', hd[:8] == b'\x89PNG\r\n\x1a\n' and int.from_bytes(hd[16:20], 'big') == 1080 and int.from_bytes(hd[20:24], 'big') == 1080 and state(p)['marketingImages'][-1]['format'] == 'square')
+                img.locator('[name=theme]').select_option('marinho'); p.wait_for_timeout(300); img = p.locator('[data-mki]'); img.locator('[name=template]').select_option('carousel'); p.wait_for_timeout(400); img = p.locator('[data-mki]')
+                n = img.locator('[data-mki-strip] img').count()
+                check('carousel shows several slides in a strip with the chosen style', n >= 3 and img.locator('[name=theme]').input_value() == 'marinho' and str(n) in img.locator('[data-mki-png]').inner_text())
+                img.locator('[name=template]').select_option('tip'); p.wait_for_timeout(300); img = p.locator('[data-mki]')
                 check('no external requests from the browser', not external)
                 check('no page errors', not errors); check('no horizontal overflow', p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
                 p.screenshot(path=str(OUT / f'marketing-plan-{device}-{theme}.png')); c.close()

@@ -3,7 +3,7 @@
    que convida a marcar consulta. O nome do profissional só aparece com autorização dele (Meu RH).
    Sem preços, promessas de resultados ou vagas garantidas (regras de publicidade em saúde). Nada é publicado
    automaticamente: a administrativa descarrega ou partilha e marca como publicada. */
-(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./health-ad-compliance-v4'):root.GSHealthAdCompliance);if(typeof module==='object'&&module.exports)module.exports=api;else root.GSSocialStories=api})(typeof globalThis!=='undefined'?globalThis:this,(C)=>{'use strict';
+(function(root,factory){const node=typeof module==='object'&&module.exports;const api=factory(node?require('./health-ad-compliance-v4'):root.GSHealthAdCompliance,node?require('./ad-design-v4'):root.GSAdDesign);if(typeof module==='object'&&module.exports)module.exports=api;else root.GSSocialStories=api})(typeof globalThis!=='undefined'?globalThis:this,(C,D)=>{'use strict';
 const fail=(m,st=400)=>{throw Object.assign(Error(m),{status:st})},text=(v,n=120)=>String(v??'').trim().slice(0,n);
 const norm=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toUpperCase();
 const AREA=[[/FISIOTERAP/,'Fisioterapia'],[/OSTEOPAT/,'Osteopatia'],[/TERAPIA DA FALA|TERAPEUTA DA FALA/,'Terapia da Fala'],[/TERAPIA OCUPACIONAL|TERAPEUTA OCUPACIONAL/,'Terapia Ocupacional'],[/NUTRI/,'Nutrição'],[/PSICOL/,'Psicologia'],[/PODOLOG/,'Podologia'],[/ENFERM/,'Enfermagem'],[/MASSAG|MASSOTERAP/,'Massagem terapêutica'],[/ACUPUNT/,'Acupuntura'],[/PILATES/,'Pilates clínico']];
@@ -27,27 +27,11 @@ const ICONS={heart:'<path d="M0 62 C -18 46 -70 14 -70 -22 C -70 -48 -50 -64 -30
 /* conteúdo da história + verificação legal (DL 238/2015, Reg. ERS 1058/2016) */
 function content(item,{entity,date}){const tip=C.tipFor(item.label,date),named=item.professionals.filter(p=>p.named).slice(0,2);return{tip,named,entity,cta:entity.phone?'☎ '+entity.phone:'Responda a esta história',identification:[entity.name,entity.nif&&'NIF '+entity.nif,entity.ers&&'Registo ERS n.º '+entity.ers].filter(Boolean).join(' · '),disclaimer:C.DISCLAIMER}}
 function check(item,ctx){const c=content(item,ctx);return C.check({texts:[item.label,c.tip.title,c.tip.text,caption(item,{clinic:ctx.entity.clinic,phone:ctx.entity.phone})],entity:ctx.entity,professionals:c.named,health:c.tip,disclaimer:true})}
-/* imagem 1080×1920 em SVG (convertida em PNG no navegador) */
-function svg(item,ctx,i=0){const t=THEMES[Math.abs(i)%THEMES.length],doc=item.kind==='doctor',c=content(item,ctx),title=wrap(item.label,15).slice(0,2),tipLines=wrap(c.tip.text,42).slice(0,5),tipTitle=wrap(c.tip.title,30).slice(0,2),F='Inter,Segoe UI,Arial,sans-serif',idLines=wrap(c.identification,62).slice(0,2);
- const nameLine=c.named.length?'com '+c.named.map(p=>p.name+' (cédula n.º '+p.license+')').join(' e '):doc?'':'com a nossa equipa';let y=0;
- return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.a}"/><stop offset="1" stop-color="${t.b}"/></linearGradient></defs>
-<rect width="1080" height="1920" fill="url(#g)"/><circle cx="980" cy="230" r="240" fill="#ffffff" opacity=".06"/>
-<text x="80" y="150" font-family="${F}" font-size="44" font-weight="800" fill="#ffffff">Grupo Saúde</text><text x="80" y="204" font-family="${F}" font-size="34" fill="${t.accent}">${esc(ctx.entity.clinic)}</text>
-<rect x="80" y="250" rx="36" ry="36" width="${Math.min(920,110+dateLabel(ctx.date).length*20)}" height="72" fill="#ffffff" opacity=".16"/><text x="116" y="298" font-family="${F}" font-size="34" font-weight="700" fill="#ffffff">HOJE · ${esc(dateLabel(ctx.date))}</text>
-<rect x="60" y="370" width="960" height="${(y=640+tipLines.length*50)+60-370}" rx="40" fill="#ffffff" opacity=".12"/>
-<g transform="translate(170,480)"><circle r="80" fill="#ffffff"/><g fill="${t.b}" stroke="${t.b}" transform="scale(.8)">${ICONS[c.tip.icon]||ICONS.plus}</g></g>
-<text x="280" y="450" font-family="${F}" font-size="32" font-weight="700" fill="${t.accent}">SABIA QUE…?</text>
-${tipTitle.map((l,k)=>`<text x="280" y="${505+k*50}" font-family="${F}" font-size="44" font-weight="800" fill="#ffffff">${esc(l)}</text>`).join('')}
-${tipLines.map((l,k)=>`<text x="100" y="${640+k*50}" font-family="${F}" font-size="38" fill="#ffffff">${esc(l)}</text>`).join('')}
-<text x="100" y="${y+20}" font-family="${F}" font-size="28" fill="${t.accent}">Fonte: ${esc(c.tip.source)}</text>
-<text x="80" y="1130" font-family="${F}" font-size="50" fill="${t.accent}">${doc?'Hoje há consultas de':'Hoje há sessões de'}</text>
-${title.map((l,k)=>`<text x="76" y="${1250+k*120}" font-family="${F}" font-size="${title.some(x=>x.length>11)?100:118}" font-weight="900" fill="#ffffff">${esc(l)}</text>`).join('')}
-${nameLine?wrap(nameLine,44).slice(0,2).map((l,k)=>`<text x="80" y="${1250+title.length*120-30+k*48}" font-family="${F}" font-size="40" font-weight="600" fill="#ffffff">${esc(l)}</text>`).join(''):''}
-<rect x="80" y="1460" rx="44" ry="44" width="920" height="200" fill="#ffffff"/><text x="540" y="1545" text-anchor="middle" font-family="${F}" font-size="56" font-weight="900" fill="${t.a}">Marque a sua consulta</text>
-<text x="540" y="1620" text-anchor="middle" font-family="${F}" font-size="46" font-weight="700" fill="${t.b}">${esc(c.cta)}</text>
-${wrap(c.disclaimer+' Marcação sujeita a disponibilidade.',58).slice(0,2).map((l,k)=>`<text x="540" y="${1708+k*34}" text-anchor="middle" font-family="${F}" font-size="27" fill="#ffffff" opacity=".85">${esc(l)}</text>`).join('')}
-${idLines.map((l,k)=>`<text x="540" y="${1800+k*34}" text-anchor="middle" font-family="${F}" font-size="26" fill="#ffffff" opacity=".8">${esc(l)}</text>`).join('')}
-${ctx.entity.address?`<text x="540" y="${1800+idLines.length*34}" text-anchor="middle" font-family="${F}" font-size="24" fill="#ffffff" opacity=".7">${esc(String(ctx.entity.address).slice(0,70))}</text>`:''}</svg>`}
+/* imagem 1080×1920 em SVG (convertida em PNG no navegador), com a marca (ad-design-v4); estilo alterna por história */
+const STYLES=['claro','marinho','azul','suave'];
+function svg(item,ctx,i=0){const doc=item.kind==='doctor',c=content(item,ctx),named=c.named.length?'com '+c.named.map(p=>p.name+' (cédula n.º '+p.license+')').join(' e '):doc?'':'com a nossa equipa';
+ return D.svg({format:'story',theme:ctx.theme||STYLES[Math.abs(i)%STYLES.length],clinic:ctx.entity.clinic,badge:'HOJE',dateLine:dateLabel(ctx.date),kicker:doc?'Hoje há consultas de':'Hoje há sessões de',headline:item.label,headlineLines:2,named,bodyKicker:'Sabia que…? · '+c.tip.title,body:c.tip.text,bodyLines:4,source:c.tip.source,icon:c.tip.icon,
+  cta:{title:'Marque a sua consulta',line:c.cta},disclaimer:c.disclaimer+' Marcação sujeita a disponibilidade.',ident:c.identification,address:ctx.entity.address?String(ctx.entity.address).slice(0,70):''})}
 function caption(item,{clinic,phone}){return(item.kind==='doctor'?'Hoje há consultas de '+item.label:'Hoje há sessões de '+item.label)+' em '+clinic+'. Marque a sua consulta'+(phone?' pelo '+phone:'')+' ou responda a esta história. #GrupoSaude #'+String(item.label).normalize('NFD').replace(/[̀-ͯ\s]/g,'')}
 function record(s,a,{date,clinicId,key,label,status='Publicada',channel='Instagram'},at=new Date().toISOString()){if(!a?.id||a.readOnly)fail('Sem autorização.',403);if(!['Publicada','Descarregada'].includes(status))fail('Estado inválido.');s.socialStories||=[];let x=s.socialStories.find(y=>y.date===date&&String(y.clinicId)===String(clinicId)&&y.key===key);if(!x){x={id:'st_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date,clinicId:String(clinicId),key,label:text(label),history:[]};s.socialStories.push(x)}if(x.status==='Publicada'&&status==='Descarregada')return x;x.status=status;x.channel=text(channel,30);x.history.push({at,by:String(a.id),status});s.socialStories=s.socialStories.slice(-2000);return x}
 const statusOf=(s,date,clinicId,key)=>(s.socialStories||[]).find(y=>y.date===date&&String(y.clinicId)===String(clinicId)&&y.key===key)?.status||'';

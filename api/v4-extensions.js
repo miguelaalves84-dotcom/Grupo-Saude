@@ -6,7 +6,7 @@ async function handler(req,res,deps={}){const env=deps.env||process.env;res.setH
 /* Imagem de publicação aprovada: pública (a Meta e a Google vão buscá-la), só com o código certo e só depois de aprovada. */
 if(resource==='ad-img'&&req.method==='GET'){const f=await require('../lib/ad-queue-service').servePublic(deps.fileContext||A.serviceContext(env),req.query);if(!f)return res.status(404).json({error:'Não encontrada.'});res.setHeader('Content-Type',f.mime);res.setHeader('Cache-Control','public, max-age=86400');res.setHeader('Content-Security-Policy',"default-src 'none'; sandbox");return res.status(200).send(f.data)}
 /* Publicações aprovadas que ficaram à espera (ligação ou falha): só pelo agendamento (segredo). */
-if(resource==='ad-publish-run'&&req.method==='POST'&&await cronOk(req,env,resource,deps)){try{return res.status(200).json(await require('../lib/ad-queue-service').publishPending(deps.fileContext||A.serviceContext(env),null,env,deps))}catch(e){return res.status(500).json({error:'Falha ao publicar.'})}}
+if(resource==='ad-publish-run'&&req.method==='POST'&&await cronOk(req,env,resource,deps)){try{return res.status(200).json(await require('../lib/ad-queue-service').publishPending(deps.fileContext||A.serviceContext(env),null,env,deps,undefined,{auto:true}))}catch(e){return res.status(500).json({error:'Falha ao publicar.'})}}
 /* Caixa de recrutamento: o agendamento (GitHub) chama com o segredo partilhado; «Verificar agora» e o ficheiro do CV exigem sessão com gestão de RH. */
 if(resource==='push-run'&&req.method==='POST'&&await cronOk(req,env,resource,deps)){const s0=A.serviceContext(env);return res.status(200).json(await require('../lib/push-service').run(s0,env))}
 /* Comercial (IA): o agendamento semanal chama com o segredo partilhado. */

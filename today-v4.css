@@ -86,7 +86,7 @@ table.hrl-vac{font-size:12px}table.hrl-vac td,table.hrl-vac th{text-align:center
 /* Marketing — imagens para publicações */
 .mki-form{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}.mki-form label{display:flex;flex-direction:column;gap:4px;flex:1 1 170px;font-size:13px}
 .mki-body{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:16px;align-items:start}.mki-preview{width:100%;border-radius:14px;box-shadow:0 6px 20px #0f172a33}
-.mki-preview.mki-story{max-width:240px}.mki-preview.mki-google{max-width:320px}.mki-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mki-strip .mki-preview{flex:0 0 78%;scroll-snap-align:start}.mki-caption{display:flex;flex-direction:column;gap:4px;font-size:13px}.mki-caption textarea{width:100%;font-size:13px}
+.mki-preview.mki-story{max-width:240px}.mki-preview.mki-google{max-width:320px}.mki-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.mki-tabs button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#cbd5e1);background:transparent;color:inherit}.mki-tabs button.on{background:#313247;color:#fff;border-color:#313247}[data-mki-ai]{margin-top:6px}.mki-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.mki-strip .mki-preview{flex:0 0 78%;scroll-snap-align:start}.mki-caption{display:flex;flex-direction:column;gap:4px;font-size:13px}.mki-caption textarea{width:100%;font-size:13px}
 @media (max-width:640px){.mki-body{grid-template-columns:1fr}.mki-preview{max-width:300px;margin:0 auto}}
 /* «O seu dia» — lista do dia por perfil com progresso. */
 .today-myday{margin-bottom:16px}

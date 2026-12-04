@@ -18,8 +18,8 @@ const settings=s=>{s.metaSettings=s.metaSettings&&typeof s.metaSettings==='objec
 const list=(s,k)=>(s[k]=Array.isArray(s[k])?s[k]:[]);
 /* Páginas por clínica (só CEO/Administração). */
 function setPage(s,clinicId,b,actor){if(!manager(actor?.role))throw Error('Só o CEO ou a Administração ligam páginas.');if(!(s.clinics||[]).some(c=>String(c.id)===String(clinicId)))throw Error('Clínica desconhecida.');
- const p={pageId:optId(b.pageId),pageName:clean(b.pageName,120),igId:optId(b.igId),igName:clean(b.igName,120),adAccountId:optId(String(b.adAccountId||'').replace(/^act_/,'')),updatedAt:iso(),updatedBy:String(actor.id||'')};
- if(!p.pageId&&!p.igId&&!p.adAccountId){delete settings(s).pages[clinicId];return null}
+ const p={pageId:optId(b.pageId),pageName:clean(b.pageName,120),igId:optId(b.igId),igName:clean(b.igName,120),adAccountId:optId(String(b.adAccountId||'').replace(/^act_/,'')),gbpLocation:/^accounts\/\d{1,30}\/locations\/\d{1,30}$/.test(String(b.gbpLocation||'').trim())?String(b.gbpLocation).trim():'',updatedAt:iso(),updatedBy:String(actor.id||'')};
+ if(b.gbpLocation&&!p.gbpLocation)throw Error('Perfil Google: use o formato accounts/…/locations/… (números).');if(!p.pageId&&!p.igId&&!p.adAccountId&&!p.gbpLocation){delete settings(s).pages[clinicId];return null}
  for(const [cid,o] of Object.entries(settings(s).pages))if(cid!==String(clinicId)&&((p.pageId&&o.pageId===p.pageId)||(p.igId&&o.igId===p.igId)))throw Error('Esta página já está ligada a outra clínica.');
  settings(s).pages[String(clinicId)]=p;return p}
 function clinicFor(s,pageOrIgId){const k=String(pageOrIgId||'');for(const [cid,p] of Object.entries(settings(s).pages))if(k&&(p.pageId===k||p.igId===k))return{clinicId:cid,platform:p.igId===k&&p.pageId!==k?'Instagram':'Facebook'};return null}

@@ -79,6 +79,39 @@ with sync_playwright() as pw:
                 with p.expect_download() as dl2: img.locator('[data-mki-png]').click()
                 f2 = OUT / f'post-photo-{device}-{theme}.png'; dl2.value.save_as(str(f2))
                 check('post with AI photo still downloads as PNG', f2.read_bytes()[:8] == b'\x89PNG\r\n\x1a\n')
+                fq = {'items': [], 'assets': 0, 'reqs': []}
+                def fake_queue(r):
+                    body = json.loads(r.request.post_data or '{}'); fq['reqs'].append(body); act = body.get('action')
+                    if act == 'submit':
+                        fq['items'].append({'id': 'adq_%d' % len(fq['items']), 'kind': body['kind'], 'clinic': 'Abranfir', 'specialty': body.get('specialty'), 'title': body.get('title'), 'networks': body['networks'], 'captions': body['captions'], 'assetIds': body['assetIds'], 'status': 'Por aprovar', 'createdByName': 'CEO', 'results': []})
+                    elif act in ('approve', 'reject'):
+                        ids = body.get('ids') or [body.get('id')]
+                        for x in fq['items']:
+                            if x['id'] in ids: x['status'] = 'Publicada' if act == 'approve' else 'Rejeitada'
+                    r.fulfill(status=200, content_type='application/json', body=json.dumps({'items': list(reversed(fq['items'])), 'canApprove': True, 'connected': {'meta': True, 'google': False}}))
+                def fake_asset(r):
+                    body = json.loads(r.request.post_data); fq['assets'] += 1; fq['reqs'].append({'action': 'asset', 'jpeg': body['data'].startswith('data:image/jpeg;base64,')})
+                    r.fulfill(status=200, content_type='application/json', body=json.dumps({'id': 'ada_%018x' % fq['assets']}))
+                p.route('**/api/v4-extensions?resource=ad-queue', fake_queue); p.route('**/api/v4-extensions?resource=ad-asset-put', fake_asset)
+                p.route('**/api/v4-extensions?resource=ad-asset&id=*', lambda r: r.fulfill(status=200, content_type='image/png', body=__import__('base64').b64decode(png1)))
+                img.locator('[name=scene]').select_option(''); p.wait_for_timeout(200); img = p.locator('[data-mki]'); img.locator('[name=template]').select_option('carousel'); p.wait_for_timeout(300); img = p.locator('[data-mki]')
+                img.locator('[data-mki-netpick=facebook]').uncheck(); img.locator('[data-mki-submit]').click(); p.wait_for_timeout(1500)
+                sub = [x for x in fq['reqs'] if x.get('action') == 'submit']
+                check('«Enviar para aprovação» uploads every slide as JPEG and submits carousel to the chosen network', len(sub) == 1 and sub[0]['kind'] == 'carousel' and sub[0]['networks'] == ['instagram'] and fq['assets'] == len(sub[0]['assetIds']) >= 3 and all(x.get('jpeg') for x in fq['reqs'] if x.get('action') == 'asset') and sub[0]['captions']['instagram'])
+                adq = p.locator('[data-adq=marketing]')
+                check('«Publicações por aprovar» card shows the item with approve/reject', adq.count() == 1 and adq.locator('[data-adq-ok]').count() == 1 and 'Carrossel' in adq.inner_text())
+                adq.locator('[data-adq-ok]').click(); p.wait_for_timeout(800); adq = p.locator('[data-adq=marketing]')
+                check('approval is decided by the server and the item shows «Publicada»', any(x.get('action') == 'approve' for x in fq['reqs']) and 'Publicada' in (adq.text_content() or ''))
+                img = p.locator('[data-mki]'); img.locator('[name=template]').select_option('tip'); p.wait_for_timeout(300); img = p.locator('[data-mki]')
+                for fmt in ('story', 'google'):
+                    img.locator('[name=format]').select_option(fmt); p.wait_for_timeout(300); img = p.locator('[data-mki]'); img.locator('[data-mki-submit]').click(); p.wait_for_timeout(1200); img = p.locator('[data-mki]')
+                p.evaluate("App.showView('today')"); p.wait_for_timeout(900)
+                tq = p.locator('[data-adq=today]')
+                check('Hoje shows pending items with «Aprovar todas»', tq.count() == 1 and tq.locator('[data-adq-all]').count() == 1 and tq.locator('[data-adq-item]').count() == 2)
+                tq.locator('[data-adq-all]').click(); p.wait_for_timeout(900)
+                ap = [x for x in fq['reqs'] if x.get('action') == 'approve' and x.get('ids')]
+                check('«Aprovar todas» approves the story and the Google post in one go; card disappears', ap and len(ap[-1]['ids']) == 2 and p.locator('[data-adq=today]').count() == 0)
+                p.evaluate("App.showView('marketing')"); p.wait_for_timeout(700)
                 check('no external requests from the browser', not external)
                 check('no page errors', not errors); check('no horizontal overflow', p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
                 p.screenshot(path=str(OUT / f'marketing-plan-{device}-{theme}.png')); c.close()

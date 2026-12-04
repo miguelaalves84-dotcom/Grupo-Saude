@@ -75,6 +75,18 @@ with sync_playwright() as pw:
                 check('both stories marked as published (logged with who and when)', len(st) == 2 and all(x['status'] == 'Publicada' and x['history'][-1]['by'] == 'test_adm' for x in st) and '2/2 publicadas' in p.locator('[data-sst]').inner_text())
                 p.evaluate("App.showView('today')"); p.wait_for_timeout(400)
                 check('reminder disappears once published', 'histórias de hoje' not in p.locator('.today-need').inner_text())
+                sub = []; assets = []
+                def fq(r):
+                    body = json.loads(r.request.post_data or '{}')
+                    if body.get('action') == 'submit': sub.append(body)
+                    r.fulfill(status=200, content_type='application/json', body=json.dumps({'items': [{'key': x['key'], 'kind': 'story', 'status': 'Por aprovar', 'assetIds': x['assetIds'], 'networks': x['networks'], 'captions': x['captions'], 'clinic': 'Abranfir', 'title': x['title'], 'results': []} for x in sub], 'canApprove': False, 'connected': {}}))
+                p.route('**/api/v4-extensions?resource=ad-queue', fq)
+                p.route('**/api/v4-extensions?resource=ad-asset-put', lambda r: (assets.append(json.loads(r.request.post_data)['data'][:23]), r.fulfill(status=200, content_type='application/json', body=json.dumps({'id': 'ada_%018x' % len(assets)}))))
+                p.evaluate("Object.defineProperty(window.GSExt,'server',{get:()=>true,configurable:true})"); p.evaluate("App.showView('operation')"); p.wait_for_timeout(300); p.evaluate('SocialStoriesV4.mount(true)'); p.wait_for_timeout(2500)
+                check('with the server, today\'s stories go automatically to «Por aprovar» (one per story, JPEG, Instagram + Facebook)', len(sub) == 2 and all(x['kind'] == 'story' and x['key'].startswith('2026-11-11|abranfir|') and x['networks'] == ['instagram', 'facebook'] and x['captions']['story'] for x in sub) and all(a == 'data:image/jpeg;base64,' for a in assets))
+                p.evaluate('SocialStoriesV4.mount(true)'); p.wait_for_timeout(800)
+                check('stories are not sent twice', len(sub) == 2)
+                p.unroute('**/api/v4-extensions?resource=ad-queue'); p.unroute('**/api/v4-extensions?resource=ad-asset-put'); p.evaluate("Object.defineProperty(window.GSExt,'server',{get:()=>false,configurable:true})")
                 p.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));for(const c of s.clinics)if(c.id==='abranfir')c.ers={...c.ers,license:''};localStorage.setItem(k,JSON.stringify(s))}", K); p.reload(); p.wait_for_function('window.SocialStoriesV4'); p.evaluate("App.showView('operation')"); p.wait_for_timeout(700)
                 blk = p.locator('[data-sst-item="spec:CARDIOLOGIA"]')
                 check('without the ERS registration the story is blocked (no share/download)', blk.locator('[data-sst-check]').get_attribute('data-sst-check') == 'block' and blk.locator('[data-sst-png]').is_disabled() and blk.locator('[data-sst-share]').is_disabled() and 'registo/licença ERS' in blk.inner_text())

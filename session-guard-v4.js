@@ -30,7 +30,8 @@
   const motivo=new URL(location.href).searchParams.get('motivo'),txt={inatividade:'A sessão terminou depois de 30 minutos sem uso. Entre novamente.',separador:'Por segurança, ao abrir o programa num separador novo é preciso entrar novamente.'}[motivo];
   if(txt)document.addEventListener('DOMContentLoaded',()=>{const p=document.createElement('p');p.className='notice';p.id='sessionEndedNotice';p.setAttribute('role','status');p.textContent=txt;const h=document.querySelector('main h1');(h?.nextElementSibling||h)?.after(p)});
   if(get(ss,KT)){state.decided='open';mark();return}
-  otherTab().then(alive=>{if(!alive)serverSignOut();put(ss,KT,'1');mark();state.decided=alive?'open':'fresh'});return}
+  /* espera que a saída no servidor termine antes de dar a entrada por pronta (evita que a saída chegue depois de entrar) */
+  otherTab().then(async alive=>{if(!alive)await serverSignOut();put(ss,KT,'1');mark();state.decided=alive?'open':'fresh'});return}
  function watch(){let w=0;const act=()=>{const t=Date.now();if(t-w>15000){w=t;mark()}};
   for(const ev of ['pointerdown','keydown','touchstart','wheel','scroll'])addEventListener(ev,act,{passive:true,capture:true});
   const check=()=>{if(state.decided!=='open')return;const l=last();if(l&&Date.now()-l>IDLE)end('inatividade')};

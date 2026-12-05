@@ -34,6 +34,6 @@ Estado (4 dez 2026): **lançado**. O programa está em produção em `https://gr
 - Logótipo e cores oficiais da marca.
 - Convites reais às 7 contas e teste dos 6 perfis.
 - Email de saída para avisos automáticos (aniversários, contabilidade) e tabela de avisos por email.
-- IA do avaliador de entrevistas (fornecedor, chave, aviso de privacidade).
+- IA do avaliador de entrevistas: pronta (Claude, mesma chave da Anthropic). Liga-se quando a chave estiver no servidor e o CEO marcar que os candidatos são informados.
 - Informação RGPD aos colaboradores: modelo pronto (Proteção de dados › Informação › «Publicar a partir do modelo»); falta o CEO rever e publicar.
 - Regulamento interno: falta o ficheiro/texto para o publicar na zona de documentos.

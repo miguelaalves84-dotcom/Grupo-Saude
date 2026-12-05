@@ -21,6 +21,7 @@ Estado (4 dez 2026): **lançado**. O programa está em produção em `https://gr
 - [x] Cópia de segurança diária às 3h, cifrada, para a caixa de backup (30 dias).
 - [x] Monitorização: `/api/v4-extensions?resource=health` responde `{"ok":true}`; registo de erros e avisos ao CEO.
 - [x] Fora dos motores de pesquisa (robots.txt + X-Robots-Tag noindex).
+- [x] Documentos e comunicados: uma só zona na área pessoal; tudo exige «Tomei conhecimento»; o que falta ler aparece no Hoje; a gestão vê quem já leu.
 - [x] Publicidade: gerador de imagens e legendas, aprovação (CEO/Administração), histórias diárias da abertura, publicação automática quando houver ligação às redes.
 
 ## A confirmar pelo CEO (uma vez)
@@ -34,4 +35,5 @@ Estado (4 dez 2026): **lançado**. O programa está em produção em `https://gr
 - Convites reais às 7 contas e teste dos 6 perfis.
 - Email de saída para avisos automáticos (aniversários, contabilidade) e tabela de avisos por email.
 - IA do avaliador de entrevistas (fornecedor, chave, aviso de privacidade).
-- Documento de informação RGPD aos colaboradores.
+- Informação RGPD aos colaboradores: modelo pronto (Proteção de dados › Informação › «Publicar a partir do modelo»); falta o CEO rever e publicar.
+- Regulamento interno: falta o ficheiro/texto para o publicar na zona de documentos.

@@ -12,16 +12,36 @@ with sync_playwright() as p:
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(URL)
+        page.wait_for_load_state('load')
+        try:page.wait_for_load_state('networkidle',timeout=8000)  # o site publicado pode recarregar uma vez ao instalar a cache
+        except Exception:pass  # no site publicado (Cloudflare) a rede pode nunca ficar parada; o passo seguinte espera pelo programa
+        page.wait_for_timeout(800)
         page.wait_for_function('window.AttentionUIV4 && window.WorkspaceShellV4')
         page.evaluate('''([key,actor])=>{const s=JSON.parse(localStorage.getItem(key));s.currentUser=actor;s.ceoViewingAs=actor==='u1'?null:actor;s.financeV2={invoices:[{id:'browser-invoice',employeeId:'test_med',status:'Pendente',revision:0,number:'DEMO'}],payslips:[],entries:[],events:[]};localStorage.setItem(key,JSON.stringify(s))}''', [KEY, actor])
-        page.reload()
+        for _try in range(3):
+            try:page.reload();break
+            except Exception:
+                if _try==2:raise
+                page.wait_for_timeout(1500)
         page.wait_for_function('window.AttentionUIV4 && document.getElementById("attentionToggle")')
         manager = actor in ['u1', 'test_admin']
         assert page.evaluate('AttentionUIV4.items().some(x=>x.entityId==="browser-invoice")') == manager
+        assert page.locator('html').get_attribute('data-theme') == 'light'
         page.locator('#themeToggle').click()
         assert page.locator('html').get_attribute('data-theme') == 'dark'
         page.reload()
         page.wait_for_function('document.documentElement.dataset.theme==="dark"')
+        page.goto(URL.rsplit('/', 1)[0] + '/account.html')
+        page.wait_for_function('document.getElementById("standaloneThemeToggle")')
+        assert page.locator('html').get_attribute('data-theme') == 'dark'
+        page.locator('#standaloneThemeToggle').click()
+        assert page.locator('html').get_attribute('data-theme') == 'light'
+        page.reload()
+        page.wait_for_function('document.documentElement.dataset.theme==="light"')
+        page.goto(URL)
+        page.wait_for_function('window.WorkspaceShellV4 && document.getElementById("attentionToggle")')
+        assert page.locator('html').get_attribute('data-theme') == 'light'
+        assert page.evaluate('(actor)=>localStorage.getItem("gs-v4-theme:"+actor)', actor) == 'light'
         page.locator('#attentionToggle').click()
         assert page.locator('#attentionDialog').is_visible()
         if manager:

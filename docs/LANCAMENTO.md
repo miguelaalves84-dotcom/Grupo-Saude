@@ -38,4 +38,5 @@ Estado (4 dez 2026): **lançado**. O programa está em produção em `https://gr
 - Informação RGPD aos colaboradores: modelo pronto (Proteção de dados › Informação › «Publicar a partir do modelo»); falta o CEO rever e publicar.
 - Regulamento interno: falta o ficheiro/texto para o publicar na zona de documentos.
 - Site: ligado ao programa por API (conteúdos, pedidos de consulta → Pedidos com origem «Website», candidaturas → Recrutamento com origem «Site»). Backoffice no programa: Gestão › Site (backoffice), só CEO/Administração. Cópia do site já ligada em `site/index.html`. Fica desligado até haver domínio: depois pôr `GS_SITE_API_ENABLED=true`, `GS_SITE_ORIGINS=https://<domínio do site>` e no site `window.GS_API="https://gruposaude.online/api/v4-extensions"`.
+- Logótipos das entidades com acordo: no backoffice do site (Acordos) aparece «Pedir logotipo» para cada entidade sem logótipo autorizado; carrega-se a imagem e confirma-se a autorização da entidade; o site mostra-os em «Acordos e convenções».
 - WhatsApp Business: pronto no programa (Call Center › WhatsApp (IA), modo supervisionado); à espera das chaves da Meta. Passos em `docs/WHATSAPP.md`.

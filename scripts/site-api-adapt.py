@@ -9,7 +9,7 @@ def rep(old,new,count=1):
     assert t.count(old)==count,(old[:80],t.count(old));t=t.replace(old,new)
 # 1) imagens: endereços https do programa ou ficheiros antigos (/_blob/)
 n=len(re.findall(r'/_blob/\$\{esc\(([^)]*)\)\}',t));t=re.sub(r'/_blob/\$\{esc\(([^)]*)\)\}',r'${pic(\1)}',t);assert n>=7,n
-rep('const li=t=>','const API=String(window.GS_API||"").replace(/\\/$/,""),pic=x=>/^https:\\/\\//i.test(String(x||""))?esc(x):"/_blob/"+esc(x);\nconst li=t=>')
+rep('const li=t=>','const API=String(window.GS_API||"").replace(/\\/$/,""),pic=x=>/^(https:\\/\\/|data:image\\/(png|jpeg|webp);base64,)/i.test(String(x||""))?esc(x):"/_blob/"+esc(x);\nconst li=t=>')
 # 2) conteúdos vindos do programa
 adapter=r'''
 /* ---------- ligação ao programa (API) ---------- */
@@ -18,7 +18,7 @@ function hoursTxt(h){if(!h||typeof h!=="object")return String(h||"");const g=[];
 function fromApi(c){const town=id=>(c.clinics.find(x=>x.id===id)||{}).city||"";
  D.clinics=c.clinics.map(x=>({id:x.id,name:x.name,entity:x.entity,nif:x.nif,ers:x.ers,lic:x.license,director:x.director,city:x.city,address:x.address,lat:x.geo?.lat||"",lng:x.geo?.lng||"",phone:x.phone,email:x.email,hours:hoursTxt(x.hours),spec:x.specialties.join(", "),photo:x.photo,gallery:x.gallery.join(","),about:x.description}));
  D.staff=c.staff.map(x=>({id:x.id,name:x.name,role:x.role,cedula:x.cedula,order:x.order,photo:x.photo,clinics:x.clinics.join(",")}));
- D.acordos=c.agreements.map(x=>({id:x.name,name:x.name,type:x.type,obs:x.obs,clinics:x.clinics.join(",")}));
+ D.acordos=c.agreements.map(x=>({id:x.name,name:x.name,type:x.type,obs:x.obs,logo:x.logo||"",clinics:x.clinics.join(",")}));
  D.jobs=c.jobs.map(x=>({id:x.id,title:x.title,area:x.role,clinic:town(x.clinic),desc:x.description,active:"sim"}));
  D.articles=c.articles.map(x=>({...x,status:"published"}));D.sellers=c.sellers.map(x=>({...x,approved:"sim"}));D.products=c.products.map(x=>({...x,ce:x.ce?"sim":"não",pickup:x.pickup?"sim":"não"}));
  S={name:c.settings.name,assistant:c.settings.assistant,email:c.settings.email,rhEmail:c.settings.rhEmail,ral:c.settings.ral,sobre:c.settings.about,privacidade:c.settings.privacy}}
@@ -36,5 +36,8 @@ listener=r'''
 document.addEventListener("submit",async e=>{if(e.target.id!=="gsApply")return;e.preventDefault();const f=e.target,m=f.querySelector("#gsApplyMsg"),v=Object.fromEntries(new FormData(f));f.querySelector("button").disabled=true;m.textContent="A enviar…";
  try{await apiPost("site-application",{...v,consent:!!v.consent});f.reset();m.textContent="Candidatura recebida. Obrigado! Entraremos em contacto."}catch(err){m.textContent=err.message||"Não foi possível enviar. Tente de novo."}f.querySelector("button").disabled=false});
 '''
+# 6) acordos: logótipos das entidades (só os autorizados vêm do programa)
+rep('acordos:()=>head("Acordos e convenções","Os acordos variam de clínica para clínica. Confirme sempre antes da consulta.")+band("",','acordos:()=>head("Acordos e convenções","Os acordos variam de clínica para clínica. Confirme sempre antes da consulta.")+(D.acordos.some(a=>a.logo)?band("Entidades com acordo",`<div class="aclogos">${D.acordos.filter(a=>a.logo).map(a=>`<figure class="aclogo"><img src="${pic(a.logo)}" alt="${esc(a.name)}" loading="lazy"><figcaption>${esc(a.name)}</figcaption></figure>`).join("")}</div>`):"")+band("",')
+rep('</head>','<style>.aclogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}.aclogo{margin:0;padding:14px;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:#fff;text-align:center}.aclogo img{max-width:100%;max-height:64px;object-fit:contain}.aclogo figcaption{font-size:.8em;margin-top:6px;opacity:.75}</style></head>')
 rep('guiMount();render();',listener+'guiMount();render();')
 open(dst,'w',encoding='utf8').write(t);print('ok',len(t))

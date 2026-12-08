@@ -1,0 +1,34 @@
+'use strict';
+/* Consultas externas: NIF no VIES (VATComply) e coordenadas pela morada (Nominatim). Sem rede: serviços simulados. */
+const assert=require('assert'),L=require('../lib/lookup-service');
+let pass=0;const test=async(n,f)=>{L._reset();await f();pass++;console.log('PASS lookup: '+n)};
+const fake=(status,body,seen=[])=>({fetch:async(url,o)=>{seen.push({url,o});return{status,json:async()=>body}}});
+(async()=>{
+await test('NIF português: dígito de controlo verificado antes de perguntar fora',async()=>{assert.equal(L.ptValid('500100144'),true);assert.equal(L.ptValid('500100145'),false);
+ const seen=[];const r=await L.vat('500 100 145',fake(200,{},seen));assert.equal(r.valid,false);assert.match(r.reason,/dígito/);assert.equal(seen.length,0)});
+await test('NIF válido: pergunta ao VATComply com prefixo PT e devolve nome/morada como sugestão',async()=>{const seen=[];
+ const r=await L.vat('500100144',fake(200,{valid:true,vat_number:'500100144',name:'EMPRESA EXEMPLO, LDA',address:'RUA A 1\n1000-001 LISBOA',country_code:'PT'},seen));
+ assert.equal(r.valid,true);assert.equal(r.vat,'PT500100144');assert.equal(r.name,'EMPRESA EXEMPLO, LDA');assert.equal(r.address,'RUA A 1, 1000-001 LISBOA');
+ assert.match(seen[0].url,/^https:\/\/api\.vatcomply\.com\/vat\?vat_number=PT500100144$/);assert.match(seen[0].o.headers['user-agent'],/GrupoSaude/);
+ const again=await L.vat('PT500100144',fake(500,null,seen));assert.equal(again.name,'EMPRESA EXEMPLO, LDA');assert.equal(seen.length,1,'resultado guardado')});
+await test('número inativo, recusado ou serviço em baixo',async()=>{assert.equal((await L.vat('ESB12345678',fake(200,{valid:false,name:'---',address:'---'}))).valid,false);
+ assert.equal((await L.vat('ESB12345679',fake(400,{error:'x'}))).valid,false);
+ await assert.rejects(L.vat('ESB12345670',fake(503,null)),e=>e.status===502);
+ await assert.rejects(L.vat('abc',fake(200,{})),e=>e.status===400);
+ await assert.rejects(L.vat('ESB12345671',{fetch:async()=>{throw Error('rede')}}),e=>e.status===502&&/não respondeu/.test(e.message))});
+await test('morada da clínica → coordenadas (Portugal, até 3 resultados, com aviso OpenStreetMap)',async()=>{const seen=[];
+ const r=await L.geocode('Rua Augusta 1, 1100-048 Lisboa',{...fake(200,[{lat:'38.7083711',lon:'-9.1367456',display_name:'Rua Augusta, Lisboa'},{lat:'x',lon:'1'}],seen),now:()=>1e9});
+ assert.deepEqual(r.results,[{lat:38.708371,lng:-9.136746,label:'Rua Augusta, Lisboa'}]);assert.match(r.source,/OpenStreetMap/);
+ const u=new URL(seen[0].url);assert.equal(u.host,'nominatim.openstreetmap.org');assert.equal(u.searchParams.get('countrycodes'),'pt');assert.equal(u.searchParams.get('format'),'jsonv2');assert.equal(u.searchParams.get('limit'),'3');assert.match(seen[0].o.headers['user-agent'],/GrupoSaude/)});
+await test('regras do Nominatim: no máximo 1 pedido por segundo; resultados guardados; morada curta recusada',async()=>{const seen=[];const f=fake(200,[],seen);
+ await L.geocode('Rua da Clínica 10, Faro',{...f,now:()=>5000});await assert.rejects(L.geocode('Outra Rua 20, Faro',{...f,now:()=>5500}),e=>e.status===429);
+ await L.geocode('Rua da Clínica 10, Faro',{...f,now:()=>5600});assert.equal(seen.length,1);
+ await assert.rejects(L.geocode('Faro',f),e=>e.status===400);await assert.rejects(L.geocode('Rua X 1, Faro',{...fake(503,null),now:()=>9e9}),e=>e.status===502)});
+await test('API: com sessão responde; sem sessão recusa; erros explicados em português',async()=>{const H=require('../api/v4-extensions');
+ const res=()=>{const r={code:0,body:null,setHeader(){},status(c){r.code=c;return r},json(j){r.body=j;return r}};return r};
+ const ok={env:{},context:async()=>({s:{},actor:{id:'ceo',role:'CEO'}}),lookup:fake(200,{valid:true,name:'EMPRESA, LDA',address:'RUA'})};
+ let r=res();await H({method:'GET',query:{resource:'vat-check',nif:'500100144'},headers:{}},r,ok);assert.equal(r.code,200);assert.equal(r.body.valid,true);
+ r=res();await H({method:'GET',query:{resource:'vat-check',nif:'x'},headers:{}},r,ok);assert.equal(r.code,400);assert.match(r.body.error,/NIF/);
+ r=res();await H({method:'GET',query:{resource:'geocode',q:'Lx'},headers:{}},r,ok);assert.equal(r.code,400);assert.match(r.body.error,/morada/);
+ r=res();await H({method:'GET',query:{resource:'vat-check',nif:'500100144'},headers:{}},r,{...ok,context:async()=>{const e=Error('Sessão inválida.');e.status=401;throw e}}).catch(()=>{});assert.notEqual(r.code,200)});
+console.log(`PASS lookup: ${pass} checks`)})().catch(e=>{console.error(e);process.exit(1)});

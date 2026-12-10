@@ -86,7 +86,7 @@ function bind(root){if(!root||root.dataset.reqBound==='1')return;root.dataset.re
   if(t.dataset.reqDelete){askDelete(t.dataset.reqDelete);return}
   if(t.hasAttribute('data-req-role')){fRole=t.dataset.reqRole;window.App?.renderAll?.();return}
   if(t.dataset.reqTab){tab=t.dataset.reqTab;window.App?.renderAll?.();return}
-  if(t.hasAttribute('data-req-book')){addBooking();return}
+  if(t.hasAttribute('data-req-book')){if(e.detail>1)return;addBooking();return}
   if(t.dataset.reqUndo){undo(t.dataset.reqUndo);return}
   if(t.dataset.reqOpen){window.App?.openRequest?.(t.dataset.reqOpen)}});
  root.addEventListener('change',e=>{const id=e.target.id;

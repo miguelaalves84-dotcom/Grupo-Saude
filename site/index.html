@@ -578,7 +578,7 @@ const d=G.x===null?0:Math.abs(tx-G.x),dur=RM()||d<4?0:Math.min(3,d/280);
 clearTimeout(walkT);mw.classList.toggle("flip",G.x!==null&&tx<G.x);mw.style.setProperty("--wd",dur+"s");mw.style.transform=`translateX(${tx}px)`;G.x=tx;
 if(dur){guiTipHide();mw.classList.add("walk");walkT=setTimeout(()=>{mw.classList.remove("walk","flip");guiTip(h)},dur*1000+40)}else guiTip(h)}
 function guiOpen(v){G.open=true;G.view=v;guiTipHide();guiRender(true)}
-function guiClose(){G.open=false;guiRender(true);guiWalk(location.hash.slice(1))}
+function guiClose(){G.open=false;guiRender(true);guiWalk(RT())}
 const guiMenu=()=>`<div class="bb">Olá, sou o ${esc(GN())}. Em que posso ajudar?</div><div class="fo" style="flex-direction:column;align-items:flex-start"><button class="tab" data-a="gview" data-v="sente">Descrever o que sinto</button><button class="tab" data-a="gbook">Pedir consulta</button><button class="tab" data-a="search">Procurar no site</button><a class="tab" href="#contactos">Ver contactos das clínicas</a></div><p class="m small">Em caso de urgência, ligue 112.</p>`;
 const INP=["motivo","area","spec","clinica","hora","nome","tel","seg"];
 const PH={nome:"O seu nome",tel:"Ex.: 912 345 678",seg:"Ex.: ADSE, Médis, particular"};
@@ -691,7 +691,9 @@ const r=await sm.json(`Escreve em português de Portugal um artigo informativo p
 const id="a"+Date.now();await db.doc("articles/"+id).set({title:r.title,summary:r.summary,body:r.body,topic:t,status:"draft",reviewed:false,date:new Date().toISOString().slice(0,10)});selA=id;msg="Rascunho criado. Reveja antes de publicar."}catch(e){msg="Não foi possível gerar agora. Tente novamente."}busy=false;render()}
 
 /* ---------- render e eventos ---------- */
-function render(){const h=location.hash.slice(1);if(document.activeElement?.closest?.("#form,#mq,#cq,.ai")||geoDrag||(formDirty&&h==="admin"))return;
+/* Rota: o que vem depois de # ou, nas páginas feitas no servidor (/clinicas/…), a rota que o servidor indicou. */
+function RT(){return location.hash.slice(1)||String(window.GS_ROUTE||"")}
+function render(){const h=RT();if(document.activeElement?.closest?.("#form,#mq,#cq,.ai")||geoDrag||(formDirty&&h==="admin"))return;
 document.body.classList.toggle("adm",h==="admin");
 $("#app").innerHTML=h==="admin"?(admin?adminV():shell(homeV(),"")):shell(page(h),h);guiRender();if(h==="admin"){geoPaint();if($("#cmaps")?.value)geoFromPaste()}else paintCard()}
 document.addEventListener("click",async e=>{if(card.id&&!e.target.closest(".ccw,.map .pin")){card.id="";paintCard()}const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
@@ -737,7 +739,7 @@ for(const t of["pointerup","pointercancel"])document.addEventListener(t,()=>{if(
 document.addEventListener("change",e=>{const t=e.target;if(t.classList.contains("aiok")){ai.ok=t.checked;document.querySelectorAll(".aiok").forEach(x=>x.checked=ai.ok)}});
 let pmq=0;document.addEventListener("pointermove",e=>{if(pmq)return;pmq=requestAnimationFrame(()=>{pmq=0;for(const hd of document.querySelectorAll(".fig .hd,.gui .hd")){const sv=hd.ownerSVGElement;if(figAnim&&sv.id==="fig")continue;const r=hd.getBoundingClientRect();if(!r.width)continue;const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=sv.classList.contains("fig")?3.2:2;sv.style.setProperty("--ex",(dx/d*k).toFixed(1)+"px");sv.style.setProperty("--ey",(dy/d*k).toFixed(1)+"px")}})},{passive:true});
 addEventListener("scroll",()=>{const m=$("#mw");if(!m||G.open||m.classList.contains("walk"))return;m.classList.add("jog");clearTimeout(scT);scT=setTimeout(()=>m.classList.remove("jog"),200)},{passive:true});
-addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const m=innerWidth<600;if(m!==figM){figM=m;render()}G.x=null;guiWalk(location.hash.slice(1))},150)});
+addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const m=innerWidth<600;if(m!==figM){figM=m;render()}G.x=null;guiWalk(RT())},150)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&card.id){card.id="";paintCard();return}
 if(e.key==="Escape"&&G.open&&!$("#sp").open){guiClose();$(".mgo")?.focus();return}
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();spOpen();return}
@@ -748,13 +750,14 @@ for(const d of["sp"])$("#"+d).addEventListener("click",e=>{if(e.target===e.curre
 const pinOn=(e,on)=>{const t=e.target.closest?.("[data-pin]");if(t)document.querySelectorAll(`[data-pin="${CSS.escape(t.dataset.pin)}"]`).forEach(x=>x.classList.toggle("on",on));const pn=e.target.closest?.(".map .pin");if(pn&&(e.type==="focusin"||matchMedia("(hover: hover)").matches)){if(on)showCard(pn.dataset.pin,card.pinned&&card.id===pn.dataset.pin);else hideCardSoon()}else if(e.target.closest?.(".ccw")){if(on)clearTimeout(cardT);else if(!e.relatedTarget?.closest?.(".ccw,.map .pin"))hideCardSoon()}};
 document.addEventListener("mouseover",e=>pinOn(e,true));document.addEventListener("mouseout",e=>pinOn(e,false));
 document.addEventListener("focusin",e=>pinOn(e,true));document.addEventListener("focusout",e=>pinOn(e,false));
-window.addEventListener("hashchange",()=>{cmsg="";card={id:"",pinned:false};formDirty=false;document.activeElement?.blur?.();const go=()=>{render();scrollTo(0,0);guiWalk(location.hash.slice(1))};
+window.addEventListener("hashchange",()=>{window.GS_ROUTE="";document.title=S.name||"Grupo Saúde";if(location.pathname!=="/")history.replaceState(null,"","/"+location.hash);cmsg="";card={id:"",pinned:false};formDirty=false;document.activeElement?.blur?.();const go=()=>{render();scrollTo(0,0);guiWalk(RT())};
 if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(go);else go()});
 
 document.addEventListener("submit",async e=>{if(e.target.id!=="gsApply")return;e.preventDefault();const f=e.target,m=f.querySelector("#gsApplyMsg"),v=Object.fromEntries(new FormData(f));f.querySelector("button").disabled=true;m.textContent="A enviar…";
  try{await apiPost("site-application",{...v,consent:!!v.consent});f.reset();m.textContent="Candidatura recebida. Obrigado! Entraremos em contacto."}catch(err){m.textContent=err.message||"Não foi possível enviar. Tente de novo."}f.querySelector("button").disabled=false});
-guiMount();render();guiWalk(location.hash.slice(1));
-(async()=>{if(API){try{const r=await fetch(API+"?resource=site-content");if(r.ok){fromApi(await r.json());render()}}catch(e){}return}if(typeof claude==="undefined")return;try{db=await claude.use("db");user=await claude.use("user")}catch(e){}
+if(window.GS_SITE_DATA)try{fromApi(window.GS_SITE_DATA)}catch(e){}
+guiMount();render();guiWalk(RT());
+(async()=>{if(window.GS_SITE_DATA)return;if(API){try{const r=await fetch(API+"?resource=site-content");if(r.ok){fromApi(await r.json());render()}}catch(e){}return}if(typeof claude==="undefined")return;try{db=await claude.use("db");user=await claude.use("user")}catch(e){}
 admin=!!(user&&user.canEdit&&user.canEdit());if(!db){render();return}
 for(const n of Object.keys(D))db.collection(n).onSnapshot(q=>{D[n]=q.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
 db.doc("settings/main").onSnapshot(s=>{S=s.data()||{};render()},()=>{});render()})();

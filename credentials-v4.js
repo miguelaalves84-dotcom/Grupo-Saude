@@ -1,0 +1,102 @@
+/* «Credenciais» (menu Operação) — ecrã. Só Administrativas, Administração e CEO.
+   «Pedir credencial» → À espera de aprovação → Administração/CEO aprova (recebe número) ou recusa campo a campo com motivo →
+   a administrativa corrige só o que ficou errado e volta a pedir. Aprovadas: folha A4 (PDF) para imprimir ou descarregar.
+   Regras em credentials-core-v4.js. */
+(function(){'use strict';
+ if(typeof document==='undefined')return;
+ const K='grupo_saude_v4_demo_2',C=()=>window.GSCredentialsCore,E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const R=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch{return{}}};
+ const W=s=>{localStorage.setItem(K,JSON.stringify(s));document.dispatchEvent(new Event('gs:state-changed'))};
+ const say=m=>window.GSDialog?GSDialog.alert(m):alert(m);
+ const ask=async(m,o)=>{try{return window.GSDialog?.confirm?await GSDialog.confirm(m,o):confirm(m)}catch{return confirm(m)}};
+ const askText=async(m,o)=>{try{return window.GSDialog?.prompt?await GSDialog.prompt(m,o):prompt(m)}catch{return prompt(m)}};
+ const nowIso=()=>{try{return new Date(window.GSClock?.now?.()??Date.now()).toISOString()}catch{return new Date().toISOString()}};
+ const dmy=at=>{try{return new Date(at).toLocaleDateString('pt-PT',{timeZone:'Europe/Lisbon'})}catch{return String(at).slice(0,10)}};
+ const uid=()=>'cred-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const HOST='credentialsContent';
+ const ui={form:null,review:{},busy:false};
+ function actor(s){const id=String(s.currentUser||'');const u=(s.users||[]).find(x=>String(x.id)===id)||{},e=s.employees?.[id]||{};return{...u,...e,id,active:(e.active??u.active)!==false}}
+ const clinicName=(s,id)=>(s.clinics||[]).find(c=>String(c.id)===String(id))?.name||String(id);
+ function audit(s,a,action,detail){(s.audit||(s.audit=[])).unshift({id:'log-'+uid(),at:nowIso(),by:a.id,module:'Credenciais',action,detail})}
+ const yesNo=v=>v===true?'Sim':v===false?'Não':'—';
+ /* ---------- formulário (pedido novo ou correção) ---------- */
+ function formHtml(s,a){const f=ui.form,c=C(),cls=c.clinicsOf(s,a),locked=new Set(f.locked||[]),wrong=new Set(f.wrong||[]),ags=c.agreements(s,f.clinicId);
+  const lk=k=>locked.has(k)?' disabled':'',tag=k=>locked.has(k)?'<span class="cred-ok">✓ validado</span>':wrong.has(k)?'<span class="cred-bad">✗ corrigir</span>':'';
+  const lines=Array.from({length:c.LINES},(_,i)=>{const l=f.lines[i]||{text:'',sessions:''};return`<div class="cred-line${wrong.has('line'+i)?' cred-wrong':''}"><label>Tratamento ${i+1} ${tag('line'+i)}<input data-cred-f="text" data-i="${i}" maxlength="200" value="${E(l.text)}" placeholder="${i===0?'Ex.: Fisioterapia — coluna lombar':''}"${lk('line'+i)}></label><label class="cred-ses">Nº sessões<input data-cred-f="sessions" data-i="${i}" type="number" inputmode="numeric" min="1" max="99" value="${E(l.sessions??'')}"${lk('line'+i)}></label></div>`}).join('');
+  return`<div class="card cred-form" id="credForm"><h2>${f.id?'Corrigir credencial':'Pedir credencial'}</h2>
+  ${f.reason?`<p class="notice req-warn" role="alert"><b>Motivo da recusa:</b> ${E(f.reason)}</p>`:''}
+  <div class="form-grid">${f.id||cls.length<2?`<div><label>Clínica</label><p><b>${E(clinicName(s,f.clinicId))}</b></p></div>`:`<div><label for="credClinic">Clínica</label><select id="credClinic" data-cred-f="clinic">${cls.map(x=>`<option value="${E(x.id)}"${String(x.id)===String(f.clinicId)?' selected':''}>${E(x.name)}</option>`).join('')}</select></div>`}
+  <div class="${wrong.has('patient')?'cred-wrong':''}"><label for="credPatient">Nome do utente ${tag('patient')}</label><input id="credPatient" data-cred-f="patient" maxlength="120" autocomplete="off" value="${E(f.patient)}"${lk('patient')}></div>
+  <div class="${wrong.has('agreement')?'cred-wrong':''}"><label for="credAgreement">Subsistema ${tag('agreement')}</label>${ags.length?`<select id="credAgreement" data-cred-f="agreement"${lk('agreement')}><option value="">Escolher…</option>${ags.map(x=>`<option value="${E(x.id)}"${x.id===f.agreementId?' selected':''}>${E(x.name)}</option>`).join('')}</select>`:'<p class="notice">Esta clínica ainda não tem acordos na «Tabela de acordos».</p>'}</div></div>
+  <h3>Tratamentos prescritos</h3>${lines}
+  <fieldset class="cred-yn${wrong.has('insurerAsked')?' cred-wrong':''}"><legend>Já foi pedido à seguradora? ${tag('insurerAsked')}</legend><label><input type="radio" name="credIns" data-cred-f="ins" value="1"${f.insurerAsked===true?' checked':''}${lk('insurerAsked')}> Sim</label><label><input type="radio" name="credIns" data-cred-f="ins" value="0"${f.insurerAsked===false?' checked':''}${lk('insurerAsked')}> Não</label></fieldset>
+  <p class="cred-err" role="alert" id="credErr"></p>
+  <div class="cred-actions"><button type="button" class="primary" data-cred-act="send">${f.id?'Enviar de novo para aprovação':'Enviar para aprovação'}</button><button type="button" class="secondary" data-cred-act="cancelForm">Cancelar</button></div></div>`}
+ function readForm(){const f=ui.form,h=document.getElementById('credForm');if(!h)return f;const v=sel=>h.querySelector(sel);
+  if(v('[data-cred-f=clinic]'))f.clinicId=v('[data-cred-f=clinic]').value;f.patient=v('[data-cred-f=patient]')?.value??f.patient;if(v('[data-cred-f=agreement]'))f.agreementId=v('[data-cred-f=agreement]').value;
+  const ins=h.querySelector('[data-cred-f=ins]:checked');f.insurerAsked=ins?ins.value==='1':f.insurerAsked;
+  f.lines=Array.from({length:C().LINES},(_,i)=>({text:h.querySelector(`[data-cred-f=text][data-i="${i}"]`)?.value??'',sessions:h.querySelector(`[data-cred-f=sessions][data-i="${i}"]`)?.value??''}));return f}
+ function send(){if(ui.busy)return;const f=readForm(),s=R(),a=actor(s),err=document.getElementById('credErr');ui.busy=true;
+  try{const input={clinicId:f.clinicId,patient:f.patient,agreementId:f.agreementId,insurerAsked:f.insurerAsked,lines:f.lines.map(l=>({text:l.text,sessions:l.sessions===''?null:Number(l.sessions)}))};
+   if(f.id){const c=C().resubmit(s,a,f.id,input,{at:nowIso()});audit(s,a,'Credencial corrigida',clinicName(s,c.clinicId))}else{const c=C().request(s,a,input,{id:uid(),at:nowIso()});audit(s,a,'Credencial pedida',clinicName(s,c.clinicId))}
+   ui.form=null;W(s);render();flash(f.id?'Correção enviada. Fica à espera de aprovação.':'Pedido enviado. Fica à espera de aprovação da Administração/CEO.')}
+  catch(e){if(!e.credentialsDomain)throw e;if(err)err.textContent=e.message;else say(e.message)}finally{ui.busy=false}}
+ let flashMsg='';function flash(m){flashMsg=m;render()}
+ /* ---------- listas ---------- */
+ const linesHtml=c=>(c.lines||[]).filter(l=>l.text).map(l=>`<li>${E(l.text)} — <b>${E(l.sessions)}</b> ${l.sessions===1?'sessão':'sessões'}</li>`).join('');
+ function fieldRow(c,f,label,val,review){const done=(c.locked||[]).includes(f);return`<tr><th>${E(label)}</th><td>${val}</td>${review?`<td>${done?'<span class="cred-ok">✓ já validado</span>':`<label class="cred-chk"><input type="checkbox" data-cred-ok="${E(f)}" checked> Certo</label>`}</td>`:''}</tr>`}
+ function detail(c,review){const rows=[fieldRow(c,'patient','Utente',E(c.patient),review),fieldRow(c,'agreement','Subsistema',E(c.agreementName),review),...(c.lines||[]).map((l,i)=>l.text?fieldRow(c,'line'+i,'Tratamento '+(i+1),`${E(l.text)} — <b>${E(l.sessions)}</b> sess.`,review):'').filter(Boolean),fieldRow(c,'insurerAsked','Pedido à seguradora',yesNo(c.insurerAsked),review)];return`<table class="cred-table">${rows.join('')}</table>`}
+ function card(s,a,c,kind){const mgr=C().isManager(a),who=`${E(clinicName(s,c.clinicId))} · pedido por ${E(c.byName||c.by)} em ${E(dmy(c.at))}${c.round>1?' · '+c.round+'.º envio':''}`;
+  if(kind==='fix')return`<article class="card cred-card cred-fix" data-cred-id="${E(c.id)}"><h3>${E(c.patient)} <span class="cred-tag bad">Recusada</span></h3><p class="meta">${who}</p><p class="notice req-warn"><b>Motivo:</b> ${E(c.review?.reason)}<br><b>A corrigir:</b> ${E((c.review?.wrong||[]).map(f=>C().LABEL[f]).join(', '))}</p>${detail(c,false)}<button type="button" class="primary" data-cred-act="fix" data-id="${E(c.id)}">Corrigir</button></article>`;
+  if(kind==='pending')return`<article class="card cred-card" data-cred-id="${E(c.id)}"><h3>${E(c.patient)} <span class="cred-tag wait">À espera de aprovação</span></h3><p class="meta">${who}</p>${detail(c,mgr)}${mgr?`<label for="credWhy-${E(c.id)}">Motivo (obrigatório para recusar)</label><textarea id="credWhy-${E(c.id)}" data-cred-why="${E(c.id)}" maxlength="500" rows="2" placeholder="Ex.: falta a zona a tratar no tratamento 2"></textarea><div class="cred-actions"><button type="button" class="primary" data-cred-act="approve" data-id="${E(c.id)}">Aprovar</button><button type="button" class="secondary danger" data-cred-act="refuse" data-id="${E(c.id)}">Recusar</button></div><p class="meta">Para recusar: tire o visto «Certo» do que está errado ou incompleto. A administrativa só poderá alterar isso.</p>`:'<p class="meta">A Administração/CEO vai aprovar ou recusar.</p>'}</article>`;
+  const off=c.status==='Anulada';return`<article class="card cred-card${off?' cred-off':''}" data-cred-id="${E(c.id)}"><h3><span class="cred-num">${E(c.number)}</span> ${E(c.patient)} ${off?'<span class="cred-tag bad">Anulada</span>':'<span class="cred-tag ok">Aprovada</span>'}</h3><p class="meta">${who} · aprovada por ${E(c.approvedByName||c.approvedBy)} em ${E(dmy(c.approvedAt))}${off?` · anulada em ${E(dmy(c.cancelledAt))}: ${E(c.cancelReason)}`:''}</p><ul class="cred-list">${linesHtml(c)}</ul><p class="meta">${E(c.agreementName)} · pedido à seguradora: <b>${yesNo(c.insurerAsked)}</b></p><div class="cred-actions"><button type="button" class="primary" data-cred-act="pdf" data-id="${E(c.id)}">🖨 Ver, imprimir ou descarregar</button>${mgr&&!off?`<button type="button" class="secondary danger" data-cred-act="void" data-id="${E(c.id)}">Anular</button>`:''}</div></article>`}
+ function render(){const h=document.getElementById(HOST);if(!h||!C())return;const s=R(),a=actor(s),c=C();
+  if(!c.canUse(a)){h.innerHTML='<div class="notice">As credenciais são só para Administrativas, Administração e CEO.</div>';return}
+  if(c.isManager(a)&&c.purge(s,nowIso())){W(s);return render()}
+  const g=c.groups(s,a,nowIso()),cls=c.clinicsOf(s,a),mgr=c.isManager(a);
+  const sec=(title,list,kind,empty)=>`<section class="cred-sec" data-cred-sec="${kind}"><h2>${title} <span class="cred-count">${list.length}</span></h2>${list.length?list.map(x=>card(s,a,x,kind)).join(''):`<p class="meta">${empty}</p>`}</section>`;
+  h.innerHTML=`${flashMsg?`<p class="notice ok" role="status">${E(flashMsg)}</p>`:''}${ui.form?formHtml(s,a):`<div class="card cred-top"><button type="button" class="primary" data-cred-act="new"${cls.length?'':' disabled'}>+ Pedir credencial</button><p class="meta">As aprovadas ficam aqui ${mgr?'2 meses':'1 mês'}. Ao fim de 2 meses o nome do utente e os tratamentos são apagados; o número fica registado.</p></div>`}
+  ${g.fix.length||!mgr?sec('Para corrigir',g.fix,'fix','Nenhuma credencial recusada.'):''}${sec('À espera de aprovação',g.pending,'pending','Nada à espera de aprovação.')}${sec('Aprovadas',g.approved,'approved','Ainda não há credenciais aprovadas.')}`;flashMsg=''}
+ /* ---------- ações ---------- */
+ async function act(b){const s=R(),a=actor(s),id=b.dataset.id,c=C();
+  try{switch(b.dataset.credAct){
+   case'new':{const cls=c.clinicsOf(s,a),pref=cls.find(x=>String(x.id)===String(s.opClinic))||cls[0];ui.form={clinicId:String(pref?.id||''),patient:'',agreementId:'',insurerAsked:null,lines:[],locked:[],wrong:[]};render();document.getElementById('credPatient')?.focus();break}
+   case'cancelForm':ui.form=null;render();break;
+   case'send':send();break;
+   case'fix':{const x=c.block(s).items.find(i=>i.id===id);if(!x)return;ui.form={id,clinicId:x.clinicId,patient:x.patient,agreementId:x.agreementId,insurerAsked:x.insurerAsked,lines:JSON.parse(JSON.stringify(x.lines||[])),locked:x.locked||[],wrong:x.review?.wrong||[],reason:x.review?.reason||''};render();document.getElementById('credForm')?.scrollIntoView({block:'start'});break}
+   case'approve':{const x=c.block(s).items.find(i=>i.id===id);if(!x||!(await ask(`Aprovar a credencial de ${x.patient}? Recebe o número e fica disponível para imprimir.`,{ok:'Aprovar'})))return;const r=c.approve(s,a,id,{at:nowIso()});audit(s,a,'Credencial aprovada',r.number+' · '+clinicName(s,r.clinicId));W(s);flash('Credencial aprovada: '+r.number+'.');break}
+   case'refuse':{const art=b.closest('[data-cred-id]'),ok={};art.querySelectorAll('[data-cred-ok]').forEach(i=>ok[i.dataset.credOk]=i.checked);const why=art.querySelector('[data-cred-why]')?.value||'';const r=c.refuse(s,a,id,{ok,reason:why},{at:nowIso()});audit(s,a,'Credencial recusada',clinicName(s,r.clinicId)+' · '+r.review.wrong.map(f=>c.LABEL[f]).join(', '));W(s);flash('Credencial recusada. A administrativa vai corrigir.');break}
+   case'void':{const x=c.block(s).items.find(i=>i.id===id);if(!x)return;const why=await askText(`Anular a credencial ${x.number}? O número não volta a ser usado. Escreva o motivo:`,{required:true,ok:'Anular'});if(why==null)return;const r=c.cancel(s,a,id,why,{at:nowIso()});audit(s,a,'Credencial anulada',r.number);W(s);flash('Credencial '+r.number+' anulada.');break}
+   case'pdf':{const x=c.block(s).items.find(i=>i.id===id);if(x)await openPdf(s,x);break}}}
+  catch(e){if(!e.credentialsDomain)throw e;say(e.message)}}
+ /* ---------- folha A4 (PDF) ---------- */
+ let lib=null;async function pdfLib(){if(window.PDFLib)return window.PDFLib;if(!lib)lib=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/pdf-lib.min.js';sc.onload=()=>ok(window.PDFLib);sc.onerror=()=>{lib=null;no(Error('Não foi possível preparar o PDF. Tente de novo.'))};document.head.appendChild(sc)});return lib}
+ async function pdfBytes(s,x){const{PDFDocument,StandardFonts,rgb}=await pdfLib(),doc=await PDFDocument.create(),page=doc.addPage([595.28,841.89]),reg=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold);
+  doc.setTitle('Credencial '+x.number);doc.setAuthor('Grupo Saúde');doc.setCreator('Programa Grupo Saúde');
+  const safe=(t,f=reg)=>[...String(t??'')].map(ch=>{try{f.widthOfTextAtSize(ch,10);return ch}catch{return'?'}}).join('');
+  const ink=rgb(.07,.11,.2),grey=rgb(.38,.42,.5),line=rgb(.82,.85,.9),M=48,Wd=595.28-2*M;let y=841.89-M;
+  const txt=(t,x0,yy,size=10,f=reg,color=ink)=>page.drawText(safe(t,f),{x:x0,y:yy,size,font:f,color});
+  const wrap=(t,size,f,w)=>{const words=safe(t,f).split(' '),out=[];let cur='';for(const wd of words){const nx=cur?cur+' '+wd:wd;if(f.widthOfTextAtSize(nx,size)>w&&cur){out.push(cur);cur=wd}else cur=nx}if(cur)out.push(cur);return out};
+  const cl=(s.clinics||[]).find(c=>String(c.id)===String(x.clinicId))||{},phones=(Array.isArray(cl.phones)?cl.phones:[cl.phone]).filter(Boolean).join(' · ');
+  try{const png=await(await fetch('app-icon-192.png')).arrayBuffer();const img=await doc.embedPng(png);page.drawImage(img,{x:M,y:y-46,width:46,height:46})}catch{}
+  txt('Grupo Saúde',M+58,y-16,15,bold);txt(cl.name||clinicName(s,x.clinicId),M+58,y-32,11,reg);let hy=y-46;for(const t of [cl.address,phones&&('Tel.: '+phones),cl.email].filter(Boolean)){for(const ln of wrap(t,9,reg,Wd-260)){txt(ln,M+58,hy,9,reg,grey);hy-=11}}
+  txt('CREDENCIAL',595.28-M-bold.widthOfTextAtSize('CREDENCIAL',11),y-14,11,bold,grey);txt(x.number,595.28-M-bold.widthOfTextAtSize(safe(x.number,bold),20),y-38,20,bold);
+  y=Math.min(hy,y-60)-14;page.drawLine({start:{x:M,y},end:{x:595.28-M,y},thickness:1,color:line});y-=28;
+  const field=(label,value)=>{txt(label,M,y,9,bold,grey);const ls=wrap(value,12,reg,Wd-150);ls.forEach((ln,i)=>txt(ln,M+150,y-i*15,12,reg));y-=Math.max(1,ls.length)*15+10};
+  field('Nome do utente',x.patient);field('Subsistema',x.agreementName);field('Pedido à seguradora',yesNo(x.insurerAsked));
+  y-=8;txt('Tratamentos prescritos aprovados',M,y,12,bold);y-=10;page.drawRectangle({x:M,y:y-20,width:Wd,height:20,color:rgb(.94,.95,.97)});txt('Nº',M+8,y-14,9,bold,grey);txt('Tratamento',M+34,y-14,9,bold,grey);txt('Sessões',595.28-M-58,y-14,9,bold,grey);y-=20;
+  (x.lines||[]).filter(l=>l.text).forEach((l,i)=>{const ls=wrap(l.text,11,reg,Wd-120),h=Math.max(1,ls.length)*14+10;ls.forEach((ln,j)=>txt(ln,M+34,y-16-j*14,11,reg));txt(String(i+1),M+8,y-16,11,reg);txt(String(l.sessions),595.28-M-44,y-16,11,bold);y-=h;page.drawLine({start:{x:M,y},end:{x:595.28-M,y},thickness:.6,color:line})});
+  y-=30;txt('Pedido em '+dmy(x.at)+' por '+(x.byName||x.by),M,y,10,reg);y-=15;txt('Aprovado em '+dmy(x.approvedAt)+' por '+(x.approvedByName||x.approvedBy),M,y,10,reg);
+  if(x.status==='Anulada'){y-=34;txt('ANULADA em '+dmy(x.cancelledAt)+' — '+(x.cancelReason||''),M,y,13,bold,rgb(.75,.1,.1));page.drawText('ANULADA',{x:120,y:330,size:96,font:bold,color:rgb(.85,.15,.15),opacity:.18,rotate:{type:'degrees',angle:35}})}
+  txt('Credencial '+x.number+' · número único emitido pela clínica '+(cl.name||x.clinicId)+' · Programa Grupo Saúde',M,M-10,8,reg,grey);
+  return doc.save()}
+ async function openPdf(s,x){const bytes=await pdfBytes(s,x),blob=new Blob([bytes],{type:'application/pdf'}),name='Credencial '+x.number+'.pdf';
+  if(window.GSDocViewer?.open)return window.GSDocViewer.open(blob,{name});const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+ function bind(h){if(!h||h.dataset.credBound)return;h.dataset.credBound='1';h.addEventListener('click',e=>{const b=e.target.closest('[data-cred-act]');if(!b||b.disabled||e.detail>1)return;act(b)});
+  h.addEventListener('change',e=>{if(e.target.dataset.credF==='clinic'){readForm();ui.form.agreementId='';render()}})}
+ const css=document.createElement('style');css.textContent=`#credentialsContent .cred-sec{margin-top:18px}#credentialsContent .cred-sec>h2{display:flex;align-items:center;gap:8px}.cred-count{background:var(--surface-2,#eef1f6);border-radius:999px;padding:0 10px;font-size:.8em}.cred-card h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 4px}.cred-tag{font-size:.75rem;border-radius:999px;padding:2px 10px;font-weight:700}.cred-tag.ok{background:#d6f5df;color:#14612c}.cred-tag.bad{background:#fde2e1;color:#9b1c1c}.cred-tag.wait{background:#fff1cc;color:#7a5200}.cred-num{font-family:ui-monospace,Menlo,monospace;font-weight:800}.cred-off{opacity:.7}.cred-table{width:100%;border-collapse:collapse;margin:8px 0}.cred-table th{text-align:left;width:34%;font-weight:600;color:var(--muted,#5b6475)}.cred-table th,.cred-table td{padding:6px 4px;border-bottom:1px solid var(--line,#e3e7ee);vertical-align:top}.cred-ok{color:#14612c;font-weight:700;font-size:.85em}.cred-bad{color:#9b1c1c;font-weight:700;font-size:.85em}.cred-wrong input,.cred-wrong select{outline:2px solid #d33}.cred-line{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:end;margin-bottom:6px}.cred-line label,.cred-ses{display:block}.cred-yn{border:0;padding:0;margin:12px 0;display:flex;gap:18px;flex-wrap:wrap}.cred-yn legend{font-weight:600;margin-bottom:6px}.cred-yn label{display:flex;gap:6px;align-items:center;min-height:44px}.cred-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.cred-actions button{min-height:44px}.cred-err{color:#b42318;font-weight:600;min-height:1em}.cred-chk{display:flex;gap:6px;align-items:center;min-height:36px}.cred-list{margin:6px 0 4px 18px}@media(max-width:560px){.cred-line{grid-template-columns:1fr 90px}}`;document.head.appendChild(css);
+ function start(){const h=document.getElementById(HOST);bind(h);render();document.addEventListener('gs:state-changed',()=>{if(!ui.form)render()});document.addEventListener('gs:user-changed',()=>{ui.form=null;render()});
+  let was=false;new MutationObserver(()=>{const act=!!document.getElementById(HOST)?.closest('.view')?.classList.contains('active');if(act&&!was){bind(document.getElementById(HOST));render()}was=act}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']})}
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start();
+ window.CredentialsV4={render,open(id){try{window.App?.showView?.('credentials')}catch{}render();if(id)setTimeout(()=>document.querySelector(`#${HOST} [data-cred-id="${CSS.escape(id)}"]`)?.scrollIntoView({block:'start'}),50)},pdfBytes,_ui:ui};
+})();

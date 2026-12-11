@@ -38,6 +38,7 @@
 /* Independent complaint stages do not register as candidate drag targets. */
 .complaints-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:1rem;overflow-x:auto;padding:1rem 0;overscroll-behavior-x:contain;}
 .complaints-column{min-width:260px;overflow-wrap:anywhere;}
+.complaint-row{width:100%;display:grid;gap:2px;text-align:left;border:0;background:none;padding:4px 0;min-height:44px;color:inherit;font:inherit;cursor:pointer}.complaint-row span{color:var(--muted)}.complaint-card-actions summary{cursor:pointer;color:var(--muted);font-size:.9rem;min-height:32px}
 
 .complaint-timeline{list-style:none;margin:1rem 0;padding:0 0 0 1.2rem;border-left:3px solid var(--accent,#087f82);}
 .complaint-timeline>li{position:relative;margin:0 0 1.2rem;padding:.8rem;background:var(--surface);border-radius:.6rem;overflow-wrap:anywhere;}

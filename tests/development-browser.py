@@ -26,7 +26,7 @@ with sync_playwright() as pw:
    check('quadro: Ana em Novas, Bruno em Entrevista',p.locator('[data-rb-drop="Candidatos"] [data-rb-card="syn-c1"]').count()==1 and p.locator('[data-rb-drop="Entrevista marcada"] [data-rb-card="syn-c2"]').count()==1)
    p.locator('[data-rb-tab="openings"]').click();of=p.locator('form[data-rb-opening-form]');of.locator('[name=title]').fill('SYN Fisioterapeuta');of.locator('button[type=submit]').click()
    check('vaga criada e painel com 1 vaga aberta',p.locator('.tc-kpi').first.locator('b').inner_text()=='1')
-   p.locator('[data-rb-tab="board"]').click();p.locator('[data-rb-move="syn-c1"]').select_option('Em análise')
+   p.locator('[data-rb-tab="board"]').click();p.locator('[data-rb-card="syn-c1"] details').evaluate('d=>d.open=true');p.locator('[data-rb-move="syn-c1"]').select_option('Em análise')
    p.wait_for_timeout(400);check('mover para Proposta usa o fluxo existente',state(p,"s.candidates.find(c=>c.id==='syn-c1').stage")=='Em análise')
    # avaliador
    p.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close());InterviewEvalV4.open()");p.locator('[data-ie-new]').click();cf=p.locator('form[data-ie-create]');cf.locator('[name=candidateId]').select_option('syn-c1');cf.locator('button[type=submit]').click()

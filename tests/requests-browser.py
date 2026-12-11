@@ -49,10 +49,12 @@ with sync_playwright() as pw:
      check('duplicate phone is flagged in another format','SYN Maria' in p.inner_text('#rDup'));p.evaluate("document.getElementById('modal').close()")
      view(p);tap(p,p.locator('[data-req-tab=pending]'),device);p.wait_for_timeout(200)
      seen=p.locator('[data-req-pending] .req-pending-main b').all_inner_texts();own_only=not p.evaluate("AccessScopeV4.canClinic('loures','waiting',JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')))")
+     row=p.locator('[data-gs-cl-key] .gs-cl-row',has_text='SYN Maria').first;check('pending list: the row only has the name and the specialty; the rest opens in a window',' '.join(row.inner_text().split())=='SYN Maria SYN Ortopedia' and not p.locator('[data-req-pending] [data-req-open]').first.is_visible())
      check('pending list shows new request and respects clinic access','SYN Maria' in seen and (('SYN Loures externo' in seen)!=own_only))
      deleter=expected in ['CEO','Administração']
      check('only CEO or Administração can delete from the pending list',(p.locator('[data-req-delete]').count()>0)==deleter)
      if deleter and not own_only:
+      tap(p,p.locator('[data-gs-cl-key="req-syn-foreign"] [data-gs-cl-open]'),device);p.wait_for_timeout(150)
       tap(p,p.locator('[data-req-pending="syn-foreign"] [data-req-delete]'),device);tap(p,p.locator('[data-req-delete-confirm]'),device);p.wait_for_timeout(150)
       check('deleting requires a reason','motivo' in p.inner_text('#reqDeleteError'))
       p.fill('#reqDeleteReason','SYN duplicado');tap(p,p.locator('[data-req-delete-confirm]'),device);p.wait_for_timeout(250)

@@ -100,6 +100,7 @@ with sync_playwright() as pw:
                 check('«Enviar para aprovação» uploads every slide as JPEG and submits carousel to the chosen network', len(sub) == 1 and sub[0]['kind'] == 'carousel' and sub[0]['networks'] == ['instagram'] and fq['assets'] == len(sub[0]['assetIds']) >= 3 and all(x.get('jpeg') for x in fq['reqs'] if x.get('action') == 'asset') and sub[0]['captions']['instagram'])
                 adq = p.locator('[data-adq=marketing]')
                 check('«Publicações por aprovar» card shows the item with approve/reject', adq.count() == 1 and adq.locator('[data-adq-ok]').count() == 1 and 'Carrossel' in adq.inner_text())
+                adq.locator('.gs-cl-row').first.click(); p.wait_for_timeout(200)
                 adq.locator('[data-adq-ok]').click(); p.wait_for_timeout(800); adq = p.locator('[data-adq=marketing]')
                 check('approval is decided by the server and the item shows «Publicada»', any(x.get('action') == 'approve' for x in fq['reqs']) and 'Publicada' in (adq.text_content() or ''))
                 img = p.locator('[data-mki]'); img.locator('[name=template]').select_option('tip'); p.wait_for_timeout(300); img = p.locator('[data-mki]')

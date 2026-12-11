@@ -14,7 +14,9 @@ const state={items:null,canApprove:false,connected:{},busy:false,at:0,open:false
 async function load(force){if(!server())return;if(!force&&state.items&&Date.now()-state.at<60e3)return;try{const r=await call('ad-queue',{action:'list'});Object.assign(state,{items:r.items||[],canApprove:!!r.canApprove,connected:r.connected||{},at:Date.now()})}catch{state.items=state.items||[]}}
 const pending=()=>(state.items||[]).filter(x=>x.status==='Por aprovar');
 const thumb=(x,i=0)=>`<img src="${API}ad-asset&id=${encodeURIComponent(x.assetIds[i])}" alt="${E(KIND[x.kind])}: ${E(x.title)}" loading="lazy" class="adq-thumb adq-${E(x.kind)}">`;
-function row(x){const cap=x.captions?.instagram||x.captions?.facebook||x.captions?.google||x.captions?.story||'',res=(x.results||[]).filter(r=>r.status!=='Publicada');
+/* Lista compacta: só o tipo e a clínica; ao carregar abre a ficha completa (imagens, legenda, aprovar/recusar). */
+function row(x){const card=rowFull(x);return window.GSCompact?GSCompact.item({key:'adq-'+x.id,title:E(KIND[x.kind]),sub:E(x.clinic),body:card}):card}
+function rowFull(x){const cap=x.captions?.instagram||x.captions?.facebook||x.captions?.google||x.captions?.story||'',res=(x.results||[]).filter(r=>r.status!=='Publicada');
  return `<article class="adq-item" data-adq-item="${E(x.id)}"><div class="adq-imgs">${x.kind==='carousel'?x.assetIds.slice(0,3).map((_,i)=>thumb(x,i)).join(''):thumb(x)}</div><div class="adq-info"><b>${E(KIND[x.kind])} · ${E(x.clinic)}${x.specialty?' · '+E(x.specialty):''}</b><small>${E(x.title)} — ${x.networks.map(n=>E(NET[n]||n)).join(', ')}${x.kind==='story'?' (história)':''} · enviada por ${E(x.createdByName||'—')}${x.source==='abertura'?' (abertura)':''}</small>
  ${cap?`<details><summary>Ver legenda</summary><p class="adq-cap">${E(cap)}</p></details>`:''}
  <span class="pill ${x.status==='Publicada'?'green':x.status==='Por aprovar'?'orange':x.status==='Falhou'||x.status==='Rejeitada'?'red':''}">${E(x.status)}</span>${res.length?`<small class="adq-err">${res.map(r=>E((NET[r.network]||r.network)+': '+(r.error||r.status))).join(' · ')}</small>`:''}

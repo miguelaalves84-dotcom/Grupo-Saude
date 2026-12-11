@@ -1,0 +1,28 @@
+/* Listas compactas em todo o programa: na lista fica só uma linha com o principal (ex.: nome + subsistema);
+   ao carregar abre uma janela com a ficha completa e os botões de sempre.
+   GSCompact.item({key,title,sub,body,cls}) devolve o HTML: title/sub/body já escapados pelo módulo.
+   A janela fica DENTRO do ecrã do módulo (no mesmo sítio do HTML), por isso os cliques nos botões da ficha continuam a
+   chegar aos mesmos tratadores do módulo. Se o módulo voltar a desenhar a lista com a janela aberta (gravou, sincronizou…),
+   a janela volta a abrir sozinha enquanto a ficha ainda existir — exceto depois de se carregar num botão da própria ficha
+   (aprovar, eliminar, guardar…): aí a janela fecha quando a lista se atualiza. */
+(function(){'use strict';
+ if(typeof document==='undefined')return;
+ const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const plain=h=>{const d=document.createElement('div');d.innerHTML=String(h??'');return d.textContent.replace(/\s+/g,' ').trim()};
+ let openKey=null;
+ function item({key,title,sub='',body,cls=''}){const k=E(key);return`<div class="gs-cl${cls?' '+E(cls):''}" data-gs-cl-key="${k}"><button type="button" class="gs-cl-row" data-gs-cl-open aria-haspopup="dialog"><b class="gs-cl-title">${title}</b>${sub?`<span class="gs-cl-sub">${sub}</span>`:''}</button><dialog class="gs-cl-dlg" aria-label="${E(plain(title))}"><div class="gs-cl-head"><h2>${title}</h2><button type="button" class="icon-btn" data-gs-cl-close aria-label="Fechar">✕</button></div><div class="gs-cl-body">${body}</div></dialog></div>`}
+ const dlgOf=key=>{for(const el of document.querySelectorAll('[data-gs-cl-key]'))if(el.dataset.gsClKey===key)return el.querySelector(':scope>dialog');return null};
+ function show(d){if(!d||d.open)return;try{d.showModal()}catch{d.setAttribute('open','')}}
+ function open(key){openKey=String(key);show(dlgOf(openKey))}
+ function close(){const d=openKey&&dlgOf(openKey);openKey=null;if(d?.open)d.close()}
+ document.addEventListener('click',e=>{const o=e.target.closest?.('[data-gs-cl-open]');if(o){const w=o.closest('[data-gs-cl-key]');if(w){openKey=w.dataset.gsClKey;show(w.querySelector(':scope>dialog'))}return}
+  if(e.target.closest?.('[data-gs-cl-close]')){const d=e.target.closest('dialog.gs-cl-dlg');openKey=null;d?.close();return}
+  /* Carregou num botão da ficha (aprovar, eliminar, guardar…): quando a lista se voltar a desenhar, a janela não reabre. */
+  if(e.target.closest?.('dialog.gs-cl-dlg')&&e.target.closest('button,a[href],[role=button]')){openKey=null;return}
+  if(e.target.matches?.('dialog.gs-cl-dlg')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){openKey=null;e.target.close()}}});
+ document.addEventListener('close',e=>{if(e.target.matches?.('dialog.gs-cl-dlg')&&e.target.isConnected&&e.target.parentElement?.dataset.gsClKey===openKey)openKey=null},true);
+ /* Voltar a abrir depois de o módulo redesenhar a lista. */
+ let queued=false;new MutationObserver(()=>{if(!openKey||queued)return;queued=true;queueMicrotask(()=>{queued=false;if(!openKey||document.querySelector('dialog.gs-cl-dlg[open]'))return;const d=dlgOf(openKey);if(!d){openKey=null;return}if(d.parentElement.offsetParent!==null)show(d)})}).observe(document.documentElement,{childList:true,subtree:true});
+ const css=document.createElement('style');css.textContent=`.gs-cl{display:block}.gs-cl+.gs-cl{margin-top:8px}.gs-cl-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:52px;padding:10px 14px;border:1px solid var(--line,#e3e7ee);border-radius:12px;background:var(--surface,#fff);color:inherit;font:inherit;cursor:pointer}.gs-cl-row:hover,.gs-cl-row:focus-visible{border-color:var(--accent,#1b7f3b);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#1b7f3b) 20%,transparent)}.gs-cl-title{font-weight:700;min-width:0;overflow-wrap:anywhere}.gs-cl-sub{color:var(--muted,#5b6475);text-align:right;min-width:0}.gs-cl-dlg{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:0;border-radius:16px;background:var(--surface,#fff);color:inherit;text-align:left}.gs-cl-dlg::backdrop{background:rgba(10,20,35,.45)}.gs-cl-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#e3e7ee);background:inherit}.gs-cl-head h2{margin:0;font-size:1.15rem}.gs-cl-head button{min-width:44px;min-height:44px}.gs-cl-body{padding:14px 18px 18px}.gs-cl-body>article,.gs-cl-body>.card{margin:0;border:0;box-shadow:none;padding:0;background:transparent}@media(max-width:560px){.gs-cl-row{flex-direction:column;align-items:flex-start;gap:2px}.gs-cl-sub{text-align:left}.gs-cl-dlg{width:100vw;max-width:100vw;max-height:100vh;height:100%;border-radius:0}}`;document.head.appendChild(css);
+ window.GSCompact={item,open,close,isOpen:()=>!!openKey};
+})();

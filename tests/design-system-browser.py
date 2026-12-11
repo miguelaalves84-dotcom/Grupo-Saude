@@ -38,6 +38,15 @@ with sync_playwright() as pw:
      targets=[('Dashboard','view','dashboard'),('Agenda','view','agenda'),('RH','hr','hr'),('Conta-corrente','finance','account'),('Caixas','cash','cash'),('Dia-Clinico','view','operation'),('Ficha-RH','record',actor)]
      for extra in [extras[index%len(extras)],extras[(index+5)%len(extras)]]:targets.append((extra,'view',extra))
      fixture=p.evaluate('(k)=>localStorage.getItem(k)',K);before={}
+     # Alguns blocos desenham-se com atraso (ex.: «A minha atividade» espera 120 ms depois da última mudança no ecrã).
+     # Espera até o número de controlos ficar igual 3 vezes seguidas, para o «antes» e o «depois» serem lidos no mesmo ponto.
+     def settle():
+      last=None;same=0
+      for _ in range(30):
+       n=p.evaluate("document.querySelectorAll('main .view.active button,main .view.active input,main .view.active select,main .view.active textarea,#modal[open] *').length")
+       same=same+1 if n==last else 0;last=n
+       if same>=3:break
+       p.wait_for_timeout(100)
      for phase in ['before','after']:
       use_baseline[0]=phase=='before';p.evaluate('([k,s])=>localStorage.setItem(k,s)',[K,fixture]);p.reload();p.wait_for_function('window.WorkspaceShellV4&&window.AgendaUIV4');p.wait_for_timeout(450)
       if phase=='after':check('canonical design tokens loaded once',p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--design-version").trim()')=='gs-light-reference-20261026')
@@ -55,7 +64,7 @@ with sync_playwright() as pw:
         p.evaluate('(section)=>FinanceUIV4.open(section)',target);selector='#financeContent';expect(p.locator('#financeContent .finance-workspace')).to_be_visible()
        else:
         p.evaluate('App.showView("myhr")');p.evaluate('(id)=>HRMasterV4.open(id,"dados")',target);selector='#modalBody';expect(p.locator('#modal')).to_be_visible()
-       p.evaluate('window.ApprovalsV4?.sync?.();window.scrollTo(0,0)');p.wait_for_timeout(100);signature=p.evaluate(SIGNATURE,selector);file=f'{actor}-{device}-{theme}-{label}-{phase}.png';p.screenshot(path=str(OUT/file))
+       p.evaluate('window.ApprovalsV4?.sync?.();window.scrollTo(0,0)');p.wait_for_timeout(100);settle();signature=p.evaluate(SIGNATURE,selector);file=f'{actor}-{device}-{theme}-{label}-{phase}.png';p.screenshot(path=str(OUT/file))
        if phase=='before':before[label]={'signature':signature,'file':file}
        else:
         if signature!=before[label]['signature']:(OUT/f'{actor}-{device}-{theme}-{label}-control-difference.json').write_text(json.dumps({'before':before[label]['signature'],'after':signature},ensure_ascii=False,indent=2))

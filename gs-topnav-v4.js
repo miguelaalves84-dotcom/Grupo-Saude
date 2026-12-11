@@ -54,8 +54,9 @@
  const css=document.createElement('style');css.id='gsTopnavCss';css.textContent=`
 @media (min-width:761px){
  body.gs-topnav #nav details[data-nav-group]>.gs-subnav{position:fixed;top:var(--gs-sub-top,56px);left:var(--gs-sub-left,264px);right:0;z-index:24;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;align-items:stretch;gap:2px;padding:0 12px;min-height:44px;margin:0;background:var(--surface,#fff);border-bottom:1px solid var(--line,#e3e7ee);box-shadow:0 2px 6px rgba(15,27,45,.05)}
- body.gs-topnav #nav details[data-nav-group]>.gs-subnav>button{width:auto;min-height:44px;margin:0;padding:0 14px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--text,#1d2433);font-weight:500;font-size:.9rem;white-space:nowrap;display:flex;align-items:center;gap:6px}
- body.gs-topnav #nav details[data-nav-group]>.gs-subnav>button:hover{background:var(--surface-subtle,#eef2f7)}
+ body.gs-topnav #nav details[data-nav-group]>.gs-subnav>button{width:auto;min-height:44px;margin:0;padding:0 14px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--text,#1d2433);font-weight:500;font-size:13.5px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+ body.gs-topnav #nav details[data-nav-group]>summary{font-size:15px!important}
+body.gs-topnav #nav details[data-nav-group]>.gs-subnav>button:hover{background:var(--surface-subtle,#eef2f7)}
  body.gs-topnav #nav details[data-nav-group]>.gs-subnav>button.active{border-bottom-color:var(--accent,#1b7f3b);color:var(--accent,#1b7f3b);background:color-mix(in srgb,var(--accent,#1b7f3b) 8%,transparent)}
  body.gs-topnav #nav details[data-nav-group]>.gs-subnav>button[hidden]{display:none}
  body.gs-topnav #nav details[data-nav-group]>.gs-subnav>button>svg,body.gs-topnav #nav details[data-nav-group]>.gs-subnav .gs-nav-icon{display:none}

@@ -44,7 +44,7 @@ with sync_playwright() as pw:
   check('documentos por classificar: 3 (do servidor)','3 documentos chegaram' in d.inner_text())
   p.wait_for_timeout(1200)
   p.locator('#ceoPanel input[data-cp=day]').fill(info['prev']);p.locator('#ceoPanel input[data-cp=day]').dispatch_event('change');p.wait_for_timeout(500)
-  check('mudar o dia mostra esse dia',info['prev'].split('-')[2]+'/' in d.locator('h3').first.inner_text())
+  check('mudar o dia mostra esse dia',info['prev'].split('-')[2]+'/' in d.locator('h3',has_text='Clínicas').first.inner_text())
   p.wait_for_timeout(800)
   d.locator('[data-cp-op]').first.click();p.wait_for_timeout(700)
   check('«Ver» leva à Operação dessa clínica',not d.is_visible() and p.evaluate("document.querySelector('[data-view=operation].active,#operation:not([hidden])')!==null||location.hash.includes('operation')||document.getElementById('opClinic')!==null"))

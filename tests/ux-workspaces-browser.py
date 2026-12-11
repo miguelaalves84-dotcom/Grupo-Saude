@@ -4,7 +4,10 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 def choose_clinic(page,source,value):
     """A clínica escolhe-se no cabeçalho quando o cabeçalho a mostra (o filtro igual na página fica escondido)."""
-    if page.locator(source).is_visible():return page.locator(source).select_option(value)
+    # O ecrã pode trocar o filtro da página pelo do cabeçalho logo a seguir a desenhar: tentar o visível nesse momento.
+    if page.locator(source).is_visible():
+        try:return page.locator(source).select_option(value,timeout=3000)
+        except Exception:pass
     if not page.locator('#workspaceClinic').is_visible():page.locator('#topbarMore').click()
     page.locator('#workspaceClinic').select_option(value)
     if page.evaluate("document.body.classList.contains('topbar-more-open')"):page.locator('#topbarMore').click()

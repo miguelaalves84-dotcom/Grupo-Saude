@@ -62,7 +62,10 @@ with sync_playwright() as pw:
         check('fecha com o botão Fechar', page.locator('#gsNewsBtn .counter').count() == 0)
 
         page.set_viewport_size({'width': 390, 'height': 844})
-        page.locator('#gsNewsBtn').click()
+        page.wait_for_timeout(300)
+        check('no telemóvel o ✨ sai da barra de cima (espaço para o título)', not page.locator('#gsNewsBtn').is_visible())
+        page.locator('#menuBtn').click()
+        page.locator('#gsNewsNavBtn').click()
         box = page.locator('#gsNewsDialog').bounding_box()
         check('no telemóvel a janela cabe no ecrã', box and box['width'] <= 390 and box['x'] >= 0)
         check('sem erros na página', not errors)

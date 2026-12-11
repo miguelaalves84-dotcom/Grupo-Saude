@@ -15,6 +15,12 @@ const assert=require('node:assert'),{Client}=require('pg'),L=require('../lib/err
  r=await L.alertRun({GS_ALERT_EMAILS:'dono@exemplo.pt'},deps);ck('não volta a avisar os mesmos erros',r.novos===0&&sent.length===1);
  await new Promise(x=>setTimeout(x,5));await L.record(Error('nova'),'rota-nova',{},{db});r=await L.alertRun({},deps);ck('avisa quando há erro novo',r.novos===1&&sent.length===2&&/1 erro/.test(sent[1].s));
  ck('saúde: base responde',(await L.health({},{db})).ok===true);
+ // erros do navegador com SQL real: guardados à parte, agrupados por semana e incluídos no aviso
+ for(let i=0;i<3;i++)await L.recordClient({msg:'x is undefined (ana@exemplo.pt)',src:'https://gruposaude.online/app.js?v=2',line:7,view:'agenda'},{role:'Técnico/a'},{},{db});
+ await L.recordClient({msg:'ResizeObserver loop limit exceeded'},{role:'CEO'},{},{db});
+ const lst=await L.list({},{db});ck('navegador: 3 guardados, ruído ignorado, sem email',lst.client.length===3&&!JSON.stringify(lst.client).includes('ana@'));
+ ck('agrupa o mesmo erro na mesma semana',lst.weeks.some(g=>g.kind==='navegador'&&g.count===3&&g.where==='agenda · app.js:7'));
+ await new Promise(x=>setTimeout(x,5));await L.recordClient({msg:'falha nova no ecrã',view:'hr'},{role:'CEO'},{},{db});r=await L.alertRun({},deps);ck('aviso inclui erros do navegador',r.novos>=1&&/navegador/.test(sent.at(-1).t||sent.at(-1).text||JSON.stringify(sent.at(-1))));
  // cópia diária com SQL real
  const env={GS_BACKUP_ENCRYPTION_KEY:randomBytes(32).toString('base64'),GS_BACKUP_MAIL_ENABLED:'true',GS_BACKUP_MAIL_USER:'b@exemplo.pt',GS_BACKUP_MAIL_APP_PASSWORD:'abcdefghijklmnop'};const mails=[];
  r=await B.run(db,env,{smtp:async(cfg,m)=>{mails.push(m);return{}},prune:async()=>0});ck('cópia diária lê as tabelas reais',r.status==='OK'&&r.tabelas>=2);

@@ -1,0 +1,141 @@
+/* Novidades («O que há de novo»).
+   Botão ✨ no topo com o número de versões ainda não vistas neste navegador; abre uma janela com as notas por data.
+   Para acrescentar uma versão: pôr um novo bloco no INÍCIO de NOTES (id = data AAAA-MM-DD, ou data + letra se houver duas). */
+(() => {
+  'use strict';
+  if (window.GSReleaseNotesV4) return;
+
+  const NOTES = [
+    {
+      id: '2026-12-11b',
+      date: '11/12/2026',
+      title: 'Estabilidade e erros do programa',
+      items: [
+        'Administração do sistema → Auditoria: novo quadro «Erros do programa», com os erros do servidor e dos ecrãs dos colaboradores agrupados por semana (só CEO e Administração).',
+        'O CEO recebe um email quando surgem erros novos — agora também os que acontecem nos ecrãs.',
+        'Esta janela «Novidades», com o que mudou em cada versão.',
+        'Painel do CEO: «À sua espera» em botões lado a lado.',
+      ],
+    },
+    {
+      id: '2026-12-11',
+      date: '11/12/2026',
+      title: 'Navegação nova e dashboards',
+      items: [
+        'À esquerda ficam só as áreas; as subpastas da área escolhida aparecem na barra de cima.',
+        'Barra de baixo com as últimas 10 opções abertas nesta sessão (✕ para fechar).',
+        'Pesquisa igual em todas as listas: Procurar + Filtros + Pesquisar + Limpar.',
+        'Painel do CEO com «À sua espera» no topo (credenciais, prospeções, marketing, pedidos, candidaturas, reclamações, faturas).',
+        'Dashboards: credenciais na Operação; candidaturas e pedidos de dados nos RH; prospeções comerciais e histórias na Gestão.',
+        'Listas compactas com cor por estado e ficha completa numa janela.',
+      ],
+    },
+    {
+      id: '2026-12-10',
+      date: '10/12/2026',
+      title: 'Credenciais e cliques seguros',
+      items: [
+        'Operação → Credenciais: pedido, aprovação e folha A4 numerada.',
+        'Os botões já não gravam a dobrar nem perdem alterações com cliques rápidos.',
+        'Verificação diária automática do programa e security.txt.',
+      ],
+    },
+    {
+      id: '2026-12-08',
+      date: '08/12/2026',
+      title: 'Avisos e consultas externas',
+      items: [
+        'Avisos de prazos da Operação no sino e no telemóvel.',
+        'NIF do fornecedor confirmado no registo europeu e coordenadas da clínica pela morada.',
+        'Melhorias de acessibilidade (contraste, tabelas navegáveis por teclado).',
+      ],
+    },
+    {
+      id: '2026-12-05',
+      date: '05/12/2026',
+      title: 'Site, WhatsApp e publicidade',
+      items: [
+        'Backoffice do site público dentro do programa (CEO/Administração).',
+        'WhatsApp Business com respostas sugeridas pela IA e aprovação humana.',
+        'Documentos e comunicados numa zona única, com visto obrigatório.',
+      ],
+    },
+  ];
+
+  const user = () => {
+    try { return String(JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2') || '{}').currentUser || 'anon'); } catch { return 'anon'; }
+  };
+  const seenKey = () => 'gs-news-seen:' + user();
+  const E = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  function seen() {
+    try { return localStorage.getItem(seenKey()) || ''; } catch { return ''; }
+  }
+  // Por ver: as versões mais recentes do que a última vista. Quem nunca abriu vê só a mais recente como nova.
+  function unseen() {
+    const last = seen();
+    if (!last) return 1;
+    const i = NOTES.findIndex((n) => n.id === last);
+    return i < 0 ? NOTES.length : i;
+  }
+
+  function button() {
+    const bar = document.querySelector('.topbar .top-actions');
+    if (!bar) return null;
+    let b = document.getElementById('gsNewsBtn');
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'gsNewsBtn';
+      b.className = 'icon-btn';
+      b.title = 'Novidades';
+      b.addEventListener('click', open);
+      bar.prepend(b);
+    }
+    const n = unseen();
+    const label = n ? `Novidades (${n} por ver)` : 'Novidades';
+    const html = '✨' + (n ? ` <span class="counter">${n}</span>` : '');
+    if (b.getAttribute('aria-label') !== label) b.setAttribute('aria-label', label);
+    if (b.innerHTML !== html) b.innerHTML = html;
+    return b;
+  }
+
+  function open() {
+    let d = document.getElementById('gsNewsDialog');
+    if (!d) {
+      d = document.createElement('dialog');
+      d.id = 'gsNewsDialog';
+      d.setAttribute('aria-labelledby', 'gsNewsTitle');
+      document.body.appendChild(d);
+      d.addEventListener('click', (e) => {
+        if (e.target === d || e.target.closest('[data-news-close]')) d.close();
+      });
+    }
+    const fresh = unseen();
+    d.innerHTML =
+      '<div class="gs-news-box"><div class="gs-news-head"><h2 id="gsNewsTitle">Novidades</h2><button type="button" class="secondary" data-news-close>Fechar</button></div>' +
+      NOTES.map(
+        (n, i) => `<section class="gs-news-item${i < fresh ? ' is-new' : ''}"><h3>${E(n.title)} <small>${E(n.date)}${i < fresh ? ' · <b>novo</b>' : ''}</small></h3><ul>${n.items.map((x) => `<li>${E(x)}</li>`).join('')}</ul></section>`
+      ).join('') +
+      '</div>';
+    if (!d.open) d.showModal();
+    try { localStorage.setItem(seenKey(), NOTES[0].id); } catch {}
+    button();
+  }
+
+  const style = document.createElement('style');
+  style.textContent =
+    '#gsNewsDialog{max-width:min(720px,94vw);width:100%;border:none;border-radius:14px;padding:0;background:var(--surface,#fff);color:var(--text,#1a2b3c)}' +
+    '#gsNewsDialog::backdrop{background:rgba(10,20,35,.45)}.gs-news-box{padding:18px 22px;max-height:80vh;overflow:auto}' +
+    '.gs-news-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-18px;background:inherit;padding:4px 0}' +
+    '.gs-news-head h2{margin:0}.gs-news-item{border-top:1px solid var(--line,#e3e8ef);padding:10px 0}.gs-news-item h3{margin:4px 0;font-size:16px}' +
+    '.gs-news-item h3 small{font-weight:500;color:var(--muted,#5a6b7c)}.gs-news-item.is-new h3 b{color:#1b7f3b}.gs-news-item ul{margin:6px 0 0;padding-left:20px}.gs-news-item li{margin:3px 0}';
+  document.head.appendChild(style);
+
+  const refresh = () => button();
+  document.addEventListener('DOMContentLoaded', refresh);
+  document.addEventListener('gs:user-changed', refresh);
+  if (document.readyState !== 'loading') refresh();
+
+  window.GSReleaseNotesV4 = { NOTES, open, unseen, refresh };
+})();

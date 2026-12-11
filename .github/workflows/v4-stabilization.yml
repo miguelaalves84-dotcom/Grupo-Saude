@@ -23,8 +23,27 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build
+  # Escolhe os testes de navegador: bateria completa com «[completo]» no commit ou ficheiros partilhados; senão, os da área alterada + essenciais.
+  plan:
+    if: github.ref == 'refs/heads/dev/v4-stabilization-20261017'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      suites: ${{ steps.pick.outputs.suites }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: pick
+        run: node scripts/select-browser-tests.cjs >> "$GITHUB_OUTPUT"
+        env:
+          GS_EVENT: ${{ github.event_name }}
+          GS_BEFORE: ${{ github.event.before }}
+          GS_SHA: ${{ github.sha }}
+          GS_MESSAGE: ${{ github.event.head_commit.message }}
   browser:
-    needs: regression
+    needs: [regression, plan]
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright/python:v1.56.0-noble
@@ -33,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [browser, rgpd-browser, site-admin-browser, whatsapp-browser, lookup-browser, clinic-occupancy-browser, patient-makeups-browser, marketing-meta-browser, launch-browser, commercial-browser, development-browser, sst-browser, contracts-browser, payslip-batch-browser, accounting-browser, team-maps-browser, people-browser, finance-browser, finance-reorganization-browser, improvements-browser, documents-browser, p0-browser, stabilization-browser, recruitment-browser, candidate-pointer-browser, interview-browser, complaints-browser, complaints-enhancements-browser, complaints-documents-browser, operation-browser, operation-workflows-browser, operation-ending-browser, opening-lists-browser, ending-layout-browser, hr-portal-browser, hr-occupational-browser, hr-management-browser, module-dashboards-browser, hr-declarations-browser, marketing-browser, profile-audit-browser, opening-composition-browser, stock-tables-browser, supplier-companies-browser, stock-closing-browser, attendance-browser, employee-documents-browser, branding-browser, global-layout-browser, rh-20261022-browser, rh-followup-browser, rh-development-browser, payroll-export-browser, audit-complete-browser, audit-expanded-browser, audit-corrections-browser, finance-cash-browser, agenda-rh-browser, design-system-browser, search-browser, text-editing-browser, text-fields-browser, chat-browser, visual-renewal-browser, executive-design-browser, reference-layout-browser, ux-workspaces-browser, requests-browser, attendance-gps-browser, agenda-improvements-browser, agenda-phone-browser, today-browser, stock-flow-browser, hr-lifecycle-browser, finance-bonus-browser, hr-growth-browser, marketing-plan-browser, social-stories-browser, goto-links-browser, v4-extensions-browser, demo-fictitious-browser, injection-browser, dialogs-browser, accessibility-browser, server-sync-browser, callcenter-tasks-browser, agreements-browser, funnel-drag-browser, ers-proof-browser, field-errors-browser, navigation-sheet-browser, rh-mailbox-browser, cash-required-browser, operation-periods-browser, chat-assistant-browser, push-notifications-browser, uploads-managers-browser, exits-browser, surveys-browser, my-schedule-browser, my-profile-browser, support-browser, notifications-page-browser, sick-list-browser, notice-categories-browser, docs-tabs-browser, hr-archive-browser, first-fill-browser, finance-inbox-browser, ceo-panel-browser, partner-panel-browser, g3-design-browser, employee-onboarding-browser, session-guard-browser, legacy-cleanup-browser, doc-viewer-browser, operation-sheets-browser, opening-carry-browser, click-guards-browser, credentials-browser]
+        suite: ${{ fromJSON(needs.plan.outputs.suites) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -61,6 +80,8 @@ jobs:
       - name: Chromium against synthetic local build only
         run: python tests/${{ matrix.suite }}.py
         env:
+          # Relógio fixo (10:30 de hoje, Lisboa) em todas as janelas de teste: ver tests/support/sitecustomize.py.
+          PYTHONPATH: tests/support
           GS_TEST_URL: http://127.0.0.1:8765/index.html
           GS_TEST_ARTIFACTS: /tmp/gs-stabilization-artifacts
       - name: Generate and independently read all declaration PDFs

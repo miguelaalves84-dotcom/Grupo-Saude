@@ -79,4 +79,12 @@ O conhecimento está nos commits e em documentos soltos (`docs/`). Não há um m
 ## 5. Ponto da situação desta entrega
 - Navegação nova (áreas à esquerda, subpastas em cima, últimas 10 opções em baixo), pesquisa padrão com «Filtros», listas compactas com cores por estado e dashboards atualizados: **publicados** em gruposaude.online.
 - Painel do CEO com «À sua espera» no topo; dashboards de Gestão com Comercial e Histórias; Operação com Credenciais; RH com candidaturas e pedidos de alteração de dados.
-- Cloudflare: causa identificada (publicação feita pela branch `dev/…`); passa a enviar-se primeiro a branch do PR.
+- Cloudflare: a hipótese da branch `dev/…` não se confirmou. O teste passou às 01:28 de 11/12 e falha desde as 01:45 num commit que só mudou um teste: as funções da Cloudflare deixaram de responder (provável limite diário do plano gratuito). A verificar no painel da Cloudflare (Workers & Pages → Metrics/Usage). Produção (Vercel) sem impacto.
+
+## 6. Correções feitas a seguir (plano «Estabilizar»)
+- **Relógio fixo nos testes de navegador** (`tests/support/sitecustomize.py`): todas as janelas começam às 10:30 de hoje (Lisboa); o tempo corre normalmente. Testes deixam de depender da hora a que o CI corre.
+- **Testes por área** (`scripts/select-browser-tests.cjs` + `tests/browser-suites.json`): cada envio corre ~12 testes essenciais + os da área alterada. Bateria completa quando se mexe em ficheiros partilhados ou o commit tem `[completo]` (usado antes de cada publicação). A bateria noturna automática exige um agendamento na branch principal (`main`), onde não trabalhamos — fica proposta.
+- **Erros do programa**: os erros dos ecrãs dos colaboradores passam a ser enviados ao servidor (sem dados pessoais, uma vez por erro, máx. 10 por sessão) e aparecem, com os do servidor, em Administração do sistema → Auditoria, agrupados por semana. O aviso por email ao CEO inclui-os.
+- **Novidades** (botão ✨ no topo): notas de cada versão, com contador das ainda não vistas (`release-notes-v4.js`).
+- **Mapa do programa** (`docs/MAPA.md`, gerado por `npm run map`): áreas → ecrãs, ficheiros → testes, rotas do servidor, permissões e lista dos ficheiros sem teste próprio.
+- **Formatação**: ficheiros novos escritos já formatados; os existentes são formatados quando forem alterados.

@@ -51,7 +51,7 @@ try:
         c, p, errs, dialogs = session('test_admin')
         p.evaluate("App.showView('today')"); p.wait_for_timeout(700)
         check('management sees the pending request from the server in «Hoje»', '1 pedido de alteração de dados por decidir' in p.locator('.today-need').inner_text())
-        p.locator('.today-need [data-today-hr=requests]').click(); p.wait_for_timeout(900); p.locator('[data-hrg-data-ok]').click(); p.wait_for_timeout(1000)
+        p.locator('.today-need [data-today-hr=requests]').click(); p.wait_for_timeout(900); p.locator('[data-gs-cl-key^="hrg-"] .gs-cl-row').first.click(); p.locator('dialog[open] [data-hrg-data-ok]').click(); p.wait_for_timeout(1000)
         a = audit()
         check('approval updates the employee record on the server and is audited', a['employees']['test_tec']['hr'].get('address') == 'Rua SYN Servidor 1' and any(x['action'] == 'hrgrowth.decideData' and x['actor'] == 'test_admin' for x in a['audit']))
         p.evaluate("App.showView('clock')"); p.wait_for_timeout(800); p.locator('[data-hb-ok]').first.click(); p.wait_for_timeout(900)

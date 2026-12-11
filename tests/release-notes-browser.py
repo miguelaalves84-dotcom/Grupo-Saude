@@ -29,6 +29,7 @@ with sync_playwright() as pw:
 
         btn = page.locator('#gsNewsBtn')
         check('botão Novidades no topo', btn.is_visible())
+        check('no computador não se repete no menu lateral', not page.locator('#gsNewsNavBtn').is_visible())
         check('primeira vez: 1 versão por ver', btn.locator('.counter').inner_text().strip() == '1' and 'por ver' in btn.get_attribute('aria-label'))
 
         btn.click()

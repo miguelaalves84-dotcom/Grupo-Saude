@@ -1,5 +1,5 @@
 """Synthetic visual before/after evidence; canonical operations remain covered by regression suites."""
-import os,json,hashlib
+import os,json,hashlib,datetime
 from pathlib import Path
 from urllib.parse import urlparse
 from PIL import Image,ImageChops
@@ -14,6 +14,8 @@ manifest=json.loads((BASELINE/'manifest.json').read_text())
 for name,meta in manifest['files'].items():
  assert hashlib.sha256((BASELINE/name).read_bytes()).hexdigest()==meta['sha256'],'Immutable CSS baseline changed'
 results=[];pairs=[];scope={}
+# Hora fixa (meio-dia UTC de hoje): o «antes» e o «depois» não podem cair em dias diferentes se o teste passar a meia-noite.
+NOON=datetime.datetime.now(datetime.timezone.utc).replace(hour=12,minute=0,second=0,microsecond=0)
 def check(name,ok):
  results.append({**scope,'case':name,'passed':bool(ok)});print(json.dumps(results[-1]),flush=True);assert ok,name
 SIGNATURE='''(selector)=>[...document.querySelector(selector).querySelectorAll('button,input,select,textarea,a[href],summary')].map(e=>({tag:e.tagName,id:e.id,name:e.name||'',type:e.type||'',disabled:e.disabled===true,checked:e.checked===true,value:e.value||'',text:e.tagName==='SELECT'?[...e.options].map(o=>[o.value,o.textContent.trim()]):e.textContent.trim().replace(/\\s+/g,' ')}))'''
@@ -31,7 +33,7 @@ with sync_playwright() as pw:
       name=Path(urlparse(r.request.url).path).name
       if use_baseline[0] and name in manifest['files']:return r.fulfill(status=200,content_type='text/css',headers={'Cache-Control':'no-store'},body=(BASELINE/name).read_text())
       return r.continue_()
-     c.route('**/*',route);p.goto(URL);p.wait_for_function('window.HRMasterV4&&window.AgendaUIV4&&window.GSDemoClinicAssociations');p.wait_for_timeout(600)
+     c.route('**/*',route);p.clock.install(time=NOON);p.goto(URL);p.wait_for_function('window.HRMasterV4&&window.AgendaUIV4&&window.GSDemoClinicAssociations');p.wait_for_timeout(600)
      p.evaluate('''([k,a,t])=>{let s=JSON.parse(localStorage.getItem(k));GSDemoClinicAssociations.repair(s);for(const x of [...s.users,...Object.values(s.employees||{})]){x.name='SYN '+x.id;x.email=x.id+'@example.invalid'}for(const x of s.clinics){x.name='SYN Clínica '+x.id;x.address='Rua Sintética'}s.agendaEvents=[];const owner=s.employees.test_adm||s.users.find(x=>x.id==='test_adm'),boss={...s.users.find(x=>x.id==='u1'),permissions:{agenda:true}},cid=owner.clinics?.find(id=>s.clinics.some(c=>String(c.id)===String(id)&&c.active!==false&&!c.virtual&&c.operational!==false));if(cid)s=GSAgenda.command(s,boss,'save',{ownerId:'test_adm',clinicId:cid,title:'SYN Reunião administrativa',date:GSAttendanceCore.day(),time:'10:00',duration:45,revision:0,requestId:'visual-baseline-event'}).state;s.currentUser=a;s.ceoViewingAs=a==='u1'?null:a;s.designPreserved='SYN KEEP';localStorage.setItem(k,JSON.stringify(s));localStorage.setItem('gs-v4-theme:'+a,t)}''',[K,actor,theme])
      targets=[('Dashboard','view','dashboard'),('Agenda','view','agenda'),('RH','hr','hr'),('Conta-corrente','finance','account'),('Caixas','cash','cash'),('Dia-Clinico','view','operation'),('Ficha-RH','record',actor)]
      for extra in [extras[index%len(extras)],extras[(index+5)%len(extras)]]:targets.append((extra,'view',extra))

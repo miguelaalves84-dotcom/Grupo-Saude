@@ -17,7 +17,7 @@ with sync_playwright() as pw:
   p.reload();p.wait_for_function('window.App&&window.CallCenterTasksV4');p.wait_for_timeout(500);p.evaluate(f"CEOReservedAreaV4.select('{who}')");p.wait_for_timeout(700)
   allowed=who in ('test_call','test_adm','u1')
   check('Call Center module visible only to profiles with bookings',p.evaluate("RoleAccessAdminV4.guard('cctasks')")==allowed,**sc)
-  check('Pedidos and Indicadores moved out of Operação',p.evaluate("()=>!document.querySelector('details[data-nav-group=\"Operação\"] [data-view=\"wait\"],details[data-nav-group=\"Operação\"] [data-view=\"callcenter\"]')"),**sc)
+  check('Indicadores only in Call Center; Pedidos de consulta in Operação and Call Center',p.evaluate("()=>!document.querySelector('details[data-nav-group=\"Operação\"] [data-view=\"callcenter\"]')&&!!document.querySelector('details[data-nav-group=\"Operação\"] [data-view=\"wait\"]')&&!!document.querySelector('details[data-nav-group=\"Call Center\"] [data-view=\"wait\"]')"),**sc)
   if not allowed:
    ctx.close();continue
   p.evaluate("App.showView('cctasks')");p.wait_for_timeout(700)

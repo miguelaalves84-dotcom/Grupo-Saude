@@ -27,13 +27,13 @@ with sync_playwright() as p:
         page.reload()
         page.wait_for_timeout(1500)
         assert not errors, (role, errors)
-        views = page.locator('#nav [data-view]').evaluate_all('(buttons)=>buttons.map(b=>b.dataset.view)')
+        views = page.locator('#nav [data-view]').evaluate_all('(buttons)=>[...new Set(buttons.map(b=>b.dataset.view))]')
         checked = []
         for view in views:
             allowed = page.evaluate('(id)=>RoleAccessAdminV4.guard(id)', view)
             if allowed:
-                page.locator(f'#nav [data-view="{view}"]').evaluate('(b)=>{const g=b.closest("details");if(g&&!g.open)g.querySelector("summary").click()}')
-                page.locator(f'#nav [data-view="{view}"]').click()
+                page.locator(f'#nav [data-view="{view}"]:not([data-nav-copy])').evaluate('(b)=>{const g=b.closest("details");if(g&&!g.open)g.querySelector("summary").click()}')
+                page.locator(f'#nav [data-view="{view}"]:not([data-nav-copy])').click()
                 page.wait_for_timeout(150)
                 assert page.locator('section.view.active').count() == 1, (role, view)
                 assert page.locator(f'#{view}').evaluate("e=>e.classList.contains('active')"), (role, view)

@@ -28,7 +28,7 @@ def subtabs(page,module):
   if not loc.count():continue
   loc.first.click();page.wait_for_timeout(30);check(module,'Abrir separador '+entry['label'],bool(page.locator('.view.active').inner_text().strip()));inventory(page,module+' / '+entry['key'])
 def click_nav(page,bid,view,width):
- locator=page.locator('#'+bid) if bid else page.locator('#nav [data-view="'+view+'"]')
+ locator=page.locator('#'+bid) if bid else page.locator('#nav [data-view="'+view+'"]:not([data-nav-copy])')
  if width<=760 and not page.evaluate('document.body.classList.contains("menu-open")'):page.locator('#menuBtn').click()
  parent=locator.locator('xpath=ancestor::details[@data-nav-group]')
  if parent.count() and parent.get_attribute('data-nav-group')!='Dashboard Geral' and not parent.evaluate('(e)=>e.open'):parent.locator('summary').click()
@@ -45,7 +45,7 @@ with sync_playwright() as p:
      check('Clínicas','Perfil sintético mantém clínica operacional autorizada',bool(page.evaluate('AccessScopeV4.clinics()')));check('Sessão','Arranque direto sem alternar perfil',page.evaluate('(k)=>JSON.parse(localStorage.getItem(k)).currentUser',KEY)==actor)
      check('Navegação','Página inicial já respeita perfil',page.evaluate('RoleAccessAdminV4.guard(document.querySelector(".view.active")?.id)'));
      check('Dashboard','Dashboard oculto nos quatro perfis sem gestão',page.evaluate('RoleAccessAdminV4.guard("dashboard")')==(actor in ['u1','test_admin']))
-     navigation=page.evaluate('''()=>[...document.querySelectorAll('#nav button')].map(b=>({id:b.id,view:b.dataset.view||'',label:b.innerText.trim(),permission:b.dataset.shellPermission||'',expected:b.id==='shortcut_cash'?GSFinanceCash.read(FinanceDemoV4.actor()):b.dataset.view?RoleAccessAdminV4.guard(b.dataset.view):b.dataset.shellPermission?RoleAccessAdminV4.can(b.dataset.shellPermission):null,hidden:b.hidden||getComputedStyle(b).display==='none'}))''')
+     navigation=page.evaluate('''()=>[...document.querySelectorAll('#nav button:not([data-nav-copy])')].map(b=>({id:b.id,view:b.dataset.view||'',label:b.innerText.trim(),permission:b.dataset.shellPermission||'',expected:b.id==='shortcut_cash'?GSFinanceCash.read(FinanceDemoV4.actor()):b.dataset.view?RoleAccessAdminV4.guard(b.dataset.view):b.dataset.shellPermission?RoleAccessAdminV4.can(b.dataset.shellPermission):null,hidden:b.hidden||getComputedStyle(b).display==='none'}))''')
      check('Navegação','Entradas principais sem duplicações',len([b['view'] for b in navigation if b['view']])==len(set(b['view'] for b in navigation if b['view'])))
      for b in navigation:
       if b['expected'] is None:continue

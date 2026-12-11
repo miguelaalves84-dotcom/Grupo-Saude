@@ -9,7 +9,7 @@ def check(name,value):
 def become(p,uid):p.evaluate('''([k,id])=>{const s=JSON.parse(localStorage.getItem(k));s.currentUser=id;s.ceoViewingAs=id==='u1'?null:id;localStorage.setItem(k,JSON.stringify(s));document.dispatchEvent(new CustomEvent('gs:user-changed'))}''',[K,uid]);p.evaluate('document.querySelectorAll("dialog[open]").forEach(d=>d.close())')
 def open_surveys(p):p.evaluate("GSSurveysV4.open()");p.wait_for_selector('#modal[open]');p.wait_for_timeout(300)
 def answer_sst(p,score,yn):
- open_surveys(p);p.locator('.survey-card',has_text='segurança e saúde').locator('[data-survey-answer]').click();p.wait_for_timeout(300)
+ open_surveys(p);p.locator('.gs-cl',has_text='segurança e saúde').locator('.gs-cl-row').click();p.locator('.gs-cl',has_text='segurança e saúde').locator('[data-survey-answer]').click();p.wait_for_timeout(300)
  for fs in p.locator('[data-survey-form] fieldset').all():
   opts=fs.locator('input[type=radio]')
   if opts.count()==5:opts.nth(score-1).check()
@@ -35,7 +35,7 @@ with sync_playwright() as pw:
    become(p,'test_tec');open_surveys(p)
    check('depois de responder aparece «Já respondeu»',p.locator('.survey-card',has_text='segurança e saúde').locator('button[disabled]').count()==1)
    for txt in ['SYN mais cadeiras','SYN ar condicionado']:
-    open_surveys(p);p.locator('.survey-card',has_text='Caixa de sugestões').locator('[data-survey-answer]').click();p.locator('[data-survey-form] input[value="Melhoria"]').check();p.locator('[data-survey-form] textarea').fill(txt);p.locator('[data-survey-form] button[type=submit]').click();p.wait_for_timeout(300)
+    open_surveys(p);p.locator('.gs-cl',has_text='Caixa de sugestões').locator('.gs-cl-row').click();p.locator('.gs-cl',has_text='Caixa de sugestões').locator('[data-survey-answer]').click();p.locator('[data-survey-form] input[value="Melhoria"]').check();p.locator('[data-survey-form] textarea').fill(txt);p.locator('[data-survey-form] button[type=submit]').click();p.wait_for_timeout(300)
    ans=p.evaluate("()=>localStorage.getItem('gs-survey-answers')")
    check('respostas guardadas sem nome de quem respondeu',ans and 'test_tec' not in ans and 'test_med' not in ans and 'test_call' not in ans and json.loads(ans).__len__()==5)
    check('respostas não ficam nos dados partilhados',p.evaluate("k=>!JSON.stringify(JSON.parse(localStorage.getItem(k))).includes('piso escorregadio')",K))

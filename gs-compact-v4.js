@@ -4,7 +4,8 @@
    A janela fica DENTRO do ecrã do módulo (no mesmo sítio do HTML), por isso os cliques nos botões da ficha continuam a
    chegar aos mesmos tratadores do módulo. Se o módulo voltar a desenhar a lista com a janela aberta (gravou, sincronizou…),
    a janela volta a abrir sozinha enquanto a ficha ainda existir — exceto depois de se carregar num botão da própria ficha
-   (aprovar, eliminar, guardar…): aí a janela fecha quando a lista se atualiza. */
+   (aprovar, eliminar, guardar…): aí a janela fecha quando a lista se atualiza. Botões com data-gs-cl-keep (ex.: abrir
+   um formulário dentro da ficha) mantêm a janela aberta. */
 (function(){'use strict';
  if(typeof document==='undefined')return;
  const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -17,10 +18,13 @@
  function close(){const d=openKey&&dlgOf(openKey);openKey=null;if(d?.open)d.close()}
  document.addEventListener('click',e=>{const o=e.target.closest?.('[data-gs-cl-open]');if(o){const w=o.closest('[data-gs-cl-key]');if(w){openKey=w.dataset.gsClKey;show(w.querySelector(':scope>dialog'))}return}
   if(e.target.closest?.('[data-gs-cl-close]')){const d=e.target.closest('dialog.gs-cl-dlg');openKey=null;d?.close();return}
-  /* Carregou num botão da ficha (aprovar, eliminar, guardar…): quando a lista se voltar a desenhar, a janela não reabre. */
-  if(e.target.closest?.('dialog.gs-cl-dlg')&&e.target.closest('button,a[href],[role=button]')){openKey=null;return}
   if(e.target.matches?.('dialog.gs-cl-dlg')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){openKey=null;e.target.close()}}});
+ /* Carregou num botão da ficha (aprovar, eliminar, guardar…): quando a lista se voltar a desenhar, a janela não reabre.
+    Corre na fase de captura, antes do botão atuar (o módulo pode redesenhar logo a seguir). */
+ document.addEventListener('click',e=>{if(e.target.closest?.('dialog.gs-cl-dlg')&&e.target.closest('button,a[href],[role=button]')&&!e.target.closest('[data-gs-cl-keep],[data-gs-cl-close]'))openKey=null},true);
  document.addEventListener('close',e=>{if(e.target.matches?.('dialog.gs-cl-dlg')&&e.target.isConnected&&e.target.parentElement?.dataset.gsClKey===openKey)openKey=null},true);
+ /* Ao mudar de ecrã, fecha a janela que estiver aberta. */
+ document.addEventListener('gs:view-changed',()=>{openKey=null;document.querySelectorAll('dialog.gs-cl-dlg[open]').forEach(d=>d.close())});
  /* Voltar a abrir depois de o módulo redesenhar a lista. */
  let queued=false;new MutationObserver(()=>{if(!openKey||queued)return;queued=true;queueMicrotask(()=>{queued=false;if(!openKey||document.querySelector('dialog.gs-cl-dlg[open]'))return;const d=dlgOf(openKey);if(!d){openKey=null;return}if(d.parentElement.offsetParent!==null)show(d)})}).observe(document.documentElement,{childList:true,subtree:true});
  const css=document.createElement('style');css.textContent=`.gs-cl{display:block}.gs-cl+.gs-cl{margin-top:8px}.gs-cl-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:52px;padding:10px 14px;border:1px solid var(--line,#e3e7ee);border-radius:12px;background:var(--surface,#fff);color:inherit;font:inherit;cursor:pointer}.gs-cl-row:hover,.gs-cl-row:focus-visible{border-color:var(--accent,#1b7f3b);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#1b7f3b) 20%,transparent)}.gs-cl-title{font-weight:700;min-width:0;overflow-wrap:anywhere}.gs-cl-sub{color:var(--muted,#5b6475);text-align:right;min-width:0}.gs-cl-dlg{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:0;border-radius:16px;background:var(--surface,#fff);color:inherit;text-align:left}.gs-cl-dlg::backdrop{background:rgba(10,20,35,.45)}.gs-cl-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#e3e7ee);background:inherit}.gs-cl-head h2{margin:0;font-size:1.15rem}.gs-cl-head button{min-width:44px;min-height:44px}.gs-cl-body{padding:14px 18px 18px}.gs-cl-body>article,.gs-cl-body>.card{margin:0;border:0;box-shadow:none;padding:0;background:transparent}@media(max-width:560px){.gs-cl-row{flex-direction:column;align-items:flex-start;gap:2px}.gs-cl-sub{text-align:left}.gs-cl-dlg{width:100vw;max-width:100vw;max-height:100vh;height:100%;border-radius:0}}`;document.head.appendChild(css);

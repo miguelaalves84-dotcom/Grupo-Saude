@@ -63,14 +63,17 @@ with sync_playwright() as pw:
                 chk = card.locator('[data-sst-item="spec:CARDIOLOGIA"] [data-sst-check]')
                 check('story checked against health advertising rules (DL 238/2015, ERS 1058/2016)', chk.get_attribute('data-sst-check') == 'ok' and 'Cumpre as regras' in chk.inner_text())
                 check('story includes a cardiology health tip with source, identification (NIF, ERS) and disclaimer', 'SABIA%20QUE' in src and 'Fonte%3A' in src and 'Registo%20ERS%20n.%C2%BA%20E123456' in src and 'NIF%20500000000' in src and 'substitui%20a%20avalia' in src and 'c%C3%A9dula%20n.%C2%BA%20OM%2012345' in src)
+                card.locator('.gs-cl-row').first.click(); p.wait_for_timeout(200)
                 with p.expect_download() as dl: card.locator('[data-sst-png]').first.click()
                 f = OUT / f'story-{device}-{theme}.png'; dl.value.save_as(str(f)); head = f.read_bytes()[:24]
                 check('download is a 1080×1920 PNG', head[:8] == b'\x89PNG\r\n\x1a\n' and int.from_bytes(head[16:20], 'big') == 1080 and int.from_bytes(head[20:24], 'big') == 1920)
+                p.keyboard.press('Escape'); p.wait_for_timeout(150)
                 p.evaluate("App.showView('today')"); p.wait_for_timeout(400)
                 check('«Hoje» reminds to publish today\'s stories', 'Publicar as 2 histórias de hoje' in p.locator('.today-need').inner_text())
                 p.locator('.today-need [data-today-view=operation]').first.click(); p.wait_for_timeout(700)
                 for i in range(2):
-                    p.locator('[data-sst] [data-sst-done]').first.click(); p.wait_for_timeout(300)
+                    p.locator('[data-sst] .gs-cl-row').nth(i).click(); p.wait_for_timeout(200)
+                    p.locator('[data-sst] dialog[open] [data-sst-done]').first.click(); p.wait_for_timeout(300)
                 st = state(p).get('socialStories', [])
                 check('both stories marked as published (logged with who and when)', len(st) == 2 and all(x['status'] == 'Publicada' and x['history'][-1]['by'] == 'test_adm' for x in st) and '2/2 publicadas' in p.locator('[data-sst]').inner_text())
                 p.evaluate("App.showView('today')"); p.wait_for_timeout(400)

@@ -1,6 +1,7 @@
 /* «Credenciais» (menu Operação) — regras puras, usadas no navegador e no servidor.
    - Administrativas pedem: nome do utente, subsistema (acordos ativos da clínica), até 5 tratamentos prescritos (texto + nº de sessões)
      e se já foi pedido à seguradora (sim/não). Fica «À espera de aprovação».
+   - Enquanto não estiver aprovada, as administrativas da clínica e a Administração/CEO podem editar (ver edit()).
    - CEO/Administração: aprovam ou recusam. Ao recusar marcam campo a campo o que está certo e escrevem o motivo; a administrativa só
      pode alterar o que ficou marcado como errado e volta a pedir.
    - Ao aprovar recebe um número único: SIGLA-ANO-NNNN (ex.: ABR-2026-0001). A sigla é da clínica que emitiu; o contador é por sigla e
@@ -52,6 +53,14 @@ function resubmit(s,a,id,input,meta={}){const c=find(s,id);if(!canUse(a)||!canCl
  const next=clean(s,c.clinicId,input),at=meta.at||new Date().toISOString();for(const f of c.locked||[])if(value(next,f)!==value(c,f))fail(LABEL[f]+' já foi validado pela Administração/CEO e não se altera.');
  if(FIELDS.every(f=>value(next,f)===value(c,f)))fail('Corrija o que foi assinalado antes de voltar a pedir.');
  Object.assign(c,next,{status:'Pendente',updatedAt:at,round:(c.round||1)+1});c.history=[...(c.history||[]),{at,by:String(a.id),byName:text(a.name,120),action:'Corrigida e enviada de novo'}];return c}
+/* Editar antes de aprovar: administrativas da clínica e Administração/CEO, enquanto estiver «À espera de aprovação» ou «Recusada».
+   Administrativas: os campos já validados não mudam e, numa recusada, editar é corrigir e voltar a pedir (resubmit).
+   Administração/CEO: podem corrigir qualquer campo; o estado não muda. Fica no histórico quem mudou o quê. */
+function edit(s,a,id,input,meta={}){const c=find(s,id);if(!canUse(a)||!canClinic(s,a,c.clinicId))fail('Sem acesso a esta credencial.');if(c.status!=='Pendente'&&c.status!=='Recusada')fail('Só se editam credenciais que ainda não foram aprovadas.');
+ if(!isManager(a)&&c.status==='Recusada')return resubmit(s,a,id,input,meta);
+ const next=clean(s,c.clinicId,input),at=meta.at||new Date().toISOString();if(!isManager(a))for(const f of c.locked||[])if(value(next,f)!==value(c,f))fail(LABEL[f]+' já foi validado pela Administração/CEO e não se altera.');
+ const changed=FIELDS.filter(f=>value(next,f)!==value(c,f));if(!changed.length)fail('Não alterou nada.');
+ Object.assign(c,next,{updatedAt:at});c.history=[...(c.history||[]),{at,by:String(a.id),byName:text(a.name,120),action:'Editada',fields:changed}];return c}
 /* Recusar: ok = {campo:true|false}. Pelo menos um campo errado e motivo obrigatório. Os campos certos ficam bloqueados. */
 function refuse(s,a,id,{ok={},reason}={},meta={}){if(!isManager(a)||!canClinic(s,a,find(s,id).clinicId))fail('Só a Administração/CEO recusam credenciais.');const c=find(s,id);if(c.status!=='Pendente')fail('Esta credencial já não está à espera de aprovação.');
  const why=text(reason,500);if(why.length<3)fail('Escreva o motivo da recusa.');const fields=present(c),wrong=fields.filter(f=>!(c.locked||[]).includes(f)&&ok[f]!==true);if(!wrong.length)fail('Assinale o que está errado ou incompleto.');
@@ -87,11 +96,12 @@ function guard(state,a,old,next,at=new Date().toISOString()){if(!canUse(a))deny(
  for(const x of n.items){const p=byId.get(String(x.id));
   if(!p){if(String(x.by)!==String(a.id)||x.status!=='Pendente'||x.number)deny('Só pode enviar pedidos seus, à espera de aprovação.');try{request(s,a,{clinicId:x.clinicId,patient:x.patient,agreementId:x.agreementId,insurerAsked:x.insurerAsked,lines:x.lines},{id:x.id,at})}catch(e){if(!e.credentialsDomain)throw e;deny(e.message)}continue}
   if(JSON.stringify(p)===JSON.stringify(x))continue;
-  if(p.status==='Recusada'&&x.status==='Pendente'&&!x.number){try{resubmit(s,a,x.id,{patient:x.patient,agreementId:x.agreementId,insurerAsked:x.insurerAsked,lines:x.lines},{at})}catch(e){if(!e.credentialsDomain)throw e;deny(e.message)}continue}
   if(!canClinic(s,a,p.clinicId))continue;/* de outra clínica: o navegador não a recebeu; fica como estava */
+  if(p.status==='Pendente'&&x.status==='Pendente'&&!x.number){if(FIELDS.every(f=>value(x,f)===value(p,f)))continue;/* só metadados diferentes: fica como estava */try{edit(s,a,x.id,{patient:x.patient,agreementId:x.agreementId,insurerAsked:x.insurerAsked,lines:x.lines},{at})}catch(e){if(!e.credentialsDomain)throw e;deny(e.message)}continue}
+  if(p.status==='Recusada'&&x.status==='Pendente'&&!x.number){try{resubmit(s,a,x.id,{patient:x.patient,agreementId:x.agreementId,insurerAsked:x.insurerAsked,lines:x.lines},{at})}catch(e){if(!e.credentialsDomain)throw e;deny(e.message)}continue}
   deny('Só a Administração/CEO aprovam, recusam ou anulam credenciais.')}
  return s.credentials}
 /* Servidor, ao ler: cada pessoa recebe só o que pode ver (as administrativas só as suas clínicas e 1 mês das aprovadas). */
 function redact(state,a,v,now=new Date().toISOString()){const b=blockOf(v);if(!canUse(a))return{seq:{},items:[]};const s={...state,credentials:b},keep=new Set(visible(s,a,now).map(c=>String(c.id)));
  return{seq:isManager(a)?b.seq:{},items:b.items.filter(c=>keep.has(String(c.id))).map(c=>age(c,now)>KEEP_MANAGER_DAYS&&c.status!=='Pendente'?{...c,patient:'',lines:[]}:c)}}
-return{LINES,KEEP_STAFF_DAYS,KEEP_MANAGER_DAYS,CODES,FIELDS,LABEL,role,isManager,canUse,clinicsOf,canClinic,code,agreements,block,clean,request,resubmit,refuse,approve,cancel,visible,groups,purge,pending,toFix,present,guard,redact}});
+return{LINES,KEEP_STAFF_DAYS,KEEP_MANAGER_DAYS,CODES,FIELDS,LABEL,role,isManager,canUse,clinicsOf,canClinic,code,agreements,block,clean,request,resubmit,edit,refuse,approve,cancel,visible,groups,purge,pending,toFix,present,guard,redact}});

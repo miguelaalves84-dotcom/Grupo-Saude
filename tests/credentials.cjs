@@ -28,6 +28,22 @@ const pass=m=>console.log('PASS',m);
  assert.throws(()=>C.request(s,adm,req,{id:'cred-000001'}),/repetido/);
  assert.deepEqual(C.pending(s,ceo).map(x=>x.id),['cred-000001']);assert.deepEqual(C.pending(s,adm),[]);
  pass('pedido fica à espera de aprovação e aparece à Administração/CEO');
+ {const t=base();const e=C.request(t,adm,req,{id:'cred-edit01',at:'2026-12-10T10:00:00Z'});
+  const adm3={id:'adm3',name:'Outra Adm',role:'ADMINISTRATIVA',clinics:['abranfir'],active:true};
+  assert.throws(()=>C.edit(t,adm,e.id,req),/Não alterou nada/);
+  C.edit(t,adm3,e.id,{...req,patient:'Maria Teste Silva'},{at:'2026-12-10T10:05:00Z'});assert.equal(e.patient,'Maria Teste Silva');assert.equal(e.status,'Pendente');assert.deepEqual(e.history.at(-1).fields,['patient']);
+  assert.throws(()=>C.edit(t,adm2,e.id,{...req,patient:'Outra'}),/Sem acesso/);
+  C.edit(t,boss,e.id,{...req,patient:'Maria Teste Silva',agreementId:'med'});assert.equal(e.agreementName,'Médis');assert.equal(e.status,'Pendente');
+  C.refuse(t,ceo,e.id,{ok:{patient:true,agreement:true,insurerAsked:true,line0:true},reason:'Falta zona'});
+  assert.throws(()=>C.edit(t,adm,e.id,{...req,patient:'Mudado',agreementId:'med'}),/já foi validado/);
+  C.edit(t,ceo,e.id,{...req,patient:'Mudado pelo CEO',agreementId:'med'});assert.equal(e.status,'Recusada','a Administração/CEO edita sem mudar o estado');
+  C.edit(t,adm,e.id,{...req,patient:'Mudado pelo CEO',agreementId:'med',lines:[req.lines[0],{text:'Ondas de choque — ombro',sessions:3}]});assert.equal(e.status,'Pendente','a administrativa ao editar uma recusada volta a pedir');
+  C.approve(t,ceo,e.id);assert.throws(()=>C.edit(t,ceo,e.id,{...req,patient:'Depois'}),/ainda não foram aprovadas/);
+  {const g=base();const p=C.request(g,adm,req,{id:'cred-guard1',at:'2026-12-10T10:00:00Z'});const old=JSON.parse(JSON.stringify(g.credentials)),nx=JSON.parse(JSON.stringify(old));nx.items[0].patient='Maria Editada';nx.items[0].status='Pendente';
+   const out=C.guard(g,adm,old,nx);assert.equal(out.items[0].patient,'Maria Editada');assert.equal(out.items[0].history.at(-1).action,'Editada');
+   const bad=JSON.parse(JSON.stringify(old));bad.items[0].status='Aprovada';bad.items[0].number='ABR-2026-0099';assert.throws(()=>C.guard(g,adm,old,bad),/Só a Administração\/CEO/);
+   const other=JSON.parse(JSON.stringify(old));other.items[0].patient='Outra';assert.equal(C.guard(g,adm2,old,other).items[0].patient,'Maria Teste','de outra clínica: fica como estava')}
+  pass('editar antes de aprovar: administrativas da clínica (sem tocar no que foi validado) e Administração/CEO; depois de aprovada já não se edita')}
  assert.throws(()=>C.refuse(s,adm,'cred-000001',{reason:'x'}),/Só a Administração/);
  assert.throws(()=>C.refuse(s,ceo,'cred-000001',{ok:{},reason:''}),/motivo/);
  assert.throws(()=>C.refuse(s,ceo,'cred-000001',{ok:{patient:true,agreement:true,insurerAsked:true,line0:true,line1:true},reason:'Tudo bem?'}),/Assinale/);

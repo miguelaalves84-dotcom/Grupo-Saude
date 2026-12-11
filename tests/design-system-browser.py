@@ -59,6 +59,7 @@ with sync_playwright() as pw:
        if phase=='before':before[label]={'signature':signature,'file':file}
        else:
         if signature!=before[label]['signature']:(OUT/f'{actor}-{device}-{theme}-{label}-control-difference.json').write_text(json.dumps({'before':before[label]['signature'],'after':signature},ensure_ascii=False,indent=2))
+        if signature!=before[label]['signature']:print('CONTROL_DIFF',label,json.dumps([[x,y] for x,y in zip(before[label]['signature'],signature) if x!=y][:5]+([['count',len(before[label]['signature']),len(signature)]] if len(signature)!=len(before[label]['signature']) else []),ensure_ascii=False)[:3000],flush=True)
         check(label+' controls values and permissions preserved',signature==before[label]['signature'])
         check(label+' no page-wide horizontal overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
         if kind=='record':check('employee dialog fits and retains close control',p.locator('#modal').evaluate('(e)=>{const r=e.getBoundingClientRect();return r.width<=innerWidth&&r.height<=innerHeight}') and p.locator('#modal .modal-head button').is_visible())

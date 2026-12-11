@@ -26,21 +26,54 @@ if os.environ.get('GS_TEST_REAL_CLOCK') != '1':
 
     # Só a hora muda (Date desviado para as 10:30); os temporizadores da página ficam reais. Um relógio falso completo
     # (clock.install) atrasava ecrãs que usam temporizadores e tornava outros testes instáveis.
-    SHIFT = """(()=>{const off=%d;const R=Date;if(R.__gsShift||globalThis.__pwClock)return;
-function D(...a){if(!new.target)return new R(R.now()+off).toString();return a.length?new R(...a):new R(R.now()+off)}
-D.prototype=R.prototype;Object.setPrototypeOf(D,R);D.now=function(){return typeof this==="function"&&this!==D?new this().getTime():R.now()+off};D.parse=R.parse;D.UTC=R.UTC;D.__gsShift=true;
+    SHIFT = """(()=>{const off=%d;const R=Date;if(R.__gsShift)return;const o=()=>globalThis.__gsNoShift||globalThis.__pwClock?0:off;
+function D(...a){if(!new.target)return new R(R.now()+o()).toString();return a.length?new R(...a):new R(R.now()+o())}
+D.prototype=R.prototype;Object.setPrototypeOf(D,R);D.now=function(){return typeof this==="function"&&this!==D?new this().getTime():R.now()+o()};D.parse=R.parse;D.UTC=R.UTC;D.__gsShift=true;
 Object.defineProperty(D.prototype,'constructor',{value:D,writable:true,configurable:true});globalThis.Date=D})()"""
 
     def _install(context):
         try:
             import time
             off = int(_fixed_time().timestamp() * 1000 - time.time() * 1000)
+            _contexts[id(context._impl_obj)] = context
             context.add_init_script(SHIFT % off)
         except Exception as error:  # Nunca impedir um teste de arrancar por causa da hora.
             print('Aviso: hora fixa indisponível:', type(error).__name__, flush=True)
         return context
 
+    # Quando um teste usa o seu próprio relógio (page.clock / context.clock), a hora fixa desliga-se nessa janela.
+    _contexts = {}
+    NO_SHIFT = 'globalThis.__gsNoShift=true'
+
+    def _disable_for(clock):
+        ctx = _contexts.get(id(getattr(clock._impl_obj, '_browser_context', None)))
+        if ctx is None or getattr(ctx, '_gs_no_shift', False):
+            return
+        ctx._gs_no_shift = True
+        try:
+            ctx.add_init_script(NO_SHIFT)
+            for page in ctx.pages:
+                try:
+                    page.evaluate(NO_SHIFT)
+                except Exception:
+                    pass
+        except Exception:
+            pass
+
     if Browser is not None:
+        from playwright.sync_api._generated import Clock
+
+        for _name in ('install', 'set_fixed_time', 'set_system_time', 'pause_at', 'run_for', 'fast_forward', 'resume'):
+            _orig = getattr(Clock, _name, None)
+            if _orig is None:
+                continue
+
+            def _wrapped(self, *args, _orig=_orig, **kwargs):
+                _disable_for(self)
+                return _orig(self, *args, **kwargs)
+
+            setattr(Clock, _name, _wrapped)
+
         _new_context = Browser.new_context
         _new_page = Browser.new_page
         _persistent = BrowserType.launch_persistent_context

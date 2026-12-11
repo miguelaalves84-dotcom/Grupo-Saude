@@ -13,7 +13,7 @@ function scrollables(){const v=document.querySelector('main .view.active');if(!v
 let queued=false;function refresh(){queued=false;scrollables();document.querySelectorAll('main '+BOXES.split(',').join(',main ')).forEach(enhance);standardSearch()}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(refresh)}}
 function boot(){const st=document.createElement('style');st.id='gs-searchbar-style';st.textContent=`[data-gs-filters-closed] .gs-filter-extra{display:none!important}
-.gs-filter-toggle{align-self:end;min-height:40px;white-space:nowrap}.gs-filter-toggle.on{background:var(--surface-subtle,#eef2f7)}.gs-filter-toggle span{font-weight:700}
+.gs-filter-toggle{align-self:end;justify-self:start;width:auto!important;min-width:0;height:44px;min-height:40px;padding:0 18px;white-space:nowrap}.gs-filter-toggle.on{background:var(--surface-subtle,#eef2f7)}.gs-filter-toggle span{font-weight:700}
 main .gs-search-wrap{position:relative;background:var(--surface,#fff);border:1px solid var(--line,#e3e7ee);border-radius:12px;padding:8px;max-width:none!important}
 main .gs-search-wrap .gs-search-input{min-height:40px}`;document.head.appendChild(st);const main=document.getElementById('main')||document.body;new MutationObserver(schedule).observe(main,{childList:true,subtree:true});document.addEventListener('gs:view-changed',schedule);schedule()}
 window.GSSearchBarV4={refresh,open(v=true){setPref(v);document.querySelectorAll('[data-gs-filterbox]').forEach(b=>paint(b,v))}};

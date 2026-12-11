@@ -20,10 +20,11 @@
 
  /* ---------- barra de cima: subpastas da área aberta ---------- */
  function wrapGroups(){const nav=document.getElementById('nav');if(!nav)return;for(const g of nav.querySelectorAll('details[data-nav-group]')){if(g.dataset.navGroup==='Dashboard Geral')continue;let w=g.querySelector(':scope>.gs-subnav');if(!w){w=document.createElement('div');w.className='gs-subnav';w.setAttribute('role','group');w.setAttribute('aria-label','Opções de '+g.dataset.navGroup);g.append(w)}for(const b of [...g.querySelectorAll(':scope>button')])w.append(b)}}
+ function openArea(g){if(!g)return;if(window.WorkspaceShellV4?.expandGroup)WorkspaceShellV4.expandGroup(g.dataset.navGroup,true,true);else{for(const o of document.querySelectorAll('#nav details[data-nav-group]'))if(o!==g&&o.open)o.open=false;if(!g.open)g.open=true}g.querySelector('summary')?.setAttribute('aria-expanded','true')}
  function areaHub(g){return[...g.querySelectorAll('[data-view^="hub-"]')].find(visible)}
  /* Carregar numa área: abre-a (e mostra a página inicial da área, se existir). Não fecha a área aberta. */
  document.addEventListener('click',e=>{if(!DESK.matches)return;const s=e.target.closest?.('#nav details[data-nav-group]>summary');if(!s)return;const g=s.parentElement;if(g.dataset.navGroup==='Dashboard Geral')return;e.preventDefault();e.stopImmediatePropagation();
-  for(const o of document.querySelectorAll('#nav details[data-nav-group]'))if(o!==g&&o.open)o.open=false;if(!g.open)g.open=true;s.setAttribute('aria-expanded','true');
+  openArea(g);
   const active=document.querySelector('#nav [data-view].active');if(!active||active.closest('details[data-nav-group]')!==g){const hub=areaHub(g);if(hub)hub.click()}layout()},true);
 
  /* ---------- separadores do ecrã aberto, logo por baixo ---------- */
@@ -32,7 +33,7 @@
 
  /* ---------- barra de baixo: últimas 10 opções desta sessão ---------- */
  let bar=null;
- function record(b){const k=keyOf(b);if(!k)return;const l=label(b);if(!l)return;const list=load();if(!list.some(x=>x.k===k)){list.push({k,l});save(list.slice(-MAX))}paintBar()}
+ function record(b){const ag=b.closest?.('#nav details[data-nav-group]');if(DESK.matches&&ag&&ag.dataset.navGroup!=='Dashboard Geral'&&!ag.open)openArea(ag);const k=keyOf(b);if(!k)return;const l=label(b);if(!l)return;const list=load();if(!list.some(x=>x.k===k)){list.push({k,l});save(list.slice(-MAX))}paintBar()}
  function current(){const a=document.querySelector('#nav [data-view].active');return a?keyOf(a):''}
  function paintBar(){if(!bar){bar=document.createElement('nav');bar.id='gsRecentBar';bar.className='gs-recent';bar.setAttribute('aria-label','Opções abertas nesta sessão');document.body.append(bar);bar.addEventListener('click',e=>{const x=e.target.closest('[data-gs-recent-close]');if(x){const k=x.dataset.gsRecentClose;save(load().filter(i=>i.k!==k));paintBar();return}const o=e.target.closest('[data-gs-recent-open]');if(o){const b=find(o.dataset.gsRecentOpen);if(b&&visible(b)){const g=b.closest('details[data-nav-group]');if(g&&!g.open)g.open=true;b.click()}else{save(load().filter(i=>i.k!==o.dataset.gsRecentOpen));paintBar()}}})}
   const list=load().filter(i=>{const b=find(i.k);return b&&visible(b)}),cur=current();if(bar.hidden!==!list.length)bar.hidden=!list.length;cls(document.body,'gs-has-recent',!!list.length);

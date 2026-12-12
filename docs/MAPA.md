@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 284 testes · 49 permissões.
+Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 285 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -55,7 +55,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 284 te
 | 34 | `operation-history-v4.js` | 5 | Read-only projection of the original audit trail. No event is rewritten or removed. | `runtime.cjs` |
 | 35 | `chat-core-v4.js` | 10 | Shared Chat policy and immutable commands; no browser identity is a server credential. | `runtime.cjs` |
 | 36 | `chat-files-v4.js` | 3 | Anexos do Chat: no aparelho de quem envia e, com servidor, no servidor 30 dias para os membros da conversa. | `chat-browser.py` |
-| 37 | `app.js` | 182 | Grupo Saúde V4 — camada de dados local substituível por um adapter de API. | `cloudflare-publication.py` `error-log-postgres.cjs` `errors-panel-browser.py` `finance-ui.cjs` `p0-security.cjs` `runtime.cjs` +3 |
+| 37 | `app.js` | 183 | Grupo Saúde V4 — camada de dados local substituível por um adapter de API. | `cloudflare-publication.py` `error-log-postgres.cjs` `errors-panel-browser.py` `finance-ui.cjs` `p0-security.cjs` `runtime.cjs` +3 |
 | 38 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 39 | `requests-core-v4.js` | 12 | Pedidos de consulta — regras do call center e das administrativas (sem IO; reutiliza state.requests). | `requests.cjs` |
 | 40 | `requests-ui-v4.js` | 19 | Pedidos de consulta — separadores do call center e das administrativas. | `requests-browser.py` |

@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-12c',
+      date: '12/12/2026',
+      title: 'Administrativas preenchem, a gestão vê as taxas',
+      items: [
+        'Operação diária: as administrativas preenchem os números (realizados, faltas, desmarcações…) mas já não veem as percentagens de ocupação e comparência no Fecho.',
+        'O separador «Estatísticas» e a ocupação em % do painel da Operação ficam só para o CEO e a Administração.',
+      ],
+    },
+    {
       id: '2026-12-12b',
       date: '12/12/2026',
       title: 'Clínicas das administrativas e «Ver como» só para consultar',

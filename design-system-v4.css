@@ -239,6 +239,7 @@ body>aside.notice{font-size:10px;line-height:1.5;padding:3px 20px;min-height:20p
 #operationContent .operation-queue td small{display:block;margin-top:5px;color:var(--muted)}
 #operationContent .operation-previous{border-inline-start:3px solid var(--accent)}
 #operationContent .operation-queue input[type=checkbox]{width:22px;height:22px}
+#operationContent .operation-queue .gs-sbar{box-shadow:none;margin:10px 0;padding:10px 12px}
 @media(max-width:600px){#operationContent .operation-list-add{grid-template-columns:minmax(100px,1fr) max-content}#operationContent .operation-list-add>label:last-child:not(:first-child){grid-column:1/-1}}
 
 /* Treatment-ending layout only: header/cell tracks are shared, without input intrinsic widths. */
@@ -477,6 +478,7 @@ input[type=number][id^="hr"],input[type=number][data-capacity-category]{max-widt
 .ag-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;padding:12px}.ag-toolbar label{display:grid;gap:4px;min-width:min(220px,100%);flex:1 1 220px}.ag-toolbar .primary{min-height:44px}
 .ag-readonly{margin:8px 0}
 .ag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:12px}
+.ag-grid.ag-list{display:block}.ag-list>.meta{margin:0}
 .ag-card{display:grid;gap:10px;align-content:start}.ag-card.is-inactive{opacity:.65}
 .ag-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ag-head h3{margin:0;font-size:18px;flex:1 1 auto}.ag-head button{min-height:40px}
 .ag-group h4{margin:2px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#5a6b6d)}

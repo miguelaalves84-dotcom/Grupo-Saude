@@ -43,7 +43,7 @@ with sync_playwright() as pw:
    pick('zone:1','15:00','test_tec');p.click(H+'[data-occ-act="save"]');p.wait_for_timeout(200)
    p.evaluate('CEOReservedAreaV4.select("u1")');occ();p.click(H+'[data-occ-mode="week"]');p.wait_for_selector(H+'.occ-pending')
    pick('office:2','10:00','test_med')
-   p.click(H+'[data-occ-decide][data-ok="1"]');p.wait_for_timeout(300)
+   p.click(H+'.occ-pending [data-gs-cl-open]');p.click(H+'[data-occ-decide][data-ok="1"]');p.wait_for_timeout(300)
    o=st(p)['clinicOccupancy']['abranfir']
    check('aprovar: o pedido fica aplicado',o['requests'][0]['status']=='Aprovado' and o['week']['1']['zone:1'].get('15:00')=='test_tec')
    check('aprovar: a alteração do CEO continua no ecrã, por gravar',val('office:2','10:00')=='test_med' and val('zone:1','15:00')=='test_tec' and p.locator(H+'td.occ-changed').count()==1,p.locator(H+'td.occ-changed').count())

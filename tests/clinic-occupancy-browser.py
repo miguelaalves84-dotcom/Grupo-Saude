@@ -51,7 +51,9 @@ with sync_playwright() as pw:
    items=p.evaluate('()=>window.AttentionUIV4?.items?.()||[]')
    check('CEO recebe aviso no sino',any(i.get('kind')=='occupancy-request' for i in items),[i.get('title') for i in items if i.get('kind')=='occupancy-request'])
    p.evaluate('App.showView("occupancy")');p.wait_for_selector(H+'.occ-pending')
-   check('pedido por aprovar com resumo','Tarde na zona 2' in p.locator(H+'.occ-pending').inner_text())
+   check('pedido por aprovar em linha curta',p.locator(H+'.occ-pending .gs-cl-row').count()==1)
+   p.click(H+'.occ-pending [data-gs-cl-open]');p.wait_for_selector(H+'.occ-pending dialog[open]')
+   check('pedido por aprovar com resumo no painel','Tarde na zona 2' in p.locator(H+'.occ-pending dialog[open]').inner_text())
    p.screenshot(path=str(OUT/f'occupancy-{device}.png'),full_page=True)
    p.click(H+'[data-occ-decide][data-ok="1"]');o=st(p)['clinicOccupancy']['abranfir']
    check('aprovar aplica o pedido',o['requests'][0]['status']=='Aprovado' and len(o['week']['1']['zone:2'])==4)

@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-12',
+      date: '12/12/2026',
+      title: 'Operação com o mesmo formato em todos os ecrãs',
+      items: [
+        'Credenciais, Ocupação da clínica e Tabela de acordos: cada registo numa linha curta; ao carregar, a ficha completa abre num painel à direita (no telemóvel, em ecrã inteiro).',
+        'Barra de pesquisa igual em todos: «Procurar» sempre à vista e o botão «Filtros» com os restantes. Os filtros ficam lembrados para cada pessoa, neste aparelho.',
+        'Operação diária: quando há muitas consultas por marcar ou por confirmar, aparece a barra para procurar pelo n.º de utente ou filtrar pelo estado.',
+        'Tabela de acordos: a vista «Cartões» passou a chamar-se «Lista».',
+      ],
+    },
+    {
       id: '2026-12-11b',
       date: '11/12/2026',
       title: 'Estabilidade e erros do programa',

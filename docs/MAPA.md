@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 282 testes · 49 permissões.
+Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 283 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -39,7 +39,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 282 te
 | 18 | `gs-compact-v4.js` | 7 | Listas compactas em todo o programa: na lista fica só uma linha com o principal (ex.: nome + subsistema); | `common-components-browser.py` |
 | 19 | `gs-search-v4.js` | 6 | Grupo Saúde V4 — componente comum «Barra de pesquisa»: Procurar sempre visível + botão «Filtros» com os restantes filtros. | `candidates-navigation.cjs` `common-components-browser.py` `search-browser.py` `search-populated.py` |
 | 20 | `callcenter-tasks-v4.js` | 14 | Módulo «Call Center» (fora da Operação): tarefas do dia definidas pela gestão, emails do call center com pendências | `callcenter-tasks-browser.py` |
-| 21 | `agreements-v4.js` | 27 | «Tabela de acordos» — disponível no Call Center e na Operação. | `agreements-browser.py` `navigation-sheet-browser.py` |
+| 21 | `agreements-v4.js` | 27 | «Tabela de acordos» — disponível no Call Center e na Operação. | `agreements-browser.py` `clinic-scope-browser.py` `navigation-sheet-browser.py` |
 | 22 | `clinic-occupancy-core-v4.js` | 12 | «Ocupação da clínica» — regras (puras, testáveis no navegador e no servidor). | `clinic-occupancy.cjs` |
 | 23 | `clinic-occupancy-v4.js` | 17 | «Ocupação da clínica» (menu Operação) — ecrã. | `click-guards-browser.py` `clinic-occupancy-browser.py` |
 | 24 | `credentials-core-v4.js` | 16 | «Credenciais» (menu Operação) — regras puras, usadas no navegador e no servidor. | `credentials.cjs` |
@@ -80,7 +80,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 282 te
 | 59 | `clinic-structure-renderer-v4.js` | 3 | V4 — renderizador final: Clínicas · Especialidades · Profissionais usa APENAS state.clinics | — |
 | 60 | `contract-types-v4.js` | 9 | Grupo Saúde V4 — contratos/documentos isolados do formulário RH | `legacy-cleanup-browser.py` `stock-tables-browser.py` `text-fields-browser.py` |
 | 61 | `v4-data-integrity.js` | 2 | Grupo Saúde V4 — integridade transversal das Tabelas Mestre. | `global-audit.cjs` |
-| 62 | `access-scope-v4.js` | 6 | Fonte única do âmbito clínico e dos dados do Dashboard. | `audit-corrections-browser.py` `audit-regressions.cjs` `complaints-browser.py` `consolidation.cjs` `executive-design-browser.py` `finance-ui.cjs` +7 |
+| 62 | `access-scope-v4.js` | 7 | Fonte única do âmbito clínico e dos dados do Dashboard. | `audit-corrections-browser.py` `audit-regressions.cjs` `clinic-scope-browser.py` `complaints-browser.py` `consolidation.cjs` `executive-design-browser.py` +8 |
 | 63 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 64 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 65 | `vacation-calendar-v4.js` | 4 | Seleção individual de dias; todas as regras pertencem a HRLeaveV4. | `runtime.cjs` |
@@ -107,7 +107,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 282 te
 | 86 | `workspace-shell-v4.js` | 68 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 87 | `gs-topnav-v4.js` | 12 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 88 | `gs-searchbar-v4.js` | 5 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 89 | `release-notes-v4.js` | 8 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 89 | `release-notes-v4.js` | 9 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 90 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 91 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 92 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |
@@ -208,7 +208,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 282 te
 | 187 | `patient-makeups-v4.js` | 12 | Utentes a compensar — tabela na Operação diária, logo a seguir a «Utentes que faltaram no turno anterior». | `patient-makeups-browser.py` |
 | 188 | `meta-core-v4.js` | 12 | Meta (Facebook / Instagram) — regras partilhadas pelo programa e pelo servidor. | `meta.cjs` |
 | 189 | `marketing-meta-v4.js` | 21 | Marketing ↔ Meta (Facebook/Instagram) — ecrãs. | `marketing-meta-browser.py` |
-| 190 | `ceo-view-as-v4.js` | 8 | «Ver como» do CEO — por função e por pessoa, também com login real. Sempre só de leitura: | — |
+| 190 | `ceo-view-as-v4.js` | 11 | «Ver como» do CEO — por função e por pessoa, também com login real. Sempre só de leitura: | — |
 | 191 | `partner-panel-core-v4.js` | 4 | Painel do Sócio — cálculo (o mesmo no servidor e no navegador). | — |
 | 192 | `partner-panel-v4.js` | 19 | Painel do Sócio — o único ecrã do perfil Sócio. | `partner-panel-browser.py` |
 | 193 | `commercial-core-v4.js` | 10 | Comercial (IA) — regras partilhadas pelo programa e pelo servidor. Só o CEO. | `commercial.cjs` |

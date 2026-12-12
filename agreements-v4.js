@@ -26,7 +26,7 @@
  function visibleLines(ag,d){return(ag.lines||[]).map(l=>({...l,...priceAt(l,d)})).filter(l=>l.current||l.next)}
  function cents(v){const n=Number(String(v??'').replace(/\s/g,'').replace('€','').replace(',','.'));if(!Number.isFinite(n)||n<0||n>99999)throw Error('Valor inválido (em euros, entre 0 e 99 999).');return Math.round(n*100)}
  /* ---------- dados ---------- */
- function clinicsFor(s){const all=(s.clinics||[]).filter(c=>c&&c.active!==false&&!/^administra/i.test(String(c.id)));if(can('settings'))return all;const u=(s.users||[]).find(x=>String(x.id)===me(s))||s.employees?.[me(s)]||{},ids=new Set([...(u.clinics||[]),...(u.clinicIds||[]),u.clinic,u.clinicId].filter(Boolean).map(String));return ids.size?all.filter(c=>ids.has(String(c.id))):all}
+ function clinicsFor(s){const all=(s.clinics||[]).filter(c=>c&&c.active!==false&&!/^administra/i.test(String(c.id)));if(can('settings')||(typeof window!=='undefined'&&window.AccessScopeV4?.inCallCenter?.()))return all;/* na área Call Center, quem lá entra vê os acordos de todas as clínicas */const u=(s.users||[]).find(x=>String(x.id)===me(s))||s.employees?.[me(s)]||{},ids=new Set([...(u.clinics||[]),...(u.clinicIds||[]),u.clinic,u.clinicId].filter(Boolean).map(String));return ids.size?all.filter(c=>ids.has(String(c.id))):all}
  function specialties(s,clinic){try{return(window.GSOperationCore?.consultationCatalogue?.(s,clinic)||[]).map(x=>x.name).filter(Boolean)}catch{return[]}}
  function list(s,clinic){s.agreements||={};return Array.isArray(s.agreements[clinic])?s.agreements[clinic]:[]}
  function audit(s,action,detail){s.audit||=[];s.audit.unshift({at:new Date().toISOString(),by:me(s),module:'Tabela de acordos',action,detail})}

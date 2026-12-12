@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-12b',
+      date: '12/12/2026',
+      title: 'Clínicas das administrativas e «Ver como» só para consultar',
+      items: [
+        'Administrativas: em todo o programa só veem e marcam nas clínicas a que estão associadas.',
+        'Exceção: na área Call Center (Tarefas, Pedidos de consulta, Tabela de acordos e Indicadores) veem e marcam em todas as clínicas. Esta área só aparece a quem tem a permissão do Call Center (Administração do sistema › Segurança).',
+        '«Ver como outra pessoa» é só para consultar: os botões que gravam ficam desligados e aparece um aviso. Para fazer pedidos ou aprovações, entre com a conta da própria pessoa.',
+      ],
+    },
+    {
       id: '2026-12-12',
       date: '12/12/2026',
       title: 'Operação com o mesmo formato em todos os ecrãs',

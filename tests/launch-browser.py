@@ -34,6 +34,10 @@ with sync_playwright() as pw:
    check('ver como função: só leitura (nada enviado)',calls['post']==before and 'Médico' in p.locator('#gsViewAsBar').inner_text())
    p.locator('[data-va-other]').click();p.locator('[data-va-person="adm-real"]').click();p.wait_for_timeout(300)
    check('ver como pessoa',p.evaluate(f"JSON.parse(localStorage.getItem('{K}')).currentUser")=='adm-real' and not p.locator('#gsViewAsOpen').is_visible())
+   p.evaluate('App.showView("credentials")');p.wait_for_selector('#credentialsContent [data-cred-act="new"]');p.wait_for_timeout(300);nb=p.locator('#credentialsContent [data-cred-act="new"]')
+   check('ver como: botões que gravam desligados',nb.get_attribute('aria-disabled')=='true' and 'só consulta' in (nb.get_attribute('title') or ''))
+   nb.click(force=True);p.wait_for_timeout(300)
+   check('ver como: carregar avisa e não abre o pedido',p.locator('#gsViewAsWarn').is_visible() and p.locator('#credDialog[open]').count()==0)
    # separador novo (ou fechado a meio do «Ver como»): abre sempre na conta de quem entrou, sem Agente de Testes
    q=c.new_page();q.goto(URL);q.wait_for_function(ready,timeout=40000);q.wait_for_function("!document.documentElement.dataset.syncStale",timeout=20000);q.wait_for_timeout(2500)
    check('novo separador abre como o CEO (não fica na pessoa vista)',q.evaluate(f"(s=>s.currentUser==='ceo-real'&&!s.ceoViewingAs&&!s.users.some(u=>u.virtualView))(JSON.parse(localStorage.getItem('{K}')))") and 'SYN CEO Real' in q.locator('.nav-profile strong').first.inner_text())

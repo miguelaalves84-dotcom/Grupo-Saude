@@ -5,7 +5,15 @@ const actor=(s=R())=>s.employees?.[s.currentUser]||(s.users||[]).find(x=>String(
 const role=(s=R())=>N(actor(s).role||actor(s).kind),isAdmin=(s=R())=>role(s)==='CEO';
 const assigned=p=>[...new Set([...(p.clinics||[]),...(p.clinicIds||[]),p.clinic,p.clinicId].filter(Boolean).map(String))];
 const activeClinics=s=>(s.clinics||[]).filter(c=>c.active!==false&&c.operational!==false&&!c.virtual&&c.id!=='administracao');
-function clinics(s=R()){const p=actor(s);if(p.active===false)return[];const all=activeClinics(s);return(isAdmin(s)||role(s)==='CALL CENTER'?all:all.filter(c=>assigned(p).includes(String(c.id)))).map(c=>String(c.id))}
+/* Regra das administrativas: em todo o programa só veem e marcam nas clínicas a que estão associadas. Exceção: dentro da área
+   Call Center (Tarefas, Pedidos de consulta do Call Center, Tabela de acordos, Indicadores) — que só abre a quem tem a permissão
+   do Call Center — veem e marcam em todas. «Pedidos de consulta» é o mesmo ecrã nos dois menus: conta o botão em que se carregou
+   (o do menu Operação está marcado data-nav-copy); aberto de outra forma (sino, ligação), fica a regra mais restrita. */
+const CC=new Set(['cctasks','wait','agreements','callcenter']);let ccArea=false;
+if(typeof document!=='undefined'){document.addEventListener('click',e=>{const b=e.target.closest?.('#nav [data-view],.gs-subnav [data-view],#gsRecentBar [data-view]');if(b)ccArea=CC.has(b.dataset.view)&&!b.dataset.navCopy},true);
+ document.addEventListener('gs:view-changed',e=>{const id=e.detail?.id;if(id&&id!=='wait')ccArea=CC.has(id)})}
+const inCallCenter=()=>{const v=typeof document!=='undefined'&&document.querySelector('main .view.active')?.id;return !!v&&CC.has(v)&&(v!=='wait'||ccArea)};
+function clinics(s=R()){const p=actor(s);if(p.active===false)return[];const all=activeClinics(s);return(isAdmin(s)||role(s)==='CALL CENTER'||role(s)==='ADMINISTRATIVA'&&inCallCenter()?all:all.filter(c=>assigned(p).includes(String(c.id)))).map(c=>String(c.id))}
 const canDashboard=s=>['CEO','ADMINISTRACAO'].includes(role(s))&&actor(s).active!==false&&!!window.RoleAccessAdminV4?.permission(s,'dashboard');
 function canEmployee(id,s=R()){if(String(id)===String(s.currentUser))return actor(s).active!==false;if(!window.RoleAccessAdminV4?.permission(s,'hrManage'))return false;if(isAdmin(s))return true;const p=s.employees?.[id]||(s.users||[]).find(x=>String(x.id)===String(id));if(p?._new&&String(p._createdBy||'')===String(s.currentUser))return role(s)==='ADMINISTRACAO';return role(s)==='ADMINISTRACAO'&&assigned(p||{}).some(cid=>clinics(s).includes(cid))}
 function canClinic(id,action,s=R()){if(!clinics(s).includes(String(id)))return false;if(action==='dashboard')return canDashboard(s);return !!window.RoleAccessAdminV4?.permission(s,action)}
@@ -27,5 +35,5 @@ function dashboard(s=R(),filter={}){
  return{start,end,clinicId:selected,clinics:activeClinics(s).filter(c=>permitted.includes(String(c.id))).map(c=>({id:String(c.id),name:c.name})),totals,compare,trend,alerts:(s.alerts||[]).filter(a=>ids.has(String(a.clinic||a.clinicId))&&(!a.to||String(a.to)===String(s.currentUser))&&a.status!=='Resolvido').map(a=>({title:a.title,status:a.status}))};
 }
 function ensureAdministrationEntity(){const s=R();s.clinics||=[];if(!s.clinics.some(c=>c.id==='administracao')){s.clinics.push({id:'administracao',name:'Administração',active:true,entityType:'administration',operational:false,virtual:true});localStorage.setItem(K,JSON.stringify(s))}}
-ensureAdministrationEntity();window.AccessScopeV4={actor,role,isAdmin,clinics,canEmployee,canClinic,canDashboard,dashboard,assigned,activeClinics,scope:s=>isAdmin(s)?'global':'assigned-clinics',ensureAdministrationEntity};
+ensureAdministrationEntity();window.AccessScopeV4={actor,role,isAdmin,clinics,inCallCenter,setCallCenterArea:v=>{ccArea=!!v},canEmployee,canClinic,canDashboard,dashboard,assigned,activeClinics,scope:s=>isAdmin(s)?'global':'assigned-clinics',ensureAdministrationEntity};
 })();

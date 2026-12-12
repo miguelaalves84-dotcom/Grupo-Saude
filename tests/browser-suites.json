@@ -6,6 +6,7 @@
  "lookup-browser",
  "clinic-occupancy-browser",
  "common-components-browser",
+ "clinic-scope-browser",
  "patient-makeups-browser",
  "marketing-meta-browser",
  "launch-browser",

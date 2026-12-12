@@ -21,7 +21,10 @@ with sync_playwright() as pw:
    check('ficha recebe a data de fim (avisos da Agenda)',p.evaluate("(k=>JSON.parse(localStorage.getItem(k)).users.find(u=>u.id==='test_tec').hr.contractEnd)('grupo_saude_v4_demo_2')")==end)
    row.locator('[data-ct-renewbtn]').click();p.locator('form[data-ct-renew] button[type=submit]').click()
    row=p.locator('tr[data-ct-row]').first;check('renovado por 12 meses: 1 renovação e já não expira','Ativo' in row.inner_text() and row.locator('td').nth(4).inner_text().strip()=='1')
-   row.locator('[data-ct-file]').set_input_files(str(PDF));row=p.locator('tr[data-ct-row]').first
+   row.locator('[data-ct-file]').set_input_files(str(PDF))
+   try:p.locator('tr[data-ct-row]').first.filter(has_text='syn-contrato.pdf').wait_for(timeout=5000)
+   except Exception:pass
+   row=p.locator('tr[data-ct-row]').first
    check('documento assinado anexado','syn-contrato.pdf' in row.inner_text())
    if device=='desktop':
     with p.expect_download() as d:row.locator('[data-ct-dl]').click()

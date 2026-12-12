@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-12d',
+      date: '12/12/2026',
+      title: 'Chat: grupos para todos e contactos como no telemóvel',
+      items: [
+        'Qualquer pessoa pode criar grupos no Chat, com os colegas com quem já pode falar: «＋» → «Novo grupo», escolher os contactos e dar um nome.',
+        'Os contactos aparecem como numa lista telefónica: pesquisa no topo, «Direção» primeiro e depois as suas clínicas, cada pessoa com fotografia (ou iniciais) e o nome.',
+        'Tocar num contacto abre logo a conversa (ou a que já existe).',
+        'Quem criou o grupo pode juntar ou retirar pessoas e mudar o nome; o CEO e a Administração podem sempre.',
+      ],
+    },
+    {
       id: '2026-12-12c',
       date: '12/12/2026',
       title: 'Administrativas preenchem, a gestão vê as taxas',

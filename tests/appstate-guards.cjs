@@ -20,6 +20,12 @@ const write=async(p,key,value,sub)=>{const r=await read(p),k=sub?key+'/'+sub:key
  w=await write(tec,'conversations',[{...conv[1],messages:[{...conv[1].messages[0],readBy:['tec']},{id:'t1',from:'tec',text:'Bom dia!',at:'2026-11-25T09:05:00Z'}]}]);assert.equal(w.denied.length,0,'normal use (read + own message) still works');
  const all=(await read(ceo)).state.conversations;assert.equal(all.length,2,'conversation the technician cannot see was kept');assert.equal(all.find(c=>c.id==='dm1').messages[0].text,'Salários de dezembro');
  pass('chat: no forged/edited/deleted messages of others, no member changes; normal use works; hidden conversations kept');
+ w=await write(tec,'conversations',[...(await read(tec)).state.conversations,{id:'g2',kind:'group',title:'Grupo do técnico',createdBy:'tec',members:['tec','adm'],messages:[]}]);assert.equal(w.denied.length,0,'anyone creates a group they belong to');
+ const mine=()=>read(tec).then(r=>r.state.conversations.find(c=>c.id==='g2'));
+ w=await write(tec,'conversations',(await read(tec)).state.conversations.map(c=>c.id==='g2'?{...c,members:['tec','adm','ceo']}:c));assert.equal(w.denied.length,0,'group creator changes members');assert.deepEqual((await mine()).members,['tec','adm','ceo']);
+ w=await write(adm,'conversations',(await read(adm)).state.conversations.map(c=>c.id==='g2'?{...c,members:['tec']}:c));assert.ok(w.denied.length,'another member who did not create the group cannot change members');
+ w=await write(tec,'conversations',(await read(tec)).state.conversations.map(c=>c.id==='g2'?{...c,createdBy:'adm'}:c));assert.ok(w.denied.length,'group author cannot be changed');
+ pass('chat groups: anyone creates; the creator and CEO/Administração change members; author protected');
  /* Auditoria */
  await write(ceo,'audit',[{at:'1',by:'ceo',action:'Login'},{at:'0',by:'ceo',action:'Alteração salarial'}]);
  w=await write(adm,'audit',[{at:'2',by:'adm',action:'Abertura'}]);assert.equal(w.denied.length,0);

@@ -1,0 +1,63 @@
+'use strict';
+/* «Ocupação da clínica»: regras (horário → espaços de 30 min, quem pode ocupar, semana tipo + dia concreto,
+   pedidos pendentes e aprovação, avisos) e proteção no servidor (só CEO/Administração gravam; os outros só pedem). */
+const assert=require('assert'),O=require('../clinic-occupancy-core-v4.js'),St=require('../lib/app-state-service'),fake=require('./appstate-fake-db.cjs');
+let n=0;const pass=l=>{n++;console.log('PASS',l)};
+const base=()=>({clinics:[{id:'a',name:'Clínica A',active:true,hours:{mon:'8h às 20h',tue:'8h às 20h',wed:'08:00-13:00 e 14:00-20:00',thu:'8h às 20h',fri:'8h às 20h',sat:'9h às 13h',sun:'Encerrado'},rooms:{offices:2,zones:3,officeNames:['Sala do ecógrafo'],zoneNames:[]}},{id:'b',name:'Clínica B',active:true,hours:{mon:'8h às 20h'},rooms:{offices:1,zones:0}}],
+ users:[{id:'ceo',name:'CEO',role:'CEO',active:true},{id:'boss',name:'Direção',role:'ADMINISTRAÇÃO',clinics:['a'],active:true},{id:'adm',name:'Administrativa',role:'ADMINISTRATIVA',clinics:['a'],active:true},{id:'cc',name:'Call Center',role:'CALL CENTER',clinics:['a'],active:true},{id:'med',name:'Médica',role:'MEDICO/A',clinics:['a','b'],active:true},{id:'tec',name:'Técnico',role:'TECNICO/A',clinics:['a'],active:true},{id:'tec2',name:'Técnica 2',role:'TECNICO/A',clinics:['a'],active:true},{id:'out',name:'Outro',role:'TECNICO/A',clinics:['b'],active:true}],employees:{},leave:[]});
+const by=(s,id)=>s.users.find(u=>u.id===id);
+(async()=>{
+ assert.deepEqual(O.parseHours('8h às 20h'),[[480,1200]]);assert.deepEqual(O.parseHours('08:00-13:00 e 14:00-20:00'),[[480,780],[840,1200]]);assert.deepEqual(O.parseHours('9h30 – 19h'),[[570,1140]]);assert.deepEqual(O.parseHours('8-20'),[[480,1200]]);assert.deepEqual(O.parseHours('Encerrado'),[]);assert.deepEqual(O.parseHours(''),[]);
+ pass('horário da ficha da clínica é lido em vários formatos (8h às 20h, 08:00-13:00 e 14:00-20:00, Encerrado)');
+ let s=base();const A=s.clinics[0];assert.equal(O.slots(A,1).length,24);assert.equal(O.slots(A,1)[0],'08:00');assert.equal(O.slots(A,1).at(-1),'19:30');assert.ok(!O.slots(A,3).includes('13:00')&&O.slots(A,3).includes('14:00'));assert.equal(O.slots(A,0).length,0);assert.equal(O.slots(A,6).length,8);
+ pass('espaços de 30 minutos dentro do horário (pausa de almoço respeitada, domingo encerrado)');
+ const sp=O.spaces(A);assert.deepEqual(sp.map(x=>x.label),['Sala do ecógrafo','Gabinete 2','Zona 1','Zona 2','Zona 3']);
+ assert.deepEqual(O.eligible(s,'a','office').map(p=>p.id).sort(),['med','tec','tec2']);assert.deepEqual(O.eligible(s,'a','zone').map(p=>p.id).sort(),['tec','tec2']);
+ pass('gabinetes e zonas vêm da ficha (nome opcional); gabinetes: médicos e técnicos da clínica; zonas: só técnicos');
+ assert.equal(O.editMode(by(s,'ceo'),'a'),'direct');assert.equal(O.editMode(by(s,'boss'),'a'),'direct');assert.equal(O.editMode(by(s,'adm'),'a'),'request');assert.equal(O.editMode(by(s,'cc'),'a'),'request');assert.equal(O.editMode(by(s,'med'),'a'),null);assert.equal(O.editMode(by(s,'adm'),'b'),null);
+ pass('CEO/Administração gravam; Administrativas e Call Center pedem; médicos e técnicos só veem');
+ O.change(s,by(s,'ceo'),{clinicId:'a',scope:'week',weekday:1,cells:{'office:1':{'08:00':'med','08:30':'med'},'zone:1':{'08:00':'tec','08:30':'tec'}}});
+ assert.equal(s.clinicOccupancy.a.week[1]['office:1']['08:00'],'med');
+ assert.throws(()=>O.change(s,by(s,'ceo'),{clinicId:'a',scope:'week',weekday:1,cells:{'zone:2':{'08:00':'med'}}}),/só podem estar técnicos/);
+ assert.throws(()=>O.change(s,by(s,'ceo'),{clinicId:'a',scope:'week',weekday:1,cells:{'office:2':{'08:00':'out'}}}),/desta clínica/);
+ assert.throws(()=>O.change(s,by(s,'ceo'),{clinicId:'a',scope:'week',weekday:1,cells:{'office:1':{'08:15':'med'}}}),/30 em 30/);
+ assert.throws(()=>O.change(s,by(s,'ceo'),{clinicId:'a',scope:'week',weekday:1,cells:{'office:9':{'08:00':'med'}}}),/inexistente/);
+ pass('semana tipo gravada; recusa médico em zona, pessoa de outra clínica, horas fora dos 30 min e espaço inexistente');
+ const thu='2026-12-14';/* segunda-feira */assert.equal(O.weekday(thu),1);
+ assert.throws(()=>O.change(s,by(s,'ceo'),{clinicId:'a',scope:'day',date:thu,cells:{'zone:1':{'08:00':'tec2'}}}),/mesmo horário todas as semanas/);
+ O.change(s,by(s,'ceo'),{clinicId:'a',scope:'day',date:thu,cells:{'office:1':{'08:00':'tec'}}});
+ let g=O.effective(s,'a',thu);assert.equal(g['office:1']['08:00'],'tec');assert.equal(g['office:1']['08:30'],undefined,'a alteração do dia substitui o gabinete nesse dia');assert.equal(g['zone:1']['08:00'],'tec','zonas seguem a semana tipo');
+ g=O.effective(s,'a','2026-12-21');assert.equal(g['office:1']['08:00'],'med','na semana seguinte volta a semana tipo');
+ pass('dia concreto: só gabinetes; zonas seguem sempre a semana tipo; nas outras semanas vale a semana tipo');
+ const w=O.warnings(s,'a',O.effective(s,'a',thu),thu);assert.ok(w.some(x=>x.type==='double'&&/Técnico/.test(x.text)),'técnico em dois espaços às 08:00 avisa');
+ s.leave.push({employeeId:'med',status:'Aprovado',start:'2026-12-21',end:'2026-12-25'});const w2=O.warnings(s,'a',O.effective(s,'a','2026-12-21'),'2026-12-21');assert.ok(w2.some(x=>x.type==='leave'&&/Médica/.test(x.text)));
+ pass('avisos (sem bloquear): mesma pessoa em dois espaços à mesma hora; pessoa de férias aprovadas');
+ const r=O.change(s,by(s,'adm'),{clinicId:'a',scope:'week',weekday:2,cells:{'zone:2':{'15:00':'tec2'}},note:'tarde'},{id:'req1'});
+ assert.equal(r.status,'Pendente');assert.equal(s.clinicOccupancy.a.week[2]?.['zone:2'],undefined,'até aprovar vale a ocupação anterior');
+ assert.deepEqual(O.pending(s,by(s,'boss')).map(x=>x.id),['req1']);assert.deepEqual(O.pending(s,by(s,'adm')),[]);
+ assert.throws(()=>O.decide(s,by(s,'adm'),'a','req1',true),/Só o CEO/);
+ O.decide(s,by(s,'boss'),'a','req1',true);assert.equal(s.clinicOccupancy.a.week[2]['zone:2']['15:00'],'tec2');assert.equal(s.clinicOccupancy.a.requests[0].status,'Aprovado');
+ assert.throws(()=>O.decide(s,by(s,'ceo'),'a','req1',false),/já foi decidido/);
+ O.change(s,by(s,'cc'),{clinicId:'a',scope:'day',date:thu,cells:{'office:2':{'10:00':'med'}}},{id:'req2'});O.decide(s,by(s,'ceo'),'a','req2',false);assert.equal(O.effective(s,'a',thu)['office:2']['10:00'],undefined);
+ pass('Administrativa/Call Center: pedido pendente, CEO/Administração aprova (aplica) ou recusa (nada muda); não decide duas vezes');
+ const pd=O.personDay(s,'med','2026-12-21');assert.deepEqual(pd.map(x=>[x.label,x.from,x.to]),[['Sala do ecógrafo','08:00','09:00']]);
+ pass('«O meu horário»: blocos contínuos de onde a pessoa está');
+ /* servidor */
+ const P=(id,role,extra={})=>({id,name:id,role,clinics:['a'],active:true,email:id+'@x.invalid',...extra});
+ const ceo=P('ceo','CEO'),adm=P('adm','ADMINISTRATIVA'),tec=P('tec','TECNICO/A'),boss=P('boss','ADMINISTRAÇÃO'),cc=P('cc','CALL CENTER');
+ const db=fake({clinics:[{id:'a',name:'A',active:true},{id:'b',name:'B',active:true}],people:[ceo,adm,tec,boss,cc]});
+ const actor=p=>({...p,permissions:{}}),read=async p=>St.read(db.s,actor(p),0),write=async(p,value)=>{const rr=await read(p);return St.write(db.s,actor(p),{changes:[{key:'clinicOccupancy',value,rev:rr.revisions.clinicOccupancy??0}]})};
+ const approved={a:{week:{1:{'office:1':{'08:00':'med'}}},days:{},requests:[]}};
+ assert.equal((await write(ceo,approved)).denied.length,0);
+ let x=await write(adm,{a:{...approved.a,week:{1:{'office:1':{'08:00':'tec'}}}}});assert.ok(x.denied.length,'administrativa não altera a ocupação aprovada');
+ x=await write(adm,{a:{...approved.a,requests:[{id:'q1',clinicId:'a',scope:'week',weekday:1,cells:{'office:1':{'08:00':'tec'}},status:'Aprovado',by:'adm',at:'x'}]}});assert.ok(x.denied.length,'não envia pedido já aprovado');
+ x=await write(adm,{a:{...approved.a,requests:[{id:'q1',clinicId:'a',scope:'week',weekday:1,cells:{'office:1':{'08:00':'tec'}},status:'Pendente',by:'boss',at:'x'}]}});assert.ok(x.denied.length,'não envia pedido em nome de outra pessoa');
+ x=await write(adm,{...approved,b:{week:{},days:{},requests:[{id:'q9',clinicId:'b',scope:'week',weekday:1,cells:{},status:'Pendente',by:'adm',at:'x'}]}});assert.ok(x.denied.length,'não pede em clínica onde não trabalha');
+ x=await write(adm,{a:{...approved.a,requests:[{id:'q1',clinicId:'a',scope:'week',weekday:1,cells:{'office:1':{'08:00':'tec'}},status:'Pendente',by:'adm',at:'x'}]}});assert.equal(x.denied.length,0,'administrativa envia pedido pendente seu');
+ const cur=(await read(ceo)).state.clinicOccupancy;x=await write(cc,{a:{...cur.a,requests:[{...cur.a.requests[0],status:'Aprovado'}]}});assert.ok(x.denied.length,'Call Center não aprova pedidos');
+ x=await write(tec,{a:{...cur.a,requests:[{id:'q2',clinicId:'a',scope:'week',weekday:1,cells:{},status:'Pendente',by:'tec',at:'x'}]}});assert.ok(x.denied.length,'técnico não escreve na ocupação');
+ x=await write(boss,{a:{...cur.a,week:{1:{'office:1':{'08:00':'tec'}}},requests:[{...cur.a.requests[0],status:'Aprovado',decidedBy:'boss'}]}});assert.equal(x.denied.length,0,'Administração aprova');
+ const fin=(await read(tec)).state.clinicOccupancy;assert.equal(fin.a.week[1]['office:1']['08:00'],'tec');assert.equal(fin.a.requests[0].status,'Aprovado');
+ pass('servidor: só CEO/Administração alteram e aprovam; Administrativas/Call Center só acrescentam pedidos seus, pendentes, nas suas clínicas; todos leem');
+ console.log(JSON.stringify({passed:n}));
+})().catch(e=>{console.error(e);process.exit(1)});

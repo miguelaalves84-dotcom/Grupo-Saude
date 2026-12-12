@@ -13,6 +13,7 @@
       items: [
         'Administrativas: em todo o programa só veem e marcam nas clínicas a que estão associadas.',
         'Exceção: na área Call Center (Tarefas, Pedidos de consulta, Tabela de acordos e Indicadores) veem e marcam em todas as clínicas. Esta área só aparece a quem tem a permissão do Call Center (Administração do sistema › Segurança).',
+        'Ocupação da clínica: os pedidos por aprovar aparecem sempre, mesmo quando o dia escolhido está encerrado.',
         '«Ver como outra pessoa» é só para consultar: os botões que gravam ficam desligados e aparece um aviso. Para fazer pedidos ou aprovações, entre com a conta da própria pessoa.',
       ],
     },

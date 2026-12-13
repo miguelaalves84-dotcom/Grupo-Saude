@@ -14,6 +14,7 @@
         'Durante o dia há um botão «Mudar equipa»: juntar quem chegou mais tarde (com os mesmos números da abertura) ou retirar quem saiu, com motivo (Doença, Urgência ou Outro) e hora.',
         'Quem sai fica registado no histórico do dia; os números que já tinha registado aparecem no Fecho com a indicação «Saiu às…».',
         'As vagas dos técnicos ficam só na Abertura e no Fecho. No Fecho há um quadro «Vagas dos técnicos» para confirmar as vagas de hoje e de amanhã.',
+        'Na folha em papel do dia e fecho, as vagas dos técnicos deixam de ser por hora: há só um quadro para preencher no fecho.',
       ],
     },
     {

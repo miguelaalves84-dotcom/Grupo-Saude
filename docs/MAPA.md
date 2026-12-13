@@ -107,7 +107,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 286 te
 | 86 | `workspace-shell-v4.js` | 68 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 87 | `gs-topnav-v4.js` | 12 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 88 | `gs-searchbar-v4.js` | 5 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 89 | `release-notes-v4.js` | 10 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 89 | `release-notes-v4.js` | 11 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 90 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 91 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 92 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |

@@ -35,7 +35,7 @@ with sync_playwright() as pw:
   page.locator('[data-os-print=day]').click();page.wait_for_selector('#gsDocViewer[open] .gs-paper');t=page.locator('#gsDocViewer .gs-paper').inner_text()
   ck('dia: clínica, data e profissionais presentes já impressos','21/10/2026' in t and 'Médico Teste' in t and 'Técnico Teste' in t and 'Consultas' in t and 'Técnicas' in t)
   ck('dia: atualizações 10h–18h com realizados/faltas/desmarcações/remarcações e fecho',all(x in t for x in ['10h','12h','14h','16h','18h','FECHO','Rm']))
-  ck('dia: vagas dos técnicos e listas de espera/suspensos',all(x in t for x in ['Vagas — técnico','H = hoje','A = amanhã','Lista de espera fisioterapia','Lista de suspensos fisioterapia']))
+  ck('dia: vagas dos técnicos só no fecho (sem vagas por hora) e listas de espera/suspensos',all(x in t for x in ['Técnico — no fecho','Vagas livres hoje','Vagas amanhã','Lista de espera fisioterapia','Lista de suspensos fisioterapia']) and not any(x in t for x in ['Vagas — técnico','H = hoje','A = amanhã']))
   ck('dia: marcação de novas consultas por intervalo e especialidade','Marcação de novas consultas' in t and '08h–10h' in t and 'Sessão de Fisioterapia Particular' in t)
   ck('dia: seguros, SGTD, pedidos não marcados, faltas por turno',all(x in t for x in ['seguros para faturar','SGTD','sem vaga','sem profissional','Turno da tarde de 20/10','Turno da manhã de 21/10','Contactados']))
   ck('dia: fecho (sessão particular, emails, lasers, material, produtos)',all(x in t for x in ['Sessão particular de fisioterapia extra horário','emails lidos e resolvidos','médicos de amanhã','Lasers','Material','Consumo diário de produtos']))

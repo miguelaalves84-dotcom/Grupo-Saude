@@ -54,4 +54,16 @@ const write=async(p,key,value,sub)=>{const r=await read(p),k=sub?key+'/'+sub:key
  await write(ceo,'finance',{movements:[{id:'f1',employeeId:'tec',amount:10},{id:'f2',employeeId:'adm2',amount:999}]});
  const fin=(await read(tec)).state.finance;assert.deepEqual(fin.movements.map(x=>x.id),['f1']);
  w=await write(tec,'finance',{movements:[{id:'f1',employeeId:'tec',amount:1000}]});assert.ok(w.denied.length);pass('finance: own movements only, write only by finance management');
+ /* Ninguém decide os seus próprios pedidos: a Administração não aprova as suas férias/ponto/RGPD; outra pessoa ou o CEO sim */
+ await write(ceo,'leave',[{id:'lv-self',employeeId:'boss',type:'Férias',days:['2027-03-15'],status:'Pendente'}]);
+ const lv=(await read(boss)).state.leave;w=await write(boss,'leave',lv.map(x=>x.id==='lv-self'?{...x,status:'Aprovado',reviewedBy:'boss'}:x));assert.ok(w.denied.length,'Administração não aprova as suas férias');
+ w=await write(boss,'leave',[...lv,{id:'lv-direct',employeeId:'boss',type:'Férias',days:['2027-04-15'],status:'Aprovado',reviewedBy:'boss'}]);assert.ok(w.denied.length,'nem as cria já aprovadas');
+ w=await write(ceo,'leave',(await read(ceo)).state.leave.map(x=>x.id==='lv-self'?{...x,status:'Aprovado',reviewedBy:'ceo'}:x));assert.equal(w.denied.length,0,'o CEO aprova as férias da Administração');
+ w=await write(ceo,'leave',[...(await read(ceo)).state.leave,{id:'lv-ceo',employeeId:'ceo',type:'Férias',days:['2027-05-17'],status:'Aprovado',reviewedBy:'ceo'}]);assert.equal(w.denied.length,0,'o CEO marca as suas diretamente');
+ await write(ceo,'timeOccurrences',[{id:'oc-self',userId:'boss',type:'Entrada',status:'Pendente'}]);
+ w=await write(boss,'timeOccurrences',[{id:'oc-self',userId:'boss',type:'Entrada',status:'Aprovada',reviewedBy:'boss'}]);assert.ok(w.denied.length,'Administração não aprova o seu ponto');
+ await write(boss,'dataRequests',[{id:'rg-self',employeeId:'boss',type:'Acesso',status:'Pendente'}]);
+ w=await write(boss,'dataRequests',[{id:'rg-self',employeeId:'boss',type:'Acesso',status:'Respondido',answer:'feito'}]);assert.ok(w.denied.length,'Administração não responde ao seu pedido RGPD');
+ w=await write(ceo,'dataRequests',[{id:'rg-self',employeeId:'boss',type:'Acesso',status:'Respondido',answer:'feito'}]);assert.equal(w.denied.length,0,'o CEO responde');
+ pass('own requests: management cannot approve its own (leave, clock, RGPD); CEO can');
  console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error('FAIL',e);process.exit(1)});

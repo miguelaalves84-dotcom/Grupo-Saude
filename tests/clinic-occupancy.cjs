@@ -38,7 +38,7 @@ const by=(s,id)=>s.users.find(u=>u.id===id);
  assert.throws(()=>O.decide(s,by(s,'adm'),'a','req1',true),/Só o CEO/);
  O.decide(s,by(s,'boss'),'a','req1',true);assert.equal(s.clinicOccupancy.a.week[2]['zone:2']['15:00'],'tec2');assert.equal(s.clinicOccupancy.a.requests[0].status,'Aprovado');
  assert.throws(()=>O.decide(s,by(s,'ceo'),'a','req1',false),/já foi decidido/);
- O.change(s,by(s,'cc'),{clinicId:'a',scope:'day',date:thu,cells:{'office:2':{'10:00':'med'}}},{id:'req2'});O.decide(s,by(s,'ceo'),'a','req2',false);assert.equal(O.effective(s,'a',thu)['office:2']['10:00'],undefined);
+ O.change(s,by(s,'cc'),{clinicId:'a',scope:'day',date:thu,cells:{'office:2':{'10:00':'med'}}},{id:'req2'});assert.throws(()=>O.decide(s,by(s,'ceo'),'a','req2',false),/motivo da recusa/);O.decide(s,by(s,'ceo'),'a','req2',false,{reason:'Sala ocupada'});assert.equal(s.clinicOccupancy.a.requests.find(r=>r.id==='req2').decisionNote,'Sala ocupada');assert.equal(O.effective(s,'a',thu)['office:2']['10:00'],undefined);
  pass('Administrativa/Call Center: pedido pendente, CEO/Administração aprova (aplica) ou recusa (nada muda); não decide duas vezes');
  const pd=O.personDay(s,'med','2026-12-21');assert.deepEqual(pd.map(x=>[x.label,x.from,x.to]),[['Sala do ecógrafo','08:00','09:00']]);
  pass('«O meu horário»: blocos contínuos de onde a pessoa está');

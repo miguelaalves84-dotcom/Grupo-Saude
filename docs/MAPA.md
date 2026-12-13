@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 286 testes · 49 permissões.
+Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 288 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -29,7 +29,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 286 te
 | 8 | `marketing-core-v4.js` | 28 | Marketing shares campaigns and canonical Call Center requests. No provider calls or automatic publication. | — |
 | 9 | `access-policy-core-v4.js` | 4 | Shared role names and defaults. Saved role/individual overrides remain authoritative. | `finance-ui.cjs` `runtime.cjs` `text-editing.cjs` |
 | 10 | `attendance-core-v4.js` | 31 | Canonical attendance rules. Existing events remain immutable; corrections are approved projections. | `runtime.cjs` |
-| 11 | `administrative-rosters-core-v4.js` | 8 | Approved administrative shifts project into existing monthlyRosters; pending requests never do. | — |
+| 11 | `administrative-rosters-core-v4.js` | 9 | Approved administrative shifts project into existing monthlyRosters; pending requests never do. | — |
 | 12 | `stock-core-v4.js` | 28 | Canonical stock domain shared by isolated demo and server. No network or identity inference. | `runtime.cjs` `supplier-companies.cjs` |
 | 13 | `stock-closing-v4.js` | 15 | One closing record in clinic_days; stock movements use the canonical ledger. No daily financial entries. | — |
 | 14 | `server-clock-v4.js` | 1 | Hora oficial: as regras com prazo (faltas até às 14h/20h, seguros, marcações por hora) usam a hora do servidor, | `server-clock.cjs` |
@@ -41,7 +41,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 286 te
 | 20 | `callcenter-tasks-v4.js` | 14 | Módulo «Call Center» (fora da Operação): tarefas do dia definidas pela gestão, emails do call center com pendências | `callcenter-tasks-browser.py` |
 | 21 | `agreements-v4.js` | 27 | «Tabela de acordos» — disponível no Call Center e na Operação. | `agreements-browser.py` `clinic-scope-browser.py` `navigation-sheet-browser.py` |
 | 22 | `clinic-occupancy-core-v4.js` | 12 | «Ocupação da clínica» — regras (puras, testáveis no navegador e no servidor). | `clinic-occupancy.cjs` |
-| 23 | `clinic-occupancy-v4.js` | 17 | «Ocupação da clínica» (menu Operação) — ecrã. | `approvals-flow-browser.py` `click-guards-browser.py` `clinic-occupancy-browser.py` |
+| 23 | `clinic-occupancy-v4.js` | 17 | «Ocupação da clínica» (menu Operação) — ecrã. | `approvals-flow-browser.py` `click-guards-browser.py` `clinic-occupancy-browser.py` `own-requests-browser.py` |
 | 24 | `credentials-core-v4.js` | 16 | «Credenciais» (menu Operação) — regras puras, usadas no navegador e no servidor. | `credentials.cjs` |
 | 25 | `credentials-v4.js` | 24 | «Credenciais» (menu Operação) — ecrã. Só Administrativas, Administração e CEO. | `common-components-browser.py` `credentials-browser.py` |
 | 26 | `boot-ready-v4.js` | 1 | Ecrã de carregamento: a página só aparece quando o programa está pronto (menu organizado, perfil e ecrã inicial escolhidos | — |
@@ -59,7 +59,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 286 te
 | 38 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 39 | `requests-core-v4.js` | 12 | Pedidos de consulta — regras do call center e das administrativas (sem IO; reutiliza state.requests). | `requests.cjs` |
 | 40 | `requests-ui-v4.js` | 19 | Pedidos de consulta — separadores do call center e das administrativas. | `requests-browser.py` |
-| 41 | `hr-leave-domain-v4.js` | 24 | Regras únicas de férias: dias efetivos, saldos, contexto e alterações auditadas. | `approvals-flow-browser.py` `browser.py` `consolidation.cjs` `improvements.cjs` `performance.cjs` `runtime.cjs` +2 |
+| 41 | `hr-leave-domain-v4.js` | 25 | Regras únicas de férias: dias efetivos, saldos, contexto e alterações auditadas. | `approvals-flow-browser.py` `browser.py` `consolidation.cjs` `improvements.cjs` `own-requests-browser.py` `performance.cjs` +3 |
 | 42 | `hr-leave-ui-v4.js` | 26 | Ficha de ausência, contexto de equipa e reagendamento parcial partilhados. | `browser.py` `performance.cjs` `profile-audit-browser.py` `rh-followup-browser.py` `runtime.cjs` `uploads-managers-browser.py` |
 | 43 | `hr-performance-domain-v4.js` | 15 | Avaliação e questionários: propostas e eventos append-only, sem decisões financeiras. | `browser.py` `performance.cjs` `runtime.cjs` |
 | 44 | `hr-performance-ui-v4.js` | 17 | Interface RH de desempenho e questionários. Todas as escritas passam pelo domínio. | `browser.py` `performance.cjs` `rh-development-browser.py` `runtime.cjs` `text-fields-browser.py` |
@@ -90,7 +90,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 286 te
 | 69 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 70 | `attendance-dashboard-v4.js` | 18 | Grupo Saúde V4 — painel visual de assiduidade, férias e ausências | `attendance-gps-browser.py` `g3-design-browser.py` `text-fields-browser.py` `uploads-managers-browser.py` |
 | 71 | `hr-separation-v4.js` | 12 | Grupo Saúde V4 — separação definitiva: Livro de Ponto = dia; Meu RH = vida laboral | `employee-documents-browser.py` `profile-audit-browser.py` `stabilization-browser.py` `uploads-managers-browser.py` |
-| 72 | `approvals-center-v4.js` | 13 | Grupo Saúde V4 — Central de Aprovações CEO/Administração | `approvals-flow-browser.py` `candidates-navigation.cjs` `design-system-browser.py` `performance.cjs` `runtime.cjs` |
+| 72 | `approvals-center-v4.js` | 13 | Grupo Saúde V4 — Central de Aprovações CEO/Administração | `approvals-flow-browser.py` `candidates-navigation.cjs` `design-system-browser.py` `own-requests-browser.py` `performance.cjs` `runtime.cjs` |
 | 73 | `tables-canonical-controller-v4.js` | 1 | Tabelas usa a mesma navegação e autorização de todos os módulos. | `audit-domain-findings.cjs` `consolidation.cjs` |
 | 74 | `access-log-v4.js` | 1 | Grupo Saúde V4 — registo diário de acesso e última atividade | — |
 | 75 | `finance-core-v4.js` | 34 | Regras financeiras partilhadas por UI e servidor. Valores internos em cêntimos. | `finance-ui.cjs` `runtime.cjs` |
@@ -102,12 +102,12 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 286 te
 | 81 | `operation-sheets-v4.js` | 13 | Folhas em papel da Operação diária (uma só face A4 cada), para preencher à mão e depois inserir no programa. | `operation-sheets-browser.py` |
 | 82 | `communications-v4.js` | 24 | Recrutamento e configuração de comunicações. Sem credenciais nem envios simulados. | `candidate-pointer-browser.py` `candidates-navigation.cjs` `consolidation.cjs` `documents-browser.py` `hr-archive-browser.py` `hr-lifecycle-browser.py` +6 |
 | 83 | `first-fill-core-v4.js` | 4 | Primeiro preenchimento da ficha pelo próprio colaborador — regras partilhadas (programa e servidor). | `first-fill.cjs` |
-| 84 | `attention-core-v4.js` | 22 | Attention is derived from canonical records. Reading is separate from resolving. | — |
-| 85 | `attention-ui-v4.js` | 9 | One notification renderer; never copies or approves business records. Demo only. | `agenda-phone-browser.py` `agenda-rh-browser.py` `approvals-flow-browser.py` `cash-required-browser.py` `chat-browser.py` `clinic-occupancy-browser.py` +13 |
+| 84 | `attention-core-v4.js` | 26 | Attention is derived from canonical records. Reading is separate from resolving. | — |
+| 85 | `attention-ui-v4.js` | 10 | One notification renderer; never copies or approves business records. Demo only. | `agenda-phone-browser.py` `agenda-rh-browser.py` `approvals-flow-browser.py` `cash-required-browser.py` `chat-browser.py` `clinic-occupancy-browser.py` +14 |
 | 86 | `workspace-shell-v4.js` | 68 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 87 | `gs-topnav-v4.js` | 12 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 88 | `gs-searchbar-v4.js` | 5 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 89 | `release-notes-v4.js` | 11 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 89 | `release-notes-v4.js` | 12 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 90 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 91 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 92 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |

@@ -26,6 +26,10 @@
   const teamPerson=(s,id,cid='')=>{const scope=window.AccessScopeV4;if(!scope)return true;if(scope.isAdmin(s))return true;const allowed=scope.clinics(s);return cid?allowed.includes(String(cid)):clinics(person(s,id)).some(c=>allowed.includes(c))};
   const canRead = (s, x) => person(s,s.currentUser).active!==false&&(owner(x) === String(s.currentUser) || canTeam(s)&&teamPerson(s,owner(x),x.clinicId||x.clinic||''));
   const canEdit = s => canReview(s) && permission(s, 'hrManage');
+  /* Ninguém decide os seus próprios pedidos: os da Administração ficam para o CEO ou para a outra pessoa da Administração. O CEO marca os seus diretamente. */
+  const isCeo = s => String(s.currentUser) === 'u1' || norm(person(s, s.currentUser).role) === 'CEO';
+  const selfBlocked = (s, id) => String(id) === String(s.currentUser) && !isCeo(s);
+  const SELF = 'Não pode decidir o seu próprio pedido: fica para o CEO ou para outra pessoa da Administração.';
   function date(d) {
     if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d))) throw Error('Indique uma data válida.');
     const t = new Date(d + 'T12:00:00Z');
@@ -133,7 +137,7 @@
     if(!canEdit(s) && (owner(original)!==String(s.currentUser) || !permission(s,'leaveRequest'))) throw Error('Sem autorização para pedir alterações de férias.');
     if(!String(reason || '').trim()) throw Error('Indique um motivo para a alteração.');
     if((s.leave || []).some(v=>String(v.changeOf)===String(id) && norm(v.status)==='PENDENTE')) throw Error('Este período já tem um pedido de alteração pendente.');
-    const valid=validateChange(s,original,selected,replacement),direct=canEdit(s),before=snapshot(original);
+    const valid=validateChange(s,original,selected,replacement),direct=canEdit(s)&&!selfBlocked(s,owner(original)),before=snapshot(original);
     const x={id:uid('leavechg'),employeeId:owner(original),userId:owner(original),clinicId:clinic(s,original),type:'Alteração de Férias',changeOf:original.id,days:valid.newDays,start:valid.newDays[0],end:valid.newDays.at(-1),selectedDays:valid.selectedDays,newDays:valid.newDays,baseDays:before.days,baseRevision:before.revision,reason:String(reason).trim(),status:direct?'Aprovado':'Pendente',createdAt:new Date().toISOString(),createdBy:String(s.currentUser)};
     (s.leave ||= []).unshift(x);
     if(direct) {applyChange(s,x,x.reason);x.reviewedAt=x.createdAt;x.reviewedBy=String(s.currentUser)}
@@ -150,7 +154,7 @@
     }
   }
   function createVacation(id, selected, reason='') {
-    const s=read(),direct=canEdit(s),p=person(s,id);
+    const s=read(),direct=canEdit(s)&&!selfBlocked(s,id),p=person(s,id);
     if(!canRead(s,{employeeId:String(id)}))throw Error('Sem autorização para este colaborador.');
     if(!direct && (String(id)!==String(s.currentUser) || !permission(s,'leaveRequest'))) throw Error('Sem autorização para pedir férias para este colaborador.');
     if(!p.name || p.active===false) throw Error('Colaborador não encontrado ou inativo.');
@@ -165,6 +169,7 @@
   function decide(id, status, note='') {
     const s=read(),x=(s.leave || []).find(v=>String(v.id)===String(id));
     if(!canReview(s)||x&&!canRead(s,x)) throw Error('Sem autorização para decidir pedidos.');
+    if(x && selfBlocked(s,owner(x))) throw Error(SELF);
     if(!x || norm(x.status || 'Pendente')!=='PENDENTE') throw Error('Este pedido já foi decidido. Uma reversão exige uma ação explícita.');
     if(!['Aprovado','Recusado'].includes(status)) throw Error('Decisão inválida.');
     if(status==='Recusado' && !String(note).trim()) throw Error('Indique o motivo da recusa.');
@@ -185,6 +190,7 @@
   function reverse(id, reason) {
     const s=read(),x=(s.leave || []).find(v=>String(v.id)===String(id));
     if(!canReview(s) || !x || !canRead(s,x)) throw Error('Sem autorização para reverter a decisão.');
+    if(selfBlocked(s,owner(x))) throw Error(SELF);
     if(!String(reason || '').trim()) throw Error('Indique um motivo para a reversão.');
     if(!['APROVADO','RECUSADO'].includes(norm(x.status))) throw Error('Não existe uma decisão a reverter.');
     const before=snapshot(x);
@@ -208,6 +214,7 @@
   function editSick(id, start, end, reason) {
     const s=read(),x=(s.leave || []).find(v=>String(v.id)===String(id));
     if(!canReview(s) || !x || !canRead(s,x) || !sick(x)) throw Error('Sem autorização para alterar esta baixa.');
+    if(selfBlocked(s,owner(x))) throw Error(SELF);
     if(!String(reason || '').trim()) throw Error('Indique o motivo da alteração.');
     range(start,end);const before=snapshot(x);
     if(norm(x.status)==='APROVADO') for(const a of x.adjustments || []) {

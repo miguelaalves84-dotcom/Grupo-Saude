@@ -7,7 +7,7 @@
  "clinic-occupancy-browser",
  "common-components-browser",
  "clinic-scope-browser",
- "approvals-flow-browser",
+ "approvals-flow-browser", "own-requests-browser",
  "operation-rates-browser", "operation-team-browser",
  "patient-makeups-browser",
  "marketing-meta-browser",

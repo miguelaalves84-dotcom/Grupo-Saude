@@ -7,6 +7,19 @@
 
   const NOTES = [
     {
+      id: '2026-12-13b',
+      date: '13/12/2026',
+      title: 'Pedidos e aprovações: ninguém aprova o seu próprio pedido e a resposta chega sempre',
+      items: [
+        'Ninguém aprova os seus próprios pedidos. Os pedidos da Administração ficam para o CEO ou para a outra pessoa da Administração. Isto inclui férias, ponto, bolsa de horas, alteração de dados, formação, proteção de dados, documentos e escalas. O CEO continua a marcar as suas diretamente.',
+        'As férias da Administração deixam de ser marcadas sozinhas: ficam pendentes até outra pessoa decidir.',
+        'Quem pede recebe sempre a resposta no sino: «Pedido aprovado» ou «Pedido recusado — motivo». Isto vale para férias, ponto, bolsa de horas, dados, formação, proteção de dados, material e ocupação. O aviso sai do sino quando o abre.',
+        'Os pedidos da bolsa de horas, de alteração de dados, de formação e de proteção de dados passam a aparecer no sino do CEO e da Administração.',
+        'Na Ocupação da clínica, recusar um pedido passa a exigir um motivo, que chega a quem pediu.',
+        'O servidor também verifica estas regras, mesmo que alguém tente contornar o ecrã.',
+      ],
+    },
+    {
       id: '2026-12-13a',
       date: '13/12/2026',
       title: 'Operação: mudar a equipa durante o dia e vagas no fecho',

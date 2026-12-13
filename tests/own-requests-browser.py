@@ -1,5 +1,5 @@
-"""Pedidos entre perfis, pelo ecrã: ninguém decide os seus próprios pedidos (o CEO decide os da Administração),
-os pedidos chegam ao sino de quem decide, a recusa exige motivo e a resposta volta ao sino de quem pediu."""
+"""Pedidos entre perfis, pelo ecrã: o que a Administração e o CEO fazem não precisa de autorização (ficam logo marcados),
+os pedidos dos outros chegam ao sino de quem decide, a recusa exige motivo e a resposta volta ao sino de quem pediu."""
 import os,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -29,23 +29,26 @@ for device,vp in [('desktop',{'width':1366,'height':900}),('phone',{'width':390,
    p.evaluate('''k=>{const s=JSON.parse(localStorage.getItem(k));s.currentUser='u1';s.ceoViewingAs=null;s.leave=[];s.timeOccurrences=[];s.hourBank={uses:[]};s.attentionRead={};delete s.clinicOccupancy;const ab=(s.clinics||[]).find(c=>c.id==='abranfir');if(ab)ab.rooms={...(ab.rooms||{}),offices:1,zones:1};localStorage.setItem(k,JSON.stringify(s))}''',K)
    p.reload();p.wait_for_function('window.AttentionUIV4&&window.CEOReservedAreaV4')
 
-   # ---------- 1. Férias da Administração: ficam pendentes e só outra pessoa (CEO) decide ----------
+   # ---------- 1. Férias da Administração e do CEO: ficam logo marcadas, sem autorização ----------
    L='Férias da Administração'
    who(p,BOSS)
    lid=p.evaluate(f'''()=>{{HRLeaveV4.createVacation("{BOSS}",["2027-03-15","2027-03-16"],"SYN férias");return {ST}.leave.find(l=>l.employeeId==="{BOSS}")?.id}}''')
-   check(f'{L}: o pedido fica Pendente (já não é marcado sozinho)',p.evaluate(f'()=>{ST}.leave.find(l=>l.id==="{lid}")?.status')=='Pendente',lid)
-   check(f'{L}: não aparece no seu próprio sino',not [x for x in bell(p,'leave') if x['entity']==lid])
-   check(f'{L}: não aparece na sua Central de aprovações',not p.evaluate(f'()=>ApprovalsV4.items({ST}).some(x=>String(x.id)==="{lid}")'))
-   alerts.clear();ok=p.evaluate(f'()=>{{try{{HRLeaveV4.decide("{lid}","Aprovado","");return true}}catch(e){{return e.message}}}}')
-   check(f'{L}: se tentar aprovar, o programa recusa e explica',isinstance(ok,str) and 'próprio pedido' in ok,ok)
-   who(p,CEO);item=[x for x in bell(p,'leave') if x['entity']==lid]
-   check(f'{L}: chega ao sino do CEO',len(item)==1,bell(p,'leave'))
-   check(f'{L}: aparece na Central de aprovações do CEO',p.evaluate(f'()=>ApprovalsV4.items({ST}).some(x=>String(x.id)==="{lid}")'))
-   p.evaluate(f'()=>HRLeaveV4.decide("{lid}","Aprovado","")')
-   who(p,BOSS);rep=[x for x in bell(p,'request-decision') if lid in x['entity']]
+   check(f'{L}: ficam logo marcadas (Aprovado), sem pedir autorização',p.evaluate(f'()=>{ST}.leave.find(l=>l.id==="{lid}")?.status')=='Aprovado',lid)
+   check(f'{L}: não criam aviso «por decidir» no sino',not [x for x in bell(p,'leave') if x['entity']==lid])
+   who(p,CEO);check(f'{L}: o CEO não recebe nada para autorizar',not [x for x in bell(p,'leave') if x['entity']==lid])
+   L='Férias do CEO'
+   cid=p.evaluate(f'''()=>{{HRLeaveV4.createVacation("{CEO}",["2027-04-12"],"SYN férias CEO");return {ST}.leave.find(l=>l.employeeId==="{CEO}")?.id}}''')
+   check(f'{L}: ficam logo marcadas (Aprovado)',p.evaluate(f'()=>{ST}.leave.find(l=>l.id==="{cid}")?.status')=='Aprovado',cid)
+   L='Pedido de um técnico'
+   who(p,TEC);tid=p.evaluate(f'''()=>{{HRLeaveV4.createVacation("{TEC}",["2027-05-10"],"SYN férias técnico");return {ST}.leave.find(l=>l.employeeId==="{TEC}")?.id}}''')
+   check(f'{L}: fica Pendente',p.evaluate(f'()=>{ST}.leave.find(l=>l.id==="{tid}")?.status')=='Pendente',tid)
+   who(p,BOSS);item=[x for x in bell(p,'leave') if x['entity']==tid]
+   check(f'{L}: chega ao sino da Administração',len(item)==1,bell(p,'leave'))
+   p.evaluate(f'()=>HRLeaveV4.decide("{tid}","Aprovado","")')
+   who(p,TEC);rep=[x for x in bell(p,'request-decision') if tid in x['entity']]
    check(f'{L}: a resposta volta ao sino de quem pediu',len(rep)==1 and 'aprovado' in rep[0]['title'],rep)
    open_bell(p,rep[0]['id'])
-   check(f'{L}: ao abrir o aviso, abre o pedido e o aviso sai do sino',not [x for x in bell(p,'request-decision') if lid in x['entity']])
+   check(f'{L}: ao abrir o aviso, o aviso sai do sino',not [x for x in bell(p,'request-decision') if tid in x['entity']])
    p.screenshot(path=str(OUT/f'{device}-ferias-admin.png'))
 
    # ---------- 2. Bolsa de horas: chega ao sino de quem decide; recusa com motivo volta a quem pediu ----------
@@ -63,6 +66,11 @@ for device,vp in [('desktop',{'width':1366,'height':900}),('phone',{'width':390,
    p.evaluate(f'()=>{{const s={ST};GSHourBank.decide(s,{actor(BOSS)},"syn-hb-1",false,"SYN equipa curta nesse dia");localStorage.setItem("{K}",JSON.stringify(s))}}')
    who(p,ADM);rep=[x for x in bell(p,'request-decision') if 'syn-hb-1' in x['entity']]
    check(f'{L}: quem pediu vê «recusado — motivo» no sino',len(rep)==1 and 'SYN equipa curta' in rep[0]['title'],rep)
+
+   L='Bolsa de horas da Administração'
+   who(p,BOSS)
+   p.evaluate(f'''()=>{{const s={ST};s.hourBank.uses.push({{id:"syn-hb-own",employeeId:"{BOSS}",date:"2027-01-09",minutes:30,note:"SYN própria",status:"Pendente",createdAt:new Date().toISOString(),history:[]}});GSHourBank.decide(s,{actor(BOSS)},"syn-hb-own",false,"SYN já não preciso");localStorage.setItem("{K}",JSON.stringify(s))}}''')
+   check(f'{L}: a Administração decide o seu próprio pedido',p.evaluate(f'()=>{ST}.hourBank.uses.find(u=>u.id==="syn-hb-own").status')=='Recusado')
 
    # ---------- 3. Ocupação: recusar pelo ecrã exige motivo; o motivo chega a quem pediu ----------
    L='Ocupação'

@@ -29,7 +29,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 288 te
 | 8 | `marketing-core-v4.js` | 28 | Marketing shares campaigns and canonical Call Center requests. No provider calls or automatic publication. | — |
 | 9 | `access-policy-core-v4.js` | 4 | Shared role names and defaults. Saved role/individual overrides remain authoritative. | `finance-ui.cjs` `runtime.cjs` `text-editing.cjs` |
 | 10 | `attendance-core-v4.js` | 31 | Canonical attendance rules. Existing events remain immutable; corrections are approved projections. | `runtime.cjs` |
-| 11 | `administrative-rosters-core-v4.js` | 9 | Approved administrative shifts project into existing monthlyRosters; pending requests never do. | — |
+| 11 | `administrative-rosters-core-v4.js` | 8 | Approved administrative shifts project into existing monthlyRosters; pending requests never do. | — |
 | 12 | `stock-core-v4.js` | 28 | Canonical stock domain shared by isolated demo and server. No network or identity inference. | `runtime.cjs` `supplier-companies.cjs` |
 | 13 | `stock-closing-v4.js` | 15 | One closing record in clinic_days; stock movements use the canonical ledger. No daily financial entries. | — |
 | 14 | `server-clock-v4.js` | 1 | Hora oficial: as regras com prazo (faltas até às 14h/20h, seguros, marcações por hora) usam a hora do servidor, | `server-clock.cjs` |
@@ -59,7 +59,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 288 te
 | 38 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 39 | `requests-core-v4.js` | 12 | Pedidos de consulta — regras do call center e das administrativas (sem IO; reutiliza state.requests). | `requests.cjs` |
 | 40 | `requests-ui-v4.js` | 19 | Pedidos de consulta — separadores do call center e das administrativas. | `requests-browser.py` |
-| 41 | `hr-leave-domain-v4.js` | 25 | Regras únicas de férias: dias efetivos, saldos, contexto e alterações auditadas. | `approvals-flow-browser.py` `browser.py` `consolidation.cjs` `improvements.cjs` `own-requests-browser.py` `performance.cjs` +3 |
+| 41 | `hr-leave-domain-v4.js` | 24 | Regras únicas de férias: dias efetivos, saldos, contexto e alterações auditadas. | `approvals-flow-browser.py` `browser.py` `consolidation.cjs` `improvements.cjs` `own-requests-browser.py` `performance.cjs` +3 |
 | 42 | `hr-leave-ui-v4.js` | 26 | Ficha de ausência, contexto de equipa e reagendamento parcial partilhados. | `browser.py` `performance.cjs` `profile-audit-browser.py` `rh-followup-browser.py` `runtime.cjs` `uploads-managers-browser.py` |
 | 43 | `hr-performance-domain-v4.js` | 15 | Avaliação e questionários: propostas e eventos append-only, sem decisões financeiras. | `browser.py` `performance.cjs` `runtime.cjs` |
 | 44 | `hr-performance-ui-v4.js` | 17 | Interface RH de desempenho e questionários. Todas as escritas passam pelo domínio. | `browser.py` `performance.cjs` `rh-development-browser.py` `runtime.cjs` `text-fields-browser.py` |

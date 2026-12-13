@@ -9,14 +9,15 @@
     {
       id: '2026-12-13b',
       date: '13/12/2026',
-      title: 'Pedidos e aprovações: ninguém aprova o seu próprio pedido e a resposta chega sempre',
+      title: 'Pedidos e aprovações: a Administração e o CEO não precisam de autorização e a resposta chega sempre',
       items: [
-        'Ninguém aprova os seus próprios pedidos. Os pedidos da Administração ficam para o CEO ou para a outra pessoa da Administração. Isto inclui férias, ponto, bolsa de horas, alteração de dados, formação, proteção de dados, documentos e escalas. O CEO continua a marcar as suas diretamente.',
-        'As férias da Administração deixam de ser marcadas sozinhas: ficam pendentes até outra pessoa decidir.',
+        'O que a Administração e o CEO fazem não precisa de autorização: as suas férias ficam logo marcadas e podem decidir os seus próprios pedidos (ponto, bolsa de horas, dados, formação, proteção de dados, documentos e escalas).',
+        'Os pedidos das outras pessoas continuam a chegar ao sino do CEO e da Administração.',
         'Quem pede recebe sempre a resposta no sino: «Pedido aprovado» ou «Pedido recusado — motivo». Isto vale para férias, ponto, bolsa de horas, dados, formação, proteção de dados, material e ocupação. O aviso sai do sino quando o abre.',
         'Os pedidos da bolsa de horas, de alteração de dados, de formação e de proteção de dados passam a aparecer no sino do CEO e da Administração.',
         'Na Ocupação da clínica, recusar um pedido passa a exigir um motivo, que chega a quem pediu.',
         'O servidor também verifica estas regras, mesmo que alguém tente contornar o ecrã.',
+        'Mais segurança ao abrir: um registo antigo com dados incompletos (pedidos, material) já não faz falhar o sino nem a página «Os meus dados».',
       ],
     },
     {

@@ -26,7 +26,7 @@ with sync_playwright() as pw:
    check('one card per professional in the live grid',page.locator('.op-periods [data-op-professional]').count()==2)
    check('doctor shows only the types he does (3 lines), technician only Tratamentos',page.locator('[data-op-professional="test_med"] [data-period-row]').count()==3 and page.locator('[data-op-professional="test_tec"] [data-period-row]').count()==1)
    check('no editable «marcados» during the day for doctors',page.locator('[data-op-professional="test_med"] [data-op-field=booked]').count()==0)
-   check('technician keeps vacancies today/tomorrow',page.locator('[data-op-professional="test_tec"] [data-op-field=freeToday]').count()==1 and page.locator('[data-op-professional="test_tec"] [data-op-field=slotsTomorrow]').count()==1)
+   check('technician vacancies are not shown during the day (only opening and closing)',page.locator('.op-periods [data-op-field=freeToday]').count()==0 and page.locator('.op-periods [data-op-field=slotsTomorrow]').count()==0 and 'Vagas' not in page.locator('.op-periods').inner_text())
    r=line(page,'test_med','Consultas');r.locator('[data-period-field=done]').fill('3');r.locator('[data-period-field=missed]').fill('1')
    page.locator('#opSavePeriod').click();page.wait_for_timeout(400)
    page.clock.set_fixed_time(datetime.datetime.combine(datetime.date.today(),datetime.time(11,0),tzinfo=datetime.timezone.utc))

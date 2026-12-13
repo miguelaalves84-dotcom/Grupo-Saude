@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 285 testes · 49 permissões.
+Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 286 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -45,7 +45,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 285 te
 | 24 | `credentials-core-v4.js` | 16 | «Credenciais» (menu Operação) — regras puras, usadas no navegador e no servidor. | `credentials.cjs` |
 | 25 | `credentials-v4.js` | 24 | «Credenciais» (menu Operação) — ecrã. Só Administrativas, Administração e CEO. | `common-components-browser.py` `credentials-browser.py` |
 | 26 | `boot-ready-v4.js` | 1 | Ecrã de carregamento: a página só aparece quando o programa está pronto (menu organizado, perfil e ecrã inicial escolhidos | — |
-| 27 | `operation-core-v4.js` | 72 | Canonical operation rules extracted from App. Mutations return a clone; no transport or production access. | `operation-defaults.cjs` `operation-workflows.cjs` `runtime.cjs` `server-clock.cjs` |
+| 27 | `operation-core-v4.js` | 75 | Canonical operation rules extracted from App. Mutations return a clone; no transport or production access. | `operation-defaults.cjs` `operation-workflows.cjs` `runtime.cjs` `server-clock.cjs` |
 | 28 | `candidate-drag-v4.js` | 8 | Shared pointer/native drag controller; domain validation and persistence remain with each board. All persistence/permissions stay in the dom | `candidate-pointer-browser.py` |
 | 29 | `complaints-core-v4.js` | 13 | Canonical complaints rules: 15 calendar days in Europe/Lisbon; no legal advice or transport. | — |
 | 30 | `recruitment-core-v4.js` | 15 | Shared recruitment rules. No transport, credentials or persistence in this module. | `runtime.cjs` |
@@ -55,7 +55,7 @@ Resumo: 8 áreas · 198 ficheiros de ecrã · 28 funções de servidor · 285 te
 | 34 | `operation-history-v4.js` | 5 | Read-only projection of the original audit trail. No event is rewritten or removed. | `runtime.cjs` |
 | 35 | `chat-core-v4.js` | 11 | Shared Chat policy and immutable commands; no browser identity is a server credential. | `runtime.cjs` |
 | 36 | `chat-files-v4.js` | 3 | Anexos do Chat: no aparelho de quem envia e, com servidor, no servidor 30 dias para os membros da conversa. | `chat-browser.py` |
-| 37 | `app.js` | 186 | Grupo Saúde V4 — camada de dados local substituível por um adapter de API. | `cloudflare-publication.py` `error-log-postgres.cjs` `errors-panel-browser.py` `finance-ui.cjs` `p0-security.cjs` `runtime.cjs` +3 |
+| 37 | `app.js` | 192 | Grupo Saúde V4 — camada de dados local substituível por um adapter de API. | `cloudflare-publication.py` `error-log-postgres.cjs` `errors-panel-browser.py` `finance-ui.cjs` `p0-security.cjs` `runtime.cjs` +3 |
 | 38 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 39 | `requests-core-v4.js` | 12 | Pedidos de consulta — regras do call center e das administrativas (sem IO; reutiliza state.requests). | `requests.cjs` |
 | 40 | `requests-ui-v4.js` | 19 | Pedidos de consulta — separadores do call center e das administrativas. | `requests-browser.py` |

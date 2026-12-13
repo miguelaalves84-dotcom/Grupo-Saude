@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-13a',
+      date: '13/12/2026',
+      title: 'Operação: mudar a equipa durante o dia e vagas no fecho',
+      items: [
+        'Durante o dia há um botão «Mudar equipa»: juntar quem chegou mais tarde (com os mesmos números da abertura) ou retirar quem saiu, com motivo (Doença, Urgência ou Outro) e hora.',
+        'Quem sai fica registado no histórico do dia; os números que já tinha registado aparecem no Fecho com a indicação «Saiu às…».',
+        'As vagas dos técnicos ficam só na Abertura e no Fecho. No Fecho há um quadro «Vagas dos técnicos» para confirmar as vagas de hoje e de amanhã.',
+      ],
+    },
+    {
       id: '2026-12-12d',
       date: '12/12/2026',
       title: 'Chat: grupos para todos e contactos como no telemóvel',

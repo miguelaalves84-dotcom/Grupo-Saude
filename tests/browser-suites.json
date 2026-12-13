@@ -8,7 +8,7 @@
  "common-components-browser",
  "clinic-scope-browser",
  "approvals-flow-browser",
- "operation-rates-browser",
+ "operation-rates-browser", "operation-team-browser",
  "patient-makeups-browser",
  "marketing-meta-browser",
  "launch-browser",

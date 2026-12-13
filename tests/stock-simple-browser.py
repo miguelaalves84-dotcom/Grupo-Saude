@@ -91,6 +91,7 @@ with sync_playwright() as pw:
                 check('«Procurar agora» explains the demo mode', 'demonstração' in p.locator('#stockPricesStatus').inner_text())
                 as_(p, 'test_adm')
                 check('administrativa does not get the prices notice', not any(x.startswith('stock-prices|') for x in bell(p)))
+                check('no minimum question while the order is on its way', not any(x.startswith('stock-min|') for x in bell(p)) and p.locator('[data-stock-min-box]').count() == 0)
                 check('no page errors', not errors); check('no horizontal overflow', p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
                 p.screenshot(path=str(OUT / f'stock-simple-{device}-{theme}.png'), full_page=True); c.close()
     finally:

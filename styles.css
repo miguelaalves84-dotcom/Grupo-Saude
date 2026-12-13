@@ -258,3 +258,16 @@ th{background:var(--soft);color:var(--muted)}
 #firstFillDialog .actions button{min-height:44px;padding:0 18px}
 @media (max-width:640px){#firstFillDialog form{padding:16px 14px 0}#firstFillDialog fieldset{grid-template-columns:1fr}}
 .op-periods-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.op-periods-head h3{margin:0}.op-team-log{margin:6px 0 0}.op-team-section{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.op-team-section h4{margin:0 0 8px}.op-team-leave{display:grid;grid-template-columns:minmax(120px,1fr) minmax(120px,1fr) minmax(140px,1.4fr) auto;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}.op-team-leave b{align-self:center}@media(max-width:700px){.op-team-leave{grid-template-columns:1fr}}.op-vacancies-close{grid-template-columns:minmax(140px,1.3fr) repeat(3,minmax(100px,200px))}
+/* Stock simples das administrativas: três botões grandes */
+.stock-simple-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.stock-simple-big{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:104px;padding:18px 20px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.stock-simple-big b{font-size:1.25rem;line-height:1.2}
+.stock-simple-big small{color:var(--muted);font-size:.92rem}
+.stock-simple-big:hover,.stock-simple-big:focus-visible{border-color:var(--accent)}
+.stock-simple-big.is-active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.stock-simple-min{border-left:4px solid var(--warning)}
+.stock-simple-min .actions{align-items:flex-end;flex-wrap:wrap}
+.stock-simple-min [data-min-qty]{max-width:110px}
+#stockSimplePanel [data-line-qty]{max-width:110px}
+tr.stock-cheaper td{background:var(--success-bg)}
+@media (max-width:720px){.stock-simple-buttons{grid-template-columns:1fr}.stock-simple-big{min-height:76px}}

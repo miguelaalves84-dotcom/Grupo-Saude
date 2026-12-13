@@ -32,6 +32,7 @@ const call=(a,action,data,at)=>{const o=S.execute(states,a,action,{clinicId:'a',
  const again=call(adm,'request-create',{productId:'luvas',quantity:2},'2026-12-03T10:00:00Z');assert.equal(again.id,r1.id,'mesmo produto junta-se ao pedido');assert.equal(states.a.requests.find(r=>r.id===r1.id).quantity,7);
  const alertsBefore=S.alerts(states.a,'a','2026-12-05');assert.ok(!alertsBefore.some(x=>x.kind==='request'),'antes do dia 10 a Administração não vê');
  assert.throws(()=>call(boss,'request-approve',{lines:[{requestId:r1.id,quantity:7}]},'2026-12-05T10:00:00Z'),/dia 10/);
+ assert.equal(S.minPrompts(states.a,'2026-12-11').length,0,'pedido ainda pendente (mesmo de outro mês) → não volta a perguntar');
  pass('pedidos do mês juntam-se e só aparecem à Administração no dia 10');
 
  /* editar/retirar até ao dia 10, só os próprios */

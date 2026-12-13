@@ -32,7 +32,12 @@ with sync_playwright() as pw:
      if not owner:
       check('direct company endpoint adapter denies other profiles',p.evaluate("(()=>{try{GSStockDemo.call('companies',{});return false}catch{return true}})()"));check('direct private interface entry denies other profiles',p.evaluate("(()=>{try{SupplierCompaniesUIV4.open('syn-supp-a');return false}catch{return true}})()"));check('public adapter read excludes private registry',p.evaluate("!('supplierCompanies' in GSStockDemo.read())"));check('backup response does not export private company contents',p.evaluate("(()=>{const b=V4Backup.backup('SYN privacy test');return !b.data.includes('PRIVATE')&&!b.data.includes('supplierCompanies')})()"))
      # Existing clinical request form, with an authorized company selection.
-     p.evaluate("StockUIV4.selectTab('requests')");p.locator('#stockPanel [data-stock-action=request-create]').click();p.locator('#stockForm [name=supplierCompanyId]').select_option(ids['companyId']);submit(p,'stockForm',{'quantity':2,'reason':'SYN company material request'});check('clinic request references existing company without duplicate product',ledger(p)['requests'][0]['supplierCompanyId']==ids['companyId'] and len(ledger(p)['products'])==1)
+     if actor=='test_adm':
+      # administrativa: ecrã simples «Encomendar», com a empresa fornecedora escolhida (segue logo, fora da encomenda do mês)
+      p.evaluate("StockUIV4.render()");f=p.locator('#stockSimpleAdd');f.locator('[name=productId]').select_option(index=1);f.locator('[name=supplierCompanyId]').select_option(ids['companyId']);f.locator('[name=quantity]').fill('2');f.locator('button[type=submit]').click();p.wait_for_timeout(200)
+     else:
+      p.evaluate("StockUIV4.selectTab('requests')");p.locator('#stockPanel [data-stock-action=request-create]').click();p.locator('#stockForm [name=supplierCompanyId]').select_option(ids['companyId']);submit(p,'stockForm',{'quantity':2,'reason':'SYN company material request'})
+     check('clinic request references existing company without duplicate product',ledger(p)['requests'][0]['supplierCompanyId']==ids['companyId'] and len(ledger(p)['products'])==1)
      check('delivery registration alone has not incremented clinic stock',len(ledger(p)['balances'])==0 and len(ledger(p)['movements'])==0)
      if owner:
       p.evaluate("SupplierCompaniesUIV4.open('syn-supp-a')");p.locator('[data-company-action=company-save]').first.click();submit(p,'supplierCompanyForm',{'name':'SYN Other Independent Company','taxId':'509000006','internalNotes':'PRIVATE SECOND COMPANY'});check('CEO creates a distinct company',len(state(p)['supplierCompanies']['companies'])==2)

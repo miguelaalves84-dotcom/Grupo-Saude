@@ -90,9 +90,15 @@ with sync_playwright() as pw:
   rid=p.evaluate("()=>GSStockDemo.call('request-create',{clinicId:'abranfir',productId:'syn-luvas',quantity:5,reason:'SYN reposição',idempotencyKey:'syn-stock-pedido-1'})?.id")
   stat=lambda:p.evaluate(f"()=>GSStockDemo.call('stock',{{clinicId:'abranfir'}}).requests.find(r=>r.id==='{rid}')?.status")
   check(f'{L}: pedido gravado como Pendente',stat()=='Pendente',rid)
+  # a encomenda da administrativa junta-se durante o mês e só chega à Administração/CEO no dia 10
+  rel=p.evaluate(f"()=>GSStockDemo.call('stock',{{clinicId:'abranfir'}}).requests.find(r=>r.id==='{rid}')?.releaseOn")
+  check(f'{L}: pedido fica na encomenda do mês (fecha no dia 10)',bool(rel) and rel.endswith('-10'),rel)
+  back=p.evaluate('()=>new Date().toISOString()')
+  p.clock.set_fixed_time(rel+'T10:30:00')
   sees(p,'stock',L)
   p.evaluate(f"()=>GSStockDemo.call('request-decide',{{clinicId:'abranfir',id:'{rid}',status:'Aprovado',reason:'SYN ok',idempotencyKey:'syn-stock-decisao-1'}})")
   who(p,REQ);check(f'{L}: quem pediu vê o pedido aprovado',stat()=='Aprovado',stat())
+  p.clock.set_fixed_time(back)
 
   # ---------- 6. Escala administrativa (administrativa → Administração/CEO) ----------
   L='Escala'

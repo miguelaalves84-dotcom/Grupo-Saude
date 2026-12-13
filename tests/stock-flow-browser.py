@@ -1,4 +1,5 @@
-"""Stock — circuito aprovado pelo responsável: a administrativa pede vários produtos (com sugestões abaixo do mínimo),
+"""Stock — circuito aprovado pelo responsável: a administrativa junta produtos à encomenda do mês (os que chegaram ao mínimo
+são oferecidos), no dia 10 a encomenda aparece ao CEO/Administração,
 o CEO/Administração aprova em lote escolhendo fornecedor, quantidades e preços (com histórico), a encomenda aparece
 logo à clínica em «A receber», a administrativa confere produto a produto (parcial e «Chegou tudo certo») e o stock
 sobe; o histórico de preços fica por produto e só é visível a quem compra. Dados sintéticos; sem pedidos externos."""
@@ -50,21 +51,27 @@ with sync_playwright() as pw:
                 call(p, 'product-save', {'id': 'gel', 'name': 'SYN Gel', 'reference': 'GEL', 'unit': 'un', 'categoryId': 'cat', 'minimum': 2, 'maximum': 20, 'trackLots': True})
                 call(p, 'product-save', {'id': 'comp', 'name': 'SYN Compressas', 'reference': 'CMP', 'unit': 'pct', 'categoryId': 'cat', 'minimum': 0, 'maximum': 50})
                 call(p, 'price-record', {'productId': 'luvas', 'supplierId': 'sup2', 'unitCostCents': 395, 'kind': 'Cotação', 'on': '2026-10-20'})
-                # 1) administrativa: pedido com vários produtos a partir das sugestões
-                as_(p, 'test_adm'); tap(p, device, p.locator('[role=tab][data-stock-id=requests]')); tap(p, device, p.locator('#stockPanel [data-stock-action=request-create]'))
-                sug = p.locator('[data-stock-suggest]')
-                check('suggestions list products below the minimum with the quantity up to the maximum', 'SYN Luvas' in sug.inner_text() and '+ Pedir 40' in sug.inner_text() and 'SYN Compressas' not in sug.inner_text())
-                tap(p, device, p.locator('[data-suggest-add=luvas]')); tap(p, device, p.locator('[data-suggest-add=gel]')); tap(p, device, p.locator('#stockAddRequestLine'))
-                last = p.locator('#stockRequestLines [data-request-line]').last; last.locator('[name=productId]').select_option('comp'); last.locator('[name=quantity]').fill('3')
-                p.locator('#stockForm [name=reason]').fill('SYN reposição'); tap(p, device, p.locator('#stockForm button[type=submit]')); expect(p.locator('#modal')).not_to_be_visible()
+                # 1) administrativa (dia 4): só três botões; os produtos no mínimo são oferecidos para a encomenda do mês
+                p.clock.set_fixed_time('2026-12-04T10:30:00')
+                as_(p, 'test_adm')
+                check('administrativa sees only the three buttons', p.locator('#stockContent [data-simple-section]').count() == 3 and p.locator('#stockContent [role=tab]').count() == 0 and 'O que gastei' in p.locator('#stockContent').inner_text() and 'O que recebi' in p.locator('#stockContent').inner_text())
+                box = p.locator('[data-stock-min-box]')
+                check('products at the minimum are offered with the quantity up to the maximum', 'SYN Luvas' in box.inner_text() and 'SYN Gel' in box.inner_text() and 'SYN Compressas' not in box.inner_text() and box.locator('[data-stock-min=luvas] [data-min-qty]').input_value() == '40')
+                tap(p, device, p.locator('[data-min-add=luvas]')); p.wait_for_timeout(150); tap(p, device, p.locator('[data-min-add=gel]')); p.wait_for_timeout(150)
+                p.locator('#stockSimpleAdd [name=productId]').select_option('comp'); p.locator('#stockSimpleAdd [name=quantity]').fill('3'); tap(p, device, p.locator('#stockSimpleAdd button[type=submit]')); p.wait_for_timeout(150)
                 reqs = ledger(p)['requests']
-                check('one request per product, grouped together', [(r['productId'], r['quantity']) for r in reqs] == [('luvas', 40), ('gel', 20), ('comp', 3)] and len({r.get('groupId') for r in reqs}) == 1 and reqs[0].get('groupId'))
+                check('one request per product in the December order', [(r['productId'], r['quantity']) for r in reqs] == [('luvas', 40), ('gel', 20), ('comp', 3)] and all(r.get('batch') == '2026-12' and r.get('releaseOn') == '2026-12-10' for r in reqs))
+                check('the month order lists the three products and the minimum box is gone', p.locator('#stockSimplePanel [data-simple-line]').count() == 3 and p.locator('[data-stock-min-box]').count() == 0)
                 check('administrativa cannot approve', p.locator('[data-stock-action=request-approve]').count() == 0)
-                check('names and dates are readable', 'Administrativa Teste' in p.locator('#stockPanel').inner_text() and 'T' not in p.locator('#stockPanel .meta').first.inner_text().split('·')[2])
+                as_(p, 'u1'); tap(p, device, p.locator('[role=tab][data-stock-id=requests]'))
+                check('before the 10th the CEO does not see the month order', p.locator('#stockPanel [data-stock-action=request-approve]').count() == 0 and 'SYN Luvas' not in p.locator('#stockPanel').inner_text())
+                p.clock.set_fixed_time('2026-12-10T10:30:00')
                 # 2) CEO: aprovação em lote com fornecedor, preço e recusa
                 as_(p, 'u1'); p.evaluate("App.showView('today')"); p.wait_for_timeout(200)
                 check('«Hoje» tells the CEO what to approve, with product and quantity', 'Pedido de material por aprovar: SYN Luvas · 40' in p.locator('.today-need').inner_text())
-                p.evaluate("App.showView('stock')"); tap(p, device, p.locator('[role=tab][data-stock-id=requests]')); tap(p, device, p.locator('#stockPanel .actions [data-stock-action=request-approve]'))
+                p.evaluate("App.showView('stock')"); tap(p, device, p.locator('[role=tab][data-stock-id=requests]'))
+                check('names and dates are readable', 'Administrativa Teste' in p.locator('#stockPanel').inner_text() and 'T' not in p.locator('#stockPanel .meta').first.inner_text().split('·')[2])
+                tap(p, device, p.locator('#stockPanel .actions [data-stock-action=request-approve]'))
                 f = p.locator('#stockForm')
                 check('preferred supplier and its price come preselected', f.locator('[name=supplierId]').input_value() == 'sup' and f.locator('[data-approve-line]').nth(0).locator('[name=price]').input_value() == '4.20')
                 check('price history hint shows the best quote', 'Melhor 3,95 € (SYN Fornecedor Sul)' in txt(f.locator('[data-approve-line]').nth(0).locator('[data-price-hint]')))
@@ -77,25 +84,26 @@ with sync_playwright() as pw:
                 check('CEO lands on Encomendas after approving', p.locator('[role=tab][data-stock-id=orders]').get_attribute('aria-selected') == 'true')
                 # 3) administrativa: «A receber», receção parcial e «Chegou tudo certo»
                 as_(p, 'test_adm')
-                check('administrativa opens Stock directly on «A receber»', p.locator('[role=tab][data-stock-id=orders]').get_attribute('aria-selected') == 'true' and 'Encomendada · por receber' in p.locator('#stockPanel').inner_text())
-                check('administrativa never sees prices', 'unitCostCents' not in p.evaluate("JSON.stringify(GSStockDemo.call('stock',{clinicId:'abranfir'}))") and '€' not in p.locator('#stockPanel').inner_text())
+                check('«O que recebi» shows the order to receive', 'Encomendas por receber: 1' in txt(p.locator('[data-simple-section=receive]')))
+                check('administrativa never sees prices', 'unitCostCents' not in p.evaluate("JSON.stringify(GSStockDemo.call('stock',{clinicId:'abranfir'}))") and '€' not in p.locator('#stockContent').inner_text())
                 p.evaluate("App.showView('today')"); p.wait_for_timeout(200)
                 check('«Hoje» tells the clinic there is an order to receive', 'Encomenda por receber: SYN Fornecedor Norte · 2 produtos' in p.locator('.today-need').inner_text())
                 p.locator('.today-need .today-item', has_text='Encomenda por receber').click(); p.wait_for_timeout(300)
-                check('the «Hoje» item opens Stock on the orders', p.evaluate("document.querySelector('main .view.active').id") == 'stock' and p.locator('[role=tab][data-stock-id=orders]').get_attribute('aria-selected') == 'true')
-                tap(p, device, p.locator('#stockPanel [data-stock-action=order-receive]'))
+                check('the «Hoje» item opens Stock on «O que recebi»', p.evaluate("document.querySelector('main .view.active').id") == 'stock' and 'O que recebi' in p.locator('#stockSimplePanel h3').first.inner_text())
+                tap(p, device, p.locator('#stockSimplePanel [data-stock-action=order-receive]'))
                 rec = p.locator('#stockForm')
                 check('receipt is prefilled; lot only for products with lots', rec.locator('[data-stock-receipt=luvas] [name=quantity]').input_value() == '30' and rec.locator('[data-stock-receipt=luvas] [name=lot]').count() == 0 and rec.locator('[data-stock-receipt=gel] [name=lot]').count() == 1)
                 rec.locator('[data-stock-receipt=luvas] [name=quantity]').fill('25'); rec.locator('[data-stock-receipt=gel] [name=lot]').fill('SYN-G1')
                 tap(p, device, rec.locator('button[type=submit]')); expect(p.locator('#modal')).not_to_be_visible()
                 led = ledger(p)
                 check('partial receipt adds only what arrived and keeps the rest to receive', led['orders'][-1]['status'] == 'Parcial' and sum(b['quantity'] for b in led['balances'] if b['productId'] == 'luvas') == 25000 and sum(b['quantity'] for b in led['balances'] if b['productId'] == 'gel') == 20000)
-                tap(p, device, p.locator('#stockPanel [data-stock-action=order-receive]'))
+                tap(p, device, p.locator('[data-simple-section=receive]')); tap(p, device, p.locator('#stockSimplePanel [data-stock-action=order-receive]'))
                 check('second receipt shows only what is missing', p.locator('#stockForm [data-stock-receipt]').count() == 1 and p.locator('#stockForm [data-stock-receipt=luvas] [name=quantity]').input_value() == '5')
                 tap(p, device, p.locator('[data-stock-all-ok]')); expect(p.locator('#modal')).not_to_be_visible()
                 led = ledger(p)
                 check('«Chegou tudo certo» completes the order and the stock', led['orders'][-1]['status'] == 'Recebida' and sum(b['quantity'] for b in led['balances'] if b['productId'] == 'luvas') == 30000)
-                check('finished orders move to «Concluídas»', p.locator('#stockPanel details.stock-done').count() == 1 and 'Nada por receber' in p.locator('#stockPanel').inner_text())
+                tap(p, device, p.locator('[data-simple-section=receive]'))
+                check('nothing left to receive', 'Não há encomendas por receber' in p.locator('#stockSimplePanel').inner_text())
                 # 4) CEO: histórico de preços na ficha do produto
                 as_(p, 'u1'); tap(p, device, p.locator('[role=tab][data-stock-id=inventory]')); tap(p, device, p.locator('[data-stock-action=detail][data-stock-id=luvas]'))
                 summ = txt(p.locator('[data-price-summary]'))

@@ -111,6 +111,10 @@
     {
       "path": "/api/v4-cron-alerts",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/v4-extensions?resource=stock-prices-run",
+      "schedule": "23 6 * * *"
     }
   ],
   "outputDirectory": "dist",

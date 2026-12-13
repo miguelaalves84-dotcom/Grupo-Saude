@@ -7,6 +7,20 @@
 
   const NOTES = [
     {
+      id: '2026-12-13c',
+      date: '13/12/2026',
+      title: 'Stock: ecrã simples para as administrativas, encomenda do mês (dia 10) e pesquisa de preços (dia 5)',
+      items: [
+        'As administrativas veem só três botões no Stock: «O que gastei», «Encomendar» e «O que recebi».',
+        'Encomendar: durante o mês vão juntando o que faz falta à encomenda da clínica e podem mudar ou retirar até ao dia 10. No dia 10 a encomenda inteira aparece à Administração e ao CEO. O que se juntar a partir do dia 10 fica para o mês seguinte.',
+        'Quando um produto chega ao stock mínimo, o programa pergunta à administrativa (no Stock e no sino) se o quer juntar à encomenda: só tem de escrever a quantidade.',
+        'Produto que não está na lista: a administrativa pode pedi-lo, indicando sempre a página da internet onde o encontrou. A Administração aceita (o produto entra na lista) ou recusa com motivo, que chega a quem pediu.',
+        'Novo separador «Preços (dia 5)» para a Administração e o CEO: todos os meses, a partir do dia 5, o programa procura na internet o preço de todos os produtos da lista e avisa no sino quando encontra mais barato. Nada muda sozinho.',
+        'A pesquisa usa o crédito grátis do Brave Search (o programa mostra as pesquisas usadas). Fica ligada quando a chave BRAVE_SEARCH_API_KEY for posta na Vercel.',
+        'O Stock das administrativas passa a ficar guardado no servidor; o servidor só as deixa mexer nos seus próprios pedidos e nunca em produtos, preços ou aprovações.',
+      ],
+    },
+    {
       id: '2026-12-13b',
       date: '13/12/2026',
       title: 'Pedidos e aprovações: a Administração e o CEO não precisam de autorização e a resposta chega sempre',

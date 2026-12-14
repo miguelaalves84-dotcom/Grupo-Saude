@@ -15,7 +15,10 @@ def clock(p,date):p.clock.set_fixed_time(datetime.fromisoformat(date+'T12:00:00+
 def workdate(p,date):
  clock(p,date);p.locator('#opDate').fill(date);p.locator('#opDate').dispatch_event('change');p.evaluate('App.setPhase("open")')
 def add(p,n):
- q=queue(p);q.locator('[data-ending-count]').fill(str(n));button=q.locator('[data-work-add]');button.click() if scope['device']=='desktop' else button.tap()
+ q=queue(p);before=q.locator('[data-work-row]').count();q.locator('[data-ending-count]').fill(str(n));button=q.locator('[data-work-add]');button.click() if scope['device']=='desktop' else button.tap()
+ # em ecrãs de toque o clique chega depois do toque: esperar pelas linhas novas antes de contar
+ try:p.wait_for_function('([n])=>document.querySelectorAll("#opWorkflow_ending [data-work-row]").length>=n',[before+n],timeout=5000)
+ except Exception:print(json.dumps({**scope,'debug':'rows after add','before':before,'now':q.locator('[data-work-row]').count(),'count_input':q.locator('[data-ending-count]').input_value()}),flush=True)
 def save(p):p.locator('#opSaveOpening').click() if scope['device']=='desktop' else p.locator('#opSaveOpening').tap()
 def setup(p,actor,theme):
  clock(p,'2026-11-02');p.goto(URL);p.wait_for_function('window.GSOperationCore&&window.CEOReservedAreaV4');p.evaluate('''([k,a,t,c])=>{const s=JSON.parse(localStorage.getItem(k));s.clinics=[{id:c,name:'SYN-ENDNG A',active:true,operational:true},{id:'syn-ending-b',name:'SYN-ENDNG B',active:true,operational:true}];s.days={};s.requests=[];s.tasks=JSON.parse(JSON.stringify(GSOperationCore.defaultTasks));s.opClinic=c;s.opDate='2026-11-02';s.opPhase='open';s.cash=[];for(const p of [...s.users,...Object.values(s.employees||{})]){p.clinics=[c];p.clinicIds=[c];p.clinic=c;p.active=true;}localStorage.setItem(k,JSON.stringify(s));localStorage.setItem('gs-v4-theme:'+a,t);CEOReservedAreaV4.select(a);}''',[K,actor,theme,CL]);p.evaluate('App.showView("operation")')

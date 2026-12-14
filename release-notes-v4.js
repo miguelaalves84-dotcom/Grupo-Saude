@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-14b',
+      date: '14/12/2026',
+      title: 'Consultas por marcar: clínica, especialidades e médico mais simples',
+      items: [
+        'Em «Durante o dia», o pedido de consulta fica sempre na clínica do dia. No Call Center escolhe-se qualquer clínica a que se tem acesso.',
+        'Aparecem todas as especialidades, mesmo as que a clínica não tem.',
+        'O médico só aparece se tiver a especialidade e trabalhar na clínica escolhida. Se não houver, fica «Sem médico» e o motivo preenche-se sozinho (pode ser mudado).',
+        'A data para voltar a contactar e o n.º de utente da clínica são opcionais (o utente pode ainda não estar inscrito).',
+      ],
+    },
+    {
       id: '2026-12-14',
       date: '14/12/2026',
       title: 'Operação: utentes que terminam o tratamento amanhã também «Durante o dia»',

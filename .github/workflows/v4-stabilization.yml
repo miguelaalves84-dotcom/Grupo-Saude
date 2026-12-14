@@ -45,9 +45,8 @@ jobs:
   browser:
     needs: [regression, plan]
     runs-on: ubuntu-24.04
-    container:
-      image: mcr.microsoft.com/playwright/python:v1.56.0-noble
-      options: --shm-size=1g
+    # Sem a imagem mcr.microsoft.com/playwright (~1 GB): a descarga encravava e o teste era cancelado sem correr.
+    # Só o Chromium da mesma versão, guardado em cache do GitHub.
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -60,8 +59,26 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-      - run: python -m pip install --break-system-packages --timeout 30 --retries 1 playwright==1.56.0
-        timeout-minutes: 2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --break-system-packages --timeout 30 --retries 2 playwright==1.56.0
+        timeout-minutes: 3
+      - name: Chromium 1.56.0 from GitHub cache
+        id: pwcache
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-1.56.0-${{ runner.os }}
+      - name: Download Chromium only when not cached
+        if: steps.pwcache.outputs.cache-hit != 'true'
+        run: python -m playwright install chromium
+        timeout-minutes: 5
+      - name: System libraries for Chromium (without the Microsoft apt mirror that answered 403)
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo env "PATH=$PATH" python -m playwright install-deps chromium
+        timeout-minutes: 6
       - name: Install pinned image comparison tool for visual evidence only
         if: matrix.suite == 'design-system-browser' || matrix.suite == 'executive-design-browser' || matrix.suite == 'reference-layout-browser'
         run: 'python -m pip install --break-system-packages --only-binary=:all: --timeout 30 --retries 1 Pillow==11.3.0'
@@ -69,7 +86,7 @@ jobs:
       - name: Independent PDF parser for declaration downloads
         if: matrix.suite == 'hr-declarations-browser'
         run: 'python -m pip install --break-system-packages --only-binary=:all: --timeout 30 --retries 1 pypdf==6.1.3 PyMuPDF==1.26.6'
-      - name: Verify preinstalled matching Chromium (no apt/browser download)
+      - name: Verify matching Chromium is installed
         run: python -c "import os; from playwright.sync_api import sync_playwright; p=sync_playwright().start(); assert os.path.isfile(p.chromium.executable_path); p.stop()"
       - run: npm run build
         env:

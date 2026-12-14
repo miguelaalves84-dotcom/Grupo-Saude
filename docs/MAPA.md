@@ -45,7 +45,7 @@ Resumo: 8 áreas · 199 ficheiros de ecrã · 28 funções de servidor · 290 te
 | 24 | `credentials-core-v4.js` | 16 | «Credenciais» (menu Operação) — regras puras, usadas no navegador e no servidor. | `credentials.cjs` |
 | 25 | `credentials-v4.js` | 24 | «Credenciais» (menu Operação) — ecrã. Só Administrativas, Administração e CEO. | `common-components-browser.py` `credentials-browser.py` |
 | 26 | `boot-ready-v4.js` | 1 | Ecrã de carregamento: a página só aparece quando o programa está pronto (menu organizado, perfil e ecrã inicial escolhidos | — |
-| 27 | `operation-core-v4.js` | 75 | Canonical operation rules extracted from App. Mutations return a clone; no transport or production access. | `operation-defaults.cjs` `operation-workflows.cjs` `runtime.cjs` `server-clock.cjs` |
+| 27 | `operation-core-v4.js` | 76 | Canonical operation rules extracted from App. Mutations return a clone; no transport or production access. | `operation-defaults.cjs` `operation-workflows.cjs` `runtime.cjs` `server-clock.cjs` |
 | 28 | `candidate-drag-v4.js` | 8 | Shared pointer/native drag controller; domain validation and persistence remain with each board. All persistence/permissions stay in the dom | `candidate-pointer-browser.py` |
 | 29 | `complaints-core-v4.js` | 13 | Canonical complaints rules: 15 calendar days in Europe/Lisbon; no legal advice or transport. | — |
 | 30 | `recruitment-core-v4.js` | 15 | Shared recruitment rules. No transport, credentials or persistence in this module. | `runtime.cjs` |
@@ -55,7 +55,7 @@ Resumo: 8 áreas · 199 ficheiros de ecrã · 28 funções de servidor · 290 te
 | 34 | `operation-history-v4.js` | 5 | Read-only projection of the original audit trail. No event is rewritten or removed. | `runtime.cjs` |
 | 35 | `chat-core-v4.js` | 11 | Shared Chat policy and immutable commands; no browser identity is a server credential. | `runtime.cjs` |
 | 36 | `chat-files-v4.js` | 3 | Anexos do Chat: no aparelho de quem envia e, com servidor, no servidor 30 dias para os membros da conversa. | `chat-browser.py` |
-| 37 | `app.js` | 192 | Grupo Saúde V4 — camada de dados local substituível por um adapter de API. | `cloudflare-publication.py` `error-log-postgres.cjs` `errors-panel-browser.py` `finance-ui.cjs` `p0-security.cjs` `runtime.cjs` +3 |
+| 37 | `app.js` | 193 | Grupo Saúde V4 — camada de dados local substituível por um adapter de API. | `cloudflare-publication.py` `error-log-postgres.cjs` `errors-panel-browser.py` `finance-ui.cjs` `p0-security.cjs` `runtime.cjs` +3 |
 | 38 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 39 | `requests-core-v4.js` | 12 | Pedidos de consulta — regras do call center e das administrativas (sem IO; reutiliza state.requests). | `requests.cjs` |
 | 40 | `requests-ui-v4.js` | 19 | Pedidos de consulta — separadores do call center e das administrativas. | `requests-browser.py` |
@@ -107,7 +107,7 @@ Resumo: 8 áreas · 199 ficheiros de ecrã · 28 funções de servidor · 290 te
 | 86 | `workspace-shell-v4.js` | 68 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 87 | `gs-topnav-v4.js` | 12 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 88 | `gs-searchbar-v4.js` | 5 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 89 | `release-notes-v4.js` | 13 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 89 | `release-notes-v4.js` | 14 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 90 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 91 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 92 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |
@@ -117,7 +117,7 @@ Resumo: 8 áreas · 199 ficheiros de ecrã · 28 funções de servidor · 290 te
 | 96 | `marketing-ui-v4.js` | 42 | One Marketing entry, same local demo state or explicitly enabled isolated API. | `marketing-browser.py` `marketing-meta-browser.py` `opening-composition-browser.py` `profile-audit-browser.py` `search-populated.py` `text-fields-browser.py` |
 | 97 | `stock-demo-v4.js` | 3 | Static synthetic preview adapter. Identity here is simulation, never an API credential. | `approvals-flow-browser.py` `goto-links-browser.py` `profile-audit-browser.py` `stock-flow-browser.py` `stock-simple-browser.py` `stock-tables-browser.py` +2 |
 | 98 | `stock-ui-v4.js` | 48 |  | `profile-audit-browser.py` `stock-flow-browser.py` `stock-simple-browser.py` `stock-tables-browser.py` `supplier-companies-browser.py` `text-fields-browser.py` |
-| 99 | `stock-simple-v4.js` | 10 | Stock simples das administrativas: três botões — «O que gastei», «Encomendar» e «O que recebi». | — |
+| 99 | `stock-simple-v4.js` | 11 | Stock simples das administrativas: três botões — «O que gastei», «Encomendar» e «O que recebi». | — |
 | 100 | `supplier-companies-ui-v4.js` | 11 | CEO-only view within Stock; existing requests/orders remain the single operational ledger. | `lookup-browser.py` `supplier-companies-browser.py` `text-fields-browser.py` |
 | 101 | `document-catalog-ui-v4.js` | 4 | Independent catalogue and one authorised entry to all legacy contract editors. | `legacy-cleanup-browser.py` `stock-tables-browser.py` `text-fields-browser.py` `ux-workspaces-browser.py` |
 | 102 | `attendance-ui-v4.js` | 35 | One controller for the existing Livro de Ponto. Synthetic preview has no authenticated writer. | `agenda-phone-browser.py` `agenda-rh-browser.py` `attendance-browser.py` `attendance-gps-browser.py` `attendance.cjs` `audit-complete-browser.py` +27 |

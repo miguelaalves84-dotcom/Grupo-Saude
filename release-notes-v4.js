@@ -14,6 +14,7 @@
         'A tabela «Utentes que terminam o tratamento amanhã» aparece agora também em «Durante o dia». As administrativas vão classificando (Alta ou Continua) e cada utente classificado sai da lista. Também podem juntar utentes novos.',
         'O Fecho usa o mesmo nome («Utentes que terminam o tratamento amanhã») em vez de «Utentes por classificar». O botão «Classificar agora» leva à tabela.',
         'A tarefa da abertura fica feita ao guardar a abertura. O Fecho continua a avisar enquanto houver utentes por classificar.',
+        'No Fecho também se pode classificar diretamente na tabela (Alta ou Continua, notas) e gravar com «Guardar». O n.º de utente continua bloqueado.',
       ],
     },
     {

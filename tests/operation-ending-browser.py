@@ -17,7 +17,7 @@ def workdate(p,date):
 def add(p,n):
  q=queue(p);before=q.locator('[data-work-row]').count();q.locator('[data-ending-count]').fill(str(n));button=q.locator('[data-work-add]');button.click() if scope['device']=='desktop' else button.tap()
  # em ecrãs de toque o clique chega depois do toque: esperar pelas linhas novas antes de contar
- try:p.wait_for_function('([n])=>document.querySelectorAll("#opWorkflow_ending [data-work-row]").length>=n',[before+n],timeout=5000)
+ try:p.wait_for_function('([n])=>document.querySelectorAll("#opWorkflow_ending [data-work-row]").length>=n',arg=[before+n],timeout=5000)
  except Exception:print(json.dumps({**scope,'debug':'rows after add','before':before,'now':q.locator('[data-work-row]').count(),'count_input':q.locator('[data-ending-count]').input_value()}),flush=True)
 def save(p):p.locator('#opSaveOpening').click() if scope['device']=='desktop' else p.locator('#opSaveOpening').tap()
 def setup(p,actor,theme):

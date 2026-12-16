@@ -101,6 +101,11 @@ const call=(a,action,data,at)=>{const o=S.execute(states,a,action,{clinicId:'a',
  store.delete('appstate:stockPrices');const refused=async(u,o)=>String(u).startsWith('https://api.search.brave.com/')?{ok:false,status:401}:fetchMock(u,o);
  await Price.run(q,{BRAVE_SEARCH_API_KEY:'errada'},refused,{now:'2027-01-05T07:00:00Z'});rep=store.get('appstate:stockPrices').v;assert.match(rep.errors.join(' '),/recusada/);
  assert.ok(Price.MAX_QUERIES<1000,'fica dentro do crédito grátis');
+ // O Brave recusa parâmetros (422): tenta de novo sem língua/país; erros mostram o código.
+ store.delete('appstate:stockPrices');const urls=[];const picky=async(u,o)=>{const x=String(u);if(x.startsWith('https://api.search.brave.com/')){urls.push(x);return /search_lang/.test(x)?{ok:false,status:422}:fetchMock(u,o)}return fetchMock(u,o)};
+ await Price.run(q,{BRAVE_SEARCH_API_KEY:'chave-sintetica'},picky,{now:'2027-03-05T07:00:00Z'});rep=store.get('appstate:stockPrices').v;assert.match(urls[0],/search_lang=pt-pt/);assert.ok(urls.some(x=>!/search_lang/.test(x)),'tenta sem língua');assert.equal(rep.results.find(r=>r.name==='Luvas').bestCents,750,'encontra o preço na segunda tentativa');assert.equal(rep.errors.length,0);
+ store.delete('appstate:stockPrices');const broken=async(u,o)=>String(u).startsWith('https://api.search.brave.com/')?{ok:false,status:500}:fetchMock(u,o);
+ await Price.run(q,{BRAVE_SEARCH_API_KEY:'chave-sintetica'},broken,{now:'2027-04-05T07:00:00Z'});rep=store.get('appstate:stockPrices').v;assert.match(rep.errors.join(' '),/pesquisa indisponível \(código 500\)/);out=await Price.run(q,{BRAVE_SEARCH_API_KEY:'chave-sintetica'},fetchMock,{now:'2027-04-05T07:30:00Z',force:true});assert.notEqual(out.skipped,true,'com avisos, «Procurar agora» pode repetir logo');assert.equal(store.get('appstate:stockPrices').v.errors.length,0);
  // Sites lentos: a pesquisa que não responde é cortada e o produto preso não bloqueia os outros (o servidor corta aos 300 s).
  store.delete('appstate:stockPrices');const hang=(u,o)=>new Promise((res,rej)=>{if(String(u).startsWith('https://api.search.brave.com/'))o?.signal?.addEventListener('abort',()=>rej(new Error('abortado')))});
  const t0=Date.now();await Price.run(q,{BRAVE_SEARCH_API_KEY:'chave-sintetica'},hang,{now:'2027-02-05T07:00:00Z',limits:{search:50,product:300}});rep=store.get('appstate:stockPrices').v;

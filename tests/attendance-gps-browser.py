@@ -75,7 +75,9 @@ with sync_playwright() as pw:
                 # 1) Colaborador com escala: ecrã, regra dos 2 minutos e GPS
                 ctx, p = open_page(browser, 'test_adm', device, theme, '08:57', INSIDE)
                 check('big punch button shows next marking', 'Picar entrada' in p.locator('.punch-button').inner_text())
-                check('GPS card ok with approximate distance and precision', nudge_until(p, INSIDE, "document.getElementById('attendanceGpsCard').dataset.state==='ok'") and 'precisão 12 m' in p.locator('#attendanceGpsDetail').inner_text() and 'a ~' in p.locator('#attendanceGpsDetail').inner_text())
+                gps_ok = nudge_until(p, INSIDE, "document.getElementById('attendanceGpsCard').dataset.state==='ok'&&document.getElementById('attendanceGpsDetail').innerText.includes('precisão 12 m')")
+                if not gps_ok: print(json.dumps({'diagnostic': 'gps card', 'state': p.evaluate("document.getElementById('attendanceGpsCard').dataset.state"), 'detail': p.locator('#attendanceGpsDetail').inner_text()}, ensure_ascii=False), flush=True)
+                check('GPS card ok with approximate distance and precision', gps_ok and 'a ~' in p.locator('#attendanceGpsDetail').inner_text())
                 check('entry blocked 3 minutes early with visible reason', nudge_until(p, INSIDE, "document.querySelector('.punch-button').disabled&&document.getElementById('attendancePunchWhy').textContent.includes('08:58')"))
                 p.clock.set_system_time(at('08:58')); relocate(p, INSIDE)
                 check('entry allowed 2 minutes early', nudge_until(p, INSIDE, "!document.querySelector('.punch-button').disabled"))

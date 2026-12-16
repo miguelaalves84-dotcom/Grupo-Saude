@@ -24,7 +24,7 @@
         'A pesquisa procura o nome do produto de várias formas (por exemplo «ultrassom» e «5 litros»), como as lojas o escrevem.',
         'Lê o preço em mais tipos de loja online. Conta o preço do produto, não portes nem produtos relacionados, e só em euros.',
         'O preço aparece sempre com IVA quando se sabe: se a loja mostra sem IVA, soma 23%. Se a loja não diz, aparece «IVA não indicado — confirme na loja».',
-        'Se a pesquisa falhar, o aviso diz porquê. «Procurar agora» pode repetir logo quando a última pesquisa teve avisos ou deixou algum produto sem preço.',
+        'Se a pesquisa falhar, o aviso diz porquê. «Procurar agora» pode repetir logo quando a última pesquisa teve avisos ou deixou algum produto sem preço (em Portugal ou em Espanha).',
       ],
     },
     {

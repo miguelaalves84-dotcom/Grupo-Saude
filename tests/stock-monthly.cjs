@@ -101,6 +101,10 @@ const call=(a,action,data,at)=>{const o=S.execute(states,a,action,{clinicId:'a',
  store.delete('appstate:stockPrices');const refused=async(u,o)=>String(u).startsWith('https://api.search.brave.com/')?{ok:false,status:401}:fetchMock(u,o);
  await Price.run(q,{BRAVE_SEARCH_API_KEY:'errada'},refused,{now:'2027-01-05T07:00:00Z'});rep=store.get('appstate:stockPrices').v;assert.match(rep.errors.join(' '),/recusada/);
  assert.ok(Price.MAX_QUERIES<1000,'fica dentro do crédito grátis');
+ // Sites lentos: a pesquisa que não responde é cortada e o produto preso não bloqueia os outros (o servidor corta aos 300 s).
+ store.delete('appstate:stockPrices');const hang=(u,o)=>new Promise((res,rej)=>{if(String(u).startsWith('https://api.search.brave.com/'))o?.signal?.addEventListener('abort',()=>rej(new Error('abortado')))});
+ const t0=Date.now();await Price.run(q,{BRAVE_SEARCH_API_KEY:'chave-sintetica'},hang,{now:'2027-02-05T07:00:00Z',limits:{search:50,product:300}});rep=store.get('appstate:stockPrices').v;
+ assert.ok(Date.now()-t0<3000,'não fica à espera para sempre');assert.equal(rep.status,'Concluída','o relatório fica guardado mesmo com sites lentos');assert.equal(rep.results.length,2);assert.match(rep.errors.join(' '),/demoraram demasiado/);
  pass('pesquisa de preços: dia 5, só euros, só páginas públicas, sem chave fica desligada, avisa quando há mais barato');
  console.log(count+' passed');
 })().catch(e=>{console.error(e);process.exit(1)});

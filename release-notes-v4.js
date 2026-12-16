@@ -13,7 +13,7 @@
       items: [
         'A pesquisa procura o nome do produto de várias formas (por exemplo «ultrassom» e «5 litros»), como as lojas o escrevem.',
         'Lê o preço em mais tipos de loja online. Conta o preço do produto, não portes nem produtos relacionados, e só em euros.',
-        'Se a pesquisa falhar, o aviso diz porquê. «Procurar agora» pode repetir logo quando a última pesquisa teve avisos.',
+        'Se a pesquisa falhar, o aviso diz porquê. «Procurar agora» pode repetir logo quando a última pesquisa teve avisos ou deixou algum produto sem preço.',
       ],
     },
     {

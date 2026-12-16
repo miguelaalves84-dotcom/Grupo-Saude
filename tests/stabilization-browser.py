@@ -115,6 +115,9 @@ try:
                         page.locator('#candidateInterviewer').select_option('test_admin')
                         page.locator('#candidateInterviewerPhone').fill('210000000');page.locator('#candidateContactPhone').fill('910000000')
                         page.locator('#candidateConfirmMove').click()
+                        # Espera pela gravação (com a máquina carregada pode demorar um pouco).
+                        try: page.wait_for_function("(k)=>{const c=(JSON.parse(localStorage.getItem(k))||{}).candidates||[];return c[0]&&c[0].stage==='Entrevista marcada'&&(c[0].notifications||[]).length>0}", arg=KEY, timeout=5000)
+                        except Exception: pass
                         verify('Online interview persists with a pending notification, never fake sent', stored(page)['candidates'][0]['stage'] == 'Entrevista marcada' and stored(page)['candidates'][0]['notifications'][0]['status'] == 'PendingConfig')
                         stage_select(page).select_option('Recusado')
                         page.locator('[data-candidate-move]').click()

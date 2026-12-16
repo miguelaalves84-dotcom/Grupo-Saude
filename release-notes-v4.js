@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-16b',
+      date: '16/12/2026',
+      title: 'Pesquisa de preços também em Espanha',
+      items: [
+        'O relatório tem agora duas colunas: «Melhor em Portugal» e «Melhor em Espanha», cada uma com a loja.',
+        'Os preços de Espanha aparecem com IVA de 23% (o programa tira os 21% espanhóis e põe os 23% portugueses), para comparar de forma justa. Atenção aos portes de envio.',
+        'O nome do produto é traduzido sozinho para espanhol. Na ficha do produto há um campo opcional «Nome em espanhol» para corrigir a tradução.',
+      ],
+    },
+    {
       id: '2026-12-16',
       date: '16/12/2026',
       title: 'Pesquisa de preços na internet encontra mais lojas',

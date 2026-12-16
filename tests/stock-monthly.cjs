@@ -89,6 +89,12 @@ const call=(a,action,data,at)=>{const o=S.execute(states,a,action,{clinicId:'a',
  assert.deepEqual(Price.extractPrices('<p class="price"><span class="woocommerce-Price-amount amount"><bdi>1.234,56&nbsp;<span class="woocommerce-Price-currencySymbol">&euro;</span></bdi></span></p>'),[123456],'WooCommerce');
  assert.deepEqual(Price.extractPrices('<span itemprop="price" content="9"></span><meta itemprop="priceCurrency" content="USD">'),[],'só euros também nos outros formatos');
  assert.deepEqual(Price.extractPrices('<span data-price-amount="15.4"></span>'),[],'sem sinal de euros na página não conta');
+ // IVA: mostra sempre com IVA quando se sabe (soma 23% se a loja mostra sem IVA); se não se percebe, fica o preço da loja com aviso.
+ assert.deepEqual(Price.extractOffer('<span itemprop="price" content="5.80">5,80 €</span> <small>s/ IVA</small>'),{rawCents:580,vat:'excl',cents:713});
+ assert.deepEqual(Price.extractOffer('<span itemprop="price" content="7.13">7,13 €</span> <small>IVA incluído</small>'),{rawCents:713,vat:'incl',cents:713});
+ assert.deepEqual(Price.extractOffer('<span itemprop="price" content="5.80">5,80 €</span>'),{rawCents:580,vat:'unknown',cents:580});
+ assert.equal(Price.extractOffer('<script type="application/ld+json">{"@type":"Offer","priceSpecification":{"price":"10","priceCurrency":"EUR","valueAddedTaxIncluded":false}}</script>').cents,1230,'dados organizados dizem «sem IVA»');
+ assert.equal(Price.extractOffer('<span itemprop="price" content="5">5 €</span> s/ IVA <span>c/ IVA 6,15 €</span>').vat,'unknown','página com as duas indicações junto ao preço: não adivinha');
  assert.equal(Price.searchText({name:'Gel Ultrasom 5L',reference:'NOVO-3'}),'Gel ultrassom 5 litros preço','sem aspas, grafia corrigida, litros por extenso');
  assert.equal(Price.searchText({name:'Luvas "nitrilo" M',reference:'LUV'}),'Luvas nitrilo M LUV preço');
  for(const bad of ['http://127.0.0.1/x','http://localhost/x','https://intranet/x','https://a.b:8443/x','file:///etc/passwd','https://user:pw@a.pt/'])assert.equal(Price.safeUrl(bad),null,bad);

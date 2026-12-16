@@ -82,6 +82,15 @@ const call=(a,action,data,at)=>{const o=S.execute(states,a,action,{clinicId:'a',
  assert.deepEqual(Price.extractPrices('<script type="application/ld+json">{"@type":"Product","offers":{"@type":"Offer","price":"4.90","priceCurrency":"EUR"}}</script>'),[490]);
  assert.deepEqual(Price.extractPrices('<meta property="product:price:amount" content="12,50"><meta property="product:price:currency" content="EUR">'),[1250]);
  assert.deepEqual(Price.extractPrices('<script type="application/ld+json">{"@type":"Offer","price":"9","priceCurrency":"USD"}</script>'),[],'só euros');
+ // Outros formatos das lojas: itemprop (PrestaShop), data-price-amount (Magento), WooCommerce; conta o preço do produto, não portes nem relacionados.
+ assert.deepEqual(Price.extractPrices('<span class="current-price-value" itemprop="price" content="8.5">8,50 €</span><span itemprop="price" content="2.99"></span>'),[850],'PrestaShop: o primeiro preço é o do produto');
+ assert.deepEqual(Price.extractPrices('<span itemprop="price">12,90 €</span>'),[1290]);
+ assert.deepEqual(Price.extractPrices('<span data-price-amount="15.4">15,40 €</span><span data-price-amount="3"></span>'),[1540],'Magento');
+ assert.deepEqual(Price.extractPrices('<p class="price"><span class="woocommerce-Price-amount amount"><bdi>1.234,56&nbsp;<span class="woocommerce-Price-currencySymbol">&euro;</span></bdi></span></p>'),[123456],'WooCommerce');
+ assert.deepEqual(Price.extractPrices('<span itemprop="price" content="9"></span><meta itemprop="priceCurrency" content="USD">'),[],'só euros também nos outros formatos');
+ assert.deepEqual(Price.extractPrices('<span data-price-amount="15.4"></span>'),[],'sem sinal de euros na página não conta');
+ assert.equal(Price.searchText({name:'Gel Ultrasom 5L',reference:'NOVO-3'}),'Gel ultrassom 5 litros preço','sem aspas, grafia corrigida, litros por extenso');
+ assert.equal(Price.searchText({name:'Luvas "nitrilo" M',reference:'LUV'}),'Luvas nitrilo M LUV preço');
  for(const bad of ['http://127.0.0.1/x','http://localhost/x','https://intranet/x','https://a.b:8443/x','file:///etc/passwd','https://user:pw@a.pt/'])assert.equal(Price.safeUrl(bad),null,bad);
  assert.ok(Price.safeUrl('https://www.loja.pt/p?x=1'));
  const ledgers={a:{products:[{id:'luvas',name:'Luvas',reference:'LUV',unit:'cx',supplierPrices:[{supplierId:'s',unitCostCents:1000,validFrom:'2026-01-01'}]},{id:'p2',name:'Pinças',reference:'NOVO-1',links:[{url:'https://loja.example.pt/pincas'}],supplierPrices:[]}]},b:{products:[{id:'x',name:'Luvas',reference:'LUV',supplierPrices:[{supplierId:'t',unitCostCents:900,validFrom:'2026-01-01'}]}]}};

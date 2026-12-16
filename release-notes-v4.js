@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-16',
+      date: '16/12/2026',
+      title: 'Pesquisa de preços na internet encontra mais lojas',
+      items: [
+        'A pesquisa procura o nome do produto de várias formas (por exemplo «ultrassom» e «5 litros»), como as lojas o escrevem.',
+        'Lê o preço em mais tipos de loja online. Conta o preço do produto, não portes nem produtos relacionados, e só em euros.',
+        'Se a pesquisa falhar, o aviso diz porquê. «Procurar agora» pode repetir logo quando a última pesquisa teve avisos.',
+      ],
+    },
+    {
       id: '2026-12-14b',
       date: '14/12/2026',
       title: 'Consultas por marcar: clínica, especialidades e médico mais simples',

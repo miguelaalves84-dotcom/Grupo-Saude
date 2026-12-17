@@ -7,6 +7,14 @@
 
   const NOTES = [
     {
+      id: '2026-12-17e',
+      date: '17/12/2026',
+      title: 'Menos avisos falsos da caixa de faturas e recibos',
+      items: [
+        'Quando o Gmail não responde a tempo, a leitura da caixa fica para a execução seguinte sem dar erro. Só avisa se falhar 3 vezes seguidas.',
+      ],
+    },
+    {
       id: '2026-12-17d',
       date: '17/12/2026',
       title: 'Programa mais leve para a base de dados',

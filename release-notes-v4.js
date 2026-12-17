@@ -7,6 +7,25 @@
 
   const NOTES = [
     {
+      id: '2026-12-17b',
+      date: '17/12/2026',
+      title: 'Caixa de faturas e recibos já não excede o tempo',
+      items: [
+        'A leitura automática da caixa de email de faturas e recibos trata menos emails de cada vez e pára antes dos 30 segundos que o agendador espera.',
+        'Os emails que ficarem por tratar entram na execução seguinte, sem repetir nem perder nenhum.',
+      ],
+    },
+    {
+      id: '2026-12-17',
+      date: '17/12/2026',
+      title: 'Pesquisa de preços só nas categorias escolhidas',
+      items: [
+        'A pesquisa de preços na internet passa a procurar só os produtos das categorias marcadas.',
+        'Para marcar: Stock → Configuração → Editar categoria → «Pesquisa de preços na internet» → «Incluir os produtos desta categoria». As categorias marcadas mostram «na pesquisa de preços».',
+        'Todas as categorias começam desmarcadas, também as novas. Sem nenhuma marcada, «Procurar agora» avisa e não gasta pesquisas.',
+      ],
+    },
+    {
       id: '2026-12-16b',
       date: '16/12/2026',
       title: 'Pesquisa de preços também em Espanha',

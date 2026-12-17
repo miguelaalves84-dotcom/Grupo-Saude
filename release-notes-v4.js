@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-17d',
+      date: '17/12/2026',
+      title: 'Programa mais leve para a base de dados',
+      items: [
+        'As atualizações automáticas (a cada 20 segundos) passam a trazer da base de dados só o que mudou, em vez de tudo. Gasta muito menos transferência de dados.',
+        'A leitura das caixas de email deixa de ficar presa quando o Gmail demora a responder: desiste ao fim de poucos segundos e tenta de novo na vez seguinte.',
+      ],
+    },
+    {
       id: '2026-12-17c',
       date: '17/12/2026',
       title: 'Stock: uma só lista de produtos para todas as clínicas',

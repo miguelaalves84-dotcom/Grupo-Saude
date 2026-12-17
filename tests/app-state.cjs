@@ -21,7 +21,7 @@ const ceo={id:'u-ceo',name:'CEO',role:'CEO',active:true,permissions:{}},adm={id:
  const before=(await St.read(db.s,ceo)).revisions['clinics'];w=await St.write(db.s,ceo,{changes:[{key:'clinics',value:[{id:'algarfisio',name:'AlgarFisio (Portimão)'}],rev:before}]});assert.equal(w.done.length,1);
  w=await St.write(db.s,ceo,{changes:[{key:'clinics',value:[{id:'algarfisio',name:'velho'}],rev:before}]});assert.equal(w.conflicts.length,1);assert.equal(w.conflicts[0].value[0].name,'AlgarFisio (Portimão)','stale write returns server version');
  // só o que mudou
- const s1=(await St.read(db.s,ceo)).seq;await St.write(db.s,ceo,{changes:[{key:'reports',list:{upsert:[{id:'p1'}]}}]});const inc=await St.read(db.s,ceo,s1);assert.deepEqual(Object.keys(inc.state),['reports'],'incremental read returns only changes');
+ const s1=(await St.read(db.s,ceo)).seq;await St.write(db.s,ceo,{changes:[{key:'reports',list:{upsert:[{id:'p1'}]}}]});const inc=await St.read(db.s,ceo,s1);assert.deepEqual(Object.keys(inc.state),['reports'],'incremental read returns only changes');assert.equal(db.reads.at(-1),s1,'a base de dados só devolve o que mudou (poupa a transferência da Neon)');
  assert.ok(db.audit.length>0,'writes audited');
  console.log(JSON.stringify({passed:15,scope:'Shared app state on the server: per-block permissions, concurrent list merge, split maps, conflicts, personal data redaction, real-data seed, audit'}));
 })().catch(e=>{console.error(e);process.exit(1)});

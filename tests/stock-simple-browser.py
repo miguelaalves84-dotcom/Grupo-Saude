@@ -95,6 +95,7 @@ with sync_playwright() as pw:
                 check('categories start outside the price search', p.locator('[data-price-search-on]').count() == 0)
                 p.locator('#stockPanel [data-stock-action=category-save][data-stock-id=cat]').click()
                 p.locator('#stockForm [name=priceSearch]').select_option('true'); p.locator('#stockForm button[type=submit]').click(); expect(p.locator('#modal')).not_to_be_visible()
+                check('category and products appear in every clinic (one shared list)', p.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k)),ids=(s.clinics||[]).filter(c=>c.active!==false&&c.operational!==false&&!c.virtual&&c.id!=='administracao').map(c=>String(c.id));return ids.length>1&&ids.every(id=>{const l=s.stockLedgers[id];return l&&l.categories.some(c=>c.id==='cat'&&c.priceSearch===true)&&l.products.some(p=>p.reference==='LUV')})}", K))
                 check('marked category shows «na pesquisa de preços» and is saved', p.locator('[data-price-search-on]').count() == 1 and next(c for c in ledger(p)['categories'] if c['id'] == 'cat').get('priceSearch') is True)
                 as_(p, 'test_adm')
                 check('administrativa does not get the prices notice', not any(x.startswith('stock-prices|') for x in bell(p)))

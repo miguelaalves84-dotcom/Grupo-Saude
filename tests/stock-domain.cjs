@@ -39,5 +39,17 @@ test('approval creates the order for the clinic; receipt per product adds stock 
  run('price-record',{productId:'luvas',supplierName:'Fornecedor C',unitCostCents:380,kind:'Cotação',on:'2026-11-09',note:'por telefone'});
  const q=st.a.priceHistory.at(-1);assert.equal(q.kind,'Cotação');assert.equal(q.supplierName,'Fornecedor C');assert.equal(q.at.slice(0,10),'2026-11-09');
  assert(!JSON.stringify(S.view(st.a,adm,'a')).includes('unitCostCents'));});
+test('categorias, fornecedores e produtos são iguais em todas as clínicas; quantidades ficam de cada clínica',()=>{
+ let st={a:S.empty(),b:S.empty()};const legacy={id:'b-gel',reference:'GEL5',name:'Gel antigo',unit:'un',categoryId:'b-cat',minimum:1,maximum:2,active:true,supplierPrices:[]};st.b.categories.push({id:'b-cat',name:'fisio',active:true});st.b.products.push(legacy);st.b.balances.push({productId:'b-gel',lot:'',expiresOn:null,location:'',quantity:3000,reserved:0,unitCostCents:0});
+ let n=0;const run=(action,data,meta={})=>{const o=S.execute(st,actor(),action,{clinicId:'a',idempotencyKey:'sharecatalog_'+(++n),...data},{at:'2026-12-17T10:00:00Z',...meta});st=o.states;return o.result};
+ run('category-save',{id:'cat-f',name:'Fisio',priceSearch:true},{clinicIds:['a','b','c']});
+ assert.ok(st.c&&st.c.categories.some(c=>c.id==='cat-f'),'clínica sem stock recebe a categoria');assert.equal(st.b.categories.length,1,'mesmo nome: junta, não duplica');assert.equal(st.b.categories[0].id,'b-cat','mantém o id da clínica');assert.equal(st.b.categories[0].priceSearch,true);
+ run('supplier-save',{id:'sup-1',name:'Fornecedor X'},{clinicIds:['a','b','c']});
+ run('product-save',{id:'gel',name:'Gel 5L',reference:'gel5',unit:'un',categoryId:'cat-f',minimum:5,maximum:100,location:'Armário 2',supplierPrices:[{supplierId:'sup-1',unitCostCents:950}]},{clinicIds:['a','b','c']});
+ const pb=st.b.products.find(p=>p.reference.toLowerCase()==='gel5');assert.equal(st.b.products.length,1,'mesma referência: junta');assert.equal(pb.id,'b-gel','o stock da clínica continua ligado ao produto');assert.equal(pb.name,'Gel 5L');assert.equal(pb.minimum,5);assert.equal(pb.location,'Armário 2');assert.equal(pb.categoryId,'b-cat');assert.equal(pb.supplierPrices[0].unitCostCents,950);
+ assert.equal(st.c.products[0].id,'gel');assert.equal(st.c.products[0].supplierPrices[0].supplierId,'sup-1');
+ assert.equal(st.b.balances[0].quantity,3000,'quantidades não mudam');assert.equal(st.c.balances.length,0);assert.equal(st.a.balances.length,0);
+ run('product-save',{id:'gel',name:'Gel 5L',reference:'gel5',unit:'un',categoryId:'cat-f',minimum:7,maximum:100},{clinicIds:['a','b','c']});assert.equal(st.b.products[0].minimum,7,'editar numa clínica muda em todas');assert.equal(st.c.products[0].minimum,7);
+});
 console.log(JSON.stringify({passed:count,scope:'Synthetic domain; PostgreSQL/API validation is separate'}));
 

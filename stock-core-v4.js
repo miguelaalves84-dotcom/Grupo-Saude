@@ -19,6 +19,15 @@ function date(v){const s=text(v);if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||new Date(s+'
 function empty(){return{revision:0,categories:[],products:[],suppliers:[],balances:[],movements:[],requests:[],orders:[],priceHistory:[],receipts:{},minSnooze:{}}}
 function canonical(v){if(Array.isArray(v))return'['+v.map(canonical).join(',')+']';if(v&&typeof v==='object')return'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v)}
 const permissions={'category-save':'stockManage','product-save':'stockManage','supplier-save':'stockManage',receive:'stockReceive',issue:'stockMove',consume:'stockConsume',adjust:'stockMove',reserve:'stockMove',release:'stockMove',transfer:'stockTransfer','request-create':'stockRequest','request-update':'stockRequest','min-dismiss':'stockRequest','proposal-decide':'stockApprove','request-decide':'stockApprove','request-approve':'stockApprove','price-record':'stockCosts','order-create':'stockManage','order-submit':'stockApprove','order-receive':'stockReceive','order-prepare':'stockManage','order-dispatch':'stockManage','order-deliver':'stockManage','order-cancel':'stockApprove','order-document':'stockReceive'};
+const CATALOG_ACTIONS=new Set(['category-save','supplier-save','product-save','proposal-decide','price-record']);
+/* Copia o catálogo de uma clínica para outra. Liga pelo id; se não houver, pelo nome (categorias/fornecedores) ou pela referência (produtos), mantendo o id da clínica de destino. */
+function shareCatalog(src,dst){const low=v=>String(v||'').toLocaleLowerCase('pt').trim(),catMap=new Map(),supMap=new Map();
+ const sync=(list,from,match,map,fix=x=>x)=>{for(const x of from){const found=list.find(y=>y.id===x.id)||list.find(y=>match(y,x));const copy=fix(clone(x));if(found){copy.id=found.id;Object.keys(found).forEach(k=>delete found[k]);Object.assign(found,copy)}else list.push(copy);if(map)map.set(x.id,copy.id)}};
+ dst.categories||=[];dst.suppliers||=[];dst.products||=[];
+ sync(dst.categories,src.categories||[],(y,x)=>low(y.name)===low(x.name),catMap);
+ sync(dst.suppliers,src.suppliers||[],(y,x)=>low(y.name)===low(x.name),supMap);
+ sync(dst.products,src.products||[],(y,x)=>low(y.reference)&&low(y.reference)===low(x.reference),null,p=>({...p,categoryId:catMap.get(p.categoryId)??p.categoryId,supplierPrices:(p.supplierPrices||[]).map(sp=>({...sp,supplierId:supMap.get(sp.supplierId)??sp.supplierId}))}));
+ return dst}
 function execute(original,a,action,data,meta={}){
  const key=permissions[action],cid=text(data.clinicId,100);if(!key)fail('Ação Stock desconhecida.',404);authorize(a,key,cid);
  const target=action==='transfer'?text(data.targetClinicId,100):null;if(target){if(target===cid)fail('Selecione outra clínica.');authorize(a,'stockTransfer',target)}
@@ -131,7 +140,9 @@ result=clone(rec)
   }
   o.history.push({action,actorId:a.id,at,beforeStatus:before.status,status:o.status,reason:text(data.reason)});event(s,cid,action,before,o);result=action==='order-deliver'?result:clone(o);
  }
- for(const ledger of [s,t].filter(Boolean)){for(const b of ledger.balances)if(!Number.isSafeInteger(b.quantity)||!Number.isSafeInteger(b.reserved)||b.quantity<0||b.reserved<0||b.reserved>b.quantity)fail('Integridade de existências inválida.',409);ledger.revision++;}
+ /* Lista única: categorias, fornecedores e produtos (com mínimo, máximo, localização e preços) são iguais em todas as clínicas; só as quantidades e lotes são de cada clínica. */
+ const shared=[];if(CATALOG_ACTIONS.has(action)){const ids=new Set([...(Array.isArray(meta.clinicIds)?meta.clinicIds:[]),...Object.keys(states)].map(String));ids.delete(cid);if(target)ids.delete(target);for(const id of ids){const l=states[id]??=empty();shareCatalog(s,l);shared.push(l)}}
+ for(const ledger of [s,t,...shared].filter(Boolean)){for(const b of ledger.balances)if(!Number.isSafeInteger(b.quantity)||!Number.isSafeInteger(b.reserved)||b.quantity<0||b.reserved<0||b.reserved>b.quantity)fail('Integridade de existências inválida.',409);ledger.revision++;}
  s.receipts[idem]={fingerprint,result:clone(result)};return{states,result,events};
 }
 function alerts(s,cid,today=new Date().toISOString().slice(0,10)){
@@ -140,5 +151,5 @@ function alerts(s,cid,today=new Date().toISOString().slice(0,10)){
 }
 function view(s,a,cid){authorize({...a,readOnly:false},'stockRead',cid);const out=clone(s);delete out.receipts;if(!can(a,'stockCosts')){delete out.priceHistory;for(const p of out.products)if(p.supplierPrices)p.supplierPrices=p.supplierPrices.map(({unitCostCents,...x})=>x);for(const b of out.balances)delete b.unitCostCents;for(const m of out.movements)delete m.costCents;for(const o of out.orders)for(const l of o.lines)delete l.unitCostCents;}out.alerts=alerts(s,cid).filter(x=>!['request','order-draft'].includes(x.kind)||can(a,'stockApprove')).filter(x=>x.kind!=='order'||can(a,'stockReceive'));out.consumption={quantity:s.movements.filter(x=>['consume','consume-reversal'].includes(x.kind)).reduce((n,x)=>n-x.quantity,0),...(can(a,'stockCosts')?{costCents:s.movements.filter(x=>['consume','consume-reversal'].includes(x.kind)).reduce((n,x)=>n+(x.kind==='consume'?x.costCents:-x.costCents),0)}:{})};return out;}
 function publicResult(v,a){return can(a,'stockCosts')?clone(v):JSON.parse(JSON.stringify(v,(key,value)=>['unitCostCents','costCents','priceHistory'].includes(key)?undefined:value))}
-return{publicResult,empty,execute,view,alerts,can,authorize,quantity,money,date,canonical,fail,permissions,period,releaseOn,released,minPrompts};});
+return{publicResult,empty,execute,shareCatalog,view,alerts,can,authorize,quantity,money,date,canonical,fail,permissions,period,releaseOn,released,minPrompts};});
 

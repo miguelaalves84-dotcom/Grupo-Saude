@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-17c',
+      date: '17/12/2026',
+      title: 'Stock: uma só lista de produtos para todas as clínicas',
+      items: [
+        'Categorias, fornecedores e produtos passam a ser os mesmos em todas as clínicas: criar ou editar numa clínica muda em todas.',
+        'Mínimo, máximo, localização e preços dos fornecedores também são iguais em todas as clínicas.',
+        'Só as quantidades e os lotes continuam separados por clínica.',
+      ],
+    },
+    {
       id: '2026-12-17b',
       date: '17/12/2026',
       title: 'Caixa de faturas e recibos já não excede o tempo',

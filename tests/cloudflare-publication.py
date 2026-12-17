@@ -38,7 +38,12 @@ for attempt in range(12):
         time.sleep(10)
 if identity is None:
     # Mostra o que a Cloudflare devolveu (sem segredos: é um endereço público) para se perceber a causa.
-    raise RuntimeError('Cloudflare /api/version did not return JSON (%d bytes): %r' % (len(raw_identity), raw_identity[:300]))
+    hint = ''
+    if raw_identity.lstrip()[:15].lower().startswith(b'<!doctype html'):
+        # A Cloudflare devolve a página em vez da função quando as funções não arrancaram ou quando
+        # o limite diário gratuito de pedidos às funções se esgotou (repõe às 00:00 UTC).
+        hint = ' — a Cloudflare devolveu a página: funções não ativas ou limite diário de pedidos esgotado (repõe às 00:00 UTC)'
+    raise RuntimeError('Cloudflare /api/version did not return JSON (%d bytes)%s: %r' % (len(raw_identity), hint, raw_identity[:300]))
 expected_sha = os.environ['GS_PREVIEW_COMMIT']
 if identity.get('commit') and identity['commit'] != expected_sha:
     raise RuntimeError('Cloudflare deployed a different commit')

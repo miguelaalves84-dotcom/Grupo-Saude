@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-18b',
+      date: '18/12/2026',
+      title: 'Programa mais poupado com a base de dados',
+      items: [
+        'Com o separador escondido, o programa deixa de perguntar ao servidor por novidades. À vista mas sem ninguém mexer há 15 minutos, faz uma pausa e mostra um aviso. Ao tocar no ecrã ou mexer no rato, atualiza logo.',
+        'A leitura das caixas de email e as notificações agendadas só correm das 8h às 21h. O que chegar de noite entra às 8h.',
+        'As gravações nunca param: o que se grava vai sempre logo para o servidor.',
+      ],
+    },
+    {
       id: '2026-12-18',
       date: '18/12/2026',
       title: 'Site público em gruposaude.website',

@@ -84,10 +84,17 @@
   const changed=localStorage.getItem(K)!==JSON.stringify(next);writeLocal(next);active=true;
   const banner=document.querySelector('aside.notice');if(banner&&root.dataset.launch!=='1')banner.textContent='Ligado ao servidor de testes como '+(u.name||'utilizador')+' · '+(u.role||'')+'. As alterações são gravadas no servidor.';
   delete root.dataset.syncStale;if(fast){if(changed){try{document.dispatchEvent(new CustomEvent('gs:state-changed'));document.dispatchEvent(new CustomEvent('gs:user-changed'));window.App?.renderAll?.()}catch{}}}else if(first&&changed){/* Recarrega já com os dados novos, sem mostrar o programa antigo a desaparecer: o ecrã de carregamento fica visível. */try{ss?.setItem('gs-boot-reloading','1')}catch{}const t=document.getElementById('gsBootText');if(t)t.textContent='A atualizar com os dados mais recentes…';root.classList.add('gs-booting');location.reload();return}root.dataset.syncBoot='done';
-  setInterval(pull,20000);addEventListener('focus',pull);addEventListener('online',schedule);schedule()}
+  setInterval(tick,20000);addEventListener('focus',wake);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});for(const e of ['pointerdown','pointermove','keydown','wheel','touchstart'])addEventListener(e,wake,{passive:true,capture:true});addEventListener('online',schedule);schedule()}
  /* Qualquer gravação do estado (por qualquer módulo) é enviada ao servidor. */
  /* Gravar exatamente o mesmo texto não muda nada: não se escreve (na abertura, cerca de 9 em cada 10 gravações eram iguais e custavam segundos num tablet). */
  Storage.prototype.setItem=function(k,v){if(this===localStorage&&k===K){const t=String(v);if(t===lastSet&&origGet.call(this,k)===t)return;origSet.call(this,k,t);lastSet=t;if(active)schedule();return}origSet.call(this,k,v)};
- window.GSServerSync={get active(){return active},push,pull,diff:c=>diff(c||readLocal()),_test:{setBase:b=>{base=clone(b)},isList}};
+ /* Poupança na base de dados: só pergunta ao servidor quando alguém está a usar o programa. Separador escondido: não
+    pergunta. À vista mas sem ninguém mexer há 15 minutos: pausa e mostra um aviso; ao tocar, mexer no rato ou voltar ao
+    separador, atualiza logo. As gravações (push) nunca param. */
+ const IDLE=Number(window.GS_SYNC_IDLE_MS)>0?Number(window.GS_SYNC_IDLE_MS):15*60000;let lastAct=Date.now(),paused=false;
+ function pauseNote(show){let el=document.getElementById('gsSyncPaused');if(!show){el?.remove();return}if(el||!document.body)return;el=document.createElement('button');el.type='button';el.id='gsSyncPaused';el.setAttribute('role','status');el.textContent='Atualização automática em pausa (ninguém mexeu há 15 min). Toque para atualizar.';el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9998;max-width:min(560px,calc(100vw - 32px));padding:10px 16px;border-radius:12px;border:0;font:600 14px/1.4 system-ui,sans-serif;background:#fff7e0;color:#5c4400;box-shadow:0 8px 24px rgba(0,0,0,.2);cursor:pointer';el.addEventListener('click',wake);document.body.append(el)}
+ function wake(){lastAct=Date.now();if(paused){paused=false;pauseNote(false);pull()}}
+ function tick(){if(!active||document.hidden)return;if(Date.now()-lastAct>=IDLE){if(!paused){paused=true;pauseNote(true)}return}pull()}
+ window.GSServerSync={get active(){return active},get paused(){return paused},tick,wake,push,pull,diff:c=>diff(c||readLocal()),_test:{setBase:b=>{base=clone(b)},isList}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

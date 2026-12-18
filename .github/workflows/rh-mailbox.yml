@@ -9,7 +9,7 @@ name: Caixa de recrutamento e notificações
 # (Continua a aceitar o segredo GS_RH_MAIL_CRON_SECRET, se existir.)
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/10 7-20 * * *'  # 8h–21h em Lisboa (o servidor confirma a hora exata: GS_MAIL_HOURS)
   workflow_dispatch:
 permissions:
   id-token: write

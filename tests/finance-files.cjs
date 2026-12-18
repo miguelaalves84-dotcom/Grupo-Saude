@@ -52,5 +52,11 @@ const rejects=async(p,status)=>{try{await p}catch(e){if(status)assert.strictEqua
   r=await call();assert.strictEqual(r.code,200);r=await call();assert.strictEqual(r.code,500);assert.strictEqual(r.body.falhasSeguidas,3);assert.ok(/ETIMEOUT/.test(r.body.detalhe));
   ok=true;r=await call();assert.strictEqual(r.code,200,JSON.stringify(r.body));assert.strictEqual(s.t.get('docs-mail-runs').failures,0);
   assert.strictEqual(D.transient(Object.assign(Error('Invalid credentials'),{authenticationFailed:true})),false)});
+ await check('horário dos emails (GS_MAIL_HOURS=8-21): fora de horas responde logo sem tocar na base de dados; dentro corre',async()=>{const H=require('../api/v4-extensions.js');
+  const call=async(resource,now,extra={})=>{let code=0,body=null;const res={setHeader(){},status(c){code=c;return this},json(b){body=b;return this}};const boom={query:async()=>{throw Error('não devia tocar na base de dados')}};
+   await H({method:'POST',query:{resource},headers:{'x-gs-cron':'s'.repeat(40)},body:{}},res,{context:async()=>({}),fileContext:extra.s||boom,now,inbox:{imapFetch:async()=>({maxUid:null,messages:[]}),people:[],backupFile:async()=>{}},env:{...env,GS_RH_MAIL_CRON_SECRET:'s'.repeat(40),VERCEL_ENV:'production',GS_MAIL_HOURS:'8-21'}});return{code,body}};
+  for(const r of ['docs-mail-run','rh-mail-run','push-run']){const x=await call(r,new Date('2026-12-18T03:00:00Z'));assert.strictEqual(x.code,200,r);assert.strictEqual(x.body.status,'Fora do horário',r)}
+  const night=await call('docs-mail-run',new Date('2026-07-18T20:30:00Z'));assert.strictEqual(night.body.status,'Fora do horário','21h30 de verão em Lisboa');
+  const day=await call('docs-mail-run',new Date('2026-12-18T10:00:00Z'),{s:db()});assert.strictEqual(day.code,200,JSON.stringify(day.body));assert.notStrictEqual(day.body.status,'Fora do horário')});
  console.log(JSON.stringify({passed:results.length,scope:'PDFs do Financeiro no programa (cifrados, fila, 6 meses)'}))
 })().catch(e=>{console.error(e);process.exit(1)});

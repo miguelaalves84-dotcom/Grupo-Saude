@@ -43,6 +43,17 @@ try:
   for v in ['operation','wait','dashboard','clinics','hr','clock']:pb.evaluate('v=>App.showView(v)',v);pb.wait_for_timeout(250)
   check('pages open in server mode without errors',not ea and not eb)
   pb.screenshot(path=str(OUT/'server-sync-ceo.png'))
+  # poupança: sem ninguém mexer, deixa de perguntar ao servidor (mostra aviso); ao tocar, atualiza logo
+  ci=b.new_context(viewport={'width':1366,'height':860});ci.add_init_script('window.GS_SYNC_IDLE_MS=2500');ci.add_cookies([{'name':'gs_test_user','value':'u-adm','url':U}]);pi=ci.new_page();pulls=[]
+  pi.on('request',lambda r:pulls.append(r.url) if 'resource=appstate' in r.url and '&since=' in r.url else None)
+  pi.goto(U+'/index.html');pi.wait_for_function("document.documentElement.dataset.syncBoot==='done'&&window.GSServerSync?.active",timeout=30000);pi.wait_for_load_state('load')
+  pi.wait_for_timeout(3000);pi.evaluate('GSServerSync.tick()');n0=len(pulls)
+  check('idle: sync pauses and shows a notice',pi.evaluate('GSServerSync.paused') and pi.locator('#gsSyncPaused').is_visible())
+  pi.evaluate('GSServerSync.tick()');pi.wait_for_timeout(300)
+  check('idle: no requests to the server while paused',len(pulls)==n0)
+  pi.mouse.click(400,300);pi.wait_for_timeout(800)
+  check('touching the screen updates at once and removes the notice',not pi.evaluate('GSServerSync.paused') and pi.locator('#gsSyncPaused').count()==0 and len(pulls)>n0)
+  ci.close()
   # sem sessão: continua demonstração
   cd=b.new_context();pd=cd.new_page();pd.goto(U+'/index.html');pd.wait_for_function('window.App');pd.wait_for_timeout(1500)
   check('without a session the app stays in demonstration',pd.evaluate("document.documentElement.dataset.sync")!='server')

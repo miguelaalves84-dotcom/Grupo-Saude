@@ -16,4 +16,13 @@ await t('sitemap e robots',()=>{const x=SR.sitemap(C,'https://s.pt');assert.matc
 await t('rota site-page: desligada sem GS_SITE_API_ENABLED; robots com o domínio',async()=>{const mk=()=>({code:0,h:{},body:null,setHeader(k,v){this.h[k]=v},status(c){this.code=c;return this},json(b){this.body=b;return this},send(b){this.body=b;return this},end(){return this}});
  let r=mk();await SP.http({query:{resource:'site-page',path:'/robots.txt'},method:'GET',headers:{host:'site.pt'}},r,{});assert.equal(r.code,503);
  r=mk();await SP.http({query:{resource:'site-page',path:'/robots.txt'},method:'GET',headers:{host:'site.pt'}},r,{GS_SITE_API_ENABLED:'true'});assert.equal(r.code,200);assert.match(r.body,/Sitemap: https:\/\/site.pt\/sitemap.xml/)});
+await t('domínio do site: «/» e robots.txt vão para o site só em gruposaude.website; o programa fica igual',async()=>{const M=await import(require('path').resolve(__dirname,'../middleware.js'));
+ const r=M.siteTarget('gruposaude.website','https://gruposaude.website/');assert.equal(r.pathname,'/api/v4-extensions');assert.equal(r.searchParams.get('resource'),'site-page');assert.equal(r.searchParams.get('path'),'/');
+ assert.equal(M.siteTarget('GruposAude.website:443','https://gruposaude.website/robots.txt').searchParams.get('path'),'/robots.txt');
+ assert.equal(M.siteTarget('gruposaude.online','https://gruposaude.online/'),null);assert.equal(M.siteTarget('evil.website','https://evil.website/'),null);
+ const prog=M.default(new Request('https://gruposaude.online/',{headers:{host:'gruposaude.online'}}));assert.equal(prog.headers.get('x-middleware-next'),'1');
+ const site=M.default(new Request('https://gruposaude.website/',{headers:{host:'gruposaude.website'}}));assert.match(site.headers.get('x-middleware-rewrite'),/resource=site-page&path=%2F$/);
+ const v=require('../vercel.json'),rw=v.rewrites.find(x=>(x.has||[]).some(h=>h.type==='host'&&h.value==='gruposaude.website'));assert.ok(rw&&/resource=site-page/.test(rw.destination));const re=new RegExp('^/'+rw.source.match(/\((.*)\)$/)[1]+'$');
+ assert.ok(re.test('/clinicas/abrantes')&&re.test('/sitemap.xml'));assert.ok(!re.test('/api/v4-extensions')&&!re.test('/.well-known/security.txt'));
+ assert.ok(!require('fs').existsSync(require('path').resolve(__dirname,'../dist/middleware.js'))||false,'middleware não vai para dist')});
 console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error(e);process.exit(1)});

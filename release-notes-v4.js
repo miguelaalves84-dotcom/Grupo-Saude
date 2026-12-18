@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-18',
+      date: '18/12/2026',
+      title: 'Site público em gruposaude.website',
+      items: [
+        'O site das clínicas passa a abrir em gruposaude.website (o www leva ao mesmo endereço). O programa continua em gruposaude.online.',
+        'Os pedidos de consulta feitos no site entram em Pedidos (origem «Website») e as candidaturas em Recrutamento (origem «Site»).',
+        'Cada clínica tem a sua página, com lista para o Google (sitemap). O conteúdo muda-se em Gestão › Site.',
+      ],
+    },
+    {
       id: '2026-12-17e',
       date: '17/12/2026',
       title: 'Menos avisos falsos da caixa de faturas e recibos',

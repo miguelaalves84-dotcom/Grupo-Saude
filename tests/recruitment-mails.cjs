@@ -1,0 +1,21 @@
+'use strict';
+/* Emails do funil: Proposta e Boas-vindas (só quando se escolhe enviar) e lembrete da entrevista na véspera às 10h. */
+const assert=require('node:assert'),R=require('../recruitment-core-v4'),M=require('../lib/rh-mailbox-service');const ok=[];const ck=(n,v)=>{ok.push(n);assert.ok(v,n)};
+const base={id:'c1',name:'Joana Silva',email:'joana@exemplo.pt',stage:'Entrevista marcada',role:'r1',clinic:'k1',history:[],notifications:[],revision:1,interview:{at:'2026-12-05T15:30',mode:'presencial',clinic:'k1'}};
+const ctx={actor:'u1',at:'2026-12-04T09:00:00Z',roles:[{id:'r1',name:'Fisioterapeuta'}],clinics:[{id:'k1',name:'Clínica Lagoa'}]};
+let r=R.update(base,{stage:'Em análise'},ctx);ck('Proposta: sem escolher, não envia',!r.notification);
+r=R.update(base,{stage:'Em análise',notifyOffer:true},ctx);ck('Proposta: com escolha, fica em fila',r.notification?.kind==='offer');
+r=R.update({...base,stage:'Em análise'},{notifyOffer:true},ctx);ck('Proposta: enviar depois de já estar em Proposta',r.notification?.kind==='offer'&&r.candidate.stage==='Em análise');
+r=R.update({...base,stage:'Em análise'},{stage:'Contratado',createEmployee:false,notifyHired:true},ctx);ck('Boas-vindas: com escolha, fica em fila',r.notification?.kind==='hired');
+r=R.update({...base,stage:'Em análise'},{stage:'Contratado',createEmployee:false},ctx);ck('Boas-vindas: sem escolher, não envia',!r.notification);
+const st={jobRoles:[{id:'r1',name:'Fisioterapeuta'}],clinics:[{id:'k1',name:'Clínica Lagoa',address:'Rua A'}]};
+let m=M.compose('offer',base,st);ck('texto da proposta com nome e função',/Olá Joana/.test(m.text)&&/função de Fisioterapeuta/.test(m.text)&&m.subject==='Grupo Saúde — proposta');
+m=M.compose('hired',base,st);ck('texto de boas-vindas',/boas-vindas/.test(m.text));
+m=M.compose('reminder',base,st);ck('lembrete com data, hora e local',/05\/12\/2026/.test(m.text)&&/15:30/.test(m.text)&&/Clínica Lagoa/.test(m.text));
+m=M.compose('offer',base,{...st,rhMail:{templates:{offer:{subject:'X {nome}',text:'Y'}}}});ck('texto editado substitui o original',m.subject==='X Joana');
+const mk=()=>({candidates:[JSON.parse(JSON.stringify(base)),{...JSON.parse(JSON.stringify(base)),id:'c2',interview:{at:'2026-12-06T10:00'}},{...JSON.parse(JSON.stringify(base)),id:'c3',stage:'Em análise'}]});
+let s=mk();ck('antes das 10h da véspera não lembra',M.queueReminders(s,'2026-12-04T09:30:00Z')===0);
+s=mk();ck('a partir das 10h (Lisboa) lembra só quem tem entrevista amanhã',M.queueReminders(s,'2026-12-04T10:05:00Z')===1&&s.candidates[0].notifications[0].kind==='reminder'&&s.candidates[1].notifications.length===0&&s.candidates[2].notifications.length===0);
+ck('não repete o lembrete',M.queueReminders(s,'2026-12-04T10:15:00Z')===0);
+s.candidates[0].interview.at='2026-12-05T17:00';ck('remarcada para outra hora: novo lembrete',M.queueReminders(s,'2026-12-04T11:00:00Z')===1);
+console.log(JSON.stringify({passed:ok.length,scope:'Emails do funil: Proposta, Boas-vindas e lembrete da entrevista'}));

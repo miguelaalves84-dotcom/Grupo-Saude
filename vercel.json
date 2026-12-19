@@ -67,6 +67,21 @@
       ]
     },
     {
+      "source": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "gruposaude.website"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "all"
+        }
+      ]
+    },
+    {
       "source": "/clinic-map-picker-v4(.html)?",
       "headers": [
         {

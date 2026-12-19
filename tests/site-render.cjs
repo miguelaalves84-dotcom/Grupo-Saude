@@ -30,4 +30,9 @@ await t('domínio do site: «/» e robots.txt vão para o site só em gruposaude
  const v=require('../vercel.json'),rw=v.rewrites.find(x=>(x.has||[]).some(h=>h.type==='host'&&h.value==='gruposaude.website'));assert.ok(rw&&/resource=site-page/.test(rw.destination));const re=new RegExp('^/'+rw.source.match(/\((.*)\)$/)[1]+'$');
  assert.ok(re.test('/clinicas/abrantes')&&re.test('/sitemap.xml'));assert.ok(!re.test('/api/v4-extensions')&&!re.test('/.well-known/security.txt'));
  assert.ok(!require('fs').existsSync(require('path').resolve(__dirname,'../dist/middleware.js'))||false,'middleware não vai para dist')});
+await t('site no Google: no domínio do site as páginas podem ser indexadas (o programa continua «noindex»); HEAD também responde',async()=>{const v=require('../vercel.json'),H=v.headers,g=H.findIndex(r=>r.source==='/(.*)'),a=H.findIndex(r=>r.source==='/api/(.*)');
+ const i=H.findIndex(r=>(r.has||[]).some(h=>h.type==='host'&&h.value==='gruposaude.website')&&r.headers.some(x=>x.key==='X-Robots-Tag'&&x.value==='all'));assert.ok(i>g&&i>a,'regra do site depois das gerais');
+ assert.ok(H[g].headers.some(x=>x.key==='X-Robots-Tag'&&/noindex/.test(x.value)),'programa continua noindex');const re=new RegExp('^'+H[i].source+'$');assert.ok(re.test('/')&&re.test('/sitemap.xml')&&!re.test('/api/v4-extensions'));
+ const mk=()=>({code:0,h:{},body:null,setHeader(k,v){this.h[k]=v},status(c){this.code=c;return this},json(b){this.body=b;return this},send(b){this.body=b;return this},end(){return this}});
+ const r=mk();await SP.http({query:{resource:'site-page',path:'/robots.txt'},method:'HEAD',headers:{host:'site.pt'}},r,{GS_SITE_API_ENABLED:'true'});assert.equal(r.code,200)});
 console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error(e);process.exit(1)});

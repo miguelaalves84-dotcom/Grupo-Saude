@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-19',
+      date: '19/12/2026',
+      title: 'Site no Google e nas partilhas',
+      items: [
+        'O site gruposaude.website fica pronto para ser validado no Google Search Console.',
+        'Quem partilhar um link do site no WhatsApp ou no Facebook vê o logótipo do Grupo Saúde.',
+      ],
+    },
+    {
       id: '2026-12-18b',
       date: '18/12/2026',
       title: 'Programa mais poupado com a base de dados',

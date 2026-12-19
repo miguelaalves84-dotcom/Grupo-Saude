@@ -16,7 +16,9 @@ const inCallCenter=()=>{const v=typeof document!=='undefined'&&document.querySel
 function clinics(s=R()){const p=actor(s);if(p.active===false)return[];const all=activeClinics(s);return(isAdmin(s)||role(s)==='CALL CENTER'||role(s)==='ADMINISTRATIVA'&&inCallCenter()?all:all.filter(c=>assigned(p).includes(String(c.id)))).map(c=>String(c.id))}
 const canDashboard=s=>['CEO','ADMINISTRACAO'].includes(role(s))&&actor(s).active!==false&&!!window.RoleAccessAdminV4?.permission(s,'dashboard');
 function canEmployee(id,s=R()){if(String(id)===String(s.currentUser))return actor(s).active!==false;if(!window.RoleAccessAdminV4?.permission(s,'hrManage'))return false;if(isAdmin(s))return true;const p=s.employees?.[id]||(s.users||[]).find(x=>String(x.id)===String(id));if(p?._new&&String(p._createdBy||'')===String(s.currentUser))return role(s)==='ADMINISTRACAO';return role(s)==='ADMINISTRACAO'&&assigned(p||{}).some(cid=>clinics(s).includes(cid))}
-function canClinic(id,action,s=R()){if(!clinics(s).includes(String(id)))return false;if(action==='dashboard')return canDashboard(s);return !!window.RoleAccessAdminV4?.permission(s,action)}
+/* Gerir a ficha da clínica (ação 'clinics') inclui clínicas inativas: ficam na lista como «Inativa» e podem ser reativadas. */
+function managedClinics(s=R()){const p=actor(s);if(p.active===false)return[];const all=(s.clinics||[]).filter(c=>!c.virtual&&c.id!=='administracao');return(isAdmin(s)?all:all.filter(c=>assigned(p).includes(String(c.id)))).map(c=>String(c.id))}
+function canClinic(id,action,s=R()){if(!(action==='clinics'?managedClinics(s):clinics(s)).includes(String(id)))return false;if(action==='dashboard')return canDashboard(s);return !!window.RoleAccessAdminV4?.permission(s,action)}
 function dashboard(s=R(),filter={}){
  if(!canDashboard(s))throw Error('Sem autorização para consultar o Dashboard.');
  const permitted=clinics(s),selected=String(filter.clinicId||'');if(selected&&!permitted.includes(selected))throw Error('Clínica não autorizada ou inativa.');
@@ -35,5 +37,5 @@ function dashboard(s=R(),filter={}){
  return{start,end,clinicId:selected,clinics:activeClinics(s).filter(c=>permitted.includes(String(c.id))).map(c=>({id:String(c.id),name:c.name})),totals,compare,trend,alerts:(s.alerts||[]).filter(a=>ids.has(String(a.clinic||a.clinicId))&&(!a.to||String(a.to)===String(s.currentUser))&&a.status!=='Resolvido').map(a=>({title:a.title,status:a.status}))};
 }
 function ensureAdministrationEntity(){const s=R();s.clinics||=[];if(!s.clinics.some(c=>c.id==='administracao')){s.clinics.push({id:'administracao',name:'Administração',active:true,entityType:'administration',operational:false,virtual:true});localStorage.setItem(K,JSON.stringify(s))}}
-ensureAdministrationEntity();window.AccessScopeV4={actor,role,isAdmin,clinics,inCallCenter,setCallCenterArea:v=>{ccArea=!!v},canEmployee,canClinic,canDashboard,dashboard,assigned,activeClinics,scope:s=>isAdmin(s)?'global':'assigned-clinics',ensureAdministrationEntity};
+ensureAdministrationEntity();window.AccessScopeV4={actor,role,isAdmin,clinics,inCallCenter,setCallCenterArea:v=>{ccArea=!!v},canEmployee,canClinic,managedClinics,canDashboard,dashboard,assigned,activeClinics,scope:s=>isAdmin(s)?'global':'assigned-clinics',ensureAdministrationEntity};
 })();

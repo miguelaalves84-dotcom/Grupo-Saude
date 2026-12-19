@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-19c',
+      date: '19/12/2026',
+      title: 'Clínicas inativas continuam na lista',
+      items: [
+        'Ao inativar uma clínica, ela fica em Tabelas › Clínicas com a etiqueta «Inativa» e pode ser reativada.',
+        'Enquanto inativa não aparece na operação, nas marcações nem no site.',
+      ],
+    },
+    {
       id: '2026-12-19b',
       date: '19/12/2026',
       title: 'Site: uma página por localidade e especialidade',

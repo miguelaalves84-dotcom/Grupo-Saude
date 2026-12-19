@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-19b',
+      date: '19/12/2026',
+      title: 'Site: uma página por localidade e especialidade',
+      items: [
+        'Cada clínica tem o endereço da sua localidade (ex.: gruposaude.website/portimao) e cada especialidade a sua página (ex.: /portimao/fisioterapia).',
+        'Os profissionais que autorizaram aparecer no site têm página própria (ex.: /portimao/fisioterapia/nome).',
+        'Em Gestão › Site › Especialidades pode rever o texto de cada especialidade.',
+        'O mapa com o pino na ficha da clínica fica disponível quando a chave do Google Maps estiver configurada.',
+      ],
+    },
+    {
       id: '2026-12-19',
       date: '19/12/2026',
       title: 'Site no Google e nas partilhas',

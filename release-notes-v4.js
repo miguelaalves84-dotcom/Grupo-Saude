@@ -1,0 +1,367 @@
+/* Novidades («O que há de novo»).
+   Botão ✨ no topo com o número de versões ainda não vistas neste navegador; abre uma janela com as notas por data.
+   Para acrescentar uma versão: pôr um novo bloco no INÍCIO de NOTES (id = data AAAA-MM-DD, ou data + letra se houver duas). */
+(() => {
+  'use strict';
+  if (window.GSReleaseNotesV4) return;
+
+  const NOTES = [
+    {
+      id: '2026-12-19b',
+      date: '19/12/2026',
+      title: 'Site: uma página por localidade e especialidade',
+      items: [
+        'Cada clínica tem o endereço da sua localidade (ex.: gruposaude.website/portimao) e cada especialidade a sua página (ex.: /portimao/fisioterapia).',
+        'Os profissionais que autorizaram aparecer no site têm página própria (ex.: /portimao/fisioterapia/nome).',
+        'Em Gestão › Site › Especialidades pode rever o texto de cada especialidade.',
+        'O mapa com o pino na ficha da clínica fica disponível quando a chave do Google Maps estiver configurada.',
+      ],
+    },
+    {
+      id: '2026-12-19',
+      date: '19/12/2026',
+      title: 'Site no Google e nas partilhas',
+      items: [
+        'O site gruposaude.website fica pronto para ser validado no Google Search Console.',
+        'Quem partilhar um link do site no WhatsApp ou no Facebook vê o logótipo do Grupo Saúde.',
+      ],
+    },
+    {
+      id: '2026-12-18b',
+      date: '18/12/2026',
+      title: 'Programa mais poupado com a base de dados',
+      items: [
+        'Com o separador escondido, o programa deixa de perguntar ao servidor por novidades. À vista mas sem ninguém mexer há 15 minutos, faz uma pausa e mostra um aviso. Ao tocar no ecrã ou mexer no rato, atualiza logo.',
+        'A leitura das caixas de email e as notificações agendadas só correm das 8h às 21h. O que chegar de noite entra às 8h.',
+        'As gravações nunca param: o que se grava vai sempre logo para o servidor.',
+      ],
+    },
+    {
+      id: '2026-12-18',
+      date: '18/12/2026',
+      title: 'Site público em gruposaude.website',
+      items: [
+        'O site das clínicas passa a abrir em gruposaude.website (o www leva ao mesmo endereço). O programa continua em gruposaude.online.',
+        'Os pedidos de consulta feitos no site entram em Pedidos (origem «Website») e as candidaturas em Recrutamento (origem «Site»).',
+        'Cada clínica tem a sua página, com lista para o Google (sitemap). O conteúdo muda-se em Gestão › Site.',
+      ],
+    },
+    {
+      id: '2026-12-17e',
+      date: '17/12/2026',
+      title: 'Menos avisos falsos da caixa de faturas e recibos',
+      items: [
+        'Quando o Gmail não responde a tempo, a leitura da caixa fica para a execução seguinte sem dar erro. Só avisa se falhar 3 vezes seguidas.',
+      ],
+    },
+    {
+      id: '2026-12-17d',
+      date: '17/12/2026',
+      title: 'Programa mais leve para a base de dados',
+      items: [
+        'As atualizações automáticas (a cada 20 segundos) passam a trazer da base de dados só o que mudou, em vez de tudo. Gasta muito menos transferência de dados.',
+        'A leitura das caixas de email deixa de ficar presa quando o Gmail demora a responder: desiste ao fim de poucos segundos e tenta de novo na vez seguinte.',
+      ],
+    },
+    {
+      id: '2026-12-17c',
+      date: '17/12/2026',
+      title: 'Stock: uma só lista de produtos para todas as clínicas',
+      items: [
+        'Categorias, fornecedores e produtos passam a ser os mesmos em todas as clínicas: criar ou editar numa clínica muda em todas.',
+        'Mínimo, máximo, localização e preços dos fornecedores também são iguais em todas as clínicas.',
+        'Só as quantidades e os lotes continuam separados por clínica.',
+      ],
+    },
+    {
+      id: '2026-12-17b',
+      date: '17/12/2026',
+      title: 'Caixa de faturas e recibos já não excede o tempo',
+      items: [
+        'A leitura automática da caixa de email de faturas e recibos trata menos emails de cada vez e pára antes dos 30 segundos que o agendador espera.',
+        'Os emails que ficarem por tratar entram na execução seguinte, sem repetir nem perder nenhum.',
+      ],
+    },
+    {
+      id: '2026-12-17',
+      date: '17/12/2026',
+      title: 'Pesquisa de preços só nas categorias escolhidas',
+      items: [
+        'A pesquisa de preços na internet passa a procurar só os produtos das categorias marcadas.',
+        'Para marcar: Stock → Configuração → Editar categoria → «Pesquisa de preços na internet» → «Incluir os produtos desta categoria». As categorias marcadas mostram «na pesquisa de preços».',
+        'Todas as categorias começam desmarcadas, também as novas. Sem nenhuma marcada, «Procurar agora» avisa e não gasta pesquisas.',
+      ],
+    },
+    {
+      id: '2026-12-16b',
+      date: '16/12/2026',
+      title: 'Pesquisa de preços também em Espanha',
+      items: [
+        'O relatório tem agora duas colunas: «Melhor em Portugal» e «Melhor em Espanha», cada uma com a loja.',
+        'Os preços de Espanha aparecem com IVA de 23% (o programa tira os 21% espanhóis e põe os 23% portugueses), para comparar de forma justa. Atenção aos portes de envio.',
+        'O nome do produto é traduzido sozinho para espanhol. Na ficha do produto há um campo opcional «Nome em espanhol» para corrigir a tradução.',
+      ],
+    },
+    {
+      id: '2026-12-16',
+      date: '16/12/2026',
+      title: 'Pesquisa de preços na internet encontra mais lojas',
+      items: [
+        'A pesquisa procura o nome do produto de várias formas (por exemplo «ultrassom» e «5 litros»), como as lojas o escrevem.',
+        'Lê o preço em mais tipos de loja online. Conta o preço do produto, não portes nem produtos relacionados, e só em euros.',
+        'O preço aparece sempre com IVA quando se sabe: se a loja mostra sem IVA, soma 23%. Se a loja não diz, aparece «IVA não indicado — confirme na loja».',
+        'Se a pesquisa falhar, o aviso diz porquê. «Procurar agora» pode repetir logo quando a última pesquisa teve avisos ou deixou algum produto sem preço (em Portugal ou em Espanha).',
+      ],
+    },
+    {
+      id: '2026-12-14b',
+      date: '14/12/2026',
+      title: 'Consultas por marcar: clínica, especialidades e médico mais simples',
+      items: [
+        'Em «Durante o dia», o pedido de consulta fica sempre na clínica do dia. No Call Center escolhe-se qualquer clínica a que se tem acesso.',
+        'Aparecem todas as especialidades, mesmo as que a clínica não tem.',
+        'O médico só aparece se tiver a especialidade e trabalhar na clínica escolhida. Se não houver, fica «Sem médico» e o motivo preenche-se sozinho (pode ser mudado).',
+        'A data para voltar a contactar e o n.º de utente da clínica são opcionais (o utente pode ainda não estar inscrito).',
+      ],
+    },
+    {
+      id: '2026-12-14',
+      date: '14/12/2026',
+      title: 'Operação: utentes que terminam o tratamento amanhã também «Durante o dia»',
+      items: [
+        'A tabela «Utentes que terminam o tratamento amanhã» aparece agora também em «Durante o dia». As administrativas vão classificando (Alta ou Continua) e cada utente classificado sai da lista. Também podem juntar utentes novos.',
+        'O Fecho usa o mesmo nome («Utentes que terminam o tratamento amanhã») em vez de «Utentes por classificar». O botão «Classificar agora» leva à tabela.',
+        'A tarefa da abertura fica feita ao guardar a abertura. O Fecho continua a avisar enquanto houver utentes por classificar.',
+        'No Fecho também se pode classificar diretamente na tabela (Alta ou Continua, notas) e gravar com «Guardar». O n.º de utente continua bloqueado.',
+      ],
+    },
+    {
+      id: '2026-12-13c',
+      date: '13/12/2026',
+      title: 'Stock: ecrã simples para as administrativas, encomenda do mês (dia 10) e pesquisa de preços (dia 5)',
+      items: [
+        'As administrativas veem só três botões no Stock: «O que gastei», «Encomendar» e «O que recebi».',
+        'Encomendar: durante o mês vão juntando o que faz falta à encomenda da clínica e podem mudar ou retirar até ao dia 10. No dia 10 a encomenda inteira aparece à Administração e ao CEO. O que se juntar a partir do dia 10 fica para o mês seguinte.',
+        'Quando um produto chega ao stock mínimo, o programa pergunta à administrativa (no Stock e no sino) se o quer juntar à encomenda: só tem de escrever a quantidade.',
+        'Produto que não está na lista: a administrativa pode pedi-lo, indicando sempre a página da internet onde o encontrou. A Administração aceita (o produto entra na lista) ou recusa com motivo, que chega a quem pediu.',
+        'Novo separador «Preços (dia 5)» para a Administração e o CEO: todos os meses, a partir do dia 5, o programa procura na internet o preço de todos os produtos da lista e avisa no sino quando encontra mais barato. Nada muda sozinho.',
+        'A pesquisa usa o crédito grátis do Brave Search (o programa mostra as pesquisas usadas). Fica ligada quando a chave BRAVE_SEARCH_API_KEY for posta na Vercel.',
+        'O Stock das administrativas passa a ficar guardado no servidor; o servidor só as deixa mexer nos seus próprios pedidos e nunca em produtos, preços ou aprovações.',
+      ],
+    },
+    {
+      id: '2026-12-13b',
+      date: '13/12/2026',
+      title: 'Pedidos e aprovações: a Administração e o CEO não precisam de autorização e a resposta chega sempre',
+      items: [
+        'O que a Administração e o CEO fazem não precisa de autorização: as suas férias ficam logo marcadas e podem decidir os seus próprios pedidos (ponto, bolsa de horas, dados, formação, proteção de dados, documentos e escalas).',
+        'Os pedidos das outras pessoas continuam a chegar ao sino do CEO e da Administração.',
+        'Quem pede recebe sempre a resposta no sino: «Pedido aprovado» ou «Pedido recusado — motivo». Isto vale para férias, ponto, bolsa de horas, dados, formação, proteção de dados, material e ocupação. O aviso sai do sino quando o abre.',
+        'Os pedidos da bolsa de horas, de alteração de dados, de formação e de proteção de dados passam a aparecer no sino do CEO e da Administração.',
+        'Na Ocupação da clínica, recusar um pedido passa a exigir um motivo, que chega a quem pediu.',
+        'O servidor também verifica estas regras, mesmo que alguém tente contornar o ecrã.',
+        'Mais segurança ao abrir: um registo antigo com dados incompletos (pedidos, material) já não faz falhar o sino nem a página «Os meus dados».',
+      ],
+    },
+    {
+      id: '2026-12-13a',
+      date: '13/12/2026',
+      title: 'Operação: mudar a equipa durante o dia e vagas no fecho',
+      items: [
+        'Durante o dia há um botão «Mudar equipa»: juntar quem chegou mais tarde (com os mesmos números da abertura) ou retirar quem saiu, com motivo (Doença, Urgência ou Outro) e hora.',
+        'Quem sai fica registado no histórico do dia; os números que já tinha registado aparecem no Fecho com a indicação «Saiu às…».',
+        'As vagas dos técnicos ficam só na Abertura e no Fecho. No Fecho há um quadro «Vagas dos técnicos» para confirmar as vagas de hoje e de amanhã.',
+        'Na folha em papel do dia e fecho, as vagas dos técnicos deixam de ser por hora: há só um quadro para preencher no fecho.',
+      ],
+    },
+    {
+      id: '2026-12-12d',
+      date: '12/12/2026',
+      title: 'Chat: grupos para todos e contactos como no telemóvel',
+      items: [
+        'Qualquer pessoa pode criar grupos no Chat, com os colegas com quem já pode falar: «＋» → «Novo grupo», escolher os contactos e dar um nome.',
+        'Os contactos aparecem como numa lista telefónica: pesquisa no topo, «Direção» primeiro e depois as suas clínicas, cada pessoa com fotografia (ou iniciais) e o nome.',
+        'Tocar num contacto abre logo a conversa (ou a que já existe).',
+        'Quem criou o grupo pode juntar ou retirar pessoas e mudar o nome; o CEO e a Administração podem sempre.',
+      ],
+    },
+    {
+      id: '2026-12-12c',
+      date: '12/12/2026',
+      title: 'Administrativas preenchem, a gestão vê as taxas',
+      items: [
+        'Operação diária: as administrativas preenchem os números (realizados, faltas, desmarcações…) mas já não veem as percentagens de ocupação e comparência no Fecho.',
+        'O separador «Estatísticas» e a ocupação em % do painel da Operação ficam só para o CEO e a Administração.',
+      ],
+    },
+    {
+      id: '2026-12-12b',
+      date: '12/12/2026',
+      title: 'Clínicas das administrativas e «Ver como» só para consultar',
+      items: [
+        'Administrativas: em todo o programa só veem e marcam nas clínicas a que estão associadas.',
+        'Exceção: na área Call Center (Tarefas, Pedidos de consulta, Tabela de acordos e Indicadores) veem e marcam em todas as clínicas. Esta área só aparece a quem tem a permissão do Call Center (Administração do sistema › Segurança).',
+        'Ocupação da clínica: os pedidos por aprovar aparecem sempre, mesmo quando o dia escolhido está encerrado.',
+        '«Ver como outra pessoa» é só para consultar: os botões que gravam ficam desligados e aparece um aviso. Para fazer pedidos ou aprovações, entre com a conta da própria pessoa.',
+      ],
+    },
+    {
+      id: '2026-12-12',
+      date: '12/12/2026',
+      title: 'Operação com o mesmo formato em todos os ecrãs',
+      items: [
+        'Credenciais, Ocupação da clínica e Tabela de acordos: cada registo numa linha curta; ao carregar, a ficha completa abre num painel à direita (no telemóvel, em ecrã inteiro).',
+        'Barra de pesquisa igual em todos: «Procurar» sempre à vista e o botão «Filtros» com os restantes. Os filtros ficam lembrados para cada pessoa, neste aparelho.',
+        'Operação diária: quando há muitas consultas por marcar ou por confirmar, aparece a barra para procurar pelo n.º de utente ou filtrar pelo estado.',
+        'Tabela de acordos: a vista «Cartões» passou a chamar-se «Lista».',
+      ],
+    },
+    {
+      id: '2026-12-11b',
+      date: '11/12/2026',
+      title: 'Estabilidade e erros do programa',
+      items: [
+        'Administração do sistema → Auditoria: novo quadro «Erros do programa», com os erros do servidor e dos ecrãs dos colaboradores agrupados por semana (só CEO e Administração).',
+        'O CEO recebe um email quando surgem erros novos — agora também os que acontecem nos ecrãs.',
+        'Esta janela «Novidades», com o que mudou em cada versão.',
+        'Painel do CEO: «À sua espera» em botões lado a lado.',
+      ],
+    },
+    {
+      id: '2026-12-11',
+      date: '11/12/2026',
+      title: 'Navegação nova e dashboards',
+      items: [
+        'À esquerda ficam só as áreas; as subpastas da área escolhida aparecem na barra de cima.',
+        'Barra de baixo com as últimas 10 opções abertas nesta sessão (✕ para fechar).',
+        'Pesquisa igual em todas as listas: Procurar + Filtros + Pesquisar + Limpar.',
+        'Painel do CEO com «À sua espera» no topo (credenciais, prospeções, marketing, pedidos, candidaturas, reclamações, faturas).',
+        'Dashboards: credenciais na Operação; candidaturas e pedidos de dados nos RH; prospeções comerciais e histórias na Gestão.',
+        'Listas compactas com cor por estado e ficha completa numa janela.',
+      ],
+    },
+    {
+      id: '2026-12-10',
+      date: '10/12/2026',
+      title: 'Credenciais e cliques seguros',
+      items: [
+        'Operação → Credenciais: pedido, aprovação e folha A4 numerada.',
+        'Os botões já não gravam a dobrar nem perdem alterações com cliques rápidos.',
+        'Verificação diária automática do programa e security.txt.',
+      ],
+    },
+    {
+      id: '2026-12-08',
+      date: '08/12/2026',
+      title: 'Avisos e consultas externas',
+      items: [
+        'Avisos de prazos da Operação no sino e no telemóvel.',
+        'NIF do fornecedor confirmado no registo europeu e coordenadas da clínica pela morada.',
+        'Melhorias de acessibilidade (contraste, tabelas navegáveis por teclado).',
+      ],
+    },
+    {
+      id: '2026-12-05',
+      date: '05/12/2026',
+      title: 'Site, WhatsApp e publicidade',
+      items: [
+        'Backoffice do site público dentro do programa (CEO/Administração).',
+        'WhatsApp Business com respostas sugeridas pela IA e aprovação humana.',
+        'Documentos e comunicados numa zona única, com visto obrigatório.',
+      ],
+    },
+  ];
+
+  const user = () => {
+    try { return String(JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2') || '{}').currentUser || 'anon'); } catch { return 'anon'; }
+  };
+  const seenKey = () => 'gs-news-seen:' + user();
+  const E = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  function seen() {
+    try { return localStorage.getItem(seenKey()) || ''; } catch { return ''; }
+  }
+  // Por ver: as versões mais recentes do que a última vista. Quem nunca abriu vê só a mais recente como nova.
+  function unseen() {
+    const last = seen();
+    if (!last) return 1;
+    const i = NOTES.findIndex((n) => n.id === last);
+    return i < 0 ? NOTES.length : i;
+  }
+
+  function button() {
+    const bar = document.querySelector('.topbar .top-actions');
+    if (!bar) return null;
+    let b = document.getElementById('gsNewsBtn');
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'gsNewsBtn';
+      b.className = 'icon-btn';
+      b.title = 'Novidades';
+      b.addEventListener('click', open);
+      bar.prepend(b);
+    }
+    const n = unseen();
+    const label = n ? `Novidades (${n} por ver)` : 'Novidades';
+    const html = '✨' + (n ? ` <span class="counter">${n}</span>` : '');
+    if (b.getAttribute('aria-label') !== label) b.setAttribute('aria-label', label);
+    if (b.innerHTML !== html) b.innerHTML = html;
+    // No telemóvel a barra de cima não tem espaço: o mesmo acesso fica no topo do menu lateral.
+    const nav = document.getElementById('nav');
+    if (nav) {
+      let m = document.getElementById('gsNewsNavBtn');
+      if (!m) {
+        m = document.createElement('button');
+        m.type = 'button';
+        m.id = 'gsNewsNavBtn';
+        m.addEventListener('click', open);
+        nav.prepend(m);
+      }
+      const text = '✨ <span>Novidades</span>' + (n ? ` <span class="counter">${n}</span>` : '');
+      if (m.innerHTML !== text) m.innerHTML = text;
+      if (m.getAttribute('aria-label') !== label) m.setAttribute('aria-label', label);
+    }
+    return b;
+  }
+
+  function open() {
+    let d = document.getElementById('gsNewsDialog');
+    if (!d) {
+      d = document.createElement('dialog');
+      d.id = 'gsNewsDialog';
+      d.setAttribute('aria-labelledby', 'gsNewsTitle');
+      document.body.appendChild(d);
+      d.addEventListener('click', (e) => {
+        if (e.target === d || e.target.closest('[data-news-close]')) d.close();
+      });
+    }
+    const fresh = unseen();
+    d.innerHTML =
+      '<div class="gs-news-box"><div class="gs-news-head"><h2 id="gsNewsTitle">Novidades</h2><button type="button" class="secondary" data-news-close>Fechar</button></div>' +
+      NOTES.map(
+        (n, i) => `<section class="gs-news-item${i < fresh ? ' is-new' : ''}"><h3>${E(n.title)} <small>${E(n.date)}${i < fresh ? ' · <b>novo</b>' : ''}</small></h3><ul>${n.items.map((x) => `<li>${E(x)}</li>`).join('')}</ul></section>`
+      ).join('') +
+      '</div>';
+    if (!d.open) d.showModal();
+    try { localStorage.setItem(seenKey(), NOTES[0].id); } catch {}
+    button();
+  }
+
+  const style = document.createElement('style');
+  style.textContent =
+    '#gsNewsDialog{max-width:min(720px,94vw);width:100%;border:none;border-radius:14px;padding:0;background:var(--surface,#fff);color:var(--text,#1a2b3c)}' +
+    '#gsNewsDialog::backdrop{background:rgba(10,20,35,.45)}.gs-news-box{padding:18px 22px;max-height:80vh;overflow:auto}' +
+    '.gs-news-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-18px;background:inherit;padding:4px 0}' +
+    '.gs-news-head h2{margin:0}.gs-news-item{border-top:1px solid var(--line,#e3e8ef);padding:10px 0}.gs-news-item h3{margin:4px 0;font-size:16px}' +
+    '#nav #gsNewsNavBtn{display:none}@media(max-width:799px){.topbar #gsNewsBtn{display:none}#nav #gsNewsNavBtn{display:flex}}' +
+    '.gs-news-item h3 small{font-weight:500;color:var(--muted,#5a6b7c)}.gs-news-item.is-new h3 b{color:#1b7f3b}.gs-news-item ul{margin:6px 0 0;padding-left:20px}.gs-news-item li{margin:3px 0}';
+  document.head.appendChild(style);
+
+  const refresh = () => button();
+  document.addEventListener('DOMContentLoaded', refresh);
+  document.addEventListener('gs:user-changed', refresh);
+  if (document.readyState !== 'loading') refresh();
+
+  window.GSReleaseNotesV4 = { NOTES, open, unseen, refresh };
+})();

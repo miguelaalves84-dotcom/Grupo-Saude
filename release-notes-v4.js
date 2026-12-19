@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-19d',
+      date: '19/12/2026',
+      title: 'Emails automáticos saem do «não responder»',
+      items: [
+        'Convites de acesso, emails de candidaturas, «recebemos o seu email» e avisos de pagamento saem de gruposaude.noreply@gmail.com.',
+        'No fim de cada email aparece o aviso para não responder e os contactos certos: RH, Documentos e o email de cada clínica para marcar consultas (ou o site).',
+      ],
+    },
+    {
       id: '2026-12-19c',
       date: '19/12/2026',
       title: 'Clínicas inativas continuam na lista',

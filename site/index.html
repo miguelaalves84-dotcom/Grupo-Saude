@@ -501,6 +501,8 @@ const pGrid=()=>{const q=nrm(mq),l=pubProds().filter(p=>(!mcat||p.cat===mcat)&&(
 const jobsHtml=l=>l.length?`<div class="cols">${l.map(j=>`<div class="item"><h3>${esc(j.title)}</h3><span class="m small">${esc([j.area,j.clinic].filter(Boolean).join(", "))}</span><p>${esc(j.desc)}</p></div>`).join("")}</div>`:`<p class="m">De momento não há vagas abertas. Pode enviar uma candidatura espontânea.</p>`;
 const arts=l=>l.length?`<div class="cols">${l.map(a=>`<article class="item"><span class="m small">${esc(a.date)}</span><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><details><summary>Ler artigo</summary><div class="stack" style="margin-top:10px">${paras(a.body)}<p class="m small">Conteúdo informativo. Não substitui a avaliação por um profissional de saúde.</p></div></details></article>`).join("")}</div>`:`<p class="m">Sem artigos publicados.</p>`;
 const legal=c=>`<div class="item"><h3>${esc(c.name)}</h3><p class="small m">Entidade: ${esc(c.entity||"—")}<br>NIF: ${esc(c.nif||"—")}<br>Registo ERS n.º ${esc(c.ers||"—")}<br>Licença de funcionamento n.º ${esc(c.lic||"—")}<br>Direção clínica: ${esc(c.director||"—")}</p></div>`;
+/* redes sociais: só nas páginas de cada clínica (cada clínica tem as suas) */
+const socLinks=c=>{const o=c.social||{},a=[];if(/^https:\/\/(www\.)?instagram\.com\//.test(o.instagram||""))a.push(`<a href="${esc(o.instagram)}" rel="noopener" target="_blank">Instagram</a>`);if(/^https:\/\/((www|m)\.)?(facebook|fb)\.com\//.test(o.facebook||""))a.push(`<a href="${esc(o.facebook)}" rel="noopener" target="_blank">Facebook</a>`);if(/^\d{11,15}$/.test(o.whatsapp||""))a.push(`<a href="https://wa.me/${o.whatsapp}" rel="noopener" target="_blank">WhatsApp</a>`);return a.length?`<p class="socials">Siga-nos: ${a.join(" · ")}</p>`:""};
 const contact=(l,v)=>v?`<p>${l}: <span class="sel">${esc(v)}</span>${copyBtn(v)}</p>`:"";
 /* Marketplace escondido até haver produtos e pagamento ativo: mudar SHOP para true. */
 const SHOP=false;
@@ -521,7 +523,8 @@ const team=D.staff.filter(x=>inC(x,c.id)),ac=acN(c.id),vj=actJobs().filter(j=>nr
 return head(esc(town(c)),esc(c.name)+". "+esc(c.address),`<button class="btn" data-a="bk" data-v="${esc(c.id)}">Pedir marcação</button>${navBtns(c)}`,["clinicas","Clínicas"])
 +(c.photo?`<div class="w"><img src="${pic(c.photo)}" alt="Fachada da clínica em ${esc(town(c))}" style="width:100%;max-height:420px;object-fit:cover;border-radius:18px;display:block"></div>`:"")
 +(c.gallery?`<div class="w gal">${c.gallery.split(",").filter(Boolean).map((g,i)=>`<img src="${pic(g)}" alt="Clínica em ${esc(town(c))}, foto ${i+1}" loading="lazy">`).join("")}</div>`:"")
-+band("",`<div class="cols"><div class="item"><h3>Contactos</h3>${contact("Telefone",c.phone)}${contact("E-mail",c.email)}</div><div class="item"><h3>Horário</h3><p class="m">${esc(c.hours||"A confirmar com a clínica.")}</p></div><div class="item"><h3>Acordos e convenções</h3>${ac.length?tags(ac):`<p class="m">Por preencher.</p>`}</div></div>`)
++(c.about?band("",`<div class="stack">${paras(c.about)}</div>`):"")
++band("",`<div class="cols"><div class="item"><h3>Contactos</h3>${contact("Telefone",c.phone)}${contact("E-mail",c.email)}${socLinks(c)}</div><div class="item"><h3>Horário</h3><p class="m">${esc(c.hours||"A confirmar com a clínica.")}</p></div><div class="item"><h3>Acordos e convenções</h3>${ac.length?tags(ac):`<p class="m">Por preencher.</p>`}</div></div>`)
 +band("Especialidades",`<div class="tags">${li(c.spec).map(x=>`<a class="tag" href="${esc(L(spRoute(c,x)))}">${esc(x)}</a>`).join("")}</div>`,"sand")
 +band("Equipa",team.length?`<div class="cols">${team.map(r=>sCard(r)).join("")}</div>`:`<p class="m">Equipa por preencher.</p>`)
 +(vj.length?band("Vagas nesta clínica",jobsHtml(vj),"line"):"")
@@ -672,7 +675,7 @@ function espV(cid,ss){const c=D.clinics.find(x=>x.id===cid),n=c&&li(c.spec).find
 const team=D.staff.filter(r=>inC(r,c.id)&&hasSp(r,n)),other=D.clinics.filter(x=>x!==c&&li(x.spec).includes(n)),more=li(c.spec).filter(x=>x!==n);
 return head(esc(n)+" em "+esc(town(c)),esc(c.name)+". "+esc(c.address),`<button class="btn" data-a="bk" data-v="${esc(c.id)}">Pedir marcação</button>${navBtns(c)}`,["clinica-"+c.id,esc(town(c))])
 +band("",`<div class="stack" style="max-width:760px">${spText(n)||`<p class="m">Consultas de ${esc(n)} na ${esc(c.name)}.</p>`}</div>`)
-+band("",`<div class="cols"><div class="item"><h3>Contactos</h3>${contact("Telefone",c.phone)}${contact("E-mail",c.email)}</div><div class="item"><h3>Horário</h3><p class="m">${esc(c.hours||"A confirmar com a clínica.")}</p></div><div class="item"><h3>Morada</h3><p class="m">${esc(c.address)}</p></div></div>`,"sand")
++band("",`<div class="cols"><div class="item"><h3>Contactos</h3>${contact("Telefone",c.phone)}${contact("E-mail",c.email)}${socLinks(c)}</div><div class="item"><h3>Horário</h3><p class="m">${esc(c.hours||"A confirmar com a clínica.")}</p></div><div class="item"><h3>Morada</h3><p class="m">${esc(c.address)}</p></div></div>`,"sand")
 +(team.length?band("Profissionais",`<div class="cols">${team.map(r=>`<a href="${esc(L("prof~"+r.id+"~"+c.id+"~"+spSlug(n)))}" style="color:inherit;text-decoration:none">${sCard(r)}</a>`).join("")}</div>`):"")
 +(other.length?band(esc(n)+" noutras clínicas",`<div class="tags">${other.map(x=>`<a class="tag" href="${esc(L(spRoute(x,n)))}">${esc(town(x))}</a>`).join("")}</div>`,"line"):"")
 +(more.length?band("Outras especialidades em "+esc(town(c)),`<div class="tags">${more.map(x=>`<a class="tag" href="${esc(L(spRoute(c,x)))}">${esc(x)}</a>`).join("")}</div>`,"line"):"")}
@@ -680,7 +683,7 @@ function profV(sid,cid,ss){const r=D.staff.find(x=>x.id===sid),c=D.clinics.find(
 return head(esc(r.name),esc(r.role||n)+" — "+esc(c.name),`<button class="btn" data-a="bk" data-v="${esc(c.id)}">Pedir marcação</button>`,[spRoute(c,n),esc(n)+" em "+esc(town(c))])
 +band("",`<div class="cols">${sCard(r,1)}<div class="item"><h3>${esc(n)} em ${esc(town(c))}</h3><p class="m">${esc(c.address)}</p>${contact("Telefone",c.phone)}<a href="${esc(L(spRoute(c,n)))}">Ver ${esc(n)} em ${esc(town(c))}</a></div></div>`)}
 function fromApi(c){const town=id=>(c.clinics.find(x=>x.id===id)||{}).city||"";
- D.clinics=c.clinics.map(x=>({id:x.id,name:x.name,entity:x.entity,nif:x.nif,ers:x.ers,lic:x.license,director:x.director,city:x.city,address:x.address,lat:x.geo?.lat||"",lng:x.geo?.lng||"",phone:x.phone,email:x.email,hours:hoursTxt(x.hours),spec:x.specialties.join(", "),photo:x.photo,gallery:x.gallery.join(","),about:x.description}));
+ D.clinics=c.clinics.map(x=>({id:x.id,name:x.name,entity:x.entity,nif:x.nif,ers:x.ers,lic:x.license,director:x.director,city:x.city,address:x.address,lat:x.geo?.lat||"",lng:x.geo?.lng||"",phone:x.phone,email:x.email,hours:hoursTxt(x.hours),spec:x.specialties.join(", "),photo:x.photo,gallery:x.gallery.join(","),about:x.description,social:x.social||{}}));
  D.staff=c.staff.map(x=>({id:x.id,name:x.name,role:x.role,cedula:x.cedula,order:x.order,photo:x.photo,clinics:x.clinics.join(","),spec:(x.specialties||[]).join(", ")}));D.specTxt=Object.fromEntries((c.specialties||[]).map(x=>[x.name,{slug:x.slug,text:x.text}]));
  D.acordos=c.agreements.map(x=>({id:x.name,name:x.name,type:x.type,obs:x.obs,logo:x.logo||"",clinics:x.clinics.join(",")}));
  D.jobs=c.jobs.map(x=>({id:x.id,title:x.title,area:x.role,clinic:town(x.clinic),desc:x.description,active:"sim"}));

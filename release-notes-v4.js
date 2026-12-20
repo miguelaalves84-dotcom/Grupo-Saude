@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-20d',
+      date: '20/12/2026',
+      title: 'Redes sociais por clínica no site',
+      items: [
+        'Em Gestão › Site › Clínicas, cada clínica tem os seus campos de Instagram, Facebook e WhatsApp. Só aparecem nas páginas dessa clínica no site.',
+        'Saíram as redes sociais gerais do grupo em «Textos e contactos».',
+        'A apresentação de cada clínica passa a aparecer na página da clínica no site.',
+      ],
+    },
+    {
       id: '2026-12-20c',
       date: '20/12/2026',
       title: 'Caixas de email lidas de 15 em 15 minutos',

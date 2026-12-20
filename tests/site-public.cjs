@@ -26,4 +26,11 @@ await T('logótipos dos acordos: só aparecem com autorização da entidade; lis
  C.setAgreement(s,'Seguro X',{logoAuthorized:true});assert.equal(C.publicContent(s).agreements.find(a=>a.name==='Seguro X').logo,PNG,'mantém o logótipo guardado e mostra com autorização');assert.deepEqual(C.missingLogos(s),['Seguro Y']);
  assert.throws(()=>C.setAgreement(s,'Seguro Y',{logo:'http://x/logo.png',logoAuthorized:true}),/https/);assert.throws(()=>C.setAgreement(s,'Seguro Y',{logo:'data:image/svg+xml;base64,PHN2Zz4=',logoAuthorized:true}),/https/);
  C.setAgreement(s,'Seguro X',{logo:'',logoAuthorized:true});assert.equal(C.publicContent(s).agreements.find(a=>a.name==='Seguro X').logo,'');assert.deepEqual(C.missingLogos(s),['Seguro X','Seguro Y'])});
+await T('redes sociais por clínica: Instagram/Facebook validados, WhatsApp com indicativo; nada de redes gerais',async()=>{const C=require('../site-admin-core-v4');
+ const s={currentUser:'u1',users:[{id:'u1',role:'CEO',active:true}],clinics:[{id:'a',name:'A',active:true},{id:'b',name:'B',active:true}],siteContent:{settings:{social:{instagram:'https://instagram.com/velho'}}}};
+ C.setClinic(s,'a',{description:'Texto',instagram:'instagram.com/clinica.a',facebook:'https://www.facebook.com/clinicaA',whatsapp:'912 345 678'});
+ const pc=C.publicContent(s),a=pc.clinics.find(c=>c.id==='a'),b=pc.clinics.find(c=>c.id==='b');
+ assert.deepEqual(a.social,{instagram:'https://instagram.com/clinica.a',facebook:'https://www.facebook.com/clinicaA',whatsapp:'351912345678'});assert.deepEqual(b.social,{instagram:'',facebook:'',whatsapp:''},'cada clínica tem as suas');
+ assert.throws(()=>C.setClinic(s,'a',{instagram:'https://mau.example/x'}),/Instagram/);assert.throws(()=>C.setClinic(s,'a',{whatsapp:'123'}),/WhatsApp/);
+ C.saveSettings(s,{name:'Grupo Saúde',rhEmail:'rh@example.invalid'});assert.equal(s.siteContent.settings.social,undefined);assert.equal(C.publicContent(s).settings.social,undefined)});
 console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error(e);process.exit(1)});

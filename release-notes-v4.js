@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-20a',
+      date: '20/12/2026',
+      title: 'Faturas de fornecedores por clínica',
+      items: [
+        'As faturas de fornecedores enviadas para gruposaude.documentos@gmail.com são lidas: a clínica sai do NIF do cliente (e do nome ou morada quando a empresa tem várias clínicas).',
+        'Se o fornecedor ainda não existe nessa clínica, é criado e aparece um aviso no sino para confirmar o nome.',
+        'Em Financeiro › Fornecedores vê a conta corrente de cada fornecedor: faturas, PDF, por pagar e pagas.',
+        'Quando a leitura tem dúvidas, a fatura fica em «Documentos por classificar» com a opção «Fatura de fornecedor».',
+      ],
+    },
+    {
       id: '2026-12-19d',
       date: '19/12/2026',
       title: 'Emails automáticos saem do «não responder»',

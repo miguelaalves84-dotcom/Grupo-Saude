@@ -631,3 +631,8 @@ button.ag-cell:focus{outline:2px solid var(--primary,#176b5b);outline-offset:-2p
 #occupancy .occ-warn{border-left:4px solid #f59e0b}
 #occupancy .occ-req{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--line,#e2e8f0);padding:8px 0}
 #occupancy .occ-note{color:#b45309}
+/* Acordos: logótipo da entidade para o site (ficha do acordo) */
+.ag-logo-box{border:1px solid var(--border,#d9dee5);border-radius:10px;padding:8px 12px;margin:8px 0}
+.ag-logo-box legend{font-weight:600;padding:0 4px}
+.ag-logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ag-logo img{max-height:56px;max-width:140px;display:block;background:#fff;border-radius:6px}

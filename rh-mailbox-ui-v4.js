@@ -4,7 +4,7 @@
    O servidor lê a caixa e envia; aqui só se mostra e se guardam os textos (chave partilhada «rhMail»). */
 (()=>{'use strict';if(window.RhMailboxV4)return;
 const K='grupo_saude_v4_demo_2',E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KINDS=[['received','Agradecimento (CV recebido)'],['interview','Entrevista marcada'],['reminder','Lembrete (véspera, 10h)'],['offer','Proposta'],['hired','Boas-vindas (admitido)'],['rejection','Recusa']],KIND=Object.fromEntries(KINDS);
+const KINDS=[['received','Agradecimento (CV recebido)'],['askcv','Pedido de currículo (email sem CV)'],['interview','Entrevista marcada'],['reminder','Lembrete (véspera, 10h)'],['offer','Proposta'],['hired','Boas-vindas (admitido)'],['rejection','Recusa']],KIND=Object.fromEntries(KINDS);
 const read=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch{return{}}},write=s=>{localStorage.setItem(K,JSON.stringify(s));try{window.GSServerSync?.push?.()}catch{}};
 const can=()=>!!window.RoleAccessAdminV4?.can('hrManage');
 const when=at=>{if(!at)return'—';const d=new Date(at);return isNaN(d)?E(at):d.toLocaleString('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};

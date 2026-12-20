@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-20b',
+      date: '20/12/2026',
+      title: 'Logótipo na ficha do acordo e pedido de currículo',
+      items: [
+        'Na ficha de cada acordo (Operação › Acordos) pode carregar o logótipo da entidade e marcar que a entidade autorizou. É o mesmo logótipo de Site › Acordos e aparece no site.',
+        'Quem envia um email para gruposaude.rh@gmail.com sem currículo recebe uma resposta automática a pedir o CV em PDF ou Word (no máximo uma vez por semana para o mesmo endereço). Publicidade e emails automáticos são ignorados.',
+        'O texto desse email pode ser alterado em Recrutamento › Caixa de email («Pedido de currículo»).',
+      ],
+    },
+    {
       id: '2026-12-20a',
       date: '20/12/2026',
       title: 'Faturas de fornecedores por clínica',

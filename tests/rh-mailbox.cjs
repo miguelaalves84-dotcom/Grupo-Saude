@@ -15,7 +15,7 @@ const msg=(uid,from,name,file='CV.pdf',data=pdf)=>({uid,messageId:'<m'+uid+'@x>'
   await M.run(d0.s,env,{fetch:async()=>{throw Object.assign(Error('Command failed'),{authenticationFailed:true})},send:async()=>({})});
   const st0=(await St.read(d0.s,{id:'u-ceo',role:'CEO',active:true,permissions:{}},0)).state.rhMail;assert.equal(st0.lastUid,undefined,'failed read does not count as first connection');assert.match(st0.lastError.message,/Gmail recusou/);
   await M.run(d0.s,env,{fetch:async l=>(seen0.push(l),{messages:[],maxUid:0}),send:async()=>({})});assert.equal(seen0[0],null);pass('a failed login keeps the «first connection» rule (old emails are not read)')}
- let inbox=[msg(11,'ana.silva@example.invalid','Ana Silva'),{...msg(12,'publicidade@example.invalid','Loja'),attachments:[]}],sent=[];
+ let inbox=[msg(11,'ana.silva@example.invalid','Ana Silva'),{...msg(12,'publicidade@example.invalid','Loja'),attachments:[],auto:true}],sent=[];
  const seen=[];const deps={fetch:async last=>(seen.push(last),{messages:inbox.filter(m=>m.uid>last),maxUid:Math.max(last,...inbox.map(m=>m.uid))}),send:async m=>{sent.push(m);return{id:'smtp-'+sent.length}},now:()=>'2026-11-24T10:05:00.000Z'};
  let r=await M.run(db.s,env,deps);assert.equal(r.created,1);assert.equal(r.skipped.length,1,'email without CV ignored');
  let st=(await St.read(db.s,ceo,0)).state,c=st.candidates[0];
@@ -59,4 +59,10 @@ const msg=(uid,from,name,file='CV.pdf',data=pdf)=>({uid,messageId:'<m'+uid+'@x>'
  /* modelos editáveis */
  const tpl=JSON.parse(JSON.stringify(st.rhMail));tpl.templates={received:{subject:'Obrigado, {nome}!',text:'Recebido, {nome}.'}};await St.write(db.s,ceo,{changes:[{key:'rhMail',value:tpl,rev:(await St.read(db.s,ceo,0)).revisions.rhMail}]});
  inbox.push(msg(21,'eva@example.invalid','Eva Dias'));await M.run(db.s,env,deps);assert.equal(sent.at(-1).subject,'Obrigado, Eva!');pass('editable templates used');
+ {const n0=sent.length;inbox.push({...msg(30,'joana@example.invalid','Joana Reis'),attachments:[]},{...msg(31,'joana@example.invalid','Joana Reis'),attachments:[]},{...msg(32,'no-reply@banco.example.invalid','Banco'),attachments:[]},{...msg(33,'promo@example.invalid','Promo'),attachments:[],auto:true});
+  r=await M.run(db.s,env,deps);const asks=sent.slice(n0).filter(m=>/envie o seu currículo/.test(m.subject));assert.equal(asks.length,1,'one CV request per sender');assert.equal(asks[0].to,'joana@example.invalid');assert.match(asks[0].text,/Olá Joana/);assert.match(asks[0].text,/PDF ou Word/);
+  st=(await St.read(db.s,ceo,0)).state;assert.ok(!st.candidates.some(x=>x.email==='joana@example.invalid'),'no candidate without CV');assert.equal(st.rhMail.log[0].kind,'askcv');
+  inbox.push({...msg(34,'joana@example.invalid','Joana Reis'),attachments:[]});await M.run(db.s,env,deps);assert.equal(sent.slice(n0).filter(m=>/envie o seu currículo/.test(m.subject)).length,1,'not repeated within 7 days');
+  pass('email without CV gets one CV request; ads, no-reply and repeats are ignored')}
+ {const H=k=>new Map(Object.entries(k));assert.equal(M.isAuto(H({'list-unsubscribe':'<x>'})),true);assert.equal(M.isAuto(H({'auto-submitted':'auto-replied'})),true);assert.equal(M.isAuto(H({'auto-submitted':'no'})),false);assert.equal(M.isAuto(H({precedence:'bulk'})),true);assert.equal(M.isAuto(H({})),false);pass('automatic emails detected from headers')}
  console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error('FAIL',e);process.exit(1)});

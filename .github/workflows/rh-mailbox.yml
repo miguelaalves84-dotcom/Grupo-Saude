@@ -1,4 +1,6 @@
 name: Caixa de recrutamento e notificações
+# Reserva: o agendamento principal é o da Vercel (vercel.json › schedules › mail-tick, de 15 em 15 minutos),
+# porque o GitHub atrasa muito os agendamentos. Este continua como segunda via.
 # De 10 em 10 minutos pede ao servidor para ler a caixa de candidaturas, enviar os emails em fila
 # e enviar as notificações no telemóvel das tarefas do Assistente.
 # Publica nas redes sociais as publicações já aprovadas que ainda estão à espera (ligação Meta/Google ou nova tentativa).

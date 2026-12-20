@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-20c',
+      date: '20/12/2026',
+      title: 'Caixas de email lidas de 15 em 15 minutos',
+      items: [
+        'As caixas do RH e dos documentos passam a ser lidas pelo agendamento da Vercel, de 15 em 15 minutos, das 8h às 21h (hora de Lisboa).',
+        'Antes dependia do GitHub, que às vezes só lia de poucas em poucas horas. O GitHub continua como segunda via.',
+      ],
+    },
+    {
       id: '2026-12-20b',
       date: '20/12/2026',
       title: 'Logótipo na ficha do acordo e pedido de currículo',

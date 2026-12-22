@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-22',
+      date: '22/12/2026',
+      title: 'Criar colaborador a partir de um candidato',
+      items: [
+        'A janela «Criar colaborador — confirmar dados» passa a ter o campo «Profissão / função». Antes só aparecia o perfil de acesso e, se a candidatura não tivesse a função, dava o aviso «Confirme a função e clínica».',
+        'A função e a clínica escolhidas nessa janela ficam gravadas na candidatura e na ficha do colaborador.',
+      ],
+    },
+    {
       id: '2026-12-20d',
       date: '20/12/2026',
       title: 'Redes sociais por clínica no site',

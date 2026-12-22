@@ -40,8 +40,12 @@ try:
         page.locator('#modal').evaluate('(e)=>e.close()');page.locator('[data-target]').select_option('Recusado');page.locator('[data-move]').click();page.locator('#candidateConfirmMove').click()
         verify('API state unchanged before refusal confirmation',ceo.request.get('http://127.0.0.1:8766/api/recruitment?action=list').json()['candidates'][0]['stage']=='Entrevista marcada')
         page.locator('#candidateConfirm').check();page.locator('#candidateConfirmMove').click();page.wait_for_selector('[data-stage="Recusado"] .candidate-card')
-        page.locator('[data-target]').select_option('Contratado');page.locator('[data-move]').click();page.locator('[name="candidateCreate"][value="yes"]').check();page.locator('#candidateConfirmMove').click();page.locator('#candidateCreateEmployee').click();page.wait_for_selector('[data-stage="Contratado"] .candidate-card')
+        page.locator('[data-target]').select_option('Contratado');page.locator('[data-move]').click();page.locator('[name="candidateCreate"][value="yes"]').check();page.locator('#candidateConfirmMove').click()
+        verify('employee confirmation form lets the user choose the profession/function',page.locator('#modal #candidateRole').is_visible())
+        chosen=page.locator('#candidateRole option').nth(page.locator('#candidateRole option').count()-1).get_attribute('value');page.locator('#candidateRole').select_option(chosen)
+        page.locator('#candidateCreateEmployee').click();page.wait_for_selector('[data-stage="Contratado"] .candidate-card')
         state=ceo.request.get('http://127.0.0.1:8766/api/recruitment?action=list').json()['candidates'][0]
+        verify('function chosen in the employee confirmation form is the one saved',state.get('role')==chosen)
         verify('hired conversion links employee and preserves CV/history/notifications',state.get('employeeId') and len(state['documents'])==1 and len(state['notifications'])==3 and len(state['history'])>=6)
         page.locator('[data-open]').click();page.locator('#candidateResult').fill('SYNTHETIC DELAY TEST')
         with page.expect_response(lambda r:'action=update' in r.url and r.request.method=='POST'):

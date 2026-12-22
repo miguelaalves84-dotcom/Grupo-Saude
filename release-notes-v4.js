@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-22c',
+      date: '22/12/2026',
+      title: 'Notícias do site com página própria e botões de partilha',
+      items: [
+        'Cada notícia tem agora o seu endereço (por exemplo /noticias/trabalhe-connosco). Ao partilhar no WhatsApp, Facebook ou LinkedIn aparece o título, o resumo e a imagem dessa notícia; se não tiver imagem, usa a imagem geral do site.',
+        'No fim de cada notícia há botões para partilhar no WhatsApp, Facebook e LinkedIn, e um botão «Copiar ligação» para colar no Instagram, num email ou noutro sítio.',
+        'As notícias também entram no mapa do site para o Google.',
+      ],
+    },
+    {
       id: '2026-12-22b',
       date: '22/12/2026',
       title: 'Logótipos dos acordos com o nome da entidade',

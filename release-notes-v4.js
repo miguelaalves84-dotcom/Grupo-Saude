@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-22b',
+      date: '22/12/2026',
+      title: 'Logótipos dos acordos com o nome da entidade',
+      items: [
+        'No site, cada logótipo de acordo tem agora o seu próprio endereço com o nome da entidade (por exemplo /logos/acordos/medis.webp). Ao guardar a imagem, o ficheiro já vem com esse nome, e o Google Imagens também o vê.',
+        'Ao passar o rato por cima de um logótipo aparece o nome da entidade.',
+      ],
+    },
+    {
       id: '2026-12-22',
       date: '22/12/2026',
       title: 'Criar colaborador a partir de um candidato',

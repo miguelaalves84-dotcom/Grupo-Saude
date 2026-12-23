@@ -38,7 +38,12 @@ try:
   pa.wait_for_timeout(2500)
   direct=pa.evaluate("""async()=>{const r=await fetch('/api/v4-extensions?resource=appstate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({changes:[{key:'clinics',value:[{id:'algarfisio',name:'HACK'}],rev:1}]})});return r.json()}""")
   check('unauthorized change never reaches the server and a direct request is refused',server()['appstate:clinics']['v'][0]['name']=='AlgarFisio' and direct['denied']==['clinics'])
-  check('no permission loop: nothing left to send after automatic module updates',pa.evaluate("GSServerSync.diff().length")==0)
+  # o envio é agrupado (≈0,7 s) e pode estar a meio num computador lento: espera até 8 s; um ciclo de permissões real nunca fica vazio
+  try:pa.wait_for_function("GSServerSync.diff().length===0",timeout=8000)
+  except Exception:pass
+  pending=pa.evaluate("GSServerSync.diff().map(c=>c.key)")
+  if pending:print(json.dumps({'pending_keys':pending}),flush=True)
+  check('no permission loop: nothing left to send after automatic module updates',not pending)
   # a interface funciona em modo servidor (Operação e Pedidos)
   for v in ['operation','wait','dashboard','clinics','hr','clock']:pb.evaluate('v=>App.showView(v)',v);pb.wait_for_timeout(250)
   check('pages open in server mode without errors',not ea and not eb)

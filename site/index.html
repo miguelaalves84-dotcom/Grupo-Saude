@@ -68,6 +68,34 @@ textarea{min-height:110px}fieldset{border:0;padding:0;margin:0}
 main:focus{outline:none}
 .hph{display:block;margin-top:10px}.hph a{font:700 1.35rem var(--display);color:var(--ink);text-decoration:none}.hph a:hover{text-decoration:underline}.hph .m{display:block;margin-top:2px}
 footer .row a{display:inline-block;padding-block:4px}
+/* página da clínica: contacto rápido, barra fixa no telemóvel, equipa */
+.ico{flex:none;vertical-align:-4px}
+.eyb{margin:0 0 6px;color:var(--muted);font-weight:600}
+.chg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 48px;align-items:start;margin-top:8px}
+@media(max-width:860px){.chg{grid-template-columns:minmax(0,1fr)}}
+.qc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 20px;display:grid}
+.fact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.qc .fact:first-child{border-top:0}.fact.fsoc{display:block}.fact h3{margin:0 0 2px;font-size:.95rem}.fact p{margin:0}
+.fi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--paper);color:var(--tape)}
+.ph1 .big{font:700 1.35rem var(--display);color:var(--ink);text-decoration:none}.ph1 .big:hover{text-decoration:underline}
+.dirm{display:none;margin:10px 0 0}
+.tgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tcard{grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tcard .tb{display:grid;gap:4px;min-width:0}.tcard h3{margin:0}
+.tcard .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0}
+.avatar.ini{display:grid;place-items:center;background:var(--band);color:var(--band-ink);font:700 1.05rem var(--display)}
+.ced{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}.ced .ico{width:15px;height:15px;color:var(--tape)}
+.abar{display:none}
+@media(max-width:760px){
+ .dirm{display:block}.crow2{display:none!important}
+ .abar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:49;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px var(--shadow)}
+ .abar a,.abar button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 .95rem var(--body);text-decoration:none;cursor:pointer}
+ .abar .on{background:var(--tape);color:var(--tape-ink);border-color:var(--tape);flex:1.3}
+ body.hasbar main{padding-bottom:80px}
+ body.hasbar .mw{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ body.hasbar .gp{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+}
+
 /* bands */
 .band{padding-block:clamp(44px,7vw,92px)}
 .band.sand{background:var(--sand)}
@@ -319,6 +347,10 @@ const copyBtn=t=>t?` <button class="cp" data-a="copy" data-v="${esc(t)}">Copiar<
 const dig=t=>String(t||"").replace(/\D/g,"").replace(/^(00)?351(?=\d{9}$)/,"");
 const telH=t=>"tel:+351"+dig(t);
 const callNote=t=>{const d=dig(t);return !d?"":/^9[1236]/.test(d)?"Chamada para a rede móvel nacional":/^[23]/.test(d)?"Chamada para a rede fixa nacional":"Custo da chamada conforme o seu tarifário"};
+const ICO={tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',shield:'<path d="M12 3l7.5 3v6c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const waNum=c=>{const w=String((c.social||{}).whatsapp||"");return /^\d{11,15}$/.test(w)?w:""};
+const ini=n=>String(n||"?").trim().split(/\s+/).filter(Boolean).map(w=>w[0]).filter((x,i,a)=>i===0||i===a.length-1).join("").toUpperCase();
 const telA=t=>`<a class="sel" href="${telH(t)}">${esc(t)}</a>`;
 const phLine=(l,v)=>v?`<p>${l}: ${telA(v)}${copyBtn(v)}<br><span class="m small">${callNote(v)}</span></p>`:"";
 const BAD=/(\bcura[rs]?\b|garantid|milagr|100\s*%\s*(eficaz|garant)|sem efeitos (secund|advers)|sem contraindica|elimina a dor)/i;
@@ -514,7 +546,7 @@ const head=(t,lead="",extra="",back=["","Início"])=>`<div class="w phead"><a cl
 const band=(t,b,c="",side="")=>`<section class="band ${c}"><div class="w">${t?`<div class="bh"><h2>${t}</h2>${side}</div>`:""}${b}</div></section>`;
 const cRow=c=>`<a class="crow${c.photo?" hasph":""}" href="${esc(L("clinica-"+c.id))}" data-pin="${esc(c.id)}">${c.photo?`<img class="cimg" src="${pic(c.photo)}" alt="Fachada da clínica em ${esc(town(c))}" loading="lazy">`:""}<span class="town">${esc(town(c))}</span><span><b>${esc(c.name)}</b><br><span class="m small">${esc(c.address)}</span></span><span class="n">${plural(li(c.spec).length,"especialidade","especialidades")}</span></a>`;
 const cList=()=>{const q=nrm(cq),l=byLat().filter(c=>!q||nrm([c.name,c.city,c.address,c.spec].join(" ")).includes(q));return l.length?l.map(cRow).join(""):`<p class="m">Nenhuma clínica encontrada.</p>`};
-const sCard=(r,wc)=>`<div class="item">${r.photo?`<img class="avatar" src="${pic(r.photo)}" alt="">`:""}<h3>${esc(r.name)}</h3><span class="m">${esc(r.role||"")}</span>${r.cedula?`<span class="m small">Cédula n.º ${esc(r.cedula)}${r.order?", "+esc(r.order):""}</span>`:""}${wc?`<span class="small">${D.clinics.filter(c=>inC(r,c.id)).map(c=>`<a href="${esc(L("clinica-"+c.id))}">${esc(town(c))}</a>`).join(", ")}</span>`:""}</div>`;
+const sCard=(r,wc)=>`<div class="item tcard">${r.photo?`<img class="avatar" src="${pic(r.photo)}" alt="">`:`<span class="avatar ini" aria-hidden="true">${esc(ini(r.name))}</span>`}<div class="tb"><h3>${esc(r.name)}</h3><span class="m">${esc(r.role||"")}</span>${r.cedula?`<span class="ced">${ico("shield")}Cédula n.º ${esc(r.cedula)}${r.order?" · "+esc(r.order):""}</span>`:""}${wc?`<span class="small">${D.clinics.filter(c=>inC(r,c.id)).map(c=>`<a href="${esc(L("clinica-"+c.id))}">${esc(town(c))}</a>`).join(", ")}</span>`:""}</div></div>`;
 const pCard=p=>{const st=num(p.stock);return `<div class="pc"><a href="#produto-${esc(p.id)}"><div class="ph"${p.photo?` style="background-image:url(${pic(p.photo)})"`:""}>${p.photo?"":`<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>`}</div></a><div class="pb">${p.demo?`<span class="tag" style="justify-self:start">Demonstração</span>`:""}<a href="#produto-${esc(p.id)}"><h3>${esc(p.name)}</h3></a><span class="m small">Vendido por ${esc(sellerOf(p).name||"—")}</span><div class="row" style="justify-content:space-between;margin-top:4px"><span class="price">${eur(p.price)}</span>${st>0?(SHOP?`<button class="btn" data-a="add" data-v="${esc(p.id)}">Adicionar</button>`:""):`<span class="tag">Esgotado</span>`}</div></div></div>`};
 const pGrid=()=>{const q=nrm(mq),l=pubProds().filter(p=>(!mcat||p.cat===mcat)&&(!q||nrm((p.name||"")+" "+(p.desc||"")).includes(q)));return l.length?l.map(pCard).join(""):`<p class="m">Sem produtos para mostrar.</p>`};
 const jobsHtml=l=>l.length?`<div class="cols">${l.map(j=>`<div class="item"><h3>${esc(j.title)}</h3><span class="m small">${esc([j.area,j.clinic].filter(Boolean).join(", "))}</span><p>${esc(j.desc)}</p></div>`).join("")}</div>`:`<p class="m">De momento não há vagas abertas. Pode enviar uma candidatura espontânea.</p>`;
@@ -546,14 +578,17 @@ return `<section class="hero"><div class="w hgrid"><div><h1>Como se sente hoje?<
 +(n.length?band("Notícias",arts(n),"line",`<a href="#noticias">Ver todas</a>`):"")
 +band("Trabalhe connosco",`<p class="lead" style="color:var(--band-muted)">${nj?plural(nj,"vaga aberta","vagas abertas")+" nas nossas clínicas.":"Procuramos profissionais de saúde para as nossas clínicas."}</p><div class="row" style="margin-top:22px"><a class="btn" href="#recrutamento">Ver recrutamento</a></div>`,"navy")}
 function clinicV(id){const c=D.clinics.find(x=>x.id===id);if(!c)return head("Clínica não encontrada");
-const team=D.staff.filter(x=>inC(x,c.id)),ac=acN(c.id),vj=actJobs().filter(j=>nrm(j.clinic).includes(nrm(c.city||"~")));
-return head(esc(town(c)),esc(c.name)+". "+esc(c.address)+(c.phone?`<span class="hph"><a href="${telH(c.phone)}">${esc(c.phone)}</a> <span class="m small">${callNote(c.phone)}</span></span>`:""),`<button class="btn" data-a="bk" data-v="${esc(c.id)}">Pedir marcação</button>${navBtns(c)}`,["clinicas","Clínicas"])
+const team=D.staff.filter(x=>inC(x,c.id)),ac=acN(c.id),vj=actJobs().filter(j=>nrm(j.clinic).includes(nrm(c.city||"~"))),wa=waNum(c);
+const fact=(k,t,b)=>`<div class="fact"><span class="fi">${ico(k)}</span><div><h3>${t}</h3>${b}</div></div>`;
+return `<div class="w phead chead"><a class="back" href="#clinicas">Voltar a Clínicas</a><div class="chg"><div><p class="eyb">${esc(c.name)}</p><h1>${esc(town(c))}</h1><p class="lead" style="margin-top:12px">${esc(c.address)}</p><p class="dirm"><a href="${esc(gmaps(c))}" target="_blank" rel="noopener">${ico("pin")} Como chegar (Google Maps)</a> · <a href="${esc(waze(c))}" target="_blank" rel="noopener">Waze</a></p><div class="row crow2" style="margin-top:22px"><button class="btn" data-a="bk" data-v="${esc(c.id)}">Pedir marcação</button>${navBtns(c)}</div></div>`
++`<aside class="qc" aria-label="Contactos da clínica">${c.phone?fact("tel","Telefone",`<p class="ph1"><a class="big" href="${telH(c.phone)}">${esc(c.phone)}</a>${copyBtn(c.phone)}</p><p class="m small">${callNote(c.phone)}</p>`):""}${fact("clock","Horário",`<p class="m">${esc(c.hours||"A confirmar com a clínica.")}</p>`)}${c.email?fact("mail","E-mail",`<p><span class="sel">${esc(c.email)}</span>${copyBtn(c.email)}</p>`):""}${socLinks(c)?`<div class="fact fsoc">${socLinks(c)}</div>`:""}</aside></div></div>`
++`<div class="abar" role="group" aria-label="Contactar ${esc(town(c))}">${c.phone?`<a href="${telH(c.phone)}">${ico("tel")}Ligar</a>`:""}${wa?`<a href="https://wa.me/${wa}" target="_blank" rel="noopener">${ico("wa")}WhatsApp</a>`:""}<button class="on" data-a="bk" data-v="${esc(c.id)}">Pedir marcação</button></div>`
 +(c.photo?`<div class="w"><img src="${pic(c.photo)}" alt="Fachada da clínica em ${esc(town(c))}" style="width:100%;max-height:420px;object-fit:cover;border-radius:18px;display:block"></div>`:"")
 +(c.gallery?`<div class="w gal">${c.gallery.split(",").filter(Boolean).map((g,i)=>`<img src="${pic(g)}" alt="Clínica em ${esc(town(c))}, foto ${i+1}" loading="lazy">`).join("")}</div>`:"")
 +(c.about?band("",`<div class="stack">${paras(c.about)}</div>`):"")
-+band("",`<div class="cols"><div class="item"><h3>Contactos</h3>${phLine("Telefone",c.phone)}${contact("E-mail",c.email)}${socLinks(c)}</div><div class="item"><h3>Horário</h3><p class="m">${esc(c.hours||"A confirmar com a clínica.")}</p></div><div class="item"><h3>Acordos e convenções</h3>${ac.length?tags(ac):`<p class="m">Por preencher.</p>`}</div></div>`)
++band("Acordos e convenções",ac.length?tags(ac):`<p class="m">Pergunte à clínica, ao marcar, se trabalha com o seu seguro ou subsistema.</p>`,"line")
 +band("Especialidades",`<div class="tags">${li(c.spec).map(x=>`<a class="tag" href="${esc(L(spRoute(c,x)))}">${esc(x)}</a>`).join("")}</div>`,"sand")
-+band("Equipa",team.length?`<div class="cols">${team.map(r=>sCard(r)).join("")}</div>`:`<p class="m">Equipa por preencher.</p>`)
++band("Equipa",team.length?`<div class="tgrid">${team.map(r=>sCard(r)).join("")}</div>`:`<p class="m">Equipa por preencher.</p>`)
 +(vj.length?band("Vagas nesta clínica",jobsHtml(vj),"line"):"")
 +band("Informação legal",`<div class="cols">${legal(c)}</div><p style="margin-top:16px"><a href="https://www.livroreclamacoes.pt/inicio" rel="noopener">Livro de Reclamações Eletrónico</a></p>`,"line")}
 function prodV(id){const p=pubProds().find(x=>x.id===id);if(!p)return head("Produto não encontrado","","",["marketplace","Marketplace"]);const s=sellerOf(p),st=num(p.stock),c=CATS[p.cat]||["",[]];
@@ -567,7 +602,7 @@ const sp=specs(),rh=S.rhEmail||S.email||"";
 const P={
 clinicas:()=>head("Clínicas","Procure por localidade ou especialidade.")+band("",`<input id="cq" type="search" placeholder="Ex.: Portimão, fisioterapia" aria-label="Procurar clínica" value="${esc(cq)}" style="max-width:520px;margin-bottom:24px"><div class="cgrid">${mapSvg()}<div id="cgrid">${cList()}</div></div>`,"sand"),
 especialidades:()=>head("Especialidades","Para que serve cada especialidade e em que clínicas a encontra.",`<button class="btn" data-a="gsente">Não sei qual escolher</button>`)+areasOf(sp).map(([t,l],i)=>band(t,`<div class="cols">${l.map(x=>`<div class="item"><h3>${esc(x)}</h3>${SPK[x]?`<p>${esc(SPK[x][1])}</p>${SPK[x][0]?`<span class="m small">${esc(SPK[x][0])}</span>`:""}`:""}<span class="small">${clinicsWith(x).map(c=>`<a href="${esc(L(spRoute(c,x)))}">${esc(town(c))}</a>`).join(", ")}</span></div>`).join("")}</div>`,i%2?"sand":"line")).join(""),
-equipa:()=>head("Equipa","Os profissionais de saúde das nossas clínicas.")+band("",D.staff.length?`<div class="cols">${[...D.staff].sort((a,b)=>(a.name||"").localeCompare(b.name||"","pt")).map(r=>sCard(r,1)).join("")}</div>`:`<p class="m">Equipa por preencher.</p>`),
+equipa:()=>head("Equipa","Os profissionais de saúde das nossas clínicas.")+band("",D.staff.length?`<div class="tgrid">${[...D.staff].sort((a,b)=>(a.name||"").localeCompare(b.name||"","pt")).map(r=>sCard(r,1)).join("")}</div>`:`<p class="m">Equipa por preencher.</p>`),
 acordos:()=>head("Acordos e convenções","Os acordos variam de clínica para clínica. Confirme sempre antes da consulta.")+(D.acordos.some(a=>a.logo)?band("Entidades com acordo",`<div class="aclogos">${D.acordos.filter(a=>a.logo).map(a=>`<figure class="aclogo"><img src="${pic(a.logo)}" alt="${esc(a.name)}" title="${esc(a.name)}" loading="lazy"><figcaption>${esc(a.name)}</figcaption></figure>`).join("")}</div>`):"")+band("",`<div class="cols">${byLat().map(c=>`<div class="item"><h3>${esc(town(c))}</h3>${acN(c.id).length?tags(acN(c.id)):`<p class="m small">Por preencher.</p>`}</div>`).join("")}</div>`),
 noticias:()=>head("Notícias e artigos","Informação para cuidar da sua saúde.")+band("",arts(pubArts())),
 marketplace:()=>head("Marketplace","Produtos de saúde e bem-estar, com o vendedor identificado em cada produto.",`${SHOP?`<a class="btn" href="#carrinho">Carrinho (${cartN()})</a>`:""}<a class="btn sec" href="#vender">Vender no marketplace</a>`)+band("",`<input id="mq" type="search" placeholder="Procurar produto" aria-label="Procurar produto" value="${esc(mq)}" style="max-width:520px"><div class="tags" style="margin:16px 0 24px"><button class="tab${mcat?"":" on"}" data-a="mcat" data-v="">Todos</button>${Object.entries(CATS).map(([k,c])=>`<button class="tab${mcat===k?" on":""}" data-a="mcat" data-v="${k}">${c[0]}</button>`).join("")}</div><div class="grid" id="mgrid">${pGrid()}</div>`,"sand")+band("Como funciona",`<div class="cols">${[["Vendedor identificado","Cada produto mostra quem o vende, com denominação social e NIF."],["Documentação verificada","Um produto só é publicado depois de a documentação ser verificada."],["Levantamento na clínica","Alguns produtos podem ser levantados numa das clínicas do grupo."]].map(([t,d])=>`<div class="item"><h3>${t}</h3><p class="m">${d}</p></div>`).join("")}</div>`),
@@ -599,7 +634,7 @@ function guiTipData(h){const c=h.startsWith("clinica-")?D.clinics.find(x=>x.id==
 if(!h)return {t:`Olá, sou o ${GN()}. Conte-me o que sente e sugiro a especialidade certa.`,act:"sente",lbl:"Falar com o "+GN()};
 if(c)return {t:`Quer pedir consulta em ${town(c)}? Trato do pedido consigo.`,act:"book:"+c.id,lbl:"Pedir consulta"};
 return {especialidades:{t:"Não sabe qual escolher? Descreva-me o que sente.",act:"sente",lbl:"Descrever o que sinto"},clinicas:{t:"Procure pela sua localidade. Depois peço a consulta consigo.",act:"book",lbl:"Pedir consulta"},equipa:{t:"Quer ser visto por alguém da equipa? Diga-me a clínica e trato do pedido.",act:"book",lbl:"Pedir consulta"},acordos:{t:"Os acordos mudam de clínica para clínica. Na dúvida, confirme por telefone antes da consulta."},marketplace:{t:"Cada produto mostra quem o vende. Se não souber o que lhe serve, pergunte a um profissional da clínica."},recrutamento:{t:"Quer trabalhar connosco? As vagas abertas estão nesta página."}}[h]||null}
-function guiTip(h){if(G.open||seenTips.has(h)||(!h&&innerWidth<600))return;const d=guiTipData(h);if(!d)return;seenTips.add(h);const mb=$("#mb");
+function guiTip(h){if(G.open||seenTips.has(h)||(!h&&innerWidth<600)||(h.startsWith("clinica-")&&innerWidth<=760))return;const d=guiTipData(h);if(!d)return;seenTips.add(h);const mb=$("#mb");
 mb.innerHTML=`<button class="mbx" data-a="tipx" aria-label="Fechar dica">×</button><p style="padding-right:22px">${esc(d.t)}</p>${d.act?`<button class="btn" data-a="tipgo" data-v="${esc(d.act)}">${esc(d.lbl)}</button>`:""}`;mb.hidden=false;const mw=$("#mw");mw.classList.add("wave");setTimeout(()=>mw.classList.remove("wave"),2500);clearTimeout(tipT);tipT=setTimeout(guiTipHide,11000)}
 function guiTipHide(){const mb=$("#mb");if(mb)mb.hidden=true;$("#mw")?.classList.remove("wave")}
 function guiWalk(h){const mw=$("#mw"),gp=$("#gp");if(!mw||G.open)return;const left=LEFT.includes(h)||h.startsWith("produto-"),w=document.documentElement.clientWidth,size=w<=600?44:56,tx=left?16:Math.max(16,w-size-16);
@@ -738,7 +773,7 @@ const id="a"+Date.now();await db.doc("articles/"+id).set({title:r.title,summary:
 /* Rota: o que vem depois de # ou, nas páginas feitas no servidor (/clinicas/…), a rota que o servidor indicou. */
 function RT(){return location.hash.slice(1)||String(window.GS_ROUTE||"")}
 function render(){const h=RT();if(document.activeElement?.closest?.("#form,#mq,#cq,.ai")||geoDrag||(formDirty&&h==="admin"))return;
-document.body.classList.toggle("adm",h==="admin");
+document.body.classList.toggle("adm",h==="admin");document.body.classList.toggle("hasbar",h.startsWith("clinica-"));
 $("#app").innerHTML=h==="admin"?(admin?adminV():shell(homeV(),"")):shell(page(h),h);guiRender();if(h==="admin"){geoPaint();if($("#cmaps")?.value)geoFromPaste()}else paintCard()}
 document.addEventListener("click",async e=>{if(card.id&&!e.target.closest(".ccw,.map .pin")){card.id="";paintCard()}const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
 if(a==="copy"){const t=v.startsWith("#")?$(v).value:v;try{await navigator.clipboard.writeText(t);toast("Copiado")}catch(x){if(v.startsWith("#")){$(v).focus();$(v).select()}toast("Selecione o texto e copie")}return}

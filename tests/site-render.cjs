@@ -70,4 +70,9 @@ await t('imagem nova: fotografia do topo e mapas das moradas servidos pelo próp
  const mk=()=>({code:0,h:{},body:null,setHeader(k,v){this.h[k]=v},status(c){this.code=c;return this},send(b){this.body=b;return this},end(){return this}});const r=mk();await SP.http({query:{resource:'site-page',path:'/img/mapa-loures.webp'},method:'GET',headers:{host:'s.pt'}},r,{GS_SITE_API_ENABLED:'true'},{context:{},template:TPL,state:{}});assert.equal(r.code,200);assert.equal(r.h['Content-Type'],'image/webp');
  const h=SR.page(TPL,C,'/','https://s.pt').html;assert.match(h,/window\.GS_IMG=\{"hero":"\/img\/hero\.webp"/);
  const tpl=require('../lib/site-template');for(const k of['Fisioterapia, fisiatria e reabilitação perto de si','id="clinicas"','gs_tip','dPT(a.date)','\\/img\\/[a-z0-9-]+\\.webp$','s.startsWith(x+" ")','li(c.spec).some(x=>/^Fisiatria/'])assert.ok(tpl.includes(k),k)});
+await t('logótipo novo: símbolo de 4 folhas no topo e, nas páginas de cada clínica, a cidade por baixo',()=>{const tpl=require('../lib/site-template');
+ for(const k of['viewBox="0 0 64 64"','fill="#517FBF"','class="bcity"','class="btn sec msrch" data-a="search"'])assert.ok(tpl.includes(k),k);
+ const m=tpl.match(/const curC=h=>\{[^\n]*\};/);assert.ok(m,'curC');const D={clinics:[{id:'abranfir',city:'Abrantes'},{id:'loures',city:'Loures',area:'São João da Talha'}]};
+ const curC=new Function('D','return '+m[0].slice(11,-1))(D);
+ assert.equal(curC('clinica-abranfir').city,'Abrantes');assert.equal(curC('esp~loures~fisioterapia').city,'Loures');assert.equal(curC('prof~p1~abranfir~fisiatria-mfr').city,'Abrantes');assert.equal(curC('acordos'),null);assert.equal(curC(''),null);assert.equal(curC('clinica-x'),null)});
 console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error(e);process.exit(1)});

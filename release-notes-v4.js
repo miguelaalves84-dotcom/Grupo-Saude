@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-23e',
+      date: '23/12/2026',
+      title: 'Site com o logótipo do Grupo Saúde',
+      items: [
+        'O topo do site mostra o logótipo novo (símbolo das quatro folhas e «Grupo Saúde»). Também aparece no separador do navegador.',
+        'Nas páginas de cada clínica, das suas especialidades e dos seus profissionais, aparece por baixo do logótipo a cidade da clínica.',
+        'Nos telemóveis mais pequenos o topo deixa de sair do ecrã: o botão de pesquisa passa para dentro do menu («Pesquisar»).',
+      ],
+    },
+    {
       id: '2026-12-23d',
       date: '23/12/2026',
       title: 'Site: letras certas, acessibilidade e contagem anti-robôs',

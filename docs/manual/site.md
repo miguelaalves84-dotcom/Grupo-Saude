@@ -74,6 +74,10 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
 
 ## O que o visitante vê no site
 
+- **Logótipo:** o símbolo das quatro folhas e «Grupo Saúde» no topo de todas as páginas.
+  - Nas páginas de uma clínica (a da clínica, as das suas especialidades e as dos seus profissionais), aparece por baixo a cidade: Abrantes, Portimão, Loures ou Sobral de Monte Agraço.
+  - No separador do navegador aparece o símbolo.
+  - No telemóvel mais pequeno, o botão de pesquisa passa para dentro do menu (**Pesquisar**).
 - **Início:**
   - fotografia;
   - «Fisioterapia, fisiatria e reabilitação perto de si»;

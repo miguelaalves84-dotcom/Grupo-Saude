@@ -29,11 +29,12 @@ with sync_playwright() as pw:
   f=p.locator('form[data-sa=agreement][data-id="SYN Seguro"]');f.locator('[data-sa-logo-file]').set_input_files({'name':'logo.png','mimeType':'image/png','buffer':png});p.wait_for_function('document.querySelector(\'form[data-sa=agreement][data-id="SYN Seguro"] [name=logo]\').value.startsWith("data:image/")')
   f.locator('[name=logoAuthorized]').check();f.locator('button[type=submit]').click()
   check('logótipo autorizado vai para o site',p.evaluate("GSSiteAdmin.publicContent(JSON.parse(localStorage.getItem('%s'))).agreements[0].logo.startsWith('data:image/')"%K) and p.locator('[data-sa-missing]').count()==0)
-  mo=p.evaluate("new Date().toISOString().slice(0,7)");data={'months':[{'month':mo,'d':{mo+'-03':{'v':5,'pv':9},mo+'-04':{'v':7,'pv':12}},'p':{'/portimao':8,'/acordos':4},'r':{'google':9,'whatsapp':3},'dev':{'mobile':10,'desktop':2}}]}
+  mo=p.evaluate("new Date().toISOString().slice(0,7)");data={'months':[{'month':mo,'d':{mo+'-03':{'v':5,'pv':9},mo+'-04':{'v':7,'pv':12}},'p':{'/portimao':8,'/acordos':4},'r':{'google':9,'whatsapp':3},'dev':{'mobile':10,'desktop':2},'bt':{'pessoa':4,'robo':1}}]}
   p.route('**/api/v4-extensions?resource=site-admin-stats*',lambda r:r.fulfill(status=200,content_type='application/json',body=json.dumps(data)))
   p.locator('[data-sa-tab=stats]').click();p.wait_for_selector('.sa-bars')
   t=p.locator('.sa-body').inner_text()
   check('estatísticas: visitas do mês, páginas mais vistas, origens e aparelho','12' in p.locator('.tc-kpi').first.inner_text() and '/portimao' in t and 'Google' in t and 'WhatsApp' in t and '83%' in t and p.locator('.sa-bar').count()==2)
+  check('estatísticas: verificação anti-robôs dos formulários (pessoas e robôs)','verificação anti-robôs' in t and 'Pessoas\n4' in t.replace('\t','\n') and 'Robôs\n1' in t.replace('\t','\n'))
   p.unroute('**/api/v4-extensions?resource=site-admin-stats*');p.route('**/api/v4-extensions?resource=site-admin-stats*',lambda r:r.fulfill(status=403,body='{}'))
   p.locator('[data-sa-stats-reload]').click();p.wait_for_function("document.querySelector('.sa-body').innerText.includes('programa publicado')")
   check('estatísticas: sem acesso ao servidor mostra aviso simples',True)

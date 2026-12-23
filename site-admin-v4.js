@@ -17,6 +17,8 @@ const SRC={google:'Google',bing:'Bing',facebook:'Facebook',instagram:'Instagram'
 const sum=o=>Object.values(o||{}).reduce((a,b)=>a+(Number(b)||0),0),pct=(a,b)=>b?Math.round(a/b*100)+'%':'—',nf=n=>Number(n||0).toLocaleString('pt-PT');
 const pathName=(p,path)=>{if(path==='/')return'Página inicial';const c=p.clinics.find(c=>path==='/'+String(c.city||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'));return c?c.name:path};
 async function loadStats(){if(statsBusy)return;statsBusy=true;try{const r=await fetch('/api/v4-extensions?resource=site-admin-stats&months=6',{credentials:'same-origin',cache:'no-store'});if(!r.ok)throw Error();statsData=(await r.json()).months||[];statsErr=''}catch{statsErr='As estatísticas só aparecem no programa publicado (não nesta demonstração).'}statsBusy=false;if(st.tab==='stats'&&document.getElementById('modal')?.open)render()}
+/* Verificação anti-robôs (Vercel BotID) nos formulários: quantos pedidos foram vistos como pessoa ou robô este mês. */
+function botBox(m){const b=m.bt||{},n=(b.pessoa||0)+(b.robo||0)+(b.erro||0);return`<h4>Formulários do site: verificação anti-robôs</h4><p class="meta">Cada pedido de consulta ou candidatura enviado pelo site passa por uma verificação invisível. Por agora só se conta, ninguém é bloqueado.</p>${n?`<ul class="sa-list"><li><span>Pessoas</span><b>${nf(b.pessoa||0)}</b></li><li><span>Robôs</span><b>${nf(b.robo||0)}</b></li>${b.erro?`<li><span>Sem resposta da verificação</span><b>${nf(b.erro)}</b></li>`:''}</ul>`:'<p class="meta">Ainda sem pedidos verificados este mês.</p>'}`}
 function statsView(s,p){if(!statsData&&!statsErr){loadStats();return'<p class="meta">A carregar as estatísticas…</p>'}if(statsErr&&!statsData)return`<p class="meta">${E(statsErr)}</p>`;
  const m=statsData[0]||{d:{},p:{},r:{},dev:{}},days=Object.entries(m.d||{}).sort(),vis=days.reduce((a,[,d])=>a+(d.v||0),0),pv=days.reduce((a,[,d])=>a+(d.pv||0),0);
  const req=(s.requests||[]).filter(r=>r.source==='Website'),reqM=mo=>req.filter(r=>String(r.created||'').slice(0,7)===mo),rq=reqM(m.month);
@@ -31,6 +33,7 @@ function statsView(s,p){if(!statsData&&!statsErr){loadStats();return'<p class="m
  <div><h4>De onde vêm</h4>${src.length?`<ul class="sa-list">${src.map(([k,n])=>`<li><span>${E(SRC[k]||k)}</span><b>${nf(n)} · ${pct(n,sv)}</b></li>`).join('')}</ul>`:'<p class="meta">Sem dados.</p>'}
  <h4>Aparelho</h4>${dv?`<ul class="sa-list"><li><span>Telemóvel</span><b>${pct(m.dev?.mobile||0,dv)}</b></li><li><span>Computador ou tablet</span><b>${pct(m.dev?.desktop||0,dv)}</b></li></ul>`:'<p class="meta">Sem dados.</p>'}
  <h4>Pedidos de consulta por clínica</h4>${byClinic.length?`<ul class="sa-list">${byClinic.map(([n,c])=>`<li><span>${E(n)}</span><b>${nf(c)}</b></li>`).join('')}</ul>`:'<p class="meta">Nenhum este mês.</p>'}</div></div>
+ ${botBox(m)}
  <p><button type="button" class="secondary" data-sa-stats-reload>Atualizar</button></p>`}
 const views={
  stats:(s,p)=>statsView(s,p),

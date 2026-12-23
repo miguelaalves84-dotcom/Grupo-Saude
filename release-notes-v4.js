@@ -7,6 +7,18 @@
 
   const NOTES = [
     {
+      id: '2026-12-23d',
+      date: '23/12/2026',
+      title: 'Site: letras certas, acessibilidade e contagem anti-robôs',
+      items: [
+        'O site passa a mostrar as letras escolhidas (estavam bloqueadas por uma regra de segurança e aparecia a letra do sistema).',
+        'Acessibilidade: o botão do menu no telemóvel diz «Abrir menu» a quem usa leitor de ecrã, e os títulos das páginas ficam pela ordem certa.',
+        'O site deixa de pedir acesso ao microfone (o programa continua a poder usá-lo).',
+        'Marketplace sem produtos mostra «Ainda não há produtos à venda».',
+        'Gestão › Site › Estatísticas: nova caixa «Formulários do site: verificação anti-robôs», com quantos pedidos foram de pessoas e de robôs este mês.',
+      ],
+    },
+    {
       id: '2026-12-23c',
       date: '23/12/2026',
       title: 'Site: proteção invisível contra robôs nos formulários',

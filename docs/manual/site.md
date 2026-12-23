@@ -1,0 +1,94 @@
+# Site (gruposaude.website) e Gestão › Site
+
+O site público é feito a partir dos dados do programa. O que muda no programa aparece no site em poucos minutos.
+
+**Quem gere:** CEO e Administração, no menu **Gestão › Site**.
+
+## Separadores de Gestão › Site
+
+### Resumo
+Números do site: clínicas, especialidades, acordos, logótipos em falta, vagas abertas, equipa visível, notícias publicadas e produtos na loja.
+- Os pedidos de consulta feitos no site chegam a **Pedidos de consulta**, com a origem «Website», para o call center ligar.
+- As candidaturas chegam a **Recrutamento**, com a origem «Site».
+
+### Textos e contactos
+Textos gerais e contactos do site. Altere e carregue em **Guardar**.
+
+### Clínicas
+Para cada clínica:
+- **Nome da clínica no site** — se ficar vazio, usa o nome do programa.
+- **Localidade da morada** — por exemplo, «São João da Talha». Aparece como «São João da Talha (Loures)».
+- **Texto por especialidade** — um texto só para essa clínica. Se ficar vazio, o site usa o texto geral da especialidade.
+- **Apresentação da clínica** — o texto que aparece na página da clínica.
+- **Direção clínica** — nome e número de cédula.
+- **Fotografia da fachada** (endereço https://…) — quando existe, aparece no lugar do mapa.
+- **Galeria** — até 8 endereços de fotografias, um por linha.
+- **Instagram, Facebook e WhatsApp** — só aparecem nas páginas dessa clínica.
+- **Esconder esta clínica do site.**
+
+### Especialidades
+O texto de cada especialidade aparece em todas as localidades (ex.: gruposaude.website/portimao/fisioterapia). Para voltar ao texto base, apague o texto e guarde.
+
+### Equipa
+Só aparece no site quem **autorizou** (nome, função, cédula e fotografia).
+1. Abra o profissional.
+2. Marque **Autorizou aparecer no site**. A data da autorização fica registada.
+3. Marque **Mostrar no site** e guarde.
+
+### Acordos
+Os acordos vêm da tabela de acordos de cada clínica. O site mostra o nome, o logótipo e as clínicas — nunca preços nem documentos.
+- **Logótipo:** só aparece com **A entidade autorizou o uso do logótipo no site** marcado. Use **Logótipo já pedido à entidade** para saber a quem já pediu.
+- **Esconder:** tira a entidade do site sem a apagar da tabela de acordos (ex.: nomes repetidos, como «Healthcare», que é a mesma entidade que «Future Healthcare»).
+
+### Vagas
+Marque **Mostrar as vagas abertas do Recrutamento no site**. As vagas criam-se em Recrutamento (quadro) › Vagas. Cada vaga pode ser mostrada ou escondida.
+
+### Notícias
+1. Escreva o título, o resumo, o texto e a data.
+2. **Imagem:** endereço começado por https:// (pode usar as do próprio site, por exemplo https://gruposaude.website/img/n-fisio.webp).
+3. **Revisto por:** nome e cédula do profissional que reviu o texto de saúde. Aparece no fim da notícia.
+4. Marque **Publicada no site** e guarde.
+
+Cada notícia tem a sua página, com botões para partilhar no WhatsApp, Facebook e LinkedIn.
+
+### Estatísticas
+Contadas pelo próprio site, sem cookies e sem dados pessoais. Os robôs (como o Google) não contam.
+- Visitas e páginas vistas por dia e por mês.
+- Páginas mais vistas.
+- De onde vêm as visitas (Google, Facebook, WhatsApp…).
+- Telemóvel ou computador.
+- Pedidos de consulta pelo site, por clínica.
+- **Formulários do site: verificação anti-robôs** — quantos pedidos de consulta e candidaturas foram feitos por pessoas e quantos por robôs, este mês. Por agora só se conta, ninguém é bloqueado. Quando os números mostrarem que as pessoas passam bem, liga-se o bloqueio dos robôs.
+
+Carregue em **Atualizar** para ver os números mais recentes.
+
+### Loja
+Vendedores e produtos do Marketplace.
+- Só aparecem produtos de vendedores **aprovados**.
+- Os dispositivos médicos precisam de **Marcação CE**.
+- As descrições não podem prometer cura nem resultados.
+- **Levantamento nas clínicas** indica que o produto se pode levantar numa clínica.
+
+### Ligação
+Informação técnica sobre a ligação entre o site e o programa (só para quem configura o servidor).
+
+## O que o visitante vê no site
+
+- **Início:**
+  - fotografia;
+  - «Fisioterapia, fisiatria e reabilitação perto de si»;
+  - botões **Pedir consulta** e **Clínicas e telefones**;
+  - telefones das clínicas;
+  - «Como se sente hoje?» com o Gui;
+  - clínicas com mapa, especialidades e notícias.
+- **Página de cada clínica:** morada, mapa (abre no Google Maps), telefone, horário, e-mail, acordos, especialidades, equipa e informação legal.
+- **No telemóvel:** o botão **Pedir consulta** fica sempre no topo.
+- **Gui:** o assistente aparece com uma mensagem só uma vez por visita.
+- **Formulários (pedido de consulta e candidatura):** têm várias proteções contra robôs.
+  - um campo armadilha escondido;
+  - um tempo mínimo de preenchimento;
+  - um limite de 5 envios por hora por endereço;
+  - uma verificação invisível da Vercel (BotID).
+- **Acessibilidade:** o site usa-se só com o teclado, funciona com leitores de ecrã e reduz o movimento para quem o pede.
+
+Atualizado em: 23/12/2026

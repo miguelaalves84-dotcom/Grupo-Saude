@@ -17,6 +17,9 @@ const assert=require('node:assert'),{Client}=require('pg'),S=require('../lib/sit
  ck('origens: Google, Facebook e entrada direta',m.r.google===1&&m.r.facebook===10&&m.r.direto===10);
  ck('telemóvel e computador',m.dev.mobile===1&&m.dev.desktop===20);
  ck('meses sem dados vêm vazios',(await S.read(q,2,now))[1].month==='2026-11');
+ await S.botTally(q,'pessoa',now);await Promise.all([S.botTally(q,'robo',now),S.botTally(q,'robo',now),S.botTally(q,'pessoa',now)]);ck('nome inválido não conta',await S.botTally(q,'x',now)===false);
+ const m2=(await S.read(q,1,now))[0];ck('anti-robôs: soma pessoas e robôs no mês sem apagar as visitas',m2.bt.pessoa===2&&m2.bt.robo===2&&m2.dev.desktop===20);
+ await S.botTally(q,'erro',new Date('2027-01-02T10:00:00Z'));ck('anti-robôs num mês sem visitas cria a linha',(await S.read(q,1,new Date('2027-01-02T10:00:00Z')))[0].bt.erro===1);
  const row=JSON.stringify((await q("select value from app_settings where key='site_stats:2026-12'"))[0].value);
  ck('não guarda IP nem navegador',!/Mozilla|iPhone|Windows|\d+\.\d+\.\d+\.\d+/.test(row));
  await c.query('set search_path to public');await c.query('drop schema sitestats_t cascade');await c.end();console.log(JSON.stringify({passed:ok.length,scope:'Estatísticas do site (Postgres)'}))})().catch(e=>{console.error(e);process.exit(1)});

@@ -45,6 +45,8 @@ if (resource === 'client-error' && req.method === 'POST') {
   seen.push(now); clientErrorBudget.set(key, seen);
   return res.status(200).json(await require('../lib/error-log').recordClient(req.body || {}, actor, env, deps.errlog || {}));
 }
+/* Estatísticas do site (Gestão › Site › Estatísticas): só o CEO e a Administração. */
+if(resource==='site-admin-stats'&&req.method==='GET'){const R=String(actor?.role||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();if(R!=='CEO'&&R!=='ADMINISTRACAO')return res.status(403).json({error:'Sem autorização.'});return res.status(200).json({months:await require('../lib/site-stats').read((q,p)=>s.query(q,p),Number(req.query?.months)||6)})}
 if (resource === 'errors' && req.method === 'GET') {
   const role = String(actor?.role || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
   if (role !== 'CEO' && role !== 'ADMINISTRACAO') return res.status(403).json({ error: 'Sem autorização.' });

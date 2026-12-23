@@ -10,7 +10,7 @@ T('assistente sem envio para IA externa',()=>{assert.ok(!s.includes('class="aiok
 T('marketplace escondido',()=>assert.match(s,/const SHOP=false;/));
 T('marketplace na barra de cima, com endereço próprio',()=>{assert.match(s,/const MKT=true;/);assert.ok(s.includes('SHOP||MKT||k!=="marketplace"'));assert.ok(s.includes('k==="marketplace"?L(k)'));assert.ok(s.includes('class="ib mkt'))});
 T('sem a palavra protótipo na compra',()=>assert.ok(!s.includes('neste protótipo')));
-T('Vercel Web Analytics servido pelo próprio domínio',()=>assert.ok(s.includes('<script defer src="/_vercel/insights/script.js"></script>')));
+T('estatísticas próprias: conta a página vista sem cookies, sem a Vercel Web Analytics',()=>{assert.ok(s.includes('resource=site-hit')&&s.includes('sessionStorage'));assert.ok(!s.includes('/_vercel/insights')&&!/document\.cookie/.test(s))});
 T('telefones com +351 e nota do custo da chamada',()=>{assert.ok(s.includes('Chamada para a rede fixa nacional'));assert.ok(s.includes('Chamada para a rede móvel nacional'));assert.ok(!s.includes('contact("Telefone"'));assert.ok(s.includes('"tel:+351"+dig(t)'))});
 T('atalho para saltar o menu',()=>{assert.ok(s.includes('class="skip" data-a="skip"'));assert.ok(s.includes('<main id="conteudo" tabindex="-1">'))});
 T('página da clínica: cartão de contacto e barra Ligar/WhatsApp/Pedir marcação no telemóvel',()=>{assert.ok(s.includes('<aside class="qc"'));assert.ok(s.includes('<div class="abar"'));assert.ok(s.includes('body.hasbar .mw'))});

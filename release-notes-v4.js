@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-23a',
+      date: '23/12/2026',
+      title: 'Estatísticas do site no programa e textos próprios por clínica',
+      items: [
+        'Gestão › Site › Estatísticas: visitas por dia e por mês, páginas mais vistas, de onde vêm as pessoas (Google, Facebook, WhatsApp…), telemóvel ou computador, e quantos pedidos de consulta chegaram pelo site em cada clínica. Contadas pelo próprio site, sem cookies e sem guardar dados pessoais; os robôs não contam.',
+        'Gestão › Site › Clínicas: novos campos «Nome da clínica no site», «Localidade da morada» (por exemplo São João da Talha) e um texto por especialidade só para essa clínica. Se ficar vazio, o site usa o texto geral.',
+        'Gestão › Site › Notícias: campo «Revisto por» (nome e cédula do profissional), que aparece no fim da notícia e ajuda o Google a confiar no conteúdo de saúde.',
+        'A página inicial do site passa a mostrar ao Google as especialidades em cada cidade, os acordos e as últimas notícias.',
+      ],
+    },
+    {
       id: '2026-12-22c',
       date: '22/12/2026',
       title: 'Notícias do site com página própria e botões de partilha',

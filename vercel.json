@@ -158,7 +158,7 @@
   },
   "rewrites": [
     {
-      "source": "/:path((?!api/|\\.well-known/|_vercel/).+)",
+      "source": "/:path((?!api/|\\.well-known/).+)",
       "has": [
         {
           "type": "host",

@@ -1,0 +1,22 @@
+'use strict';
+/* Estatísticas do site: soma na base de dados com SQL real (Postgres local, CI). */
+const assert=require('node:assert'),{Client}=require('pg'),S=require('../lib/site-stats');
+(async()=>{const c=new Client({host:process.env.PGHOST||'127.0.0.1',port:Number(process.env.PGPORT)||5432,user:process.env.PGUSER||'gs_synthetic',password:process.env.PGPASSWORD,database:process.env.PGDATABASE||'gs_v4_synthetic'});await c.connect();
+ await c.query('drop schema if exists sitestats_t cascade');await c.query('create schema sitestats_t');await c.query('set search_path to sitestats_t');
+ const q=async(s,p)=>(await c.query(s,p)).rows;const ok=[];const ck=(n,v)=>{assert.ok(v,n);ok.push(n)};
+ await q("create table app_settings(key text primary key,value jsonb not null default '{}'::jsonb,updated_at timestamptz not null default now())");
+ const now=new Date('2026-12-23T10:00:00Z'),ua='Mozilla/5.0 (iPhone)',H='gruposaude.website';
+ await S.record(q,S.hit({p:'/portimao/fisioterapia',r:'https://www.google.com/',m:1,s:1},ua,H,now));
+ await S.record(q,S.hit({p:'/acordos',r:'https://gruposaude.website/portimao/fisioterapia',m:1},ua,H,now));
+ await Promise.all(Array.from({length:20},(_,i)=>S.record(q,S.hit({p:'/noticias/trabalhe-connosco',r:i%2?'https://l.facebook.com/':'',m:0,s:1},'Mozilla/5.0 (Windows)',H,now))));
+ ck('robôs não contam',await S.record(q,S.hit({p:'/',s:1},'Mozilla/5.0 (compatible; Googlebot/2.1)',H,now))===false);
+ ck('caminhos estranhos não contam',S.hit({p:'/api/x',s:1},ua,H,now)===null&&S.hit({p:'/<script>',s:1},ua,H,now)===null);
+ const [m]=await S.read(q,2,now);const d=m.d['2026-12-23'];
+ ck('20 pedidos ao mesmo tempo: nenhum se perde',m.p['/noticias/trabalhe-connosco']===20);
+ ck('visitas e páginas vistas do dia',d.v===21&&d.pv===22);
+ ck('origens: Google, Facebook e entrada direta',m.r.google===1&&m.r.facebook===10&&m.r.direto===10);
+ ck('telemóvel e computador',m.dev.mobile===1&&m.dev.desktop===20);
+ ck('meses sem dados vêm vazios',(await S.read(q,2,now))[1].month==='2026-11');
+ const row=JSON.stringify((await q("select value from app_settings where key='site_stats:2026-12'"))[0].value);
+ ck('não guarda IP nem navegador',!/Mozilla|iPhone|Windows|\d+\.\d+\.\d+\.\d+/.test(row));
+ await c.query('set search_path to public');await c.query('drop schema sitestats_t cascade');await c.end();console.log(JSON.stringify({passed:ok.length,scope:'Estatísticas do site (Postgres)'}))})().catch(e=>{console.error(e);process.exit(1)});

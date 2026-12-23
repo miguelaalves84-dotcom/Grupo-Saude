@@ -14,5 +14,6 @@ T('Vercel Web Analytics servido pelo próprio domínio',()=>assert.ok(s.includes
 T('telefones com +351 e nota do custo da chamada',()=>{assert.ok(s.includes('Chamada para a rede fixa nacional'));assert.ok(s.includes('Chamada para a rede móvel nacional'));assert.ok(!s.includes('contact("Telefone"'));assert.ok(s.includes('"tel:+351"+dig(t)'))});
 T('atalho para saltar o menu',()=>{assert.ok(s.includes('class="skip" data-a="skip"'));assert.ok(s.includes('<main id="conteudo" tabindex="-1">'))});
 T('página da clínica: cartão de contacto e barra Ligar/WhatsApp/Pedir marcação no telemóvel',()=>{assert.ok(s.includes('<aside class="qc"'));assert.ok(s.includes('<div class="abar"'));assert.ok(s.includes('body.hasbar .mw'))});
+T('página inicial: faixa de telefones, como pedir consulta e cartões das clínicas',()=>{assert.ok(s.includes('class="w hstrip"'));assert.ok(s.includes('class="st4"'));assert.ok(s.includes('const ccard=c=>'));assert.ok(s.includes('const miniMap=c=>'))});
 T('script sem erros de sintaxe',()=>{const m=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.ok(m.length);for(const x of m)new Function(x[1])});
 console.log(JSON.stringify({passed:n}));

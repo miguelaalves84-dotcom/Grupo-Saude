@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-23b',
+      date: '23/12/2026',
+      title: 'Site com imagem nova',
+      items: [
+        'Aspeto mais clínico e sério: branco e azul-escuro, letras e botões mais sóbrios e um símbolo ao lado do nome Grupo Saúde.',
+        'O início do site diz logo o que fazemos («Fisioterapia, fisiatria e reabilitação perto de si»), com uma fotografia e os botões «Pedir consulta» e «Clínicas e telefones». A pergunta «Como se sente hoje?» passa para logo a seguir.',
+        'Cada clínica mostra um mapa verdadeiro da morada. As notícias mostram as datas em português (por exemplo 22 dez 2026).',
+        'No telemóvel, o botão «Pedir consulta» fica sempre no topo. A mensagem do Gui aparece só uma vez por visita. Os logótipos dos acordos ficam todos do mesmo tamanho.',
+      ],
+    },
+    {
       id: '2026-12-23a',
       date: '23/12/2026',
       title: 'Estatísticas do site no programa e textos próprios por clínica',

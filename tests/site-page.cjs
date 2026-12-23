@@ -8,5 +8,7 @@ T('sem link público para o Backoffice',()=>assert.ok(!s.includes('href="#admin"
 T('o seguro do pedido vai no campo do seguro',()=>{assert.ok(s.includes('insurance:bk.seg'));assert.ok(!s.includes('period:bk.seg'))});
 T('assistente sem envio para IA externa',()=>{assert.ok(!s.includes('class="aiok"'));assert.match(s,/\{ai\.res=kwMatch\(all\);ai\.how="kw";aiPaint\(\);return\}/)});
 T('marketplace escondido',()=>assert.match(s,/const SHOP=false;/));
+T('marketplace na barra de cima, com endereço próprio',()=>{assert.match(s,/const MKT=true;/);assert.ok(s.includes('SHOP||MKT||k!=="marketplace"'));assert.ok(s.includes('k==="marketplace"?L(k)'));assert.ok(s.includes('class="ib mkt'))});
+T('sem a palavra protótipo na compra',()=>assert.ok(!s.includes('neste protótipo')));
 T('script sem erros de sintaxe',()=>{const m=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.ok(m.length);for(const x of m)new Function(x[1])});
 console.log(JSON.stringify({passed:n}));

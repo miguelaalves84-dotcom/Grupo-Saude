@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-23c',
+      date: '23/12/2026',
+      title: 'Site: proteção invisível contra robôs nos formulários',
+      items: [
+        'Os pedidos de consulta e as candidaturas enviados pelo site passam por uma verificação invisível da Vercel (BotID) que confirma que vêm de um navegador verdadeiro. Não há perguntas nem imagens para resolver.',
+        'Nesta primeira fase só regista o resultado e não bloqueia ninguém; o bloqueio liga-se depois de confirmarmos que funciona bem. As proteções que já existiam (campo armadilha, tempo mínimo e limite por endereço) continuam.',
+        'Na página de Acordos do site deixa de aparecer «Healthcare» repetido: fica só «Future Healthcare».',
+      ],
+    },
+    {
       id: '2026-12-23b',
       date: '23/12/2026',
       title: 'Site com imagem nova',

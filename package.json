@@ -6,6 +6,7 @@
     "@neondatabase/serverless": "1.2.0",
     "@vercel/blob": "2.8.2",
     "better-auth": "1.7.31",
+    "botid": "1.5.17",
     "imapflow": "2.11.0",
     "mailparser": "3.15.8",
     "nodemailer": "10.4.0",

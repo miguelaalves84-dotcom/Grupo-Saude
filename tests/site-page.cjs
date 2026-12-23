@@ -11,5 +11,7 @@ T('marketplace escondido',()=>assert.match(s,/const SHOP=false;/));
 T('marketplace na barra de cima, com endereço próprio',()=>{assert.match(s,/const MKT=true;/);assert.ok(s.includes('SHOP||MKT||k!=="marketplace"'));assert.ok(s.includes('k==="marketplace"?L(k)'));assert.ok(s.includes('class="ib mkt'))});
 T('sem a palavra protótipo na compra',()=>assert.ok(!s.includes('neste protótipo')));
 T('Vercel Web Analytics servido pelo próprio domínio',()=>assert.ok(s.includes('<script defer src="/_vercel/insights/script.js"></script>')));
+T('telefones com +351 e nota do custo da chamada',()=>{assert.ok(s.includes('Chamada para a rede fixa nacional'));assert.ok(s.includes('Chamada para a rede móvel nacional'));assert.ok(!s.includes('contact("Telefone"'));assert.ok(s.includes('"tel:+351"+dig(t)'))});
+T('atalho para saltar o menu',()=>{assert.ok(s.includes('class="skip" data-a="skip"'));assert.ok(s.includes('<main id="conteudo" tabindex="-1">'))});
 T('script sem erros de sintaxe',()=>{const m=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.ok(m.length);for(const x of m)new Function(x[1])});
 console.log(JSON.stringify({passed:n}));

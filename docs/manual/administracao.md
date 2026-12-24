@@ -10,9 +10,16 @@ Para o CEO e a Administração.
 ## Segurança
 **Administração do sistema › Segurança** — contas de acesso, permissões especiais (ex.: Call Center) e cópias de segurança.
 
+Proteções que funcionam sozinhas (não é preciso fazer nada):
+- **CEO e Administração entram sempre com dois passos:** a palavra-passe e um código de 6 dígitos da aplicação do telemóvel. Sem o código, o programa não mostra dados.
+- **Palavras-passe guardadas de forma que não se podem ler** (nem por quem tem acesso à base de dados).
+- **Documentos, cópias de segurança e ligações ao Gmail guardados cifrados.**
+- **O navegador só corre código do próprio programa.** Se alguém tentar meter código numa página (por exemplo, num campo de texto), o navegador não o corre.
+- **Formulários do site:** os pedidos feitos por robôs são recusados (ver o manual do site).
+
 ## Auditoria
 **Administração do sistema › Auditoria**
 - Registo de quem fez o quê.
 - **Erros do programa:** erros do servidor e dos ecrãs, agrupados por semana. O CEO recebe um email quando surgem erros novos.
 
-Atualizado em: 23/12/2026
+Atualizado em: 24/12/2026

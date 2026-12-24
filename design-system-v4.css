@@ -31,7 +31,7 @@ h4{margin:0 0 var(--space-2);font-size:14px}
 p{margin:4px 0;color:var(--muted)}a{color:var(--accent);text-underline-offset:3px}
 small,.meta{font-size:12px;line-height:1.5}.muted,.meta{color:var(--muted)}
 button,input,select,textarea{font:inherit}
-button,.primary,.secondary,.danger,.icon-btn{min-height:44px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px;background:var(--surface);color:var(--ink);font-weight:650;line-height:1.35;cursor:pointer;white-space:normal;overflow-wrap:anywhere;text-decoration:none}
+button,.primary,.secondary,.danger,.icon-btn{min-height:44px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px;background:var(--surface);color:var(--ink);font-weight:650;line-height:1.35;cursor:pointer;white-space:normal;overflow-wrap:break-word;text-decoration:none}
 button:hover,.secondary:hover,.icon-btn:hover{background:var(--surface-subtle)}
 .primary{background:var(--primary);border-color:var(--primary);color:#fff}.primary:hover{background:#134e89;border-color:#134e89}
 .secondary,.icon-btn{background:var(--surface);color:var(--ink)}a.primary,a.secondary,a.danger{display:inline-flex;align-items:center;justify-content:center;gap:8px}.danger{color:var(--danger);background:var(--danger-bg);border-color:transparent}
@@ -655,6 +655,16 @@ button,.btn,a.btn,[role=button]{overflow-wrap:break-word;word-break:normal;hyphe
 @media(max-width:760px){.reference-lower>.card{min-height:0}}
 /* Barra do topo (2026-12): «Escalas» escrito ao lado do relógio no computador. */
 .gs-roster-label{display:none}
-@media(min-width:1100px){#rosterApprovalOpen.header-approval-icon{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 12px}#rosterApprovalOpen .gs-roster-label{display:inline;font-size:13px;font-weight:600}}
+@media(min-width:1100px){#rosterApprovalOpen.header-approval-icon{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 12px}#rosterApprovalOpen .gs-roster-label{display:inline;font-size:13px;font-weight:600;white-space:nowrap}#rosterApprovalOpen.header-approval-icon{flex:0 0 auto;white-space:nowrap;padding-right:22px}}
 /* Telemóvel: símbolo das quatro folhas no topo, sem caixa branca. */
 .topbar>img.gs-official-logo.gs-brand-mark-top{background:none!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+/* Linhas com texto + botões (ex.: Tabelas › Gerir clínicas): no ecrã estreito os botões passam para baixo do texto,
+   em vez de apertarem o texto até ficar uma letra por linha. */
+.row.clinic-master-row{flex-wrap:wrap;gap:10px}
+.row.clinic-master-row>div:first-child{flex:1 1 240px;min-width:0}
+@media(max-width:760px){.row.clinic-master-row>div:first-child{flex-basis:100%}}
+/* Barra de cima: o botão «Mais ▾» nunca encolhe (antes ficava por baixo do sino quando aparecia «Clínica nesta área»).
+   Quem cede espaço é a caixa «Ir para…», que pode ficar só com a lupa. */
+.topbar .top-actions>.gs-more{flex:0 0 auto}
+.topbar .top-actions>.workspace-search{min-width:44px;flex-shrink:2}
+@media(max-width:1300px){.topbar .gs-go-kbd{display:none}}

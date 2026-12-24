@@ -7,6 +7,20 @@
 
   const NOTES = [
     {
+      id: '2026-12-24c',
+      date: '24/12/2026',
+      title: 'Mais proteção contra ataques',
+      items: [
+        'O navegador passa a correr só código do próprio programa. Se alguém tentar meter código numa página, ele não corre. Os botões funcionam como antes.',
+        'Site: os pedidos de consulta e as candidaturas feitos por robôs são recusados. Se a verificação não responder, o pedido segue.',
+        'Confirmado: o CEO e a Administração entram sempre com o código de 6 dígitos do telemóvel, além da palavra-passe.',
+        'Botões tapados corrigidos: no telemóvel, a barra das opções abertas já não fica escondida atrás dos botões de baixo.',
+        'O botão «Escalas» deixa de se partir em «Escal-as». O botão «Arquivar» das Tarefas deixa de ficar com uma letra por linha.',
+        'Tabelas › Gerir clínicas: no telemóvel, os botões passam para baixo do nome da clínica, que volta a ler-se.',
+        'Barra de cima: o botão «Mais ▾» deixa de ficar escondido atrás do sino nos ecrãs com «Clínica nesta área». Em ecrãs mais pequenos, a caixa «Ir para…» fica só com a lupa.',
+      ],
+    },
+    {
       id: '2026-12-24b',
       date: '24/12/2026',
       title: 'Ecrãs mais simples: menos botões e filtros escondidos',

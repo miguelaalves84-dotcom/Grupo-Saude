@@ -12,15 +12,18 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 - **À esquerda** estão as áreas: Dashboard Geral, Área pessoal, Gestão, Operação, Call Center, Recursos Humanos, Financeiro e Administração do sistema.
 - **Em cima** aparecem as subpastas da área escolhida. Se não couberem todas, aparece uma seta **›** à direita (e **‹** à esquerda) para ver as restantes.
 - **Em baixo** fica uma barra com as últimas 10 opções que abriu nesta sessão. O ✕ fecha cada uma.
+- No telemóvel, esta barra fica logo por cima dos botões de baixo (Hoje, Agenda, Pedidos, Ponto, Mais).
 
 ## Aspeto do programa
 - O programa usa as cores e o tipo de letra do logótipo do Grupo Saúde, iguais aos do site.
 - O menu da esquerda mostra o símbolo das quatro folhas e «Grupo Saúde». No telemóvel, o mesmo símbolo aparece no topo.
 - Nenhum texto é mais pequeno do que 12 pontos, para se ler bem durante todo o dia.
 - Os botões já não partem as palavras a meio. No telemóvel, os filtros do Financeiro ficam um por linha.
+- Nenhum botão fica tapado por outra coisa. Em listas com botões ao lado (por exemplo, **Tabelas / Configuração › Gerir clínicas**), no telemóvel os botões passam para baixo do texto.
 
 ## Barra de cima (no computador)
 - **Ir para…** (ou Ctrl K): escreva o nome de um ecrã, de uma pessoa ou de uma clínica e escolha na lista.
+  Em ecrãs mais pequenos, a caixa mostra só a lupa: carregue nela para escrever.
 - **Mais ▾** junta **Novidades** e **Modo escuro / Modo claro**. Um ponto azul no «Mais» avisa que há novidades por ler.
 - **Escalas** (o relógio) abre as escalas à espera de aprovação. O número no círculo diz quantas são.
 - No telemóvel, estes botões continuam no menu «…».

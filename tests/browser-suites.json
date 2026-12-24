@@ -124,5 +124,7 @@
  "click-guards-browser",
  "credentials-browser",
  "errors-panel-browser",
- "release-notes-browser"
+ "release-notes-browser",
+ "csp-strict-browser",
+ "layout-covered-browser"
 ]

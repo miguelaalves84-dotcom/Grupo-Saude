@@ -58,7 +58,7 @@ Contadas pelo próprio site, sem cookies e sem dados pessoais. Os robôs (como o
 - De onde vêm as visitas (Google, Facebook, WhatsApp…).
 - Telemóvel ou computador.
 - Pedidos de consulta pelo site, por clínica.
-- **Formulários do site: verificação anti-robôs** — quantos pedidos de consulta e candidaturas foram feitos por pessoas e quantos por robôs, este mês. Por agora só se conta, ninguém é bloqueado. Quando os números mostrarem que as pessoas passam bem, liga-se o bloqueio dos robôs.
+- **Formulários do site: verificação anti-robôs** — quantos pedidos de consulta e candidaturas foram feitos por pessoas e quantos por robôs, este mês. Desde 24/12/2026 os pedidos identificados como robôs são recusados. A pessoa vê a mensagem «Não foi possível enviar o pedido. Tente de novo ou ligue para a clínica.» Se a verificação não responder, o pedido segue.
 
 Carregue em **Atualizar** para ver os números mais recentes.
 
@@ -92,7 +92,7 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
   - um campo armadilha escondido;
   - um tempo mínimo de preenchimento;
   - um limite de 5 envios por hora por endereço;
-  - uma verificação invisível da Vercel (BotID).
+  - uma verificação invisível da Vercel (BotID), que recusa os pedidos feitos por robôs.
 - **Acessibilidade:** o site usa-se só com o teclado, funciona com leitores de ecrã e reduz o movimento para quem o pede.
 
-Atualizado em: 23/12/2026
+Atualizado em: 24/12/2026

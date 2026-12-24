@@ -15,11 +15,12 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 
 ## Aspeto do programa
 - O programa usa as cores e o tipo de letra do logótipo do Grupo Saúde, iguais aos do site.
-- O menu da esquerda mostra o símbolo das quatro folhas e «Grupo Saúde».
+- O menu da esquerda mostra o símbolo das quatro folhas e «Grupo Saúde». No telemóvel, o mesmo símbolo aparece no topo.
 - Nenhum texto é mais pequeno do que 12 pontos, para se ler bem durante todo o dia.
 - Os botões já não partem as palavras a meio. No telemóvel, os filtros do Financeiro ficam um por linha.
 
 ## Barra de cima (no computador)
+- **Ir para…** (ou Ctrl K): escreva o nome de um ecrã, de uma pessoa ou de uma clínica e escolha na lista.
 - **Mais ▾** junta **Novidades** e **Modo escuro / Modo claro**. Um ponto azul no «Mais» avisa que há novidades por ler.
 - **Escalas** (o relógio) abre as escalas à espera de aprovação. O número no círculo diz quantas são.
 - No telemóvel, estes botões continuam no menu «…».

@@ -15,6 +15,7 @@
         'Separadores do topo: quando não cabem todos, aparece uma seta › para ver os restantes.',
         'Colaboradores: as 16 secções ficam num só botão, «Outras áreas de RH». Saem os três botões repetidos (Férias e baixas, Documentos, Aprovações).',
         'Agenda, Reclamações e faturas do Financeiro: a lista aparece primeiro e os filtros ficam atrás de «Filtros». A lista atualiza-se logo que muda um filtro.',
+        'No telemóvel, o topo mostra o símbolo das quatro folhas. A pesquisa do topo diz só «Ir para…», sem texto cortado.',
       ],
     },
     {

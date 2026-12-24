@@ -656,3 +656,5 @@ button,.btn,a.btn,[role=button]{overflow-wrap:break-word;word-break:normal;hyphe
 /* Barra do topo (2026-12): «Escalas» escrito ao lado do relógio no computador. */
 .gs-roster-label{display:none}
 @media(min-width:1100px){#rosterApprovalOpen.header-approval-icon{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 12px}#rosterApprovalOpen .gs-roster-label{display:inline;font-size:13px;font-weight:600}}
+/* Telemóvel: símbolo das quatro folhas no topo, sem caixa branca. */
+.topbar>img.gs-official-logo.gs-brand-mark-top{background:none!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}

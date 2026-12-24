@@ -14,6 +14,8 @@ Números do site: clínicas, especialidades, acordos, logótipos em falta, vagas
 ### Textos e contactos
 Textos gerais e contactos do site. Altere e carregue em **Guardar**.
 
+- **Título** e **Descrição nos motores de pesquisa:** é o que o Google mostra da página inicial. Se deixar em branco, o site escreve um automático.
+
 ### Clínicas
 Para cada clínica:
 - **Nome da clínica no site** — se ficar vazio, usa o nome do programa.

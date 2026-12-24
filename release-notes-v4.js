@@ -21,6 +21,7 @@
         'Site: a página inicial mostra tudo o que as clínicas têm (consultas médicas, nutrição, enfermagem e reabilitação) e não só a fisioterapia.',
         'Site: «Consultas» e «Serviços» aparecem separados no início, no menu, em cada clínica e no pedido de consulta.',
         'Site: o Gui já sugere Fisiatria e Massagem Terapêutica, que antes ficavam de fora.',
+        'Site: o título e a descrição para os motores de pesquisa, escritos em Gestão › Site, passam a ser usados na página inicial.',
         'Site: menos espaços vazios, imagens mais leves no telemóvel e telefones das clínicas numa só linha.',
         'Site: «Equipa» só aparece no menu quando houver profissionais autorizados.',
         'Site: se a base de dados falhar por momentos, as páginas continuam a abrir com os últimos conteúdos.',

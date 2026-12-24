@@ -7,6 +7,18 @@
 
   const NOTES = [
     {
+      id: '2026-12-24e',
+      date: '24/12/2026',
+      title: 'Site mais apelativo',
+      items: [
+        'Site: cada consulta e serviço tem agora a sua fotografia.',
+        'Site: a página de cada clínica começa pela apresentação e pelas consultas; o mapa passou para «Onde estamos».',
+        'Site no telemóvel: o título e «Pedir consulta» vêm antes das fotografias, e há uma barra fixa com «Ligar» e «Pedir consulta».',
+        'Site: a página inicial mostra os logótipos dos acordos e tem «Perguntas frequentes».',
+        'Acordos: «MAFRE» passou a «MAPFRE».'
+      ]
+    },
+    {
       id: '2026-12-24d',
       date: '24/12/2026',
       title: 'Revisão geral do programa e do site',

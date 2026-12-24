@@ -21,15 +21,17 @@ Para cada clínica:
 - **Nome da clínica no site** — se ficar vazio, usa o nome do programa.
 - **Localidade da morada** — por exemplo, «São João da Talha». Aparece como «São João da Talha (Loures)».
 - **Texto por especialidade** — um texto só para essa clínica. Se ficar vazio, o site usa o texto geral da especialidade.
-- **Apresentação da clínica** — o texto que aparece na página da clínica.
+- **Apresentação da clínica** — o texto que aparece no topo da página da clínica, por baixo da morada.
 - **Direção clínica** — nome e número de cédula.
-- **Fotografia da fachada** (endereço https://…) — quando existe, aparece no lugar do mapa.
+- **Fotografia da fachada** (endereço https://…) — aparece logo por baixo do topo. O mapa fica mais abaixo, em «Onde estamos».
 - **Galeria** — até 8 endereços de fotografias, um por linha.
 - **Instagram, Facebook e WhatsApp** — só aparecem nas páginas dessa clínica.
 - **Esconder esta clínica do site.**
 
 ### Especialidades
 O texto de cada especialidade aparece em todas as localidades (ex.: gruposaude.website/portimao/fisioterapia). Para voltar ao texto base, apague o texto e guarde.
+
+Cada consulta e serviço tem uma fotografia própria, de um banco de imagens. Se juntar uma especialidade nova, aparece um símbolo até lhe ser dada uma fotografia: peça-a a quem trata do programa.
 
 ### Equipa
 Só aparece no site quem **autorizou** (nome, função, cédula e fotografia).
@@ -42,6 +44,7 @@ Enquanto não houver nenhum profissional autorizado, **Equipa** não aparece no 
 ### Acordos
 Os acordos vêm da tabela de acordos de cada clínica. O site mostra o nome, o logótipo e as clínicas — nunca preços nem documentos.
 - **Logótipo:** só aparece com **A entidade autorizou o uso do logótipo no site** marcado. Use **Logótipo já pedido à entidade** para saber a quem já pediu.
+- Na página inicial aparecem até 12 logótipos, primeiro os das entidades mais conhecidas, e o botão **Ver todos**.
 - **Esconder:** tira a entidade do site sem a apagar da tabela de acordos (ex.: nomes repetidos, como «Healthcare», que é a mesma entidade que «Future Healthcare»).
 
 ### Vagas
@@ -86,15 +89,18 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
   - quatro fotografias: consultas médicas, nutrição, enfermagem e reabilitação (só aparecem as áreas que as clínicas têm);
   - «Consultas e serviços de saúde perto de si»;
   - botões **Pedir consulta** e **Clínicas e telefones**;
-  - telefones das clínicas;
-  - **Consultas** e **Serviços**, em duas listas separadas, com o que é cada um e as clínicas onde existe;
+  - telefones das clínicas (no computador; no telemóvel estão no botão **Ligar**);
+  - **Consultas** e **Serviços**, em duas listas separadas, com uma fotografia, o que é cada um e as clínicas onde existe;
   - «Como se sente hoje?» com o Gui;
-  - clínicas com mapa e notícias.
+  - clínicas com mapa;
+  - logótipos dos acordos, com o botão **Ver todos**;
+  - **Perguntas frequentes** (como pedir consulta, o que levar, credencial, seguro, preço e urgências). Para mudar estes textos, peça a quem trata do programa;
+  - notícias.
 - **Consultas e serviços** (no menu): a explicação de cada um e as clínicas onde existe.
   - **Serviços:** fisioterapia, enfermagem, análises clínicas, massagem, pilates, acupuntura, osteopatia, terapias (ex.: terapia da fala) e exames.
   - **Consultas:** todas as outras especialidades. A separação é automática, pelo nome da especialidade.
-- **Página de cada clínica:** morada, mapa (abre no Google Maps), telefone, horário, e-mail, consultas, serviços, acordos, equipa e informação legal.
-- **No telemóvel:** o botão **Pedir consulta** fica sempre no topo.
+- **Página de cada clínica:** morada, apresentação, telefone, horário e e-mail no topo; depois as consultas e os serviços com fotografia, os acordos, o mapa em «Onde estamos» (abre no Google Maps), a equipa e a informação legal.
+- **No telemóvel:** há uma barra fixa em baixo com **Ligar** e **Pedir consulta**. Numa página de clínica, **Ligar** liga para essa clínica; nas outras páginas pergunta para que clínica quer ligar.
 - **Gui:** o assistente aparece com uma mensagem só uma vez por visita.
 - **Formulários (pedido de consulta e candidatura):** têm várias proteções contra robôs.
   - um campo armadilha escondido;

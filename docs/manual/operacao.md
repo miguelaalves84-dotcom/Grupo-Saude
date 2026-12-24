@@ -49,6 +49,8 @@ Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a ent
 
 ## Configuração de tarefas
 **Operação › Configuração de tarefas** — as tarefas de abertura, do dia e de fecho de cada clínica.
+- Cada linha mostra o nome, a fase, as clínicas, o perfil, a hora limite e a lista a que a tarefa pertence (ex.: «Lista de suspensos»).
+- O botão **Arquivar** (ou **Reativar**) está sempre à vista, à direita. No telemóvel, deslize a tabela para o lado para ver o resto.
 
 ## Stock
 **Operação › Stock**
@@ -78,4 +80,4 @@ Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a ent
 ## Alertas
 **Operação › Alertas** — avisos de prazos da Operação. Também chegam ao sino e ao telemóvel.
 
-Atualizado em: 23/12/2026
+Atualizado em: 24/12/2026

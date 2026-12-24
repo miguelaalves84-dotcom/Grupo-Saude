@@ -3,7 +3,7 @@
 Tudo o que é seu: dados, horário, ponto e agenda. Todos os colaboradores têm esta área.
 
 ## Meu RH
-**Área pessoal › Meu RH**
+**Área pessoal › Meu RH** — cada área tem um cartão com o seu símbolo; carregue nele para abrir.
 - **Os meus dados:** dados pessoais, contacto de emergência, formação académica, idiomas, competências e currículo.
   1. Altere o que precisa.
   2. Carregue em **Enviar pedido de alteração**.

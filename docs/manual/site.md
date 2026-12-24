@@ -35,6 +35,8 @@ Só aparece no site quem **autorizou** (nome, função, cédula e fotografia).
 2. Marque **Autorizou aparecer no site**. A data da autorização fica registada.
 3. Marque **Mostrar no site** e guarde.
 
+Enquanto não houver nenhum profissional autorizado, **Equipa** não aparece no menu do site nem no Google. Aparece sozinha assim que guardar o primeiro.
+
 ### Acordos
 Os acordos vêm da tabela de acordos de cada clínica. O site mostra o nome, o logótipo e as clínicas — nunca preços nem documentos.
 - **Logótipo:** só aparece com **A entidade autorizou o uso do logótipo no site** marcado. Use **Logótipo já pedido à entidade** para saber a quem já pediu.
@@ -79,13 +81,17 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
   - No separador do navegador aparece o símbolo.
   - No telemóvel mais pequeno, o botão de pesquisa passa para dentro do menu (**Pesquisar**).
 - **Início:**
-  - fotografia;
-  - «Fisioterapia, fisiatria e reabilitação perto de si»;
+  - quatro fotografias: consultas médicas, nutrição, enfermagem e reabilitação (só aparecem as áreas que as clínicas têm);
+  - «Consultas e serviços de saúde perto de si»;
   - botões **Pedir consulta** e **Clínicas e telefones**;
   - telefones das clínicas;
+  - **Consultas** e **Serviços**, em duas listas separadas, com o que é cada um e as clínicas onde existe;
   - «Como se sente hoje?» com o Gui;
-  - clínicas com mapa, especialidades e notícias.
-- **Página de cada clínica:** morada, mapa (abre no Google Maps), telefone, horário, e-mail, acordos, especialidades, equipa e informação legal.
+  - clínicas com mapa e notícias.
+- **Consultas e serviços** (no menu): a explicação de cada um e as clínicas onde existe.
+  - **Serviços:** fisioterapia, enfermagem, análises clínicas, massagem, pilates, acupuntura, osteopatia, terapias (ex.: terapia da fala) e exames.
+  - **Consultas:** todas as outras especialidades. A separação é automática, pelo nome da especialidade.
+- **Página de cada clínica:** morada, mapa (abre no Google Maps), telefone, horário, e-mail, consultas, serviços, acordos, equipa e informação legal.
 - **No telemóvel:** o botão **Pedir consulta** fica sempre no topo.
 - **Gui:** o assistente aparece com uma mensagem só uma vez por visita.
 - **Formulários (pedido de consulta e candidatura):** têm várias proteções contra robôs.
@@ -93,6 +99,8 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
   - um tempo mínimo de preenchimento;
   - um limite de 5 envios por hora por endereço;
   - uma verificação invisível da Vercel (BotID), que recusa os pedidos feitos por robôs.
+- **Se a base de dados falhar por momentos:** as páginas continuam a abrir com os últimos conteúdos (até 24 horas). Os pedidos de consulta só entram quando a ligação voltar.
+- **Quando altera um texto no programa:** pode demorar alguns minutos a aparecer. Se ainda vir o texto antigo, atualize a página uma segunda vez.
 - **Acessibilidade:** o site usa-se só com o teclado, funciona com leitores de ecrã e reduz o movimento para quem o pede.
 
 Atualizado em: 24/12/2026

@@ -631,7 +631,7 @@ button.ag-cell:focus{outline:2px solid var(--primary,#176b5b);outline-offset:-2p
 #occupancy .occ-scroll{max-height:70vh;overflow:auto;margin-bottom:12px}
 #occupancy .occ-warn{border-left:4px solid #f59e0b}
 #occupancy .occ-req{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--line,#e2e8f0);padding:8px 0}
-#occupancy .occ-note{color:#b45309}
+#occupancy .occ-note{color:#b45309}:root[data-theme=dark] #occupancy .occ-note{color:#fbbf24}
 /* Acordos: logótipo da entidade para o site (ficha do acordo) */
 .ag-logo-box{border:1px solid var(--border,#d9dee5);border-radius:10px;padding:8px 12px;margin:8px 0}
 .ag-logo-box legend{font-weight:600;padding:0 4px}
@@ -667,4 +667,50 @@ button,.btn,a.btn,[role=button]{overflow-wrap:break-word;word-break:normal;hyphe
    Quem cede espaço é a caixa «Ir para…», que pode ficar só com a lupa. */
 .topbar .top-actions>.gs-more{flex:0 0 auto}
 .topbar .top-actions>.workspace-search{min-width:44px;flex-shrink:2}
-@media(max-width:1300px){.topbar .gs-go-kbd{display:none}}
+@media(max-width:1500px){.topbar .gs-go-kbd{display:none}}
+
+/* ---------- Revisão gráfica de 24/12/2026 ---------- */
+/* Menu: «Hoje» e «Dashboard Geral» alinhados com os nomes das áreas */
+#nav .nav-today,#nav [data-nav-group="Dashboard Geral"]>summary>button{padding:10px 16px!important;min-height:43px;margin:0!important;gap:12px;font-size:15px;font-weight:750;color:#d5dfe7;border-radius:0;border-left:0}
+#nav .nav-today>.gs-icon,#nav [data-nav-group="Dashboard Geral"]>summary>button>.gs-icon{width:19px;height:19px;margin:0}
+#nav .nav-today.active,#nav [data-nav-group="Dashboard Geral"]>summary>button.active{background:var(--sidebar-active);color:#fff;box-shadow:inset 3px 0 0 var(--nav-accent,#8fb4ea)}
+/* Indicadores do Dashboard: seta no canto, sem linha vazia em baixo */
+.executive-kpi>.smart-card-action{position:absolute;top:10px;right:12px;margin:0}
+.executive-kpi>.executive-kpi-label{padding-right:22px}
+/* Cartões de configuração: botões todos à mesma altura */
+#tablesContent .cards>.card{display:flex;flex-direction:column;align-items:flex-start}
+#tablesContent .cards>.card>:is(button,.primary,.secondary):first-of-type{margin-top:auto}
+/* Barras de filtros numa só linha, com tudo alinhado em baixo */
+#complaintFilters.form-grid{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;padding:12px 14px;margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md)}
+#complaintFilters>label{margin:0;flex:0 1 190px;min-width:0}
+#complaintFilters>label:first-child{flex:1 1 240px}
+#complaintFilters>:is(button,.gs-filter-toggle){width:auto;height:44px;margin:0}
+.employee-list-filters[data-gs-filterbox]{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}
+.employee-list-filters[data-gs-filterbox]>label{margin:0;flex:0 1 210px;min-width:0}
+.employee-list-filters[data-gs-filterbox]>label:first-child{flex:1 1 260px}
+.stock-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px}
+.stock-toolbar>label:not([hidden]){margin:0;flex:0 1 240px;min-width:0}
+.stock-toolbar>label:has(#stockSearch){flex:1 1 280px}
+@media(max-width:560px){#complaintFilters>label,#complaintFilters>label:first-child,.employee-list-filters[data-gs-filterbox]>label,.employee-list-filters[data-gs-filterbox]>label:first-child,.stock-toolbar>label:not([hidden]){flex:1 1 100%}}
+/* Tabela das tarefas: o texto dobra e o botão «Arquivar» fica sempre à vista */
+.task-config td{white-space:normal;vertical-align:middle}
+.task-config th{white-space:normal}
+.task-config td:nth-child(1){min-width:200px}
+.task-config td:last-child{white-space:nowrap;position:sticky;right:0;background:var(--surface);width:1%}
+.task-config td .pill{white-space:nowrap}
+/* Meu RH: ícone em cada área */
+.portal-area{min-height:124px}
+.portal-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary)}
+.portal-ico .gs-icon{width:20px;height:20px}
+/* Modo escuro: todos os painéis na mesma cor (antes havia cartões azul-petróleo entre painéis azul-marinho) */
+:root[data-theme=dark] .card,:root[data-theme=dark] .executive-kpi{background:var(--surface)}
+.nav-profile #ceoAreaBox #ceoAreaSelect{background:#ffffff14;border-color:#ffffff33;color:#fff}
+.nav-profile #ceoAreaBox #ceoAreaSelect option{background:var(--surface);color:var(--ink)}
+/* Colaboradores: sem linhas vazias no topo e botões juntos à direita */
+#hr>.page-head{margin-bottom:8px}
+#hr .ux-hr-navigation:not(:has(button,a,summary)){display:none}
+#hr .rh-context:not(:has(label,button,select,a)){margin:0}
+#hr .rh-section-menu{margin-bottom:14px}
+#rh-panel-list>.page-head{justify-content:flex-start;gap:10px;margin-bottom:14px}
+#rh-panel-list>.page-head>:first-child{margin-right:auto}
+#hrEmployeeClear{margin-top:10px}

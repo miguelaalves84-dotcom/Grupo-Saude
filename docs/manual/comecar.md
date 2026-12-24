@@ -29,7 +29,7 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 - No telemóvel, estes botões continuam no menu «…».
 
 ## Listas e pesquisa
-Todas as listas têm a mesma barra:
+Todas as listas têm a mesma barra (os ecrãs sem lista, como **Hoje** e **Call Center**, não a têm):
 1. Escreva em **Procurar**.
 2. Use **Filtros** para mais opções.
 3. Carregue em **Pesquisar**. **Limpar** volta à lista toda.

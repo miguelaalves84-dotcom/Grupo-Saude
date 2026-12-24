@@ -1,6 +1,8 @@
 /* Shared synthetic catalogue migration/projection; never deletes uploaded evidence. */
 (function(root,factory){const api=factory();if(typeof module==='object')module.exports=api;else root.GSDocumentCatalog=api;})(typeof globalThis!=='undefined'?globalThis:this,()=>{'use strict';
 const rules=['nenhuma','inicio','validade','inicio_validade','inicio_fim'];
+/* Como cada regra se lê no ecrã. */
+const ruleLabels={nenhuma:'Sem datas',inicio:'Data de início',validade:'Data de validade',inicio_validade:'Início e validade',inicio_fim:'Início e fim'};
 const defaults=[['doc_contract','Contrato assinado','inicio_fim'],['doc_id','Documento de identificação','validade'],['doc_iban','IBAN','nenhuma'],['doc_service','Contrato de prestação','inicio_fim'],['doc_license','Cédula profissional','validade'],['doc_insurance','Seguro profissional','inicio_validade']].map(([id,name,dateRule])=>({id,name,dateRule,active:true,required:true,warningDays:30,requirements:''}));
 function normalize(s){s.contractTypes ||= [];const oldMaster=Array.isArray(s.masterDocuments)?s.masterDocuments:[],oldCatalog=Array.isArray(s.documentCatalog)?s.documentCatalog:[];if(!s.documentCatalogMigration)s.documentCatalogMigration={version:2,masterDocuments:JSON.parse(JSON.stringify(oldMaster)),documentCatalog:JSON.parse(JSON.stringify(oldCatalog))};
  const merged=oldMaster.map(x=>({...x}));for(const d of oldCatalog){const found=merged.find(x=>x.id===d.id);if(!found)merged.push({...d});else for(const [k,v]of Object.entries(d))if(found[k]===undefined)found[k]=v;}
@@ -18,5 +20,5 @@ function command(original,ctx,action,b){guard(ctx);const s=normalize(copy(origin
  else throw Error('Ação de catálogo desconhecida.');}}
  s.documentCatalog=s.masterDocuments;normalize(s);s.documentCatalogRevision=(s.documentCatalogRevision||0)+1;s.documentCatalogHistory ||= [];const event={id:ctx.id(),at:ctx.at,by:ctx.actor,action,before,after:copy({masterDocuments:s.masterDocuments,contractTypes:s.contractTypes})};s.documentCatalogHistory.push(event);s.audit ||= [];s.audit.unshift({...event,module:'Tabelas'});return s;}
 function expiry(d,r={}){if(d?.validUntil)return d.validUntil;if(!d?.issuedAt||!r.months)return '';const base=new Date(d.issuedAt+'T12:00:00Z');if(!Number.isFinite(+base))return '';const target=new Date(Date.UTC(base.getUTCFullYear(),base.getUTCMonth()+Number(r.months),1,12)),last=new Date(Date.UTC(target.getUTCFullYear(),target.getUTCMonth()+1,0)).getUTCDate();target.setUTCDate(Math.min(base.getUTCDate(),last));return target.toISOString().slice(0,10)}
-return {expiry,normalize,items,validate,rules,command,guard};});
+return {expiry,normalize,items,validate,rules,ruleLabels,command,guard};});
 

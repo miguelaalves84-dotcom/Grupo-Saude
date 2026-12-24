@@ -3,7 +3,7 @@ const vis=b=>{const r=b.getBoundingClientRect();if(r.width<8||r.height<8)return 
 const clipOut=(b,x,y)=>{for(let p=b.parentElement;p&&p!==document.documentElement;p=p.parentElement){const s=getComputedStyle(p);if(/(auto|scroll|hidden|clip)/.test(s.overflowX+s.overflowY)||s.clipPath!=='none'){const q=p.getBoundingClientRect();if(x<q.left||x>q.right||y<q.top||y>q.bottom)return true}}return false};
 const hit=b=>{const r=b.getBoundingClientRect();for(const [fx,fy] of [[.5,.5],[.15,.5],[.85,.5]]){const x=r.left+r.width*fx,y=r.top+r.height*fy;if(x<0||y<0||x>=innerWidth||y>=innerHeight||clipOut(b,x,y))continue;const t=document.elementFromPoint(x,y);if(!t)continue;if(b.contains(t))continue;const lab=b.closest('label');if(lab&&lab.contains(t)&&!t.matches('button,a,input,select'))continue;return t}return null};
 const name=t=>t.id?'#'+t.id:t.tagName.toLowerCase()+(typeof t.className==='string'&&t.className?'.'+t.className.trim().split(/\s+/).slice(0,2).join('.'):'');
-const fixedAnc=t=>{for(let p=t;p&&p!==document.documentElement;p=p.parentElement){const s=getComputedStyle(p).position;if(s==='fixed'||s==='sticky')return p}return null};
+const fixedAnc=t=>{for(let p=t;p&&p!==document.documentElement;p=p.parentElement){const s=getComputedStyle(p).position;if(s==='fixed'||s==='sticky'&&!p.matches('td,th')/* coluna presa só na horizontal */)return p}return null};
 const label=b=>(b.innerText||b.getAttribute('aria-label')||b.title||b.value||'').trim().replace(/\s+/g,' ').slice(0,50);
 for(const b of (window.__scope||document).querySelectorAll(sel)){if(!vis(b))continue;
   // texto cortado

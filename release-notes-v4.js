@@ -7,6 +7,26 @@
 
   const NOTES = [
     {
+      id: '2026-12-24d',
+      date: '24/12/2026',
+      title: 'Revisão geral do programa e do site',
+      items: [
+        'Configuração de tarefas: o botão «Arquivar» fica sempre à vista e os códigos internos passaram a nomes («Lista de suspensos», «Vagas»…).',
+        'Menu: «Hoje» e «Dashboard Geral» ficam alinhados e do mesmo tamanho das outras áreas.',
+        'Reclamações, Colaboradores e Stock: a pesquisa e os filtros ficam arrumados na mesma linha.',
+        'Meu RH: cada área tem o seu símbolo. A barra «Procurar» saiu do Hoje e do Call Center, que não têm lista.',
+        'Modo escuro: todos os cartões passam a ter a mesma cor.',
+        'Datas e valores sempre à portuguesa (24/12/2026 e 0,00 €) na Agenda, Segurança, feriados, Stock e contabilidade.',
+        'Leitores de ecrã: passam a dizer para que servem o seletor da área reservada, os ficheiros das clínicas e os nomes das funções.',
+        'Site: a página inicial mostra tudo o que as clínicas têm (consultas médicas, nutrição, enfermagem e reabilitação) e não só a fisioterapia.',
+        'Site: «Consultas» e «Serviços» aparecem separados no início, no menu, em cada clínica e no pedido de consulta.',
+        'Site: o Gui já sugere Fisiatria e Massagem Terapêutica, que antes ficavam de fora.',
+        'Site: menos espaços vazios, imagens mais leves no telemóvel e telefones das clínicas numa só linha.',
+        'Site: «Equipa» só aparece no menu quando houver profissionais autorizados.',
+        'Site: se a base de dados falhar por momentos, as páginas continuam a abrir com os últimos conteúdos.',
+      ],
+    },
+    {
       id: '2026-12-24c',
       date: '24/12/2026',
       title: 'Mais proteção contra ataques',

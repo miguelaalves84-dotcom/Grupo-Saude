@@ -112,7 +112,7 @@ Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 299 te
 | 91 | `workspace-shell-v4.js` | 70 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 92 | `gs-topnav-v4.js` | 19 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 93 | `gs-searchbar-v4.js` | 6 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 94 | `release-notes-v4.js` | 32 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 94 | `release-notes-v4.js` | 33 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 95 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 96 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 97 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |
@@ -121,7 +121,7 @@ Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 299 te
 | 100 | `complaints-ui-v4.js` | 32 | One complaints UI for synthetic demonstration and isolated authenticated transport. | `complaints-browser.py` `complaints-documents-browser.py` `complaints-enhancements-browser.py` `uploads-managers-browser.py` |
 | 101 | `marketing-ui-v4.js` | 42 | One Marketing entry, same local demo state or explicitly enabled isolated API. | `marketing-browser.py` `marketing-meta-browser.py` `opening-composition-browser.py` `profile-audit-browser.py` `search-populated.py` `text-fields-browser.py` |
 | 102 | `stock-demo-v4.js` | 3 | Static synthetic preview adapter. Identity here is simulation, never an API credential. | `approvals-flow-browser.py` `goto-links-browser.py` `profile-audit-browser.py` `stock-flow-browser.py` `stock-simple-browser.py` `stock-tables-browser.py` +2 |
-| 103 | `stock-ui-v4.js` | 49 |  | `profile-audit-browser.py` `stock-flow-browser.py` `stock-simple-browser.py` `stock-tables-browser.py` `supplier-companies-browser.py` `text-fields-browser.py` |
+| 103 | `stock-ui-v4.js` | 50 |  | `profile-audit-browser.py` `stock-flow-browser.py` `stock-simple-browser.py` `stock-tables-browser.py` `supplier-companies-browser.py` `text-fields-browser.py` |
 | 104 | `stock-simple-v4.js` | 11 | Stock simples das administrativas: três botões — «O que gastei», «Encomendar» e «O que recebi». | — |
 | 105 | `supplier-companies-ui-v4.js` | 11 | CEO-only view within Stock; existing requests/orders remain the single operational ledger. | `lookup-browser.py` `supplier-companies-browser.py` `text-fields-browser.py` |
 | 106 | `document-catalog-ui-v4.js` | 4 | Independent catalogue and one authorised entry to all legacy contract editors. | `legacy-cleanup-browser.py` `stock-tables-browser.py` `text-fields-browser.py` `ux-workspaces-browser.py` |

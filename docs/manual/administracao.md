@@ -5,6 +5,7 @@ Para o CEO e a Administração.
 ## Tabelas / Configuração
 **Administração do sistema › Tabelas / Configuração**
 - Clínicas (ativar ou inativar), especialidades, tabelas do programa.
+- **Catálogo mestre de documentos:** em **Datas exigidas** escolha «Sem datas», «Data de início», «Data de validade», «Início e validade» ou «Início e fim».
 - **Permissões:** o que cada perfil e cada pessoa pode ver e fazer (ex.: Stock, Call Center, Marketing, Reclamações).
 
 ## Segurança

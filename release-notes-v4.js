@@ -15,7 +15,8 @@
         'Site: a página de cada clínica começa pela apresentação e pelas consultas; o mapa passou para «Onde estamos».',
         'Site no telemóvel: o título e «Pedir consulta» vêm antes das fotografias, e há uma barra fixa com «Ligar» e «Pedir consulta».',
         'Site: a página inicial mostra os logótipos dos acordos e tem «Perguntas frequentes».',
-        'Acordos: «MAFRE» passou a «MAPFRE».'
+        'Acordos: «MAFRE» passou a «MAPFRE».',
+        'Ausências: enviar um comprovativo já não é recusado só porque outra pessoa gravou algo no programa ao mesmo tempo.'
       ]
     },
     {

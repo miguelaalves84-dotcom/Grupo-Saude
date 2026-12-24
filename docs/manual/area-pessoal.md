@@ -10,6 +10,7 @@ Tudo o que é seu: dados, horário, ponto e agenda. Todos os colaboradores têm 
   3. O pedido fica em **Alterações pendentes** até a Administração aprovar. A resposta chega ao sino.
 - **Férias e ausências:** peça férias ou ausências. A Administração e o CEO aprovam ou recusam; a resposta chega ao sino.
   As férias da Administração e do CEO ficam logo marcadas, sem aprovação.
+  - Se aparecer «A sessão ou os dados mudaram» ao enviar um comprovativo, o pedido foi alterado entretanto: abra-o de novo e envie outra vez.
 - **Bolsa de horas, formação e proteção de dados:** cada pedido segue para o sino da Administração e do CEO.
 - **Desempenho:** consulte a sua avaliação e responda aos questionários entre colegas, quando houver.
 - **Faturas (prestadores):** quem tem a permissão envia as suas próprias faturas em «As minhas faturas».

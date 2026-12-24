@@ -56,7 +56,13 @@ def clock_proof(p):
  o=[o for o in state(p)['timeOccurrences'] if o.get('evidence')][0]
  return f"AttendanceBookV4.proof('{o['id']}')"
 def leave_proof(p):
- p.evaluate("""k=>{const s=JSON.parse(localStorage.getItem(k));s.leave=[{id:'syn-proof',employeeId:'test_tec',type:'Baixa',start:'2026-11-16',end:'2026-11-17',status:'Aprovado'}];localStorage.setItem(k,JSON.stringify(s))}""",K);as_employee(p);p.evaluate("HRLeaveUIV4.open('syn-proof')");p.locator('#leaveProofFile').set_input_files({'name':'SYN-proof.pdf','mimeType':'application/pdf','buffer':PDF});p.locator('[data-leave-action="proof"]').click();p.wait_for_function('k=>JSON.parse(localStorage.getItem(k)).leave[0].document?.synthetic',arg=K)
+ p.evaluate("""k=>{const s=JSON.parse(localStorage.getItem(k));s.leave=[{id:'syn-proof',employeeId:'test_tec',type:'Baixa',start:'2026-11-16',end:'2026-11-17',status:'Aprovado'}];localStorage.setItem(k,JSON.stringify(s))}""",K);as_employee(p)
+ # O pedido muda enquanto o ficheiro é lido: recusa. Outra gravação qualquer no mesmo instante: aceita.
+ p.evaluate('''k=>{const read=File.prototype.arrayBuffer;window.__during=null;File.prototype.arrayBuffer=async function(){const b=await read.call(this);if(window.__during){const s=JSON.parse(localStorage.getItem(k));window.__during(s);localStorage.setItem(k,JSON.stringify(s));window.__during=null;window.__changed=(window.__changed||0)+1}return b}}''',K)
+ p.evaluate("()=>{HRLeaveUIV4.open('syn-proof');window.__during=s=>{s.leave[0].end='2026-11-18'}}");p.locator('#leaveProofFile').set_input_files({'name':'SYN-proof.pdf','mimeType':'application/pdf','buffer':PDF})
+ with p.expect_event('dialog') as d:p.locator('[data-leave-action="proof"]').click()
+ check('Comprovativo de baixa: pedido alterado a meio é recusado','Reabra o pedido' in d.value.message and not state(p)['leave'][0].get('document'))
+ p.evaluate("()=>{HRLeaveUIV4.open('syn-proof');window.__during=s=>{s.synOutroModulo=1}}");p.locator('#leaveProofFile').set_input_files({'name':'SYN-proof.pdf','mimeType':'application/pdf','buffer':PDF});p.locator('[data-leave-action="proof"]').click();p.wait_for_function('k=>JSON.parse(localStorage.getItem(k)).leave[0].document?.synthetic',arg=K);check('Comprovativo de baixa: gravação de outro módulo a meio não recusa',p.evaluate('window.__changed')==2)
  return "HRLeaveUIV4.open('syn-proof')"
 def clinic_docs(p):
  import base64

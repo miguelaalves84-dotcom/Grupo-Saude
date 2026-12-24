@@ -650,3 +650,6 @@ body,button,input,select,textarea,optgroup{font-family:"Hanken Grotesk",Inter,ui
 /* Botões não partem palavras a meio («Aplica/r», «Export/ar»). */
 button,.btn,a.btn,[role=button]{overflow-wrap:break-word;word-break:normal;hyphens:manual}
 @media(max-width:600px){form.finance-filters label{min-width:100%}form.finance-filters button{min-width:calc(50% - 6px)}}
+/* Com a letra maior, os cartões do Painel crescem em vez de esconder linhas. */
+.reference-lower>.card{height:auto;min-height:252px}
+@media(max-width:760px){.reference-lower>.card{min-height:0}}

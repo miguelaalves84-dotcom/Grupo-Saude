@@ -13,6 +13,13 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 - **Em cima** aparecem as subpastas da área escolhida.
 - **Em baixo** fica uma barra com as últimas 10 opções que abriu nesta sessão. O ✕ fecha cada uma.
 
+## Aspeto do programa
+- O programa usa as cores e o tipo de letra do logótipo do Grupo Saúde, iguais aos do site.
+- O menu da esquerda mostra o símbolo das quatro folhas e «Grupo Saúde».
+- Nenhum texto é mais pequeno do que 12 pontos, para se ler bem durante todo o dia.
+- Os botões já não partem as palavras a meio. No telemóvel, os filtros do Financeiro ficam um por linha.
+- Para escolher modo claro ou escuro, use o botão do sol/lua no topo.
+
 ## Listas e pesquisa
 Todas as listas têm a mesma barra:
 1. Escreva em **Procurar**.
@@ -38,4 +45,4 @@ Basta tocar no ecrã ou mexer no rato para atualizar. O que grava vai sempre log
 Serve só para consultar o que essa pessoa vê. Os botões que gravam ficam desligados.
 Para fazer pedidos ou aprovações, entre com a conta da própria pessoa.
 
-Atualizado em: 23/12/2026
+Atualizado em: 24/12/2026

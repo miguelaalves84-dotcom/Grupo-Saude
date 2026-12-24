@@ -74,7 +74,7 @@ body.gs-topnav #nav details[data-nav-group]>.gs-subnav>button:hover{background:v
 .gs-recent[hidden]{display:none}
 .gs-recent-item{display:inline-flex;align-items:stretch;flex:none;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;overflow:hidden}
 .gs-recent-item.on{background:var(--accent,#1b7f3b)}
-.gs-recent-item button{border:0;background:transparent;color:inherit;font:600 .82rem/1 system-ui,sans-serif;padding:7px 10px;min-height:32px;cursor:pointer;white-space:nowrap}
+.gs-recent-item button{border:0;background:transparent;color:inherit;font:600 .82rem/1 inherit;padding:7px 10px;min-height:32px;cursor:pointer;white-space:nowrap}
 .gs-recent-item .gs-recent-x{padding:7px 9px;opacity:.75;border-left:1px solid rgba(255,255,255,.18)}
 .gs-recent-item .gs-recent-x:hover{opacity:1;background:rgba(0,0,0,.18)}
 body.gs-has-recent #main{padding-bottom:56px}

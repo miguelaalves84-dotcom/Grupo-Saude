@@ -19,7 +19,7 @@ const ESSENTIAL = [
 ].filter((s) => all.includes(s));
 
 const SHARED = [
-  /^index\.html$/, /^app\.js$/, /^styles\.css$/, /^design-system-v4\.css$/, /^fields-v4\.css$/,
+  /^index\.html$/, /^app\.js$/, /^styles\.css$/, /^design-system-v4\.css$/, /^brand-font-v4\.css$/, /^fields-v4\.css$/,
   /^workspace-shell-v4\.js$/, /^gs-(topnav|searchbar|compact|dialog)-v4\.js$/, /^access-policy-core-v4\.js$/,
   /^role-access-admin-v4\.js$/, /^server-sync-v4\.js$/, /^boot-ready-v4\.js$/, /^demo-fictitious-v4\.js$/,
   /^scripts\/build-static\.cjs$/, /^scripts\/select-browser-tests\.cjs$/, /^package(-lock)?\.json$/,

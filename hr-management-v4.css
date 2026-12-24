@@ -54,7 +54,7 @@
 #hr[data-hr-context=candidates] .candidate-card{position:relative;margin:0 0 8px;padding:8px;border-radius:10px;min-width:0;box-shadow:none}
 #hr[data-hr-context=candidates] .candidate-open{display:grid;text-align:left;gap:3px;width:100%;min-height:64px;padding:0 48px 0 0;border:0;background:transparent;color:var(--ink);font-weight:400;line-height:1.3;overflow-wrap:anywhere}
 #hr[data-hr-context=candidates] .candidate-open strong{font-size:.85rem}
-#hr[data-hr-context=candidates] .candidate-open span,#hr[data-hr-context=candidates] .candidate-open small{font-size:.72rem;color:var(--muted)}
+#hr[data-hr-context=candidates] .candidate-open span,#hr[data-hr-context=candidates] .candidate-open small{font-size:.75rem;color:var(--muted)}
 #hr[data-hr-context=candidates] .candidate-stage-label{color:var(--accent)!important}
 #hr[data-hr-context=candidates] .candidate-drag-handle{position:absolute;right:4px;top:4px;width:44px;min-width:44px;min-height:44px;margin:0;padding:0;font-size:0;border:0;color:var(--accent)}
 #hr[data-hr-context=candidates] .candidate-drag-handle:before{content:'⠿';font-size:22px}

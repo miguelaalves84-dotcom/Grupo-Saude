@@ -41,11 +41,11 @@ with sync_playwright() as pw:
        check('identity control placed in sidebar footer',p.locator('.nav-profile #ceoAreaSelect').is_visible());check('footer near the reference position',geometry['profile']['y']>h*.68)
        comparisons.append({**scope,'geometry':geometry,'reference':ref['regions'],'before':previous['file'],'after':filename})
       if theme=='dark':
-       check('midnight canvas matches sampled reference',p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--canvas").trim()')=='#000f1f');check('dark blue chart contrast follows updated approval',p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--chart-primary").trim()')=='#8bbcff')
+       check('dark canvas follows the Grupo Saúde navy (2026-12)',p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--canvas").trim()')=='#11132A');check('dark blue chart contrast follows updated approval',p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--chart-primary").trim()')=='#A9C3EA')
       if theme=='light':
-       check('light main canvas follows latest approval',p.evaluate('getComputedStyle(document.body).backgroundColor')=='rgb(242, 245, 249)')
+       check('light main canvas follows the brand (2026-12)',p.evaluate('getComputedStyle(document.body).backgroundColor')=='rgb(244, 246, 250)')
        check('white KPI cards',p.locator('.executive-kpi').first.evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(255, 255, 255)')
-       check('blue and aqua charts replace gold',p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--chart-primary").trim()')=='#2468c9' and p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--chart-teal").trim()')=='#118c9b')
+       check('charts use the logo blues (2026-12)',p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--chart-primary").trim()')=='#2F5E9E' and p.evaluate('getComputedStyle(document.documentElement).getPropertyValue("--chart-teal").trim()')=='#7FA6DD')
       if device!='mobile':check('readable prominent indicators',p.locator('.executive-kpi>strong').first.evaluate('(e)=>parseFloat(getComputedStyle(e).fontSize)>=38'))
       colours=p.evaluate('''()=>{const st=getComputedStyle(document.documentElement);return Object.fromEntries(['--ink','--muted','--canvas','--surface','--primary','--accent'].map(k=>[k,st.getPropertyValue(k).trim()]))}''')
       def luminance(h):

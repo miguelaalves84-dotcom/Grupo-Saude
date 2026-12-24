@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-24',
+      date: '24/12/2026',
+      title: 'Programa com a imagem do Grupo Saúde',
+      items: [
+        'O programa passa a usar as cores do logótipo (azul-escuro e azul-claro) e o mesmo tipo de letra do site.',
+        'O menu da esquerda mostra o símbolo das quatro folhas, sem o quadrado branco.',
+        'Letra maior: nenhum texto fica abaixo de 12 pontos (avisos, etiquetas dos campos, números pequenos).',
+        'Os botões já não partem palavras a meio. No telemóvel, os filtros do Financeiro ficam um por linha.',
+      ],
+    },
+    {
       id: '2026-12-23e',
       date: '23/12/2026',
       title: 'Site com o logótipo do Grupo Saúde',

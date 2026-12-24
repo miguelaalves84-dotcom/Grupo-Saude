@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-24b',
+      date: '24/12/2026',
+      title: 'Ecrãs mais simples: menos botões e filtros escondidos',
+      items: [
+        'Barra de cima: «Novidades» e «Modo escuro» passam para o botão «Mais», com o nome escrito. O relógio passa a dizer «Escalas».',
+        'Separadores do topo: quando não cabem todos, aparece uma seta › para ver os restantes.',
+        'Colaboradores: as 16 secções ficam num só botão, «Outras áreas de RH». Saem os três botões repetidos (Férias e baixas, Documentos, Aprovações).',
+        'Agenda, Reclamações e faturas do Financeiro: a lista aparece primeiro e os filtros ficam atrás de «Filtros». A lista atualiza-se logo que muda um filtro.',
+      ],
+    },
+    {
       id: '2026-12-24',
       date: '24/12/2026',
       title: 'Programa com a imagem do Grupo Saúde',

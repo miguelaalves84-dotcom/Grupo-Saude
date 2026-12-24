@@ -4,6 +4,7 @@ Para a Administração e o CEO (permissão «Recursos Humanos»).
 
 ## Separadores
 **Recursos Humanos › Recursos Humanos**
+As secções estão num só botão: **Outras áreas de RH ▾**. Carregue nele e escolha a secção. O botão passa a mostrar a secção aberta (ex.: «Área: Aprovações»).
 - **Colaboradores** e **Visão geral**.
 - **Equipas e organograma**.
 - **Assiduidade e saldos** (ponto e bolsa de horas).
@@ -29,4 +30,4 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
   3. Confirme. A função e a clínica ficam gravadas na candidatura e na ficha.
 - As vagas abertas podem aparecer no site (ver [Site](site.md) › Vagas).
 
-Atualizado em: 23/12/2026
+Atualizado em: 24/12/2026

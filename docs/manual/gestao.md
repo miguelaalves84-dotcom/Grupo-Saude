@@ -12,6 +12,7 @@ Uma clínica inativa continua na lista com a etiqueta «Inativa» e pode ser rea
 - Registar: preencha a reclamação, junte documentos e carregue em **Guardar reclamação e documentos**.
 - Cada reclamação tem **Prazo e etapa**, **Linha cronológica** e **Histórico auditável**.
 - **Preparar email à advogada** prepara o envio com os documentos.
+- Para procurar: escreva em **Pesquisar**. Clínica, responsável e estado estão em **Filtros**; a lista atualiza-se logo.
 - Encerrar, reabrir e preparar envios precisa da permissão «Reclamações — encerrar, reabrir e preparar envios».
 
 ## Relatórios
@@ -24,4 +25,4 @@ Cada parte tem a sua permissão: gerir campanhas, aprovar, orçamentos, calendá
 ## Site
 Ver o módulo [Site](site.md).
 
-Atualizado em: 23/12/2026
+Atualizado em: 24/12/2026

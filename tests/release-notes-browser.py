@@ -25,10 +25,12 @@ with sync_playwright() as pw:
         page.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.currentUser='u1';delete s.ceoViewingAs;localStorage.setItem(k,JSON.stringify(s));for(const x of Object.keys(localStorage))if(x.startsWith('gs-news-seen:'))localStorage.removeItem(x)}", K)
         page.reload()
         page.wait_for_function('window.App&&window.GSReleaseNotesV4')
-        page.wait_for_selector('#gsNewsBtn')
+        page.wait_for_selector('#gsNewsBtn', state='attached')
 
         btn = page.locator('#gsNewsBtn')
-        check('botão Novidades no topo', btn.is_visible())
+        check('menu «Mais» no topo avisa que há novidades', page.locator('#gsMoreBtn .gs-more-dot').count() == 1 and 'novidades' in page.locator('#gsMoreBtn').get_attribute('aria-label'))
+        page.locator('#gsMoreBtn').click()
+        check('botão Novidades dentro do menu «Mais», com nome escrito', btn.is_visible() and btn.get_attribute('data-more-label') == 'Novidades')
         check('no computador não se repete no menu lateral', not page.locator('#gsNewsNavBtn').is_visible())
         check('primeira vez: 1 versão por ver', btn.locator('.counter').inner_text().strip() == '1' and 'por ver' in btn.get_attribute('aria-label'))
 
@@ -44,11 +46,13 @@ with sync_playwright() as pw:
         page.wait_for_function("!document.getElementById('gsNewsDialog').open")
         check('fecha com Esc', True)
         check('depois de vista, o contador desaparece', btn.locator('.counter').count() == 0 and btn.get_attribute('aria-label') == 'Novidades')
+        page.wait_for_function("!document.querySelector('#gsMoreBtn .gs-more-dot')")
+        check('depois de vista, o aviso do menu «Mais» desaparece', True)
 
         # Outra pessoa no mesmo navegador ainda tem a versão por ver.
         page.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));const other=Object.keys(s.employees||{}).find(id=>id!=='u1')||'u2';s.currentUser=other;localStorage.setItem(k,JSON.stringify(s))}", K)
         page.reload()
-        page.wait_for_selector('#gsNewsBtn')
+        page.wait_for_selector('#gsNewsBtn', state='attached')
         check('contador é por utilizador', page.locator('#gsNewsBtn .counter').count() == 1)
 
         # Uma versão nova publicada depois da última vista conta como por ver.
@@ -57,6 +61,7 @@ with sync_playwright() as pw:
         page.wait_for_function('window.GSReleaseNotesV4')
         page.evaluate("()=>{localStorage.setItem('gs-news-seen:u1',GSReleaseNotesV4.NOTES[2].id);GSReleaseNotesV4.refresh()}")
         check('duas versões novas desde a última vista', page.locator('#gsNewsBtn .counter').inner_text().strip() == '2')
+        page.locator('#gsMoreBtn').click()
         page.locator('#gsNewsBtn').click()
         page.locator('#gsNewsDialog [data-news-close]').click()
         page.wait_for_function("!document.getElementById('gsNewsDialog').open")

@@ -8,6 +8,7 @@ Para quem tem a permissão «Gerir financeiro» (Administração e CEO).
 - **Fornecedores:** conta corrente de cada fornecedor, com faturas, PDF, por pagar e pagas.
 - **Bónus:** faturação por hora de técnico, ocorrências, **Aprovar bónus do trimestre** e **Lançar todos na conta corrente**.
 - **Registar venda do site** (Marketplace).
+- Nas faturas e recibos, a clínica e o colaborador estão em **Filtros**. A lista atualiza-se logo que muda um filtro.
 
 ## Faturas de fornecedores por email
 1. O fornecedor envia a fatura para gruposaude.documentos@gmail.com.
@@ -20,4 +21,4 @@ As caixas de email são lidas de 15 em 15 minutos, das 8h às 21h.
 ## Faturas dos prestadores
 Os prestadores enviam as suas faturas em **Área pessoal › As minhas faturas** (permissão «Enviar as próprias faturas»).
 
-Atualizado em: 23/12/2026
+Atualizado em: 24/12/2026

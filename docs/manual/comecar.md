@@ -10,7 +10,7 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 
 ## O menu
 - **À esquerda** estão as áreas: Dashboard Geral, Área pessoal, Gestão, Operação, Call Center, Recursos Humanos, Financeiro e Administração do sistema.
-- **Em cima** aparecem as subpastas da área escolhida.
+- **Em cima** aparecem as subpastas da área escolhida. Se não couberem todas, aparece uma seta **›** à direita (e **‹** à esquerda) para ver as restantes.
 - **Em baixo** fica uma barra com as últimas 10 opções que abriu nesta sessão. O ✕ fecha cada uma.
 
 ## Aspeto do programa
@@ -18,7 +18,11 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 - O menu da esquerda mostra o símbolo das quatro folhas e «Grupo Saúde».
 - Nenhum texto é mais pequeno do que 12 pontos, para se ler bem durante todo o dia.
 - Os botões já não partem as palavras a meio. No telemóvel, os filtros do Financeiro ficam um por linha.
-- Para escolher modo claro ou escuro, use o botão do sol/lua no topo.
+
+## Barra de cima (no computador)
+- **Mais ▾** junta **Novidades** e **Modo escuro / Modo claro**. Um ponto azul no «Mais» avisa que há novidades por ler.
+- **Escalas** (o relógio) abre as escalas à espera de aprovação. O número no círculo diz quantas são.
+- No telemóvel, estes botões continuam no menu «…».
 
 ## Listas e pesquisa
 Todas as listas têm a mesma barra:
@@ -27,6 +31,7 @@ Todas as listas têm a mesma barra:
 3. Carregue em **Pesquisar**. **Limpar** volta à lista toda.
 
 Os filtros ficam lembrados para si, neste aparelho.
+Na **Agenda**, no **Financeiro** (faturas e recibos) e nas **Reclamações**, a lista aparece primeiro: os filtros estão atrás do botão **Filtros**. Quando muda um filtro, a lista atualiza-se logo, sem carregar em mais nada.
 Cada registo aparece numa linha curta. Ao carregar nele, a ficha completa abre à direita (no telemóvel, em ecrã inteiro).
 
 ## Sino (avisos)

@@ -82,3 +82,42 @@ body.gs-has-recent #main{padding-bottom:56px}
  document.head.append(css);
  window.GSTopNavV4={refresh:schedule,recent:load};
 })();
+
+/* Fase 2 do aspeto (2026-12): setas nos separadores do topo e menu «Mais» na barra de cima. */
+(()=>{'use strict';
+const css=document.createElement('style');css.id='gs-topbar-more-style';css.textContent=`
+.gs-subnav-arrow{position:fixed;z-index:26;width:36px;height:36px;min-height:36px;padding:0;border:1px solid var(--line,#d9e0ec);border-radius:50%;background:var(--surface,#fff);color:var(--primary,#2f5e9e);box-shadow:0 2px 8px rgba(28,30,58,.18);font:700 20px/1 inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gs-subnav-arrow[hidden]{display:none}
+.gs-subnav.gs-sub-fade-end{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}
+.gs-subnav.gs-sub-fade-start.gs-sub-fade-end{-webkit-mask-image:linear-gradient(90deg,transparent,#000 60px,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,transparent,#000 60px,#000 calc(100% - 72px),transparent)}
+.gs-subnav.gs-sub-fade-start:not(.gs-sub-fade-end){-webkit-mask-image:linear-gradient(90deg,transparent,#000 60px);mask-image:linear-gradient(90deg,transparent,#000 60px)}
+.gs-more{position:relative;display:inline-flex}
+.gs-more-toggle{position:relative;width:auto;min-height:44px;padding:0 14px;border:1px solid var(--line,#d9e0ec);border-radius:10px;background:var(--surface,#fff);color:var(--ink,#1c1e3a);font-weight:600;white-space:nowrap}
+.gs-more-toggle .gs-more-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--primary,#2f5e9e)}
+.gs-more-panel{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;gap:2px;min-width:230px;padding:6px;background:var(--surface,#fff);border:1px solid var(--line,#d9e0ec);border-radius:12px;box-shadow:0 12px 32px rgba(28,30,58,.2)}
+.gs-more-panel[hidden]{display:none}
+body:has(.gs-more-panel:not([hidden])) .topbar{z-index:30}
+.gs-more-panel>button{display:flex!important;align-items:center;gap:10px;width:100%!important;min-width:0!important;height:auto!important;min-height:44px;padding:8px 12px!important;border:0!important;border-radius:8px;background:transparent!important;color:var(--ink,#1c1e3a);font-size:14px!important;font-weight:500;text-align:left;justify-content:flex-start}
+.gs-more-panel>button:hover,.gs-more-panel>button:focus-visible{background:var(--soft,#eef3fa)!important}
+.gs-more-panel>button::after{content:attr(data-more-label)}
+.gs-more-panel>button .counter{position:static;margin-left:auto;order:2}
+@media (max-width:799px){.gs-more-toggle{display:none}.gs-more,.gs-more-panel,.gs-more-panel[hidden]{display:contents}.gs-more-panel>button::after{content:none}.gs-more-panel>button{width:44px!important;padding:10px!important;justify-content:center}}`;
+document.head.append(css);
+let prev,next,more,panel,toggle,queued=false;
+function arrow(dir){const b=document.createElement('button');b.type='button';b.className='gs-subnav-arrow';b.dataset.dir=dir;b.textContent=dir==='next'?'›':'‹';b.setAttribute('aria-label',dir==='next'?'Ver mais separadores':'Ver separadores anteriores');b.hidden=true;b.addEventListener('click',()=>{const w=current();if(w)w.scrollBy({left:(dir==='next'?1:-1)*w.clientWidth*.7,behavior:'smooth'})});document.body.append(b);return b}
+function current(){return[...document.querySelectorAll('.gs-subnav')].find(w=>w.getClientRects().length&&getComputedStyle(w).visibility!=='hidden')}
+function arrows(){if(!prev){prev=arrow('prev');next=arrow('next')}const w=current();if(!w||w.scrollWidth<=w.clientWidth+2){prev.hidden=next.hidden=true;w?.classList.remove('gs-sub-fade-end','gs-sub-fade-start');return}const r=w.getBoundingClientRect(),top=Math.round(r.top+(r.height-36)/2)+'px';prev.hidden=w.scrollLeft<4;next.hidden=w.scrollLeft+w.clientWidth>=w.scrollWidth-4;prev.style.top=next.style.top=top;prev.style.left=Math.round(r.left+6)+'px';next.style.left=Math.round(r.right-42)+'px';w.classList.toggle('gs-sub-fade-end',!next.hidden);w.classList.toggle('gs-sub-fade-start',!prev.hidden)}
+function label(b){if(b.id==='themeToggle')return document.documentElement.dataset.theme==='dark'?'Modo claro':'Modo escuro';const n=b.querySelector('.counter');return'Novidades'+(n?'':'')}
+function menu(){const bar=document.querySelector('.topbar .top-actions');if(!bar)return;const items=['gsNewsBtn','themeToggle'].map(id=>document.getElementById(id)).filter(Boolean);if(!items.length)return;
+ if(!more){more=document.createElement('div');more.className='gs-more';toggle=document.createElement('button');toggle.type='button';toggle.id='gsMoreBtn';toggle.className='gs-more-toggle';toggle.setAttribute('aria-haspopup','true');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='Mais ▾';panel=document.createElement('div');panel.className='gs-more-panel';panel.id='gsMorePanel';panel.hidden=true;toggle.setAttribute('aria-controls','gsMorePanel');more.append(toggle,panel);
+  const show=v=>{panel.hidden=!v;toggle.setAttribute('aria-expanded',String(v))};toggle.addEventListener('click',e=>{e.stopPropagation();show(panel.hidden)});panel.addEventListener('click',()=>setTimeout(()=>show(false)));document.addEventListener('click',e=>{if(!more.contains(e.target))show(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){show(false);toggle.focus()}})}
+ if(!more.isConnected){const anchor=document.getElementById('attentionToggle');anchor&&anchor.parentElement===bar?bar.insertBefore(more,anchor):bar.append(more)}
+ for(const b of items){if(b.parentElement!==panel)panel.append(b);const l=label(b);if(b.dataset.moreLabel!==l)b.dataset.moreLabel=l}
+ const news=document.getElementById('gsNewsBtn');let dot=toggle.querySelector('.gs-more-dot');const has=!!news?.querySelector('.counter');if(has&&!dot)toggle.insertAdjacentHTML('beforeend','<span class="gs-more-dot" aria-hidden="true"></span>');if(!has&&dot)dot.remove();const al=has?'Mais opções (novidades por ver)':'Mais opções';if(toggle.getAttribute('aria-label')!==al)toggle.setAttribute('aria-label',al)}
+function run(){queued=false;menu();arrows()}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(run)}}
+document.addEventListener('scroll',e=>{if(e.target?.classList?.contains('gs-subnav'))schedule()},true);addEventListener('resize',schedule);document.addEventListener('click',()=>setTimeout(schedule,60));document.addEventListener('gs:view-changed',schedule);
+const start=()=>{new MutationObserver(schedule).observe(document.querySelector('.topbar')||document.body,{childList:true,subtree:true});new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});schedule();setTimeout(schedule,800)};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start();
+window.GSTopBarMoreV4={refresh:schedule};
+})();

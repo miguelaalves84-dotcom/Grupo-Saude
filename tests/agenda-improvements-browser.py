@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         for device, w, h in [('mobile', 390, 844), ('tablet', 820, 1180), ('desktop', 1366, 900)]:
             for theme in ['light', 'dark']:
                 scope = {'device': device, 'theme': theme}
-                c = browser.new_context(viewport={'width': w, 'height': h}, has_touch=device != 'desktop', is_mobile=device != 'desktop', service_workers='block')
+                c = browser.new_context(viewport={'width': w, 'height': h}, has_touch=device != 'desktop', is_mobile=device != 'desktop', service_workers='block');c.add_init_script("try{localStorage.setItem('gs-filters-open','1')}catch(e){}")
                 c.route('**/*', lambda r: r.continue_() if r.request.url.startswith(ORIGIN + '/') else r.abort())
                 p = c.new_page(); p.set_default_timeout(9000); p.on('dialog', lambda d: d.dismiss())
                 p.clock.install(time=datetime.datetime.fromisoformat('2026-11-10T09:30:00+00:00')); p.goto(URL); p.wait_for_function('window.AgendaUIV4&&window.GSAttendanceCore')

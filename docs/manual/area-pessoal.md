@@ -21,6 +21,10 @@ Registe as entradas e saídas. Se se enganou, peça a correção; a resposta che
 ## Agenda
 **Área pessoal › Agenda**
 Vista por **Dia**, **Semana** ou **Mês**. Mostra os seus compromissos e prazos.
-Use **Aplicar filtros** para escolher o que ver e **Ver o dia completo** para os detalhes.
+Para escolher o que ver:
+1. Escreva em **Pesquisar** e carregue no botão **Pesquisar**.
+2. Para escolher agenda, clínica, especialidade ou estado, carregue em **Filtros**. A lista atualiza-se logo que muda um filtro.
 
-Atualizado em: 23/12/2026
+Use **Ver o dia completo** para os detalhes.
+
+Atualizado em: 24/12/2026

@@ -65,3 +65,9 @@
 @media(max-width:640px){#hr[data-hr-context=candidates] .candidate-toolbar .candidate-stage-filter{display:none}#hr[data-hr-context=candidates] .candidate-toolbar .candidate-mobile-picker{display:grid}#hr[data-hr-context=candidates] .candidate-board{grid-template-columns:minmax(0,1fr);overflow-x:hidden}#hr[data-hr-context=candidates] .candidate-column:not([data-mobile-active=true]){display:none}#hr[data-hr-context=candidates] .candidate-card-list{max-height:none;overflow:visible}#hr[data-hr-context=candidates] .candidate-open{min-height:80px}#hr[data-hr-context=candidates] .candidate-column{min-height:0}}
 
 /* Renovação de cache: 2026-11-29 (força o navegador a ir buscar esta versão) */
+/* Secção de RH: um só botão «Secção: …» que abre a lista das 16 secções (2026-12). */
+.rh-section-menu>summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:44px;padding:0 16px;border:1px solid var(--line,#cdd8e5);border-radius:10px;background:var(--surface,#fff);font-weight:700;color:var(--ink)}
+.rh-section-menu>summary::-webkit-details-marker{display:none}
+.rh-section-menu>summary::after{content:' ▾';float:none}
+.rh-section-menu[open]>summary::after{content:' ▴'}
+.rh-section-menu[open]>.rh-section-nav{margin-top:10px}

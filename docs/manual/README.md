@@ -5,7 +5,7 @@ Cada módulo corresponde a uma área do menu do programa. O que cada pessoa vê 
 
 | Módulo | Para quê |
 |---|---|
-| [Começar](comecar.md) | Entrar, menu, aspeto do programa, pesquisa, notificações, «Novidades» |
+| [Começar](comecar.md) | Entrar, menu, aspeto do programa, barra de cima («Mais», «Escalas»), pesquisa e filtros, notificações, «Novidades» |
 | [Dashboard Geral](dashboard.md) | Resumo do dia e indicadores |
 | [Área pessoal](area-pessoal.md) | Meu RH, livro de ponto, agenda |
 | [Gestão](gestao.md) | Clínicas, reclamações, relatórios, marketing |

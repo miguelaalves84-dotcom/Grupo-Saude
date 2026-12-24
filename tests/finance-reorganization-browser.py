@@ -14,7 +14,7 @@ with sync_playwright() as pw:
   for device,w,h in [('tablet',1280,800),('desktop',1440,1000),('mobile',390,844)]:
    for theme in ['light','dark']:
     scope=dict(actor=actor,device=device,theme=theme);manager=actor in ['u1','test_admin']
-    ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=device!='desktop',is_mobile=device!='desktop',locale='pt-PT',service_workers='block')
+    ctx=browser.new_context(viewport={'width':w,'height':h},has_touch=device!='desktop',is_mobile=device!='desktop',locale='pt-PT',service_workers='block');ctx.add_init_script("try{localStorage.setItem('gs-filters-open','1')}catch(e){}")
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(ORIGIN+'/') else r.abort())
     page=ctx.new_page();page.set_default_timeout(10000);errors=[];dialogs=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',lambda d:(dialogs.append(d.message),d.dismiss()))
     page.goto(URL);page.wait_for_function('window.WorkspaceShellV4&&window.FinanceUIV4');page.wait_for_timeout(1300)

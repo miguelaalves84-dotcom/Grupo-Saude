@@ -653,3 +653,6 @@ button,.btn,a.btn,[role=button]{overflow-wrap:break-word;word-break:normal;hyphe
 /* Com a letra maior, os cartões do Painel crescem em vez de esconder linhas. */
 .reference-lower>.card{height:auto;min-height:252px}
 @media(max-width:760px){.reference-lower>.card{min-height:0}}
+/* Barra do topo (2026-12): «Escalas» escrito ao lado do relógio no computador. */
+.gs-roster-label{display:none}
+@media(min-width:1100px){#rosterApprovalOpen.header-approval-icon{width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 12px}#rosterApprovalOpen .gs-roster-label{display:inline;font-size:13px;font-weight:600}}

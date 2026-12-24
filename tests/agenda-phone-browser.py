@@ -106,6 +106,8 @@ with sync_playwright() as pw:
                 names = lambda: p.evaluate("(k)=>{const s=JSON.parse(localStorage.getItem(k)),a=AttendanceBookV4.actor(s);return GSAgenda.list(s,a,{start:'2026-11-01',end:'2026-11-30'}).rows.filter(x=>x.kind==='birthday'&&x.virtual).map(x=>x.title).sort()}", K)
                 check('administrativa sees colleagues of her clinic by default, except who opted out', names() == ['Aniversário de Call Center Teste', 'Aniversário de Técnico Teste'])
                 check('administrativa never sees renewals', p.evaluate("(k)=>{const s=JSON.parse(localStorage.getItem(k)),a=AttendanceBookV4.actor(s);return GSAgenda.list(s,a,{start:'2026-09-01',end:'2027-01-31'}).rows.filter(x=>x.kind==='renewal').length}", K) == 0)
+                # «Mais filtros» está atrás do botão «Filtros» (desde 2026-12)
+                if p.locator('#agendaFilters .gs-filter-toggle[aria-expanded=false]').count(): p.locator('#agendaFilters .gs-filter-toggle').click()
                 p.locator('.agenda-more-filters summary').click(); p.locator('[data-agenda-consent]').check(); p.wait_for_timeout(150)
                 check('turning her own birthday on shares only day and month', names() == ['Aniversário de Administrativa Teste', 'Aniversário de Call Center Teste', 'Aniversário de Técnico Teste'] and '1990' not in json.dumps(p.evaluate("(k)=>{const s=JSON.parse(localStorage.getItem(k)),a=AttendanceBookV4.actor(s);return GSAgenda.list(s,a,{start:'2026-11-22',end:'2026-11-22'}).rows}", K)))
                 # aviso no sino 15 min antes

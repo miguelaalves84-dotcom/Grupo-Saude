@@ -125,7 +125,9 @@ function menu(){const bar=document.querySelector('.topbar .top-actions');if(!bar
 function run(){queued=false;menu();arrows()}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(run)}}
 document.addEventListener('scroll',e=>{if(e.target?.matches?.('.gs-subnav,.gs-tabs-top'))schedule()},true);addEventListener('resize',schedule);document.addEventListener('click',()=>setTimeout(schedule,60));document.addEventListener('gs:view-changed',schedule);
-const start=()=>{new MutationObserver(schedule).observe(document.querySelector('.topbar')||document.body,{childList:true,subtree:true});new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});schedule();setTimeout(schedule,800)};
+/* o ecrã pode voltar a desenhar os separadores depois de aberto: as setas acompanham */
+let again=0;const redraw=()=>{schedule();clearTimeout(again);again=setTimeout(schedule,120)};
+const start=()=>{const main=document.getElementById('main')||document.querySelector('main');if(main)new MutationObserver(redraw).observe(main,{childList:true,subtree:true});new MutationObserver(schedule).observe(document.querySelector('.topbar')||document.body,{childList:true,subtree:true});new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});schedule();setTimeout(schedule,800)};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start();
 window.GSTopBarMoreV4={refresh:schedule};
 })();

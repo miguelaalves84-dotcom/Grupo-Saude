@@ -31,8 +31,11 @@ with sync_playwright() as pw:
    p.evaluate('MarketingUIV4.selectTab("integrations")');p.wait_for_selector('[data-meta-panel]')
    p.locator(f'[data-meta-edit="{cid}"]').click();row=p.locator('[data-meta-row]');row.locator('[data-meta-f=pageName]').fill('SYN Página');row.locator('[data-meta-f=pageId]').fill('1234567890');row.locator('[data-meta-f=adAccountId]').fill('act_555');row.locator('[data-meta-save]').click();p.wait_for_timeout(300)
    check('página e conta de anúncios por clínica',state(p,f"s.metaSettings.pages['{cid}'].adAccountId")=='555')
-   p.locator('[data-meta-sub=camps] summary').click();p.locator('[data-meta-camp="syn-c2"]').fill('777');p.locator('[data-meta-camp="syn-c2"]').dispatch_event('change');p.wait_for_timeout(300)
-   p.locator('[data-meta-sub=demo] summary').click();p.locator('[data-meta-demo=lead]').click();p.wait_for_timeout(300)
+   p.locator('[data-meta-sub=camps] summary').click();p.locator('[data-meta-camp="syn-c2"]').fill('777');p.locator('[data-meta-camp="syn-c2"]').dispatch_event('change')
+   # Espera que a ligação da campanha fique gravada antes de simular o contacto (no CI um tempo fixo não chegava).
+   p.wait_for_function("k=>(JSON.parse(localStorage.getItem(k)).marketing.campaigns.find(c=>c.id==='syn-c2')||{}).metaCampaignId==='777'",arg=K,timeout=10000)
+   p.locator('[data-meta-sub=demo] summary').click();p.locator('[data-meta-demo=lead]').click()
+   p.wait_for_function("k=>(JSON.parse(localStorage.getItem(k)).requests||[]).some(r=>r.meta&&r.meta.leadgenId)",arg=K,timeout=10000)
    check('contacto de anúncio → pedido Por marcar com campanha',state(p,"(r=>r&&[r.stage,r.source,r.marketing.campaignId])(s.requests.find(r=>r.meta&&r.meta.leadgenId))")==['Novo pedido','Facebook','syn-c2'])
    p.locator('[data-meta-demo=message]').click();p.wait_for_timeout(300)
    if p.locator('[data-meta-sub=publish]').get_attribute('open') is None:p.locator('[data-meta-sub=publish] summary').click()

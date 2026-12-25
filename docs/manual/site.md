@@ -128,6 +128,7 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
   - uma verificação invisível da Vercel (BotID), que recusa os pedidos feitos por robôs.
 - **Se a base de dados falhar por momentos:** as páginas continuam a abrir com os últimos conteúdos (até 24 horas). Os pedidos de consulta só entram quando a ligação voltar.
 - **Quando altera um texto no programa:** pode demorar alguns minutos a aparecer. Se ainda vir o texto antigo, atualize a página uma segunda vez.
+- **Modo escuro:** se o telemóvel ou o computador estiver em modo escuro, o site também fica escuro, incluindo o topo, e o símbolo das folhas fica claro.
 - **Acessibilidade:** o site usa-se só com o teclado, funciona com leitores de ecrã e reduz o movimento para quem o pede.
 
 Atualizado em: 25/12/2026

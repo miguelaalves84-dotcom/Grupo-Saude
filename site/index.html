@@ -345,7 +345,10 @@ h1,h2,h3{letter-spacing:-.02em}h1{font-weight:700;font-size:clamp(2.1rem,4.4vw,3
 .btn:not(.sec):hover{filter:brightness(.92)}
 .tab{border-radius:6px}.tag{border-radius:6px}.ib{border-radius:8px}
 .st4 li,.ccard2,.card,.qc,.ai,.aclogo,.pc{border-radius:10px!important}
-.top{background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px)}.brand{gap:10px}.bmk{flex:none}.bnm{display:flex;flex-direction:column;line-height:1.05}.bcity{font:600 .72rem/1.2 var(--body,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--tape);margin-top:2px}@media(max-width:600px){.bnm{flex:none}.bcity{white-space:normal;max-width:11.5em;font-size:.6rem;letter-spacing:.03em}}@media(max-width:400px){.top .w{gap:6px}.bmk{width:28px;height:28px}.brand{gap:7px;font-size:1rem}.top .hcta{padding:8px 11px;font-size:.82rem}.top [data-a=search]{display:none}}
+.top{background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px)}
+/* Modo escuro: o topo também escurece (antes ficava branco com letras claras, ilegível). */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top{background:rgba(11,22,38,.96)}:root:not([data-theme="light"]) .bmk path[fill="#1C1E3A"]{fill:#E8EEF5}}
+:root[data-theme="dark"] .top{background:rgba(11,22,38,.96)}:root[data-theme="dark"] .bmk path[fill="#1C1E3A"]{fill:#E8EEF5}.brand{gap:10px}.bmk{flex:none}.bnm{display:flex;flex-direction:column;line-height:1.05}.bcity{font:600 .72rem/1.2 var(--body,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--tape);margin-top:2px}@media(max-width:600px){.bnm{flex:none}.bcity{white-space:normal;max-width:11.5em;font-size:.6rem;letter-spacing:.03em}}@media(max-width:400px){.top .w{gap:6px}.bmk{width:28px;height:28px}.brand{gap:7px;font-size:1rem}.top .hcta{padding:8px 11px;font-size:.82rem}.top [data-a=search]{display:none}}
 .band.sand{background:var(--sand)}
 /* topo da página inicial */
 .hero{padding-top:clamp(28px,5vw,64px)}

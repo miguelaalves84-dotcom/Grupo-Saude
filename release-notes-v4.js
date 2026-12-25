@@ -7,6 +7,14 @@
 
   const NOTES = [
     {
+      id: '2026-12-25b',
+      date: '25/12/2026',
+      title: 'Site no modo escuro',
+      items: [
+        'Site: no modo escuro do telemóvel ou do computador, o topo ficava branco com letras claras e não se lia. Agora fica escuro e o símbolo das folhas fica claro.',
+      ],
+    },
+    {
       id: '2026-12-25a',
       date: '25/12/2026',
       title: 'Avaliações dos utentes',

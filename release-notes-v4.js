@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-25i',
+      date: '25/12/2026',
+      title: 'Consultas online: o utente lê e aceita antes',
+      items: [
+        'Na sua página, o utente lê como funciona a consulta online e aceita-a. Só depois envia exames e entra na videochamada.',
+        'A ficha da consulta mostra a data e a hora em que o utente aceitou. O médico escreve-as no processo clínico.',
+        'A mensagem de WhatsApp pede ao utente que leia e aceite antes de pagar.',
+        'Se o preço mudar, o utente tem de aceitar de novo.'
+      ]
+    },
+    {
       id: '2026-12-25h',
       date: '25/12/2026',
       title: 'Ecrãs mais curtos e mais fáceis de usar',

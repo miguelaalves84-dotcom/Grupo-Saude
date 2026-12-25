@@ -37,7 +37,9 @@ Para deixar de marcar numa clínica, desmarque **Consultas online ativas**. As c
 2. Escolha o médico. Escreva o nome e o telemóvel do utente, o dia, a hora, a duração e o preço.
 3. Cole a **ligação do Google Meet**, se já a tiver. Crie-a com uma conta do Grupo Saúde. Também a pode pôr mais tarde.
 4. Carregue em **Marcar consulta**.
-5. Carregue em **Enviar pagamento por WhatsApp** e envie a mensagem. Leva os dados para pagar e a ligação do utente.
+5. Carregue em **Enviar pagamento por WhatsApp** e envie a mensagem. Leva a ligação do utente e os dados para pagar.
+
+Antes de marcar, explique ao utente que a consulta é por videochamada, quanto custa e que também pode escolher uma consulta presencial.
 
 O programa não deixa marcar duas consultas online do mesmo médico à mesma hora. Não vê a agenda do programa clínico: confirme lá também.
 
@@ -46,15 +48,23 @@ O programa não deixa marcar duas consultas online do mesmo médico à mesma hor
 2. Escolha **MB WAY** ou **Transferência** e carregue em **Pagamento recebido**.
 3. Carregue em **Enviar ligação por WhatsApp**.
 
-Só depois disto é que o utente consegue enviar exames e ver a videochamada. A fatura faz-se como até aqui.
+O utente só consegue enviar exames e ver a videochamada depois de aceitar a consulta online e de o pagamento estar confirmado. A fatura faz-se como até aqui.
 
 ## O que o utente vê
 O utente abre a ligação que recebeu no WhatsApp. A página está no site, mas não aparece no Google.
-1. Escolhe os ficheiros: PDF ou fotografia, até 3 MB cada, no máximo 10.
-2. Autoriza o envio ao médico e carrega em **Enviar exames**.
-3. À hora da consulta, carrega em **Entrar na videochamada**.
+1. Lê como funciona a consulta online, marca a caixa e carrega em **Aceitar e continuar**. Pode fazê-lo antes de pagar.
+2. Depois de a clínica confirmar o pagamento, escolhe os ficheiros: PDF ou fotografia, até 3 MB cada, no máximo 10.
+3. Autoriza o envio ao médico e carrega em **Enviar exames**.
+4. À hora da consulta, carrega em **Entrar na videochamada**.
 
 A ligação é só daquele utente. Não a envie a outra pessoa.
+
+## O utente aceitou a consulta?
+A ERS exige que o utente seja informado e aceite antes da consulta à distância.
+- Na ficha da consulta, veja **Aceite pelo utente**. Mostra a data e a hora, ou «Ainda não».
+- Se ainda não aceitou, peça-lhe que abra a sua ligação e aceite. Ninguém da equipa o pode fazer por ele.
+- Se o preço mudar depois de o utente aceitar, ele tem de aceitar de novo.
+- O médico escreve essa data e hora no **processo clínico**.
 
 ## No dia da consulta (médico)
 1. Abra a consulta em **Próximas**. O sino também avisa quando chegam exames.

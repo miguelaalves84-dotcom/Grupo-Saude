@@ -4,12 +4,15 @@
    - O médico só entra se a ficha disser que dá consultas online: hr.onlineCare = 'yes' (além do acesso normal) ou 'only' (médico de fora:
      só vê este separador). Vê só as suas consultas, sem o telemóvel nem o email do utente.
    - Marcam: Call Center, Administração e CEO. Veem quantos exames há, mas não os abrem: só o médico da consulta os abre.
+   - Consentimento: antes de enviar exames ou entrar na videochamada, o utente lê como funciona a consulta à distância e aceita-a na sua
+     página (regra da ERS, Alerta de Supervisão 7/2024). Fica a data, a versão do texto e o preço que leu; se o preço mudar, aceita de novo.
    - Pagamento antecipado (MB WAY ou transferência): sem pagamento confirmado o utente não envia exames nem vê a videochamada.
    - Exames: apagados 7 dias depois de «Consulta terminada» (o médico pode apagar antes); logo que a consulta é cancelada; e, se ninguém a
      terminar, 30 dias depois da hora marcada. Terminar obriga a confirmar que o relatório ficou no programa clínico.
    Dados: state.onlineConsults = [ … ] e state.onlineSettings = { clinics: { <id>: { on, ers, mbway, iban, holder } } }.
    Os ficheiros ficam só no servidor (lib/online-care-service.js); aqui há apenas nome, tipo e tamanho. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.GSOnlineCare=api})(typeof globalThis!=='undefined'?globalThis:this,()=>{'use strict';
+const CARE_TEXT='2026-12-25';/* versão do texto que o utente aceita (site/index.html, careHtml): mudar as duas em conjunto */
 const KEEP_DAYS=7,OPEN_DAYS=30,MAX_FILES=10,DAY=864e5;
 const METHODS=['MB WAY','Transferência'];
 const fail=m=>{throw Object.assign(Error(m),{onlineDomain:true})};
@@ -81,8 +84,11 @@ const expired=(c,now)=>Date.parse(purgeAt(c))<=Date.parse(now);
 const canOpenFiles=(a,c,now)=>own(a,c)&&!c.filesPurgedAt&&!expired(c,now);
 /* ---------- Página do utente (/consulta/<código>) ---------- */
 function byCode(s,code){return/^[A-Za-z0-9]{24,40}$/.test(String(code||''))?list(s).find(x=>x.code===code)||null:null}
+const accepted=c=>c?.care?.at&&c.care.priceCents===c.priceCents?c.care.at:'';
+function accept(s,code,{consent,priceCents}={},at=new Date().toISOString()){const v=patientView(s,code,at);if(!v.ok)fail('Esta ligação já não é válida. Fale com a clínica.');if(consent!==true)fail('Para continuar, é preciso aceitar a consulta online.');
+ const c=byCode(s,code);if(accepted(c))return c;if(priceCents!==c.priceCents)fail('Os dados da consulta mudaram. Abra a página de novo.');c.care={at,version:CARE_TEXT,priceCents:c.priceCents,channel:'site'};return log(c,{id:'site',name:'Utente'},at,'Consulta online aceite pelo utente')}
 function patientView(s,code,now){const c=byCode(s,code);if(!c)return{ok:false,reason:'missing'};if(c.status!=='Marcada'||Date.parse(now)>Date.parse(c.startsAt)+DAY)return{ok:false,reason:c.status==='Cancelada'?'cancelled':'ended'};
- return{ok:true,clinic:String(c.clinicId),doctor:c.doctorName,startsAt:c.startsAt,minutes:c.minutes,paid:!!c.paid,meet:c.paid?c.meet||'':'',files:(c.files||[]).length,max:MAX_FILES}}
+ return{ok:true,clinic:String(c.clinicId),doctor:c.doctorName,startsAt:c.startsAt,minutes:c.minutes,priceCents:c.priceCents,accepted:accepted(c),paid:!!c.paid,meet:c.paid&&accepted(c)?c.meet||'':'',files:(c.files||[]).length,max:MAX_FILES}}
 /* ---------- Listas ---------- */
 function visible(s,a){if(!canUse(a))return[];if(isDoctor(a))return list(s).filter(c=>own(a,c));const mine=new Set(clinicsOf(s,a).map(c=>String(c.id)));return list(s).filter(c=>mine.has(String(c.clinicId)))}
 function groups(s,a){const v=visible(s,a),up=(x,y)=>x.startsAt.localeCompare(y.startsAt),down=(x,y)=>y.startsAt.localeCompare(x.startsAt);return{unpaid:v.filter(c=>c.status==='Marcada'&&!c.paid).sort(up),next:v.filter(c=>c.status==='Marcada'&&c.paid).sort(up),past:v.filter(c=>c.status!=='Marcada').sort(down)}}
@@ -96,7 +102,7 @@ const euro=c=>(c/100).toFixed(2).replace('.',',')+' €';
 function when(at){const d=new Date(at),f=o=>new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',...o}).format(d);return f({day:'2-digit',month:'2-digit',year:'numeric'})+' às '+f({hour:'2-digit',minute:'2-digit'})}
 function message(s,c,site){const name=(s.clinics||[]).find(x=>String(x.id)===String(c.clinicId))?.name||'Grupo Saúde',p=setting(s,c.clinicId),first=String(c.patient||'').split(' ')[0],link=site+'/consulta/'+c.code;
  return['Olá, '+first+'. A sua consulta online na clínica '+name+' é em '+when(c.startsAt)+' (hora de Portugal continental).',
-  ...(c.paid?['O pagamento está confirmado.','Nesta ligação envia os seus exames e entra na videochamada: '+link]:['Para confirmar, pague '+euro(c.priceCents)+' antes da consulta:',...(p.mbway?['MB WAY: '+p.mbway]:[]),...(p.iban?['Transferência: '+p.iban+(p.holder?' ('+p.holder+')':'')]:[]),'Depois de confirmarmos o pagamento, use esta ligação para enviar os exames e entrar na videochamada: '+link]),
+  ...(c.paid?['O pagamento está confirmado.',(accepted(c)?'Nesta ligação envia':'Nesta ligação aceita a consulta online, envia')+' os seus exames e entra na videochamada: '+link]:[...(accepted(c)?[]:['Primeiro, leia como funciona a consulta online e aceite-a nesta ligação: '+link]),'Para confirmar, pague '+euro(c.priceCents)+' antes da consulta:',...(p.mbway?['MB WAY: '+p.mbway]:[]),...(p.iban?['Transferência: '+p.iban+(p.holder?' ('+p.holder+')':'')]:[]),'Depois de confirmarmos o pagamento, '+(accepted(c)?'use esta ligação para enviar os exames e entrar na videochamada: '+link:'envia os exames e entra na videochamada na mesma ligação.')]),
   'A ligação é só sua. Não a partilhe.'].join('\n')}
 /* ---------- Servidor: não confia no navegador ---------- */
 const deny=m=>{throw Object.assign(Error(m),{guard:true})};
@@ -119,4 +125,4 @@ function guardSettings(state,a,old,next){if(a.system==='site')return next;if(!is
 /* Ao ler: o médico não recebe contactos nem o código; quem marca não recebe os nomes dos exames (só quantos são). */
 function redact(state,a,v){const s={...state,onlineConsults:copy(Array.isArray(v)?v:[])};if(a.system==='site')return s.onlineConsults;
  return visible(s,a).map(c=>{if(own(a,c)){const {phone,email,code,...x}=c;return{...x,history:[]}}const {files,...x}=c;return{...x,fileCount:(files||[]).length}})}
-return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,purgeAt,expired,canOpenFiles,byCode,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,guard,guardSettings,redact}});
+return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,purgeAt,expired,canOpenFiles,byCode,accepted,accept,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,guard,guardSettings,redact}});

@@ -56,11 +56,14 @@ with sync_playwright() as pw:
    as_user('test_med');view();row('unpaid');check('médico não vê o telemóvel nem confirma pagamentos','912345678' not in p.locator(D).inner_text() and p.locator(D+'[data-oc-act="pay"],'+D+'[data-oc-act="finish"]').count()==0);close()
    as_user('test_call');view();row('unpaid');p.click(D+'[data-oc-act="pay"]');check('pagamento pede a forma','MB WAY' in p.locator('#ocErr').inner_text());p.select_option('#ocMethod','MB WAY');p.click(D+'[data-oc-act="pay"]');p.wait_for_selector(D+'.oc-tag.ok')
    close();check('passa para «Próximas»',p.locator(H+'[data-oc-sec="next"] .gs-cl-row').count()==1)
+   row('next');check('ficha avisa que o utente ainda não aceitou','ainda não aceitou' in p.locator(D).inner_text());close()
+   p.evaluate('''k=>{const s=JSON.parse(localStorage.getItem(k)),x=s.onlineConsults[0];x.care={at:'2026-12-20T10:32:00.000Z',priceCents:x.priceCents,version:'t'};x.updatedAt=new Date().toISOString();localStorage.setItem(k,JSON.stringify(s));document.dispatchEvent(new Event('gs:state-changed'))}''',K)
    # exames recebidos e hora da consulta
    p.evaluate('''k=>{const s=JSON.parse(localStorage.getItem(k)),x=s.onlineConsults[0];x.files=[{id:'f1',name:'analises-dezembro.pdf',mime:'application/pdf',size:820000},{id:'f2',name:'radiografia.jpg',mime:'image/jpeg',size:1900000}];x.updatedAt=new Date().toISOString();localStorage.setItem(k,JSON.stringify(s));document.dispatchEvent(new Event('gs:state-changed'))}''',K)
    row('next');t=p.locator(D).inner_text();check('quem marca vê quantos exames há, sem os abrir','2 exames recebidos' in t and p.locator(D+'[data-oc-file]').count()==0);shot('4-paga');close()
    as_user('test_med');items=p.evaluate('()=>(window.AttentionUIV4?.items?.()||[]).map(x=>x.kind)');check('sino do médico: consulta nova e exames','online-new' in items and 'online-exams' in items,items)
    view();row('next');check('médico vê os exames e a videochamada',p.locator(D+'[data-oc-file]').count()==2 and p.locator(D+'.oc-link').get_attribute('href')=='https://meet.google.com/abc-defg-hij');shot('5-medico')
+   check('médico vê a data e a hora em que o utente aceitou','20/12/2026 às 10:32' in p.locator(D).inner_text() and 'ainda não aceitou' not in p.locator(D).inner_text())
    p.click(D+'[data-oc-act="finish"]');check('não termina antes da hora','ainda não começou' in p.locator('#ocErr').inner_text())
    p.evaluate('''k=>{const s=JSON.parse(localStorage.getItem(k)),x=s.onlineConsults[0];x.startsAt=new Date(Date.now()-6e5).toISOString();x.updatedAt='z';localStorage.setItem(k,JSON.stringify(s));document.dispatchEvent(new Event('gs:state-changed'))}''',K)
    p.click(D+'[data-oc-act="finish"]');check('terminar exige o relatório','relatório' in p.locator('#ocErr').inner_text());p.check('#ocReport');p.click(D+'[data-oc-act="finish"]');p.wait_for_selector(D+'[data-oc-act="erase"]')
@@ -72,18 +75,22 @@ with sync_playwright() as pw:
    view();check('não vê consultas de outros médicos',p.locator(H+'.gs-cl-row').count()==0);shot('8-medico-fora')
    check('sem sobreposição lateral',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'));check('sem erros no programa',not errs,errs);c.close()
    # página do utente
-   c=b.new_context(viewport={'width':w,'height':h},is_mobile=device=='mobile',locale='pt-PT',service_workers='block');p=c.new_page();p.set_default_timeout(10000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)));sent=[];cur={'html':''}
-   V={'code':CODE,'ok':True,'clinic':'a','doctor':'Dra. Ana Exemplo','startsAt':'2027-01-15T10:30:00.000Z','minutes':20,'paid':False,'meet':'','files':0,'max':10}
+   c=b.new_context(viewport={'width':w,'height':h},is_mobile=device=='mobile',locale='pt-PT',service_workers='block');p=c.new_page();p.set_default_timeout(10000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)));sent=[];care=[];AT='2026-12-20T10:32:00.000Z';cur={'html':''}
+   V={'code':CODE,'ok':True,'clinic':'a','doctor':'Dra. Ana Exemplo','startsAt':'2027-01-15T10:30:00.000Z','minutes':20,'priceCents':4000,'accepted':'','paid':False,'meet':'','files':0,'max':10}
    def route(r):
     u=r.request.url
     if '/consulta/' in u and 'api' not in u:return r.fulfill(status=200,content_type='text/html; charset=utf-8',body=cur['html'])
+    if 'resource=site-care' in u:care.append(r.request.post_data_json);cur['html']=site_page({**V,'accepted':AT});return r.fulfill(status=200,content_type='application/json',body=json.dumps({'ok':True,'accepted':AT}))
     if 'resource=site-exam' in u:sent.append(r.request.post_data_json);return r.fulfill(status=200,content_type='application/json',body=json.dumps({'ok':True,'files':len(sent)}))
     return r.abort()
    c.route('**/*',route)
    def go(**x):cur['html']=site_page({**V,**x});p.goto('https://site.invalid/consulta/'+CODE);p.wait_for_selector('h1');p.wait_for_timeout(300)
    go(ok=False,reason='missing');check('utente: ligação errada',"não é válida" in p.locator('body').inner_text())
-   go();check('utente por pagar: sem envio nem videochamada',"Falta confirmar o pagamento" in p.locator('body').inner_text() and p.locator('#gsExams').count()==0);shot('9-utente-por-pagar')
-   go(paid=True,meet='https://meet.google.com/abc-defg-hij');p.set_input_files('#gsExams [name=files]',[{'name':'analises.pdf','mimeType':'application/pdf','buffer':b'%PDF-1.4 x'},{'name':'rx.png','mimeType':'image/png','buffer':b'\x89PNG\r\n\x1a\nx'}]);p.check('#gsExams [name=consent]');p.click('#gsExams [type=submit]');p.wait_for_function("document.getElementById('gsExamsMsg').textContent.includes('Já recebemos 2')")
+   go();t=p.locator('body').inner_text();check('utente lê antes de aceitar: preço, presencial, acompanhante, gravação',all(x in t for x in ['40,00 €','consulta presencial','acompanhante','não é gravada']) and p.locator('#gsExams').count()==0)
+   shot('9a-utente-aceitar');p.click('#gsCare [type=submit]');check('sem a caixa marcada não aceita',care==[]);p.check('#gsCare [name=consent]');p.click('#gsCare [type=submit]');p.wait_for_selector('text=Aceitou a consulta online em');check('aceita com o preço que leu',care[0]['consent'] is True and care[0]['priceCents']==4000 and '20/12/2026' in p.locator('body').inner_text())
+   go(paid=True);check('paga mas não aceite: sem exames nem videochamada',p.locator('#gsCare').count()==1 and p.locator('#gsExams').count()==0)
+   go(accepted=AT);check('utente por pagar: sem envio nem videochamada',"Falta confirmar o pagamento" in p.locator('body').inner_text() and p.locator('#gsExams').count()==0);shot('9-utente-por-pagar')
+   go(paid=True,accepted=AT,meet='https://meet.google.com/abc-defg-hij');p.set_input_files('#gsExams [name=files]',[{'name':'analises.pdf','mimeType':'application/pdf','buffer':b'%PDF-1.4 x'},{'name':'rx.png','mimeType':'image/png','buffer':b'\x89PNG\r\n\x1a\nx'}]);p.check('#gsExams [name=consent]');p.click('#gsExams [type=submit]');p.wait_for_function("document.getElementById('gsExamsMsg').textContent.includes('Já recebemos 2')")
    check('utente envia os exames com autorização',len(sent)==2 and all(s['consent'] is True and s['code']==CODE for s in sent) and sent[0]['dataUrl'].startswith('data:application/pdf;base64,'))
    check('utente entra na videochamada',p.locator('a[href="https://meet.google.com/abc-defg-hij"]').is_visible());shot('10-utente');check('página do utente sem erros e sem sobreposição',not errs and p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),errs);c.close()
  finally:b.close()

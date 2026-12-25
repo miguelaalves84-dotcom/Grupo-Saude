@@ -12,8 +12,9 @@ Cada módulo corresponde a uma área do menu do programa. O que cada pessoa vê 
 | [Site](site.md) | Gestão › Site e o que o visitante vê |
 | [Operação](operacao.md) | Operação diária, pedidos de consulta, ocupação, credenciais, acordos, tarefas, stock, chat, alertas |
 | [Call Center](call-center.md) | Tarefas, pedidos de consulta, acordos, indicadores |
+| [Consultas online](consultas-online.md) | Marcar, pagamento, exames do utente e videochamada |
 | [Recursos Humanos](recursos-humanos.md) | Equipa, documentos, férias, recrutamento, desempenho |
 | [Financeiro](financeiro.md) | Faturas, caixa, prémios, conta corrente |
 | [Administração do sistema](administracao.md) | Tabelas, permissões, segurança, auditoria |
 
-Atualizado em: 24/12/2026
+Atualizado em: 25/12/2026

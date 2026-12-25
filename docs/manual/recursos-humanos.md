@@ -20,6 +20,8 @@ As secções estão num só botão: **Outras áreas de RH ▾**. Carregue nele e
 ## Ficha do colaborador
 Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas e ausências; documentos; financeiro e conta corrente; permissões e histórico.
 
+**Dá consultas online?** (só na ficha dos médicos): escolha se o médico tem acesso às consultas online. Um médico de fora pode ficar a ver só essa área. Veja [Consultas online](consultas-online.md).
+
 ## Recrutamento
 **Recrutamento (Quadro e Vagas)**
 - As candidaturas chegam do site (origem «Site») e do email gruposaude.rh@gmail.com.

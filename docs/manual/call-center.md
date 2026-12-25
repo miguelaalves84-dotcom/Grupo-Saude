@@ -32,6 +32,9 @@ Regras importantes:
 **Call Center › Pedidos de consulta**
 Todos os pedidos, incluindo os do site (origem «Website»). Pode escolher qualquer clínica a que tem acesso.
 
+## Consultas online
+**Menu › Consultas online** — marcar, confirmar o pagamento e enviar a ligação ao utente. Veja [Consultas online](consultas-online.md).
+
 ## Tabela de acordos
 **Call Center › Tabela de acordos** — para responder sobre seguros e convenções de qualquer clínica.
 

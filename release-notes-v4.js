@@ -7,6 +7,18 @@
 
   const NOTES = [
     {
+      id: '2026-12-25f',
+      date: '25/12/2026',
+      title: 'Consultas online',
+      items: [
+        'Área nova no menu, «Consultas online»: marcar, confirmar o pagamento, enviar a ligação ao utente por WhatsApp e entrar na videochamada (Google Meet).',
+        'Marcam o Call Center, a Administração e o CEO. Cada clínica só fica disponível depois de ativada em «Clínicas e pagamento».',
+        'O utente paga primeiro. Depois envia os exames numa página só dele no site. Só o médico da consulta os abre.',
+        'Os exames são apagados 7 dias depois de o médico carregar em «Consulta terminada». O médico pode apagá-los antes.',
+        'Ficha do médico: campo novo «Dá consultas online?». Um médico de fora pode ter acesso só a esta área.',
+      ],
+    },
+    {
       id: '2026-12-25e',
       date: '25/12/2026',
       title: 'Prazos dos dados do site e apagar comentários',

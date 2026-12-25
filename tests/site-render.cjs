@@ -86,4 +86,7 @@ await t('logótipo novo: símbolo de 4 folhas no topo e, nas páginas de cada cl
  const m=tpl.match(/const curC=h=>\{[^\n]*\};/);assert.ok(m,'curC');const D={clinics:[{id:'abranfir',city:'Abrantes'},{id:'loures',city:'Loures',area:'São João da Talha'}]};
  const curC=new Function('D','return '+m[0].slice(11,-1))(D);
  assert.equal(curC('clinica-abranfir').city,'Abrantes');assert.equal(curC('esp~loures~fisioterapia').city,'Loures');assert.equal(curC('prof~p1~abranfir~fisiatria-mfr').city,'Abrantes');assert.equal(curC('acordos'),null);assert.equal(curC(''),null);assert.equal(curC('clinica-x'),null)});
+await t('Marketplace sem produtos: fora do sitemap, das ligações e do Google; com produtos volta',()=>{const cheio={...C,products:[{id:'p',name:'SYN Produto',price:5}]};
+ assert.ok(!SR.sitemap(C,'https://s.pt').includes('/marketplace'));assert.ok(!SR.page(TPL,C,'/','https://s.pt').html.includes('href="/marketplace"'));assert.match(SR.page(TPL,C,'/marketplace','https://s.pt').html,/noindex/);
+ assert.ok(SR.sitemap(cheio,'https://s.pt').includes('/marketplace'));assert.ok(SR.page(TPL,cheio,'/','https://s.pt').html.includes('href="/marketplace"'));assert.ok(!/noindex/.test(SR.page(TPL,cheio,'/marketplace','https://s.pt').html))});
 console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error(e);process.exit(1)});

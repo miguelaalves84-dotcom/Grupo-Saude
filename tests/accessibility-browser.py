@@ -17,5 +17,9 @@ with sync_playwright() as pw:
      p.evaluate('v=>App.showView(v)',v);p.wait_for_timeout(200)
      r=p.evaluate("async()=>{const r=await axe.run(document.querySelector('main')||document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}});return r.violations.filter(x=>['serious','critical'].includes(x.impact)).map(x=>x.id+' '+x.nodes[0].target.join(' '))}")
      if r:bad[v]=r
-    check(f'{dev}/{theme}: no serious or critical WCAG A/AA violations',not bad,bad or None);ctx.close()
+    check(f'{dev}/{theme}: no serious or critical WCAG A/AA violations',not bad,bad or None)
+    # Avisos, contadores e botões que só aparecem em certas situações: amostras sobre o fundo do cartão, medidas pelo axe.
+    p.evaluate('''()=>{const d=document.createElement('div');d.id='amostras';d.className='card';d.style.cssText='position:relative;z-index:9999;opacity:1';d.innerHTML='<span class="today-badge">14</span><p class="fb-warn">Aviso</p><p class="fb-bad">Aviso</p><p class="cred-err">Erro</p><p class="ie-c">Erro</p><p class="adq-err">Erro</p><div class="sst-kpi red"><b>3</b></div><div class="rhm-tabs"><button aria-selected="true">Separador</button></div><div class="gs-dialog danger"><button class="gs-dialog-ok">Eliminar</button></div>';(document.querySelector('main')||document.body).prepend(d)}''');p.wait_for_timeout(150)
+    s=p.evaluate("async()=>{const r=await axe.run('#amostras',{runOnly:{type:'rule',values:['color-contrast']}});return{mal:r.violations.flatMap(x=>x.nodes.map(n=>n.html.slice(0,90))),bem:r.passes.flatMap(x=>x.nodes).length}}")
+    check(f'{dev}/{theme}: avisos, contadores e botões de aviso legíveis',not s['mal'] and s['bem']>=6,s);ctx.close()
  finally:b.close();(OUT/'accessibility-results.json').write_text(json.dumps(cases,indent=2,ensure_ascii=False))

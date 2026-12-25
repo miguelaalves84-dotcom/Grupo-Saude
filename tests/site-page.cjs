@@ -18,5 +18,8 @@ T('página inicial: faixa de telefones, como pedir consulta e cartões das clín
 T('modo escuro: o topo escurece e as folhas escuras do símbolo ficam claras (antes: topo branco com letras claras)',()=>{assert.match(s,/prefers-color-scheme:dark\)\{:root:not\(\[data-theme="light"\]\) \.top\{background:rgba\(11,22,38,\.96\)\}/);assert.ok(s.includes(':root[data-theme="dark"] .top{background:rgba(11,22,38,.96)}'));assert.ok(s.includes('.bmk path[fill="#1C1E3A"]{fill:#E8EEF5}'))});
 T('modo escuro: nomes dos acordos legíveis nos cartões brancos e botões das faixas escuras com a sua cor',()=>{assert.ok(s.includes('.aclogo figcaption{color:#0B2545}'));assert.ok(s.includes('.navy a.btn{color:var(--tape-ink)}'))});
 T('«O que dizem os utentes» sem comentários mas com ligação do Google: frase a explicar o botão',()=>{assert.ok(s.includes('Veja o que os utentes desta clínica escreveram no Google.'))});
+T('marketplace só no menu quando há produtos publicados',()=>{assert.ok(s.includes('k==="marketplace"?pubProds().length>0'));assert.ok(s.includes('MKT&&navOn("marketplace")'))});
+T('política de privacidade: linhas curtas sem ponto final são subtítulos',()=>{const src=s.match(/const legalTxt=.*\n/)[0],f=new Function('esc',src+';return legalTxt')(x=>x);assert.equal(f('Cookies\nEste site não usa cookies.'),'<h3 class="lgh">Cookies</h3><p>Este site não usa cookies.</p>')});
+T('data da notícia por extenso e mensagem do Gui discreta',()=>{assert.ok(!s.includes('${esc(a.date)}</span>'));assert.match(s,/scrollY<200/);assert.match(s,/scrollY-tipY\)>120/)});
 T('script sem erros de sintaxe',()=>{const m=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.ok(m.length);for(const x of m)new Function(x[1])});
 console.log(JSON.stringify({passed:n}));

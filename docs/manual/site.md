@@ -88,6 +88,7 @@ Carregue em **Atualizar** para ver os números mais recentes.
 
 ### Loja
 Vendedores e produtos do Marketplace.
+- O **Marketplace** só aparece no menu do site e no Google quando há pelo menos um produto publicado. Publique o primeiro produto e o menu volta sozinho. Sem produtos, a página gruposaude.website/marketplace continua a abrir para quem tiver a ligação.
 - Só aparecem produtos de vendedores **aprovados**.
 - Os dispositivos médicos precisam de **Marcação CE**.
 - As descrições não podem prometer cura nem resultados.
@@ -120,7 +121,8 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
 - **No telemóvel:** há uma barra fixa em baixo com **Ligar** e **Pedir consulta**. Numa página de clínica, **Ligar** liga para essa clínica; nas outras páginas pergunta para que clínica quer ligar.
 - **O que dizem os utentes:** no início e na página de cada clínica aparecem os comentários aprovados, com as estrelas e o primeiro nome. Por baixo há uma nota a explicar que são de utentes convidados depois da consulta, publicados com autorização. Na página da clínica há o botão **Ver as opiniões no Google**, se a clínica tiver a ligação do Google. Enquanto não houver comentários aprovados, aparece só esse botão, com uma frase a explicar.
 - **Página do comentário** (a ligação que o utente recebe no WhatsApp): estrelas de 1 a 5, comentário, primeiro nome (opcional), autorização para publicar e o botão **Avaliar também no Google**. Esta página não aparece no Google.
-- **Gui:** o assistente aparece com uma mensagem só uma vez por visita.
+- **Gui:** o assistente mostra uma mensagem só uma vez por visita, uns segundos depois de a página abrir. A mensagem fecha sozinha quando a pessoa começa a descer a página.
+- **Política de privacidade** (Informação legal): uma linha curta e sem ponto final aparece como subtítulo. Para criar um subtítulo no texto, escreva-o numa linha só dele, sem ponto final.
 - **Formulários (pedido de consulta e candidatura):** têm várias proteções contra robôs.
   - um campo armadilha escondido;
   - um tempo mínimo de preenchimento;

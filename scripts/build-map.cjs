@@ -42,7 +42,9 @@ function globalsOf(file) {
 function testsFor(file) {
   const base = path.basename(file);
   const names = [base, ...globalsOf(file)];
-  return tests.filter((t) => names.some((n) => testText[t].includes(n)));
+  // require('../ficheiro') sem «.js» também conta
+  const noExt = new RegExp('[/\'"`]' + base.replace(/\.js$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\'"`]');
+  return tests.filter((t) => names.some((n) => testText[t].includes(n)) || noExt.test(testText[t]));
 }
 
 // 3) Servidor: cada função api/*.js → recursos (resource==='x') e módulos de lib usados.

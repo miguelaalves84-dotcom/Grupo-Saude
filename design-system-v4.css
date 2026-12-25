@@ -714,3 +714,7 @@ button,.btn,a.btn,[role=button]{overflow-wrap:break-word;word-break:normal;hyphe
 #rh-panel-list>.page-head{justify-content:flex-start;gap:10px;margin-bottom:14px}
 #rh-panel-list>.page-head>:first-child{margin-right:auto}
 #hrEmployeeClear{margin-top:10px}
+/* Modo escuro: as cores de destaque ficam claras, por isso a letra por cima fica escura; avisos de texto usam a cor clara. */
+:root[data-theme=dark] :is(.today-badge,.gs-tabbar i,.attendance-toast,.marketing-bar,.header-approval-icon)::after,:root[data-theme=dark] :is(.today-badge,.gs-tabbar i,.attendance-toast,.marketing-bar,.rhm-tabs button[aria-selected=true],.gs-dialog.danger .gs-dialog-ok){color:#001322}
+:root[data-theme=dark] :is(.fb-warn,.fb-bad,.cred-err,.ie-c,.sst-kpi.red b,#firstFillDialog .error){color:var(--danger)}
+:root[data-theme=dark] :is(.adq-err,#occupancy .occ-note){color:var(--warning)}

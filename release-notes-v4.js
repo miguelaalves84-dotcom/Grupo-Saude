@@ -7,6 +7,18 @@
 
   const NOTES = [
     {
+      id: '2026-12-25d',
+      date: '25/12/2026',
+      title: 'Site mais limpo e avisos legíveis no modo escuro',
+      items: [
+        'Site: o Marketplace só aparece no menu quando há produtos publicados. Volta sozinho com o primeiro produto.',
+        'Site: a mensagem do Gui aparece uns segundos depois e fecha quando a pessoa desce a página.',
+        'Site: a política de privacidade tem subtítulos e as datas das notícias aparecem por extenso (ex.: 18 dez 2026).',
+        'Programa, modo escuro: os números por fazer, os avisos do painel de pessoas e alguns botões de aviso liam-se mal. Corrigido.',
+        'Programa: o campo «Novo tipo de contrato» passa a ser lido pelos leitores de ecrã.',
+      ],
+    },
+    {
       id: '2026-12-25c',
       date: '25/12/2026',
       title: 'Site revisto no modo escuro e claro',

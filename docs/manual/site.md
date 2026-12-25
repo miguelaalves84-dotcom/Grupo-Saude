@@ -58,6 +58,7 @@ Marque **Mostrar as vagas abertas do Recrutamento no site**. As vagas criam-se e
 4. Marque **Publicada no site** e guarde.
 
 Cada notícia tem a sua página, com botões para partilhar no WhatsApp, Facebook e LinkedIn.
+Se o título for igual ao de outra página do site (por exemplo, «Trabalhe connosco»), o Google e as partilhas mostram «— notícia» a seguir ao título. Não precisa de fazer nada.
 
 ### Comentários
 Quem pode usar: **CEO** e **Administração**.

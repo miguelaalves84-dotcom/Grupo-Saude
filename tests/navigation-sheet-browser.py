@@ -31,13 +31,27 @@ with sync_playwright() as pw:
   check('exactly one clinic filter visible on phone (page)',p.locator('#hrEmployeeClinic').is_visible() and not p.locator('#workspaceClinic').is_visible())
   check('official logo visible on phone',p.locator('.topbar .gs-official-logo').is_visible());p.click('#topbarMore');p.locator('#workspaceSearch').click();p.keyboard.type('caixa');p.wait_for_timeout(200);check('phone search finds Caixas','Caixas' in p.locator('#workspaceSearchResults').inner_text())
   check('results inside the screen',p.evaluate('(()=>{const r=document.getElementById("workspaceSearchResults").getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})()'))
-  check('no page overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'));c.close()
+  check('no page overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
+  cols="s=>getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length";top='s=>document.querySelector(s).getBoundingClientRect().top+scrollY'
+  login(p,'u1')
+  p.evaluate('App.showView("wait")');p.wait_for_timeout(400);check('pedidos: numbers two by two and the funnel on the first screen',p.evaluate(cols,'#waitContent .req-panel>.cards')==2 and p.evaluate(top,'#waitContent .funnel')<700)
+  p.evaluate('App.showView("myhr")');p.wait_for_timeout(400);check('Meu RH: shortcuts in two columns',p.evaluate(cols,'.portal-area-grid')==2 and p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
+  p.evaluate('App.showView("complaints")');p.wait_for_timeout(400);check('reclamações: dates behind Filtros',not p.locator('#complaintStart').is_visible());p.locator('#complaintFilters .gs-filter-toggle').click();check('reclamações: Filtros shows the dates',p.locator('#complaintStart').is_visible() and p.locator('#complaintEnd').is_visible())
+  check('no JS errors on phone',not errs);c.close()
+  scope={'part':'setas','device':'desktop'};c,p,errs=ctx(b,1366,850,False);login(p,'u1');p.evaluate('App.showView("marketing")');p.wait_for_timeout(500);last=p.locator('.marketing-tabs [data-mk-tab=integrations]');nxt=p.locator('.gs-subnav-arrow[data-dir=next]:visible').last
+  check('marketing: arrow shows there are more tabs',nxt.is_visible() and last.bounding_box()['x']>nxt.bounding_box()['x']);nxt.click();p.wait_for_timeout(900);check('marketing: the arrow reveals the last tab',last.bounding_box()['x']+last.bounding_box()['width']<1366);last.click();p.wait_for_timeout(300);check('marketing: the last tab opens',p.locator('.marketing-tabs [data-mk-tab=integrations].on').count()==1)
+  p.evaluate('App.showView("today")');p.wait_for_timeout(400);check('arrows disappear outside those screens',p.locator('.gs-subnav-arrow:visible').count()==0 and not errs);c.close()
   for device,w,h,mob in [('desktop',1366,900,False),('mobile',390,844,True)]:
    scope={'part':'grelha','device':device};c,p,errs=ctx(b,w,h,mob);login(p,'u1','reset');p.evaluate('App.showView("agreements")');p.wait_for_timeout(300);H='#agreementsContent '
    if p.locator(H+'.ag-sheet-box').get_attribute('open') is None:p.locator(H+'.ag-sheet-box>summary').click()
    for n in ['Médis','ADSE']:p.fill(H+'[data-ag-addag] input[name=name]',n);p.click(H+'[data-ag-addag] button')
    for k,l in [('consulta','Consulta de Fisiatria'),('tratamento','Sessão de fisioterapia')]:p.select_option(H+'[data-ag-addact] select[name=kind]',k);p.fill(H+'[data-ag-addact] input[name=label]',l);p.click(H+'[data-ag-addact] button')
    check('grid is the default view: one row per agreement, one column per act',p.locator(H+'table.ag-sheet').count()==1 and p.locator(H+'.ag-row-head').count()==2 and p.locator(H+'[data-ag-cell]').count()==4)
+   check('structure box stays open while adding',p.locator(H+'.ag-sheet-box').get_attribute('open') is not None)
+   p.reload();p.wait_for_function('window.App&&window.AgreementsV4');p.wait_for_timeout(400);p.evaluate('App.showView("agreements")');p.wait_for_timeout(300)
+   check('structure box starts closed when the clinic has agreements',p.locator(H+'.ag-sheet-box').get_attribute('open') is None and p.locator(H+'table.ag-sheet').is_visible());p.locator(H+'.ag-sheet-box>summary').click();check('structure box opens on request',p.locator(H+'[data-ag-addag]').is_visible())
+   for k,l in [('consulta','Consulta de Fisiatria'),('tratamento','Sessão de fisioterapia')]:
+    if p.locator(H+'[data-ag-cell]').count()<4:p.select_option(H+'[data-ag-addact] select[name=kind]',k);p.fill(H+'[data-ag-addact] input[name=label]',l);p.click(H+'[data-ag-addact] button')
    p.locator(H+'[data-ag-cell][data-r="0"][data-c="0"]').click();p.keyboard.type('35');p.keyboard.press('Tab');p.keyboard.type('28,5');p.keyboard.press('Enter');p.wait_for_timeout(200)
    check('keyboard keeps working after each save',p.evaluate('[document.activeElement.dataset.r,document.activeElement.dataset.c]')==['1','1'])
    p.keyboard.press('ArrowLeft');p.keyboard.press(' ');p.wait_for_timeout(200)

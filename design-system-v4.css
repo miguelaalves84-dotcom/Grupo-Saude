@@ -583,7 +583,8 @@ button.ag-cell:focus{outline:2px solid var(--primary,#176b5b);outline-offset:-2p
 /* Marca sempre visível: em telemóveis estreitos o logótipo volta e a pesquisa fica no painel «⋯» (onde já está). */
 @media(max-width:430px){.topbar .gs-official-logo{display:block!important;width:32px!important;flex:none}.topbar #gsGoMobile{display:none!important}}
 /* Contraste AA garantido no botão ativo «Grelha/Cartões», em tema claro e escuro. */
-.ag-mode button[aria-pressed="true"]{background:#0f5a4b!important;color:#fff!important}
+.ag-mode button[aria-pressed="true"]{background:var(--primary)!important;color:#fff!important}
+:root[data-theme="dark"] .ag-mode button[aria-pressed="true"]{color:#001322!important}
 .ag-mode button[aria-pressed="false"]{background:transparent!important;color:var(--text,#16302b)!important}
 :root[data-theme="dark"] .ag-mode button[aria-pressed="false"]{color:#e6efed!important}
 /* Grelha por clínica: linha = acordo, colunas = especialidades. ✓ = cobre sem preço · vazio = não cobre. */
@@ -723,3 +724,13 @@ button,.btn,a.btn,[role=button]{overflow-wrap:break-word;word-break:normal;hyphe
 @media(max-width:760px){.executive-overview>.card{min-height:0}}
 /* Em tablet o botão «Consultar valores diários» é maior (toque); o gráfico encurta para o quadro manter a altura. */
 @media(pointer:coarse) and (min-width:761px){.executive-overview .dashboard-chart-empty{min-height:150px}.executive-overview .dashboard-line-chart{height:150px;min-height:150px;max-height:150px}}
+/* Telemóvel: números dois a dois, atalhos do Meu RH em duas colunas e datas das Reclamações atrás de «Filtros»,
+   para a lista aparecer mais cedo. */
+@media(max-width:760px){
+#waitContent .req-panel>.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#waitContent .req-panel>.cards>.card{margin:0;padding:10px 12px}
+#waitContent .req-panel>.cards .metric{font-size:22px;line-height:28px;margin:2px 0 0}
+.hr-portal .portal-area-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.portal-area-grid>.portal-area{margin:0;padding:12px;gap:6px;justify-content:flex-start;min-height:112px;overflow-wrap:anywhere}
+#complaintFilters[data-gs-filters-closed] label:has(input[type=date][value=""]){display:none}
+}

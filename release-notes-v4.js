@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-25h',
+      date: '25/12/2026',
+      title: 'Ecrãs mais curtos e mais fáceis de usar',
+      items: [
+        'Telemóvel: em Pedidos de consulta e Reclamações a lista aparece logo no primeiro ecrã; no Meu RH os cartões estão dois a dois.',
+        'Tabela de acordos: «Editar estrutura» fica fechado até ser preciso.',
+        'Marketing e Stock: setas para chegar aos separadores que não cabem no ecrã.',
+        'Tabela de acordos: o botão «Grelha» tem agora a cor dos outros botões.'
+      ]
+    },
+    {
       id: '2026-12-25g',
       date: '25/12/2026',
       title: 'Correções no modo escuro e no telemóvel',

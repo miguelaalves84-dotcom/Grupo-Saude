@@ -12,7 +12,8 @@ Uma clínica inativa continua na lista com a etiqueta «Inativa» e pode ser rea
 - Registar: preencha a reclamação, junte documentos e carregue em **Guardar reclamação e documentos**.
 - Cada reclamação tem **Prazo e etapa**, **Linha cronológica** e **Histórico auditável**.
 - **Preparar email à advogada** prepara o envio com os documentos.
-- Para procurar: escreva em **Pesquisar** ou escolha as datas **De** e **Até**, tudo na mesma linha. Clínica, responsável e estado estão em **Filtros**; a lista atualiza-se logo.
+- No telemóvel, as datas também estão em **Filtros**, para a lista aparecer logo.
+- No computador, para procurar: escreva em **Pesquisar** ou escolha as datas **De** e **Até**, tudo na mesma linha. Clínica, responsável e estado estão em **Filtros**; a lista atualiza-se logo.
 - Encerrar, reabrir e preparar envios precisa da permissão «Reclamações — encerrar, reabrir e preparar envios».
 
 ## Relatórios
@@ -20,9 +21,10 @@ Uma clínica inativa continua na lista com a etiqueta «Inativa» e pode ser rea
 
 ## Marketing
 **Gestão › Marketing** — campanhas, calendário editorial, orçamentos e objetivos.
+Se não vir todos os separadores (por exemplo, **Assistente IA** e **Integrações**), carregue na seta **›** à direita. No **Stock** é igual.
 Cada parte tem a sua permissão: gerir campanhas, aprovar, orçamentos, calendário editorial, apoio da IA e integrações.
 
 ## Site
 Ver o módulo [Site](site.md).
 
-Atualizado em: 24/12/2026
+Atualizado em: 25/12/2026

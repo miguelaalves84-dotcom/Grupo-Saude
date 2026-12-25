@@ -45,6 +45,8 @@ Pedidos das clínicas e do site (origem «Website»). Ligue ao utente e registe 
 ## Tabela de acordos
 **Operação › Tabela de acordos**
 Acordos de cada clínica: preços, condições e documentos.
+- A tabela aparece logo. Para criar um acordo ou uma coluna, ou mudar a data dos novos preços, carregue em **Editar estrutura** (CEO e Administração).
+- Se a clínica ainda não tiver acordos, **Editar estrutura** já aparece aberto.
 Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a entidade autorizou; esse logótipo aparece no site.
 
 ## Configuração de tarefas
@@ -80,4 +82,4 @@ Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a ent
 ## Alertas
 **Operação › Alertas** — avisos de prazos da Operação. Também chegam ao sino e ao telemóvel.
 
-Atualizado em: 24/12/2026
+Atualizado em: 25/12/2026

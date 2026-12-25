@@ -379,7 +379,7 @@ body.topbar-more-open .topbar .top-actions>#ceoAreaBox{display:grid!important;fl
 #operationContent td:has(> .row-delete) input,#operationContent .ending-cell-content:has(> .row-delete) input{width:calc(100% - 44px);display:inline-block}
 #operationContent .row-delete{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;margin-inline-start:6px;padding:0;border-radius:8px;border:1px solid var(--danger,#b42318);background:transparent;color:var(--danger,#b42318);font-weight:700;cursor:pointer;vertical-align:middle}
 #operationContent .row-delete:hover{background:color-mix(in srgb,var(--danger,#b42318) 12%,transparent)}
-#operationContent input[data-locked]{background:var(--surface-muted,#f2f4f5);color:inherit;cursor:not-allowed;border-style:dashed}
+#operationContent input[data-locked]{background:var(--surface-subtle,#f2f4f5);color:inherit;cursor:not-allowed;border-style:dashed}
 /* Catálogo de especialidades (Tabelas) */
 .spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 16px;margin:8px 0 16px}
 .spec-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px}
@@ -622,7 +622,7 @@ button.ag-cell:focus{outline:2px solid var(--primary,#176b5b);outline-offset:-2p
 #occupancy .occ-tools .occ-row{margin-bottom:8px}
 #occupancy .occ-grid{border-collapse:collapse;min-width:100%;font-size:.85rem}
 #occupancy .occ-grid th,#occupancy .occ-grid td{border:1px solid var(--line,#e2e8f0);padding:3px 4px;text-align:left;vertical-align:middle}
-#occupancy .occ-grid thead th{position:sticky;top:0;background:var(--panel,#fff);z-index:1;min-width:150px}
+#occupancy .occ-grid thead th{position:sticky;top:0;background:var(--surface,#fff);z-index:1;min-width:150px}
 #occupancy .occ-grid thead th small{display:block;color:var(--muted);font-weight:400}
 #occupancy .occ-grid tbody th{white-space:nowrap;width:64px}
 #occupancy .occ-grid select{width:100%;min-width:130px;padding:4px 6px;font-size:.85rem;min-height:32px}
@@ -718,3 +718,6 @@ button,.btn,a.btn,[role=button]{overflow-wrap:break-word;word-break:normal;hyphe
 :root[data-theme=dark] :is(.today-badge,.gs-tabbar i,.attendance-toast,.marketing-bar,.header-approval-icon)::after,:root[data-theme=dark] :is(.today-badge,.gs-tabbar i,.attendance-toast,.marketing-bar,.rhm-tabs button[aria-selected=true],.gs-dialog.danger .gs-dialog-ok){color:#001322}
 :root[data-theme=dark] :is(.fb-warn,.fb-bad,.cred-err,.ie-c,.sst-kpi.red b,#firstFillDialog .error){color:var(--danger)}
 :root[data-theme=dark] :is(.adq-err,#occupancy .occ-note){color:var(--warning)}
+/* Os cartões do Dashboard Geral crescem com o conteúdo: antes cortavam «Consultar valores diários» no telemóvel. */
+.executive-overview>.card{height:auto;min-height:284px;overflow:visible}
+@media(max-width:760px){.executive-overview>.card{min-height:0}}

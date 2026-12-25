@@ -9,7 +9,7 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 3. Da primeira vez, use o convite que recebeu por email (vem de gruposaude.noreply@gmail.com).
 
 ## O menu
-- **À esquerda** estão as áreas: Dashboard Geral, Área pessoal, Gestão, Operação, Call Center, Recursos Humanos, Financeiro e Administração do sistema.
+- **À esquerda** estão as áreas: Dashboard Geral, Área pessoal, Gestão, Operação, Call Center, Consultas online, Recursos Humanos, Financeiro e Administração do sistema.
 - **Em cima** aparecem as subpastas da área escolhida. Se não couberem todas, aparece uma seta **›** à direita (e **‹** à esquerda) para ver as restantes.
 - **Em baixo** fica uma barra com as últimas 10 opções que abriu nesta sessão. O ✕ fecha cada uma.
 - No telemóvel, esta barra fica logo por cima dos botões de baixo (Hoje, Agenda, Pedidos, Ponto, Mais).
@@ -54,4 +54,4 @@ Basta tocar no ecrã ou mexer no rato para atualizar. O que grava vai sempre log
 Serve só para consultar o que essa pessoa vê. Os botões que gravam ficam desligados.
 Para fazer pedidos ou aprovações, entre com a conta da própria pessoa.
 
-Atualizado em: 24/12/2026
+Atualizado em: 25/12/2026

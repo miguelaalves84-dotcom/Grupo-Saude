@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-25g',
+      date: '25/12/2026',
+      title: 'Correções no modo escuro e no telemóvel',
+      items: [
+        'Credenciais e Consultas online: o número ao lado de cada título já se lê no modo escuro.',
+        'Chat (assistente), email de Recursos Humanos e faturas por email: cores corrigidas no modo escuro.',
+        'Dashboard Geral: «Consultar valores diários» deixou de aparecer cortado.',
+        'Site, página «Deixe a sua opinião»: a resposta escolhida já se lê no modo escuro.'
+      ]
+    },
+    {
       id: '2026-12-25f',
       date: '25/12/2026',
       title: 'Consultas online',

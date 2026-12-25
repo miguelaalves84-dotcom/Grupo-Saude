@@ -13,4 +13,9 @@ Cada área (Operação, Recursos Humanos, Financeiro, Gestão, Administração d
 - Recursos Humanos: candidaturas e pedidos de dados.
 - Gestão: prospeções comerciais e histórias.
 
-Atualizado em: 23/12/2026
+## Ver os números de cada dia
+1. Abra **Dashboard Geral**.
+2. No quadro **Atividade das clínicas**, escolha a **Série** (por exemplo, Consultas).
+3. Carregue em **Consultar valores diários**. O quadro abre e mostra os números, dia a dia.
+
+Atualizado em: 25/12/2026

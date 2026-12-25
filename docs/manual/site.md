@@ -118,7 +118,7 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
   - **Consultas:** todas as outras especialidades. A separação é automática, pelo nome da especialidade.
 - **Página de cada clínica:** morada, apresentação, telefone, horário e e-mail no topo; depois as consultas e os serviços com fotografia, os acordos, o mapa em «Onde estamos» (abre no Google Maps), a equipa e a informação legal.
 - **No telemóvel:** há uma barra fixa em baixo com **Ligar** e **Pedir consulta**. Numa página de clínica, **Ligar** liga para essa clínica; nas outras páginas pergunta para que clínica quer ligar.
-- **O que dizem os utentes:** no início e na página de cada clínica aparecem os comentários aprovados, com as estrelas e o primeiro nome. Por baixo há uma nota a explicar que são de utentes convidados depois da consulta, publicados com autorização. Na página da clínica há o botão **Ver as opiniões no Google**, se a clínica tiver a ligação do Google.
+- **O que dizem os utentes:** no início e na página de cada clínica aparecem os comentários aprovados, com as estrelas e o primeiro nome. Por baixo há uma nota a explicar que são de utentes convidados depois da consulta, publicados com autorização. Na página da clínica há o botão **Ver as opiniões no Google**, se a clínica tiver a ligação do Google. Enquanto não houver comentários aprovados, aparece só esse botão, com uma frase a explicar.
 - **Página do comentário** (a ligação que o utente recebe no WhatsApp): estrelas de 1 a 5, comentário, primeiro nome (opcional), autorização para publicar e o botão **Avaliar também no Google**. Esta página não aparece no Google.
 - **Gui:** o assistente aparece com uma mensagem só uma vez por visita.
 - **Formulários (pedido de consulta e candidatura):** têm várias proteções contra robôs.
@@ -128,7 +128,7 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
   - uma verificação invisível da Vercel (BotID), que recusa os pedidos feitos por robôs.
 - **Se a base de dados falhar por momentos:** as páginas continuam a abrir com os últimos conteúdos (até 24 horas). Os pedidos de consulta só entram quando a ligação voltar.
 - **Quando altera um texto no programa:** pode demorar alguns minutos a aparecer. Se ainda vir o texto antigo, atualize a página uma segunda vez.
-- **Modo escuro:** se o telemóvel ou o computador estiver em modo escuro, o site também fica escuro, incluindo o topo, e o símbolo das folhas fica claro.
+- **Modo escuro e modo claro:** o site segue o modo do telemóvel ou do computador. No modo escuro, o topo também fica escuro e o símbolo das folhas fica claro. Os logótipos dos acordos ficam sempre em cartões brancos, com o nome legível por baixo.
 - **Acessibilidade:** o site usa-se só com o teclado, funciona com leitores de ecrã e reduz o movimento para quem o pede.
 
 Atualizado em: 25/12/2026

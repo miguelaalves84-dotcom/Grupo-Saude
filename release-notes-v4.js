@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-25c',
+      date: '25/12/2026',
+      title: 'Site revisto no modo escuro e claro',
+      items: [
+        'Site: no modo escuro, os nomes dos seguros por baixo dos logótipos não se viam e alguns botões tinham letra clara sobre azul claro. Corrigido.',
+        'Site: revistas todas as páginas, janelas, formulários e menus nos dois modos, no computador e no telemóvel.',
+        'Site: na página da clínica, enquanto não houver comentários aprovados, «O que dizem os utentes» mostra uma frase e o botão para as opiniões no Google.',
+      ],
+    },
+    {
       id: '2026-12-25b',
       date: '25/12/2026',
       title: 'Site no modo escuro',

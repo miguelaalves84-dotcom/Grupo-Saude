@@ -721,3 +721,5 @@ button,.btn,a.btn,[role=button]{overflow-wrap:break-word;word-break:normal;hyphe
 /* Os cartões do Dashboard Geral crescem com o conteúdo: antes cortavam «Consultar valores diários» no telemóvel. */
 .executive-overview>.card{height:auto;min-height:284px;overflow:visible}
 @media(max-width:760px){.executive-overview>.card{min-height:0}}
+/* Em tablet o botão «Consultar valores diários» é maior (toque); o gráfico encurta para o quadro manter a altura. */
+@media(pointer:coarse) and (min-width:761px){.executive-overview .dashboard-chart-empty{min-height:150px}.executive-overview .dashboard-line-chart{height:150px;min-height:150px;max-height:150px}}

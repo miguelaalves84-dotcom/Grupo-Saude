@@ -30,4 +30,24 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
   3. Confirme. A função e a clínica ficam gravadas na candidatura e na ficha.
 - As vagas abertas podem aparecer no site (ver [Site](site.md) › Vagas).
 
-Atualizado em: 24/12/2026
+## Proteção de dados
+**Recursos Humanos › Proteção de dados** — CEO e Administração.
+
+Tem estes separadores: Encarregado, Pedidos dos titulares, Consentimentos, Informação aos titulares, Prazos de conservação, Dados do site e Registo de acessos.
+
+### Dados do site
+A política de privacidade do site promete prazos para os dados que as pessoas lá deixam. Este separador mostra quantos já passaram do prazo:
+- **Pedidos de consulta com mais de 90 dias, sem marcação.** São apagados o nome, os contactos e as notas. O pedido continua a contar nas estatísticas.
+- **Candidaturas com mais de 1 ano.** É apagada a ficha do candidato. Quem foi contratado não conta.
+- **Candidaturas para decidir à mão.** Têm documentos ou vieram também por email. O programa não as apaga sozinho.
+- **O que faz o prazo nas próximas 2 semanas.** Ligue a estas pessoas antes de os contactos serem apagados.
+
+Ligar a eliminação automática (só o CEO):
+1. Abra **Dados do site** e veja os números.
+2. Carregue em **Ligar eliminação automática** e confirme.
+
+Depois de ligada, corre uma vez por dia, de manhã cedo. O que for apagado não se pode recuperar no programa. Enquanto estiver **Desligada**, nada é apagado. O CEO pode desligar quando quiser.
+
+Os pedidos de consulta já marcados são limpos 72 horas depois da marcação, como até aqui.
+
+Atualizado em: 25/12/2026

@@ -12,7 +12,7 @@ function __people0(s,clinic){return [...new Map([...(s.users||[]),...Object.entr
 function capacity(p,d,category){if(kind(p)==='doctor')return null;let value=p.hr?.weeklyCapacity?.[weekday(d)]?.[category];if((value===undefined||value===''||value===null)&&category==='treatments'&&p.hr?.dailyCapacity!=null&&p.hr.dailyCapacity!=='')value=p.hr.dailyCapacity;return value===undefined||value===''||value===null?null:integer(value)}
 const pendingRequestStages=new Set(['SEM VAGA','SEM PROFISSIONAL','NOVO PEDIDO','POR CONTACTAR','CONTACTADO','A AGUARDAR VAGA','PROPOSTA DE CONSULTA','LISTA INTERNA','SEM RESPOSTA','PEDIDO DE CONSULTA']);
 function requestRecords(s,clinic){const seen=new Set();return(s.requests||[]).filter(r=>String(r.clinic||r.clinicId)===String(clinic)&&r.id&&!seen.has(String(r.id))&&seen.add(String(r.id)))}
-function requestPending(r){return r.active!==false&&!r.archived&&pendingRequestStages.has(norm(r.stage))}
+function requestPending(r){return r.active!==false&&!r.archived&&!r.purgedAt&&pendingRequestStages.has(norm(r.stage))}
 function waiting(s,clinic,all=false){return requestRecords(s,clinic).filter(r=>requestPending(r)||all&&norm(r.stage)==='MARCADO').sort((a,b)=>String(a.created||a.createdAt||'').localeCompare(String(b.created||b.createdAt||'')))}
 function waitingCount(s,clinic){return waiting(s,clinic).length}
 const waitingTask={id:'internal_wait',name:'Marcar consultas da lista interna de espera',phase:'live',required:false,clinics:['all'],role:'Administrativa',action:'internalQueue',active:true};

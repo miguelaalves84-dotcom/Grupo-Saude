@@ -2,7 +2,8 @@
    Gestão (CEO e Administração): encarregado de proteção de dados, pedidos dos titulares (resposta em 30 dias, art. 12.º/3),
    consentimentos, prazos de conservação, documento de informação (arts. 13.º/14.º) e registo de acessos a dados pessoais.
    Cada colaborador: vê os contactos do encarregado, dá/retira os seus consentimentos, faz pedidos e exporta os seus dados.
-   Nada é apagado automaticamente: parte dos dados tem de ser conservada por obrigação legal. */
+   Nada dos colaboradores é apagado automaticamente: parte dos dados tem de ser conservada por obrigação legal.
+   Os dados recebidos pelo site têm prazos próprios em site-retention-core-v4.js. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.GSRGPD=api})(typeof globalThis==='undefined'?this:globalThis,()=>{'use strict';
 const N=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toUpperCase();
 function fail(m){throw Error(m)}

@@ -18,7 +18,7 @@ function duplicates(requests,phone,exceptId,email){const d=digits(phone),m=mail(
 /* Para voltar a contactar é preciso telemóvel (9 dígitos) ou email válido. */
 function contact(phone,email){const p=String(phone||'').trim(),e=mail(email);if(!p&&!e)throw fail('Indique o telemóvel ou o email do utente para o voltar a contactar.');if(p&&digits(p).length<9)throw fail('Telemóvel inválido: indique pelo menos 9 dígitos.');if(e&&!validEmail(e))throw fail('Email inválido.');return{phone:p,email:e}}
 /* Lista «Por marcar»: tudo o que ainda não foi marcado e não foi eliminado pela direção. */
-const pending=r=>!!r&&!r.deleted&&r.stage!=='Marcado';
+const pending=r=>!!r&&!r.deleted&&!r.purgedAt&&r.stage!=='Marcado';
 const canDelete=role=>['CEO','ADMINISTRACAO'].includes(norm(role));
 function remove(r,ctx,reason){if(!canDelete(ctx.role))throw fail('Só o CEO ou a Administração podem eliminar pedidos por marcar.');if(!pending(r))throw fail('Este pedido já não está na lista por marcar.');const why=String(reason||'').trim();if(why.length<3)throw fail('Indique o motivo da eliminação.');return{...r,deleted:{at:ctx.at,by:String(ctx.actor),role:roleLabel(ctx.role),reason:why.slice(0,300)},revision:(r.revision||0)+1}}
 /* Trabalho por clínica de um perfil (ex.: Administrativas): pedidos, marcações, conversão, 1.º contacto e por marcar. */

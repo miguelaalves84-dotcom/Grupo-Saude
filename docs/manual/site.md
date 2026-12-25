@@ -69,6 +69,8 @@ Aqui chegam os comentários que os utentes deixam na ligação enviada pelo Call
 3. Carregue em **Aprovar** ou **Recusar**. Pode sempre voltar atrás com **Voltar a «Por decidir»**.
 4. Num comentário aprovado e autorizado, carregue em **Imagem para redes sociais** para descarregar uma imagem quadrada (para o Instagram e o Facebook) com as estrelas, o comentário, o primeiro nome e a cidade da clínica.
 
+Para apagar um comentário de vez (por exemplo, porque o utente pediu), carregue em **Apagar** e confirme. Sai do site e do programa e não se pode recuperar. Se já publicou a imagem nas redes sociais, retire-a também lá. **Recusar** só o tira do site: o comentário continua guardado.
+
 Regras:
 - No site só aparecem os comentários **aprovados** e **com autorização do utente**, só com o **primeiro nome**.
 - Um comentário sem autorização fica só para a clínica, mesmo que o aprove.

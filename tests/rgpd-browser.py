@@ -17,6 +17,14 @@ with sync_playwright() as pw:
    become(p,'u1');p.evaluate("RGPDV4.open('officer')");p.locator('[data-rg-edit-officers]').click();p.locator('form[data-rg-officers] [name=o][value="test_adm"]').check();p.locator('form[data-rg-officers] button[type=submit]').click()
    check('encarregado designado','Administrativa Teste' in p.locator('#modalBody').inner_text())
    p.locator('[data-rg-tab="retention"]').click();check('prazos de partida com 1 a confirmar',p.locator('.rg-ret').count()==9 and p.locator('.tc-kpi').nth(3).locator('b').inner_text()=='1')
+   # dados do site: contagem, só o CEO liga, desligado não apaga
+   p.evaluate("""k=>{const s=JSON.parse(localStorage.getItem(k)),d=n=>new Date(Date.now()-n*864e5).toISOString();delete s.siteRetention;s.requests=[...(s.requests||[]).filter(r=>!String(r.id).startsWith('r_site_syn')),{id:'r_site_syn1',created:d(100),clinic:s.clinics[0].id,name:'SYN Antigo',phone:'912345678',stage:'Novo pedido',source:'Website',createdBy:'site',history:[]},{id:'r_site_syn2',created:d(80),clinic:s.clinics[0].id,name:'SYN Quase',phone:'912345679',stage:'Sem vaga',source:'Website',createdBy:'site',history:[]}];localStorage.setItem(k,JSON.stringify(s))}""",K)
+   p.locator('[data-rg-tab="site"]').click();cells=p.locator('#modalBody tbody td b').all_inner_texts()
+   check('dados do site: 1 pedido fora de prazo e 1 a chegar ao prazo',cells[:2]==['1','1'] and 'Desligada' in p.locator('.rg-auto').inner_text())
+   p.screenshot(path=str(OUT/f'dados-do-site-{device}.png'))
+   p.locator('[data-rg-auto="1"]').click();check('CEO liga e os dados não saem do ecrã sem o servidor',state(p,"s.siteRetention.auto===true&&s.requests.some(r=>r.name==='SYN Antigo')") and 'Ligada' in p.locator('.rg-auto').inner_text())
+   p.locator('[data-rg-auto="0"]').click();check('CEO desliga',state(p,"s.siteRetention.auto===false"))
+   become(p,'test_admin');p.evaluate("RGPDV4.open('site')");check('Administração vê os números mas não liga',p.locator('[data-rg-auto]').count()==0 and 'Só o CEO' in p.locator('.rg-auto').inner_text())
    # colaborador
    become(p,'test_tec');p.evaluate("RGPDV4.privacy()");txt=p.locator('#modalBody').inner_text()
    check('colaborador vê o encarregado','Administrativa Teste' in txt)

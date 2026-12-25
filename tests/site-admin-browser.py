@@ -14,6 +14,8 @@ with sync_playwright() as pw:
   check('resumo inclui a clínica com especialidades, 1 acordo, 1 vaga, 0 equipa',p.evaluate("(()=>{const c=GSSiteAdmin.publicContent(JSON.parse(localStorage.getItem('%s')));return c.clinics.some(x=>x.id==='a'&&x.specialties.includes('Fisioterapia'))&&c.agreements.length===1&&c.jobs.length===1&&c.staff.length===0})()"%K))
   p.locator('[data-sa-tab=settings]').click();p.locator('[data-sa=settings] [name=about]').fill('SYN Sobre nós');p.locator('[data-sa=settings] button[type=submit]').click()
   check('textos guardados',p.evaluate("JSON.parse(localStorage.getItem('%s')).siteContent.settings.about==='SYN Sobre nós'"%K))
+  p.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.siteReviews=[{id:'rv1',clinic:'a',name:'SYN',stars:5,text:'SYN comentário a apagar',publish:true,status:'approved',at:new Date().toISOString()}];localStorage.setItem(k,JSON.stringify(s))}",K)
+  p.locator('[data-sa-tab=reviews]').click();p.locator('[data-sa-rv-del=rv1]').click();check('comentário apagado de vez',p.evaluate("JSON.parse(localStorage.getItem('%s')).siteReviews.length===0"%K) and p.locator('[data-rv]').count()==0);errors.clear()
   p.locator('[data-sa-tab=staff]').click();p.locator('details:has([data-sa=staff][data-id=p1]) summary').click();p.locator('[data-sa=staff][data-id=p1] [name=public]').check();p.locator('[data-sa=staff][data-id=p1] button[type=submit]').click()
   check('sem autorização não aparece no site (aviso)',any('autorização' in e for e in errors) and p.evaluate("!(JSON.parse(localStorage.getItem('%s')).siteContent?.staff?.p1?.public)"%K));errors.clear()
   p.locator('details:has([data-sa=staff][data-id=p1]) summary').click() if not p.locator('[data-sa=staff][data-id=p1]').is_visible() else None

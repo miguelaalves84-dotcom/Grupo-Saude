@@ -74,10 +74,21 @@ jobs:
         if: steps.pwcache.outputs.cache-hit != 'true'
         run: python -m playwright install chromium
         timeout-minutes: 5
+      # O servidor de pacotes do Ubuntu fica por vezes muito lento e o teste era cancelado sem correr:
+      # os pacotes já descarregados ficam em cache do GitHub e o apt só vai buscar os que faltarem.
+      - name: Ubuntu packages from GitHub cache
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+        with:
+          path: ~/pw-debs
+          key: playwright-debs-1.56.0-${{ runner.os }}-24.04-v1
       - name: System libraries for Chromium (without the Microsoft apt mirror that answered 403)
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          mkdir -p "$HOME/pw-debs/partial"
+          printf 'Dir::Cache::archives "%s";\nAPT::Keep-Downloaded-Packages "true";\nAPT::Sandbox::User "root";\n' "$HOME/pw-debs" | sudo tee /etc/apt/apt.conf.d/99pw-debs >/dev/null
           sudo env "PATH=$PATH" python -m playwright install-deps chromium
+          sudo rm -rf "$HOME/pw-debs/partial" "$HOME/pw-debs/lock"
+          sudo chown -R "$USER" "$HOME/pw-debs"
         timeout-minutes: 6
       - name: Install pinned image comparison tool for visual evidence only
         if: matrix.suite == 'design-system-browser' || matrix.suite == 'executive-design-browser' || matrix.suite == 'reference-layout-browser'

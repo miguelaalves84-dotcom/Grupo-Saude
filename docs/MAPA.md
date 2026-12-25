@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 300 testes · 49 permissões.
+Resumo: 8 áreas · 206 ficheiros de ecrã · 28 funções de servidor · 301 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -50,7 +50,7 @@ Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 300 te
 | 29 | `credentials-core-v4.js` | 16 | «Credenciais» (menu Operação) — regras puras, usadas no navegador e no servidor. | `credentials.cjs` |
 | 30 | `credentials-v4.js` | 24 | «Credenciais» (menu Operação) — ecrã. Só Administrativas, Administração e CEO. | `common-components-browser.py` `credentials-browser.py` |
 | 31 | `boot-ready-v4.js` | 1 | Ecrã de carregamento: a página só aparece quando o programa está pronto (menu organizado, perfil e ecrã inicial escolhidos | — |
-| 32 | `operation-core-v4.js` | 76 | Canonical operation rules extracted from App. Mutations return a clone; no transport or production access. | `chat-assistant.cjs` `finance-cash.cjs` `opening-lists.cjs` `operation-deadline-notices.cjs` `operation-defaults.cjs` `operation-ending.cjs` +7 |
+| 32 | `operation-core-v4.js` | 76 | Canonical operation rules extracted from App. Mutations return a clone; no transport or production access. | `chat-assistant.cjs` `finance-cash.cjs` `opening-lists.cjs` `operation-deadline-notices.cjs` `operation-defaults.cjs` `operation-ending.cjs` +8 |
 | 33 | `candidate-drag-v4.js` | 8 | Shared pointer/native drag controller; domain validation and persistence remain with each board. All persistence/permissions stay in the dom | `candidate-pointer-browser.py` |
 | 34 | `complaints-core-v4.js` | 13 | Canonical complaints rules: 15 calendar days in Europe/Lisbon; no legal advice or transport. | `complaints.cjs` `interviews-complaints-postgres.cjs` |
 | 35 | `recruitment-core-v4.js` | 15 | Shared recruitment rules. No transport, credentials or persistence in this module. | `recruitment-mails.cjs` `recruitment.cjs` `rh-followup.cjs` `runtime.cjs` |
@@ -62,7 +62,7 @@ Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 300 te
 | 41 | `chat-files-v4.js` | 3 | Anexos do Chat: no aparelho de quem envia e, com servidor, no servidor 30 dias para os membros da conversa. | `chat-browser.py` |
 | 42 | `app.js` | 195 | Grupo Saúde V4 — camada de dados local substituível por um adapter de API. | `cloudflare-publication.py` `error-log-postgres.cjs` `errors-panel-browser.py` `finance-ui.cjs` `p0-security.cjs` `runtime.cjs` +4 |
 | 43 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
-| 44 | `requests-core-v4.js` | 12 | Pedidos de consulta — regras do call center e das administrativas (sem IO; reutiliza state.requests). | `requests.cjs` |
+| 44 | `requests-core-v4.js` | 12 | Pedidos de consulta — regras do call center e das administrativas (sem IO; reutiliza state.requests). | `requests.cjs` `site-retention.cjs` |
 | 45 | `requests-ui-v4.js` | 19 | Pedidos de consulta — separadores do call center e das administrativas. | `requests-browser.py` |
 | 46 | `hr-leave-domain-v4.js` | 25 | Regras únicas de férias: dias efetivos, saldos, contexto e alterações auditadas. | `approvals-flow-browser.py` `browser.py` `consolidation.cjs` `improvements.cjs` `own-requests-browser.py` `performance.cjs` +3 |
 | 47 | `hr-leave-ui-v4.js` | 26 | Ficha de ausência, contexto de equipa e reagendamento parcial partilhados. | `browser.py` `performance.cjs` `profile-audit-browser.py` `rh-followup-browser.py` `runtime.cjs` `uploads-managers-browser.py` |
@@ -208,22 +208,23 @@ Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 300 te
 | 187 | `training-core-v4.js` | 7 | Formação — plano anual, catálogo e atribuição, e formação submetida pelo colaborador. Regras (sem ecrã). | `own-requests.cjs` `training.cjs` |
 | 188 | `training-v4.js` | 13 | Formação — ecrãs. Gestão (CEO e Administração): Plano de formação, Catálogo (+ atribuir), Formações a validar, Horas. | `development-browser.py` |
 | 189 | `rgpd-core-v4.js` | 9 | Proteção de dados (RGPD) — regras (sem ecrã). | `own-requests.cjs` `rgpd.cjs` |
-| 190 | `rgpd-v4.js` | 15 | Proteção de dados — ecrãs. | `rgpd-browser.py` |
-| 191 | `declaration-templates-v4.js` | 5 | Modelos de declarações — ecrã (CEO e Administração): ativo/inativo, nome e texto de abertura com campos automáticos. | `rgpd-browser.py` |
-| 192 | `patient-makeups-core-v4.js` | 4 | Utentes a compensar — regras (sem ecrã). | `patient-makeups.cjs` |
-| 193 | `patient-makeups-v4.js` | 12 | Utentes a compensar — tabela na Operação diária, logo a seguir a «Utentes que faltaram no turno anterior». | `patient-makeups-browser.py` |
-| 194 | `meta-core-v4.js` | 12 | Meta (Facebook / Instagram) — regras partilhadas pelo programa e pelo servidor. | `meta.cjs` |
-| 195 | `marketing-meta-v4.js` | 21 | Marketing ↔ Meta (Facebook/Instagram) — ecrãs. | `marketing-meta-browser.py` |
-| 196 | `ceo-view-as-v4.js` | 11 | «Ver como» do CEO — por função e por pessoa, também com login real. Sempre só de leitura: | — |
-| 197 | `partner-panel-core-v4.js` | 4 | Painel do Sócio — cálculo (o mesmo no servidor e no navegador). | `partner.cjs` |
-| 198 | `partner-panel-v4.js` | 19 | Painel do Sócio — o único ecrã do perfil Sócio. | `partner-panel-browser.py` |
-| 199 | `commercial-core-v4.js` | 10 | Comercial (IA) — regras partilhadas pelo programa e pelo servidor. Só o CEO. | `commercial.cjs` |
-| 200 | `commercial-v4.js` | 18 | Comercial (IA) — ecrã do CEO. Separadores: Por validar · Validadas (email) · Contactadas · Rejeitadas · Definições. | `commercial-browser.py` |
-| 201 | `site-specialty-texts-v4.js` | 9 | Site — textos base de cada especialidade, para as páginas «localidade + especialidade» (ex.: /portimao/fisioterapia). | — |
-| 202 | `site-admin-core-v4.js` | 19 | Site — backoffice no programa (só CEO e Administração) e conteúdos públicos. | `site-public.cjs` `site-render.cjs` |
-| 203 | `site-admin-v4.js` | 30 | Site — backoffice (CEO e Administração). Gestão › Site. | `site-admin-browser.py` |
-| 204 | `whatsapp-v4.js` | 8 | Call Center › WhatsApp (IA). Um número para todas as clínicas, em coexistência com a app WhatsApp Business. | `whatsapp-browser.py` |
-| 205 | `lookup-ui-v4.js` | 5 | Botões de consulta externa (feita pelo servidor): | `lookup-browser.py` |
+| 190 | `site-retention-core-v4.js` | 5 | Prazos dos dados recebidos pelo site (regras, sem ecrã nem servidor). Cumprem o que a política de privacidade promete: | `site-retention.cjs` |
+| 191 | `rgpd-v4.js` | 18 | Proteção de dados — ecrãs. | `rgpd-browser.py` |
+| 192 | `declaration-templates-v4.js` | 5 | Modelos de declarações — ecrã (CEO e Administração): ativo/inativo, nome e texto de abertura com campos automáticos. | `rgpd-browser.py` |
+| 193 | `patient-makeups-core-v4.js` | 4 | Utentes a compensar — regras (sem ecrã). | `patient-makeups.cjs` |
+| 194 | `patient-makeups-v4.js` | 12 | Utentes a compensar — tabela na Operação diária, logo a seguir a «Utentes que faltaram no turno anterior». | `patient-makeups-browser.py` |
+| 195 | `meta-core-v4.js` | 12 | Meta (Facebook / Instagram) — regras partilhadas pelo programa e pelo servidor. | `meta.cjs` |
+| 196 | `marketing-meta-v4.js` | 21 | Marketing ↔ Meta (Facebook/Instagram) — ecrãs. | `marketing-meta-browser.py` |
+| 197 | `ceo-view-as-v4.js` | 11 | «Ver como» do CEO — por função e por pessoa, também com login real. Sempre só de leitura: | — |
+| 198 | `partner-panel-core-v4.js` | 4 | Painel do Sócio — cálculo (o mesmo no servidor e no navegador). | `partner.cjs` |
+| 199 | `partner-panel-v4.js` | 19 | Painel do Sócio — o único ecrã do perfil Sócio. | `partner-panel-browser.py` |
+| 200 | `commercial-core-v4.js` | 10 | Comercial (IA) — regras partilhadas pelo programa e pelo servidor. Só o CEO. | `commercial.cjs` |
+| 201 | `commercial-v4.js` | 18 | Comercial (IA) — ecrã do CEO. Separadores: Por validar · Validadas (email) · Contactadas · Rejeitadas · Definições. | `commercial-browser.py` |
+| 202 | `site-specialty-texts-v4.js` | 9 | Site — textos base de cada especialidade, para as páginas «localidade + especialidade» (ex.: /portimao/fisioterapia). | — |
+| 203 | `site-admin-core-v4.js` | 19 | Site — backoffice no programa (só CEO e Administração) e conteúdos públicos. | `site-public.cjs` `site-render.cjs` `site-retention.cjs` |
+| 204 | `site-admin-v4.js` | 30 | Site — backoffice (CEO e Administração). Gestão › Site. | `site-admin-browser.py` |
+| 205 | `whatsapp-v4.js` | 8 | Call Center › WhatsApp (IA). Um número para todas as clínicas, em coexistência com a app WhatsApp Business. | `whatsapp-browser.py` |
+| 206 | `lookup-ui-v4.js` | 5 | Botões de consulta externa (feita pelo servidor): | `lookup-browser.py` |
 
 ## 3. Servidor (api/) → recursos e serviços
 
@@ -249,7 +250,7 @@ Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 300 te
 | `api/v4-clinic-gps.js` | — | authorization-service, schema-version-service |
 | `api/v4-cron-alerts.js` | — | development-mode, operation-deadline-alerts, stock-price-search |
 | `api/v4-document.js` | — | — |
-| `api/v4-extensions.js` | access-email, ad-ai, ad-asset, ad-asset-put, ad-img, ad-publish-run, ad-queue, alerts-run, appstate, chat-file, chat-file-put, client-error, commercial-run, commercial-status, daily-check-run, db-backup-run, docs-mail-run, errors, findoc-assign, findoc-delete, findoc-get, findoc-put, findoc-queue, findoc-supplier, geocode, health, hrdoc-get, hrdoc-put, interview-ai, mail-check, mail-tick, maps-key, partner-panel, push-key, push-run, push-subscribe, push-test, push-unsubscribe, rh-cv, rh-mail-run, rh-mail-status, security-txt, site-admin-stats, stock-prices-run, survey-answer, survey-results, survey-status, vat-check, whatsapp | access-email, ad-ai-service, ad-queue-service, app-state-service, authorization-service, chat-files-service, commercial-service, daily-check, db-backup-service, docs-mail-service, error-log, finance-files-service, github-oidc, hr-doc-files-service, interview-ai-service, launch-environment, lookup-service, mail-check-service, mail-hours, partner-panel-service, push-service, rh-mailbox-service, security-txt, site-public-service, site-stats, stock-price-search, supplier-invoices-service, surveys-service, v4-extensions-service, whatsapp-service |
+| `api/v4-extensions.js` | access-email, ad-ai, ad-asset, ad-asset-put, ad-img, ad-publish-run, ad-queue, alerts-run, appstate, chat-file, chat-file-put, client-error, commercial-run, commercial-status, daily-check-run, db-backup-run, docs-mail-run, errors, findoc-assign, findoc-delete, findoc-get, findoc-put, findoc-queue, findoc-supplier, geocode, health, hrdoc-get, hrdoc-put, interview-ai, mail-check, mail-tick, maps-key, partner-panel, push-key, push-run, push-subscribe, push-test, push-unsubscribe, rh-cv, rh-mail-run, rh-mail-status, security-txt, site-admin-stats, stock-prices-run, survey-answer, survey-results, survey-status, vat-check, whatsapp | access-email, ad-ai-service, ad-queue-service, app-state-service, authorization-service, chat-files-service, commercial-service, daily-check, db-backup-service, docs-mail-service, error-log, finance-files-service, github-oidc, hr-doc-files-service, interview-ai-service, launch-environment, lookup-service, mail-check-service, mail-hours, partner-panel-service, push-service, rh-mailbox-service, security-txt, site-public-service, site-retention-service, site-stats, stock-price-search, supplier-invoices-service, surveys-service, v4-extensions-service, whatsapp-service |
 | `api/v4-finance-email-job.js` | — | finance-payment-email, gmail-automation-service |
 | `api/v4-finance.js` | — | attention-service, authorization-service, development-mode, document-archive-service, document-security-service, document-storage-service, email-settings-service, error-log, finance-authorization-service, finance-cash-service, finance-email-alerts, finance-email-ingest, finance-mail-queue, finance-payment-email, finance-service, finance-turnover-service, gmail-oauth-service, gmail-sync-service, identity-runtime, private-storage-envelope |
 | `api/v4-gmail-callback.js` | — | gmail-oauth-service |

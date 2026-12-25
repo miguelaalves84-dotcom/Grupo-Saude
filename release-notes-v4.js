@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-25e',
+      date: '25/12/2026',
+      title: 'Prazos dos dados do site e apagar comentários',
+      items: [
+        'Proteção de dados tem um separador novo, «Dados do site»: mostra quantos pedidos de consulta passaram dos 90 dias e quantas candidaturas passaram de 1 ano.',
+        'A eliminação automática vem desligada. Só o CEO a pode ligar; enquanto estiver desligada, nada é apagado.',
+        'Pedidos com dados apagados deixam de aparecer nas listas por tratar, mas continuam a contar nas estatísticas.',
+        'Site › Comentários: botão «Apagar», para o CEO e a Administração, quando um utente pedir para retirar o comentário.',
+      ],
+    },
+    {
       id: '2026-12-25d',
       date: '25/12/2026',
       title: 'Site mais limpo e avisos legíveis no modo escuro',

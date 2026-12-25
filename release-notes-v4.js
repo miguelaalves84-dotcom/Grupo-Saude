@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-25a',
+      date: '25/12/2026',
+      title: 'Avaliações dos utentes',
+      items: [
+        'Call Center: novo botão «Pedir avaliação por WhatsApp» em Tarefas do Call Center (Call Center, CEO e Administração). Abre o WhatsApp com a mensagem pronta, com a ligação do Google da clínica e uma ligação para deixar um comentário no site. O nome e o telemóvel do utente não ficam guardados.',
+        'Gestão › Site › Clínicas: novo campo para a página da clínica no Google.',
+        'Gestão › Site: novo separador «Comentários» para aprovar ou recusar os comentários dos utentes e descarregar uma imagem para as redes sociais.',
+        'Site: secção «O que dizem os utentes» no início e na página de cada clínica, só com comentários aprovados e autorizados, com o primeiro nome.',
+      ],
+    },
+    {
       id: '2026-12-24e',
       date: '24/12/2026',
       title: 'Site mais apelativo',

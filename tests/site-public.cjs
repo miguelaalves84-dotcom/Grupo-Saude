@@ -32,7 +32,7 @@ await T('redes sociais por clínica: Instagram/Facebook validados, WhatsApp com 
  const s={currentUser:'u1',users:[{id:'u1',role:'CEO',active:true}],clinics:[{id:'a',name:'A',active:true},{id:'b',name:'B',active:true}],siteContent:{settings:{social:{instagram:'https://instagram.com/velho'}}}};
  C.setClinic(s,'a',{description:'Texto',instagram:'instagram.com/clinica.a',facebook:'https://www.facebook.com/clinicaA',whatsapp:'912 345 678'});
  const pc=C.publicContent(s),a=pc.clinics.find(c=>c.id==='a'),b=pc.clinics.find(c=>c.id==='b');
- assert.deepEqual(a.social,{instagram:'https://instagram.com/clinica.a',facebook:'https://www.facebook.com/clinicaA',whatsapp:'351912345678'});assert.deepEqual(b.social,{instagram:'',facebook:'',whatsapp:''},'cada clínica tem as suas');
+ assert.deepEqual(a.social,{instagram:'https://instagram.com/clinica.a',facebook:'https://www.facebook.com/clinicaA',whatsapp:'351912345678',google:''});assert.deepEqual(b.social,{instagram:'',facebook:'',whatsapp:'',google:''},'cada clínica tem as suas');
  assert.throws(()=>C.setClinic(s,'a',{instagram:'https://mau.example/x'}),/Instagram/);assert.throws(()=>C.setClinic(s,'a',{whatsapp:'123'}),/WhatsApp/);
  C.saveSettings(s,{name:'Grupo Saúde',rhEmail:'rh@example.invalid'});assert.equal(s.siteContent.settings.social,undefined);assert.equal(C.publicContent(s).settings.social,undefined)});
 await T('estatísticas: conta a página vista (204), robôs e origens de fora não contam',async()=>{for(const k in store)delete store[k];
@@ -46,4 +46,27 @@ await T('anti-robôs (Vercel BotID): só regista por omissão, bloqueia com GS_S
  await P.botGuard({},'t',bot);await P.botGuard({GS_SITE_BOTID:'block'},'t',hum);await P.botGuard({GS_SITE_BOTID:'block'},'t',vb);await P.botGuard({GS_SITE_BOTID:'block'},'t',err);assert.equal(await P.botVerdict({GS_SITE_BOTID:'off'},bot),null);
  await assert.rejects(P.botGuard({GS_SITE_BOTID:'block'},'t',bot),e=>e.status===403&&/ligue para a clínica/.test(e.message));
  const tpl=require('../lib/site-template');assert.ok(tpl.includes('protect:[{path:"/api/v4-extensions",method:"POST"}]')&&tpl.includes('gruposaude\\.(website|online)'),'o site liga o BotID só nos domínios do site')});
+await T('avaliações: convite com código único, página fora do Google, comentário pendente até aprovar, só aprovados e autorizados no site, só o primeiro nome',async()=>{const C=require('../site-admin-core-v4'),SR=require('../lib/site-render');
+ state.currentUser='ceo';const inv=C.invite(state,'a');assert.match(inv.code,/^[A-Za-z0-9]{12}$/);assert.deepEqual(Object.keys(inv).sort(),['at','by','clinic','code'],'o convite não guarda nome nem telemóvel');
+ const page=path=>new Promise(r=>{const res={h:{},setHeader(k,v){this.h[k]=v},status(c){this.code=c;return this},send(b){r({code:this.code,html:String(b),h:this.h})},json(j){r({code:this.code,body:j,h:this.h})}};S.http({method:'GET',query:{resource:'site-page',path},headers:{}},res,env,{context:ctx})});
+ const pg=await page('/opiniao/'+inv.code);assert.equal(pg.code,200);assert.match(pg.html,/window\.GS_REVIEW=\{"ok":true,"reason":"","clinic":"a"\}/);assert.match(pg.html,/<meta name="robots" content="noindex">/);assert.ok(!/rel="canonical"[^>]*opiniao/.test(pg.html));assert.equal(pg.h['Cache-Control'],'private, no-store');
+ assert.match((await page('/opiniao/naoexiste123')).html,/"ok":false,"reason":"missing"/);assert.match(SR.robots('https://x.invalid'),/Disallow: \/opiniao\//);assert.ok(!SR.sitemap(S.content(state),'https://x.invalid').includes('opiniao'));
+ const rv={code:inv.code,name:'Maria da Silva',stars:5,text:'SYN muito bem atendida',publish:true,consent:true,startedAt:Date.now()-9000};
+ assert.equal((await call('POST','site-review',{...rv,consent:false},{'x-real-ip':'7.7.7.1'})).code,400);assert.equal((await call('POST','site-review',{...rv,stars:9},{'x-real-ip':'7.7.7.2'})).code,400);
+ assert.equal((await call('POST','site-review',rv,{'x-real-ip':'7.7.7.3'})).code,200);assert.equal(state.siteReviews.length,1);assert.equal(state.siteReviews[0].status,'pending');assert.equal(state.siteReviews[0].name,'Maria');assert.ok(state.reviewInvites.find(x=>x.code===inv.code).usedAt);
+ const again=await call('POST','site-review',rv,{'x-real-ip':'7.7.7.4'});assert.equal(again.code,400);assert.match(again.body.error,/já foi usada/);assert.match((await page('/opiniao/'+inv.code)).html,/"reason":"used"/);
+ assert.deepEqual((await call('GET','site-content')).body.reviews,[],'pendente não aparece');
+ const inv2=C.invite(state,'a');assert.equal((await call('POST','site-review',{...rv,code:inv2.code,name:'José',publish:false},{'x-real-ip':'7.7.7.5'})).code,200);
+ for(const r of state.siteReviews)C.decideReview(state,r.id,'approved');const pub=(await call('GET','site-content')).body.reviews;assert.equal(pub.length,1,'sem autorização do utente não aparece');assert.deepEqual(Object.keys(pub[0]).sort(),['clinic','date','id','name','stars','text']);assert.equal(pub[0].name,'Maria');
+ C.decideReview(state,state.siteReviews[0].id,'rejected');assert.deepEqual((await call('GET','site-content')).body.reviews,[]);
+ const old=C.invite(state,'a');old.at=new Date(Date.now()-61*864e5).toISOString();assert.match((await page('/opiniao/'+old.code)).html,/"reason":"expired"/)});
+await T('avaliações: quem pede (Call Center, CEO, Administração; não as administrativas), quem lê os comentários, ligação do Google validada, mensagem igual para todos',async()=>{const C=require('../site-admin-core-v4');
+ const s=r=>({currentUser:'x',users:[{id:'x',role:r}],clinics:[{id:'a',name:'A'}]});for(const r of ['CALL CENTER','CEO','ADMINISTRAÇÃO'])assert.ok(C.canInvite(s(r)),r);for(const r of ['ADMINISTRATIVA','MEDICO/A','BASICO'])assert.throws(()=>C.invite(s(r),'a'),/Call Center/,r);
+ const [rd,wr]=St.POLICY.siteReviews;assert.ok(rd({role:'CEO',permissions:{settings:true}})===wr({role:'CEO',permissions:{settings:true}}));
+ const a=(role,perm)=>({id:'z',role,active:true,permissions:perm});assert.equal(St.POLICY.siteReviews[0](a('CALL CENTER',{bookings:true})),false,'o Call Center não lê os comentários');
+ assert.equal(St.POLICY.reviewInvites[1](a('CALL CENTER',{bookings:true})),true);assert.equal(St.POLICY.reviewInvites[1](a('ADMINISTRATIVA',{bookings:true})),false);
+ const ceo={currentUser:'u1',users:[{id:'u1',role:'CEO'}],clinics:[{id:'a',name:'A',active:true}]};C.setClinic(ceo,'a',{google:'g.page/r/ABC/review'});assert.equal(C.publicContent(ceo).clinics[0].social.google,'https://g.page/r/ABC/review');
+ assert.throws(()=>C.setClinic(ceo,'a',{google:'https://exemplo.invalid/x'}),/Google/);C.setClinic(ceo,'a',{google:'https://maps.app.goo.gl/xyz'});
+ const m1=C.reviewMessage('Abranfir','Maria Silva','https://g.page/r/x/review','https://s/opiniao/1'),m2=C.reviewMessage('Abranfir','','https://g.page/r/x/review','https://s/opiniao/2');assert.match(m1,/^Olá, Maria\./);assert.match(m2,/^Olá\./);for(const m of [m1,m2]){assert.match(m,/Avaliar no Google: https:\/\/g\.page/);assert.match(m,/opiniao/)}
+ assert.equal(C.phoneWa('912 345 678'),'351912345678');assert.equal(C.phoneWa('+44 7700 900123'),'447700900123');assert.throws(()=>C.phoneWa('123'),/telemóvel/)});
 console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error(e);process.exit(1)});

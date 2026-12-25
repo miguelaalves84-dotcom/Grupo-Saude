@@ -26,6 +26,7 @@ Para cada clínica:
 - **Fotografia da fachada** (endereço https://…) — aparece logo por baixo do topo. O mapa fica mais abaixo, em «Onde estamos».
 - **Galeria** — até 8 endereços de fotografias, um por linha.
 - **Instagram, Facebook e WhatsApp** — só aparecem nas páginas dessa clínica.
+- **Página desta clínica no Google** — a ligação «Pedir avaliações» do perfil da clínica no Google (começa por https://g.page/…) ou a ligação de «Partilhar» (https://maps.app.goo.gl/…). Vai na mensagem do **Pedir avaliação por WhatsApp** e no botão **Ver as opiniões no Google** da página da clínica.
 - **Esconder esta clínica do site.**
 
 ### Especialidades
@@ -57,6 +58,22 @@ Marque **Mostrar as vagas abertas do Recrutamento no site**. As vagas criam-se e
 4. Marque **Publicada no site** e guarde.
 
 Cada notícia tem a sua página, com botões para partilhar no WhatsApp, Facebook e LinkedIn.
+
+### Comentários
+Quem pode usar: **CEO** e **Administração**.
+
+Aqui chegam os comentários que os utentes deixam na ligação enviada pelo Call Center (**Call Center › Tarefas do Call Center › Pedir avaliação por WhatsApp**). Os novos aparecem primeiro, com «Por decidir».
+
+1. Leia o comentário, as estrelas, o primeiro nome e a clínica.
+2. Veja se o utente **autorizou a publicação**.
+3. Carregue em **Aprovar** ou **Recusar**. Pode sempre voltar atrás com **Voltar a «Por decidir»**.
+4. Num comentário aprovado e autorizado, carregue em **Imagem para redes sociais** para descarregar uma imagem quadrada (para o Instagram e o Facebook) com as estrelas, o comentário, o primeiro nome e a cidade da clínica.
+
+Regras:
+- No site só aparecem os comentários **aprovados** e **com autorização do utente**, só com o **primeiro nome**.
+- Um comentário sem autorização fica só para a clínica, mesmo que o aprove.
+- Não publique comentários com dados de saúde (doença, tratamento) nem com nomes de profissionais sem a autorização deles. Nesses casos, recuse.
+- As opiniões do **Google** não passam por aqui e não se podem aprovar nem apagar. Responda-lhes na página da clínica no Google.
 
 ### Estatísticas
 Contadas pelo próprio site, sem cookies e sem dados pessoais. Os robôs (como o Google) não contam.
@@ -101,6 +118,8 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
   - **Consultas:** todas as outras especialidades. A separação é automática, pelo nome da especialidade.
 - **Página de cada clínica:** morada, apresentação, telefone, horário e e-mail no topo; depois as consultas e os serviços com fotografia, os acordos, o mapa em «Onde estamos» (abre no Google Maps), a equipa e a informação legal.
 - **No telemóvel:** há uma barra fixa em baixo com **Ligar** e **Pedir consulta**. Numa página de clínica, **Ligar** liga para essa clínica; nas outras páginas pergunta para que clínica quer ligar.
+- **O que dizem os utentes:** no início e na página de cada clínica aparecem os comentários aprovados, com as estrelas e o primeiro nome. Por baixo há uma nota a explicar que são de utentes convidados depois da consulta, publicados com autorização. Na página da clínica há o botão **Ver as opiniões no Google**, se a clínica tiver a ligação do Google.
+- **Página do comentário** (a ligação que o utente recebe no WhatsApp): estrelas de 1 a 5, comentário, primeiro nome (opcional), autorização para publicar e o botão **Avaliar também no Google**. Esta página não aparece no Google.
 - **Gui:** o assistente aparece com uma mensagem só uma vez por visita.
 - **Formulários (pedido de consulta e candidatura):** têm várias proteções contra robôs.
   - um campo armadilha escondido;
@@ -111,4 +130,4 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
 - **Quando altera um texto no programa:** pode demorar alguns minutos a aparecer. Se ainda vir o texto antigo, atualize a página uma segunda vez.
 - **Acessibilidade:** o site usa-se só com o teclado, funciona com leitores de ecrã e reduz o movimento para quem o pede.
 
-Atualizado em: 24/12/2026
+Atualizado em: 25/12/2026

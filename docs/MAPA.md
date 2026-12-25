@@ -41,7 +41,7 @@ Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 299 te
 | 20 | `my-activity-v4.js` | 10 | «A minha atividade» (Meu RH), com pesquisa por datas: | — |
 | 21 | `gs-compact-v4.js` | 7 | Listas compactas em todo o programa: na lista fica só uma linha com o principal (ex.: nome + subsistema); | `common-components-browser.py` |
 | 22 | `gs-search-v4.js` | 6 | Grupo Saúde V4 — componente comum «Barra de pesquisa»: Procurar sempre visível + botão «Filtros» com os restantes filtros. | `candidates-navigation.cjs` `common-components-browser.py` `search-browser.py` `search-populated.py` |
-| 23 | `callcenter-tasks-v4.js` | 14 | Módulo «Call Center» (fora da Operação): tarefas do dia definidas pela gestão, emails do call center com pendências | `callcenter-tasks-browser.py` |
+| 23 | `callcenter-tasks-v4.js` | 19 | Módulo «Call Center» (fora da Operação): tarefas do dia definidas pela gestão, emails do call center com pendências | `callcenter-tasks-browser.py` |
 | 24 | `agreements-v4.js` | 30 | «Tabela de acordos» — disponível no Call Center e na Operação. | `agreements-browser.py` `clinic-scope-browser.py` `navigation-sheet-browser.py` |
 | 25 | `clinic-occupancy-core-v4.js` | 12 | «Ocupação da clínica» — regras (puras, testáveis no navegador e no servidor). | `clinic-occupancy.cjs` |
 | 26 | `clinic-occupancy-v4.js` | 17 | «Ocupação da clínica» (menu Operação) — ecrã. | `approvals-flow-browser.py` `click-guards-browser.py` `clinic-occupancy-browser.py` `own-requests-browser.py` |
@@ -112,7 +112,7 @@ Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 299 te
 | 91 | `workspace-shell-v4.js` | 70 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 92 | `gs-topnav-v4.js` | 19 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 93 | `gs-searchbar-v4.js` | 6 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 94 | `release-notes-v4.js` | 34 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 94 | `release-notes-v4.js` | 35 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 95 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 96 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 97 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |
@@ -220,8 +220,8 @@ Resumo: 8 áreas · 205 ficheiros de ecrã · 28 funções de servidor · 299 te
 | 199 | `commercial-core-v4.js` | 10 | Comercial (IA) — regras partilhadas pelo programa e pelo servidor. Só o CEO. | `commercial.cjs` |
 | 200 | `commercial-v4.js` | 18 | Comercial (IA) — ecrã do CEO. Separadores: Por validar · Validadas (email) · Contactadas · Rejeitadas · Definições. | `commercial-browser.py` |
 | 201 | `site-specialty-texts-v4.js` | 9 | Site — textos base de cada especialidade, para as páginas «localidade + especialidade» (ex.: /portimao/fisioterapia). | — |
-| 202 | `site-admin-core-v4.js` | 14 | Site — backoffice no programa (só CEO e Administração) e conteúdos públicos. | — |
-| 203 | `site-admin-v4.js` | 24 | Site — backoffice (CEO e Administração). Gestão › Site. | `site-admin-browser.py` |
+| 202 | `site-admin-core-v4.js` | 19 | Site — backoffice no programa (só CEO e Administração) e conteúdos públicos. | — |
+| 203 | `site-admin-v4.js` | 30 | Site — backoffice (CEO e Administração). Gestão › Site. | `site-admin-browser.py` |
 | 204 | `whatsapp-v4.js` | 8 | Call Center › WhatsApp (IA). Um número para todas as clínicas, em coexistência com a app WhatsApp Business. | `whatsapp-browser.py` |
 | 205 | `lookup-ui-v4.js` | 5 | Botões de consulta externa (feita pelo servidor): | `lookup-browser.py` |
 

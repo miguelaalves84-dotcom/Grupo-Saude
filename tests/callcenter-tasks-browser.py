@@ -38,6 +38,17 @@ with sync_playwright() as pw:
   if manager:
    f=p.locator('#ccTaskForm');f.locator('[name=name]').fill('SYN Nova tarefa');f.locator('[name=deadline]').fill('23:59');f.locator('button[type=submit]').click();p.wait_for_timeout(300)
    check('manager creates a task that appears today',p.locator('[data-cc-task]').count()==2,**sc)
+  if allowed:
+   check('«Pedir avaliação» só para Call Center, CEO e Administração (não administrativas)',(p.locator('[data-cc-review]').count()==1)==(who in ('test_call','u1')),**sc)
+  if who=='test_call':
+   p.evaluate("window.__wa=[];window.open=u=>{window.__wa.push(u);return null};0");p.locator('[data-cc-review]').click();p.wait_for_timeout(300);f=p.locator('[data-cc-rv]')
+   f.locator('select[name=clinic]').select_option(index=1);f.locator('[name=name]').fill('SYN Maria Teste');f.locator('[name=phone]').fill('912 345 678')
+   check('mensagem pré-visualizada com o primeiro nome e a ligação do site',p.evaluate("()=>/^Olá, SYN\\./.test(document.querySelector('[data-cc-rv-preview]').textContent)&&/\\/opiniao\\//.test(document.querySelector('[data-cc-rv-preview]').textContent)"),**sc)
+   f.locator('button[type=submit]').click();p.wait_for_timeout(200);check('sem «O utente aceitou» não abre o WhatsApp',p.evaluate('window.__wa.length')==0,**sc)
+   f.locator('[name=consent]').check();f.locator('button[type=submit]').click();p.wait_for_timeout(400);wa=p.evaluate('window.__wa');inv=state(p).get('reviewInvites') or []
+   check('abre o WhatsApp para o número com a ligação de uso único',len(wa)==1 and wa[0].startswith('https://wa.me/351912345678?text=') and len(inv)==1 and inv[0]['code'] in wa[0],**sc)
+   check('o nome e o telemóvel do utente não ficam guardados',not any(x in json.dumps(state(p),ensure_ascii=False) for x in ('SYN Maria Teste','912345678','912 345 678')),**sc)
+   p.evaluate("document.getElementById('modal').close()")
   check('no horizontal overflow',p.evaluate('()=>document.documentElement.scrollWidth-innerWidth')<=1,**sc)
   check('no JavaScript errors',not errs,**sc);ctx.close()
  b.close()

@@ -18,7 +18,34 @@ function saveSettings(s,b){guard(s);const x=site(s);Object.assign(x.settings,{na
 const SOC={instagram:[/^(www\.)?instagram\.com\//i,'Instagram','instagram.com/…'],facebook:[/^(www\.|m\.)?(facebook\.com|fb\.com)\//i,'Facebook','facebook.com/…']};
 function socUrl(v,k){let x=clip(v,300);if(!x)return'';x=x.replace(/^https?:\/\//i,'');if(!SOC[k][0].test(x))fail(`O ${SOC[k][1]} tem de ser um endereço ${SOC[k][2]}`);return'https://'+x}
 function waNum(v){let d=String(v??'').replace(/[^\d+]/g,'');if(!d)return'';d=d.replace(/^\+|^00/,'');if(/^9\d{8}$/.test(d))d='351'+d;if(!/^\d{11,15}$/.test(d))fail('O WhatsApp tem de ser um número de telemóvel (ex.: 912 345 678).');return d}
-const social=b=>({instagram:socUrl(b.instagram,'instagram'),facebook:socUrl(b.facebook,'facebook'),whatsapp:waNum(b.whatsapp)});
+/* página da clínica no Google (para os utentes deixarem a sua opinião): só endereços do Google */
+const GOOGLE=/^https:\/\/((www\.|search\.)?google\.[a-z.]{2,6}|g\.page|maps\.app\.goo\.gl|goo\.gl|g\.co|share\.google)\//i;
+function googleUrl(v){let x=clip(v,500);if(!x)return'';if(!/^https:\/\//i.test(x))x='https://'+x.replace(/^http:\/\//i,'');if(!GOOGLE.test(x))fail('A ligação do Google tem de começar por g.page, maps.app.goo.gl ou google.com (copie-a em «Partilhar» ou «Pedir avaliações»).');return x}
+const social=b=>({instagram:socUrl(b.instagram,'instagram'),facebook:socUrl(b.facebook,'facebook'),whatsapp:waNum(b.whatsapp),google:googleUrl(b.google)});
+
+/* ---------- avaliações dos utentes ----------
+   O Call Center, o CEO e a Administração enviam por WhatsApp um convite com duas ligações: a página da clínica no Google
+   (para todos os utentes, sem escolher só os satisfeitos: regra do Google) e uma página do site com um código de uso único.
+   No site o utente escreve o comentário e decide se autoriza a publicação. O CEO ou a Administração aprovam ou recusam;
+   só os aprovados E autorizados aparecem no site e na imagem para as redes, e só com o primeiro nome.
+   O programa não guarda o nome nem o telemóvel do utente: o convite guarda só o código, a clínica, a data e quem enviou. */
+const REVIEW_DAYS=60;
+function canInvite(s){const id=String(s.currentUser),u=(s.users||[]).find(p=>String(p.id)===id)||{},e=(s.employees||{})[id]||{},r=N(e.role||u.role);return id==='u1'&&!s.ceoViewingAs||['CEO','ADMINISTRACAO','CALL CENTER','CALLCENTER'].includes(r)}
+function code(){const a=new Uint8Array(12);globalThis.crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%56]).join('')}
+const firstName=v=>clip(String(v||'').trim().split(/\s+/)[0],40);
+function invite(s,clinicId,now=new Date()){if(!canInvite(s))fail('Só o Call Center, o CEO e a Administração pedem avaliações.');const c=(s.clinics||[]).find(x=>String(x.id)===String(clinicId)&&x.active!==false);if(!c)fail('Escolha a clínica.');
+ const limit=now.getTime()-REVIEW_DAYS*864e5;s.reviewInvites=(Array.isArray(s.reviewInvites)?s.reviewInvites:[]).filter(x=>Date.parse(x.at)>limit);
+ const i={code:code(),clinic:String(c.id),at:now.toISOString(),by:String(s.currentUser)};s.reviewInvites.push(i);
+ s.audit||=[];s.audit.unshift({at:i.at,by:i.by,module:'Avaliações',action:'Pedido de avaliação enviado por WhatsApp',detail:c.name||c.id});return i}
+function inviteStatus(s,k,now=Date.now()){const i=(s.reviewInvites||[]).find(x=>x.code===String(k||''));if(!i)return{ok:false,reason:'missing'};if(i.usedAt)return{ok:false,reason:'used',clinic:i.clinic};if(now-Date.parse(i.at)>REVIEW_DAYS*864e5)return{ok:false,reason:'expired',clinic:i.clinic};return{ok:true,clinic:i.clinic}}
+function addReview(s,b,now=new Date()){const st=inviteStatus(s,b.code,now.getTime());if(!st.ok)fail(st.reason==='used'?'Esta ligação já foi usada. Obrigado pela sua opinião!':'Esta ligação já não é válida. Peça uma nova à clínica.');
+ const text=clip(b.text,800),stars=Number(b.stars);if(text.length<3)fail('Escreva o seu comentário.');if(!(stars>=1&&stars<=5&&Number.isInteger(stars)))fail('Escolha de 1 a 5 estrelas.');
+ const i=s.reviewInvites.find(x=>x.code===String(b.code));i.usedAt=now.toISOString();
+ const r={id:'rv_'+code(),clinic:i.clinic,name:firstName(b.name),stars,text,publish:b.publish===true,status:'pending',at:now.toISOString()};s.siteReviews=Array.isArray(s.siteReviews)?s.siteReviews:[];s.siteReviews.push(r);return r}
+function decideReview(s,id,status){guard(s);if(!['approved','rejected','pending'].includes(status))fail('Decisão inválida.');const r=(s.siteReviews||[]).find(x=>x.id===id);if(!r)fail('Comentário não encontrado.');r.status=status;r.decidedAt=new Date().toISOString();r.decidedBy=String(s.currentUser);
+ s.audit||=[];s.audit.unshift({at:r.decidedAt,by:r.decidedBy,module:'Site',action:status==='approved'?'Comentário aprovado':status==='rejected'?'Comentário recusado':'Comentário voltou a pendente',detail:r.id});return r}
+function reviewMessage(clinicName,name,google,link){return[`Olá${firstName(name)?', '+firstName(name):''}. Obrigado por ter vindo à clínica ${clinicName}. A sua opinião ajuda-nos a melhorar e ajuda outras pessoas a escolher.`,google?`Avaliar no Google: ${google}`:'',link?`Deixar um comentário à clínica: ${link}`:''].filter(Boolean).join('\n')}
+function phoneWa(v){let d=String(v??'').replace(/[^\d+]/g,'').replace(/^\+|^00/,'');if(/^9\d{8}$/.test(d))d='351'+d;if(!/^3519\d{8}$/.test(d)&&!/^(?!351)\d{10,15}$/.test(d))fail('Indique um telemóvel válido (ex.: 912 345 678).');return d}
 function setClinic(s,id,b){guard(s);if(!(s.clinics||[]).some(c=>String(c.id)===String(id)))fail('Clínica desconhecida.');const x=site(s);const spt={};for(const [k,v] of Object.entries(b))if(k.startsWith('spt::')&&clip(v,4000).trim())spt[clip(k.slice(5),120)]=clip(v,4000);x.clinics[id]={hidden:b.hidden===true,siteName:clip(b.siteName,120),area:clip(b.area,80),specTexts:spt,director:clip(b.director,200),description:clip(b.description,1500),photo:url(b.photo),gallery:String(b.gallery||'').split(/[\n,]+/).map(url).filter(Boolean).slice(0,8),social:social(b)};return x.clinics[id]}
 /* RGPD: só aparece no site quem autorizou; regista-se a data e quem registou a autorização */
 function setStaff(s,id,b){guard(s);const p=(s.professionals||{})[id];if(!p)fail('Profissional desconhecido.');const x=site(s),old=x.staff[id]||{};if(b.public===true&&b.consent!==true&&!old.consentAt)fail('Só pode aparecer no site com autorização da pessoa (marque «Autorizou»).');
@@ -44,7 +71,7 @@ function publicContent(state){const site=state.siteContent||{},xc=site.clinics||
  const master=new Map((state.masterSpecialties||[]).filter(x=>x.active!==false).map(x=>[String(x.id),x.name]));
  const clinics=(state.clinics||[]).filter(c=>c.active!==false&&c.operational!==false&&String(c.id)!=='administracao'&&xc[c.id]?.hidden!==true).map(c=>{const x=xc[c.id]||{},sp=state.clinicSpecialties?.[c.id];const ids=Array.isArray(sp)?sp:Array.isArray(sp?.v)?sp.v:[];
   return{id:String(c.id),name:clip(x.siteName,120)||c.name,area:clip(x.area,80),city:c.city||'',address:c.address||'',phone:(c.phones&&c.phones[0])||c.phone||'',phones:c.phones||(c.phone?[c.phone]:[]),email:c.email||'',hours:c.hours||{},geo:c.gps?.lat&&c.gps?.lng?{lat:Number(c.gps.lat),lng:Number(c.gps.lng)}:null,
-   entity:c.legalEntity?.name||'',nif:c.legalEntity?.nif||'',ers:c.ers?.registration||c.ers?.number||'',license:c.ers?.license||'',director:clip(x.director,200),description:clip(x.description,1500),photo:clip(x.photo,500),gallery:(Array.isArray(x.gallery)?x.gallery:[]).map(g=>clip(g,500)).slice(0,8),social:{instagram:/^https:\/\//.test(x.social?.instagram||'')?clip(x.social.instagram,300):'',facebook:/^https:\/\//.test(x.social?.facebook||'')?clip(x.social.facebook,300):'',whatsapp:/^\d{11,15}$/.test(x.social?.whatsapp||'')?x.social.whatsapp:''},
+   entity:c.legalEntity?.name||'',nif:c.legalEntity?.nif||'',ers:c.ers?.registration||c.ers?.number||'',license:c.ers?.license||'',director:clip(x.director,200),description:clip(x.description,1500),photo:clip(x.photo,500),gallery:(Array.isArray(x.gallery)?x.gallery:[]).map(g=>clip(g,500)).slice(0,8),social:{instagram:/^https:\/\//.test(x.social?.instagram||'')?clip(x.social.instagram,300):'',facebook:/^https:\/\//.test(x.social?.facebook||'')?clip(x.social.facebook,300):'',whatsapp:/^\d{11,15}$/.test(x.social?.whatsapp||'')?x.social.whatsapp:'',google:GOOGLE.test(x.social?.google||'')?clip(x.social.google,500):''},
    specialties:ids.map(id=>master.get(String(id))).filter(Boolean),specTexts:Object.fromEntries(Object.entries(x.specTexts||{}).map(([k,v])=>[clip(k,120),clip(v,4000)]).filter(([k,v])=>v))}});
  const ids=new Set(clinics.map(c=>c.id));
  /* equipa: só quem tem autorização registada para aparecer no site (RGPD) */
@@ -57,9 +84,11 @@ function publicContent(state){const site=state.siteContent||{},xc=site.clinics||
  const sellers=(site.sellers||[]).filter(v=>yes(v.approved)).map(v=>({id:String(v.id),name:clip(v.name,120),entity:clip(v.entity,200),nif:clip(v.nif,20),address:clip(v.address,300),email:clip(v.email,200)}));
  const sid=new Set(sellers.map(v=>v.id));
  const products=(site.products||[]).filter(p=>p.active!==false&&sid.has(String(p.seller))).map(p=>({id:String(p.id),name:clip(p.name,160),cat:clip(p.cat,40),seller:String(p.seller),price:Number(p.price)||0,stock:Math.max(0,Number(p.stock)||0),desc:clip(p.desc,2000),maker:clip(p.maker,200),ce:yes(p.ce),reg:clip(p.reg,200),pickup:yes(p.pickup),photo:clip(p.photo,500)}));
+ /* comentários dos utentes: só os aprovados pelo CEO/Administração e com autorização do utente; só o primeiro nome */
+ const reviews=(state.siteReviews||[]).filter(r=>r.status==='approved'&&r.publish===true&&ids.has(String(r.clinic))).map(r=>({id:String(r.id),clinic:String(r.clinic),name:firstName(r.name),stars:Math.min(5,Math.max(1,Number(r.stars)||5)),text:clip(r.text,800),date:clip(r.at,10)})).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60);
  /* especialidades usadas nas clínicas: endereço e texto (o do Site › Especialidades ou o texto base) */
  const xt=site.specialtyTexts||{},specialties=[...new Set(clinics.flatMap(c=>c.specialties))].sort((a,b)=>a.localeCompare(b,'pt')).map(n=>{const b=SPX.base(n);return{name:n,slug:b.slug,text:clip(xt[n]?.text||b.text,4000)}});
  return{version:1,generatedAt:new Date().toISOString(),settings:{name:clip(settings.name||'Grupo Saúde',120),assistant:clip(settings.assistant||'Gui',40),email:clip(settings.email,200),rhEmail:clip(settings.rhEmail,200),ral:clip(settings.ral,300),about:clip(settings.about,6000),privacy:clip(settings.privacy,30000)},
-  seo:site.seo&&typeof site.seo==='object'?{title:clip(site.seo.title,120),description:clip(site.seo.description,300)}:{},clinics,specialties,staff,agreements:[...ag.values()],jobs,articles,products,sellers}}
+  seo:site.seo&&typeof site.seo==='object'?{title:clip(site.seo.title,120),description:clip(site.seo.description,300)}:{},clinics,specialties,staff,agreements:[...ag.values()],jobs,articles,products,sellers,reviews}}
 
-return{guard,publicContent,setSpecialtyText,saveSettings,setClinic,setStaff,setAgreement,missingLogos,setOpening,saveArticle,saveSeller,saveProduct,remove,site}});
+return{guard,canInvite,invite,inviteStatus,addReview,decideReview,reviewMessage,phoneWa,firstName,REVIEW_DAYS,publicContent,setSpecialtyText,saveSettings,setClinic,setStaff,setAgreement,missingLogos,setOpening,saveArticle,saveSeller,saveProduct,remove,site}});

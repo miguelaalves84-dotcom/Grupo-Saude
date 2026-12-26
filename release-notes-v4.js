@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-26',
+      date: '26/12/2026',
+      title: 'Consultas online: videochamada ao lado da ficha',
+      items: [
+        'Médicos: o botão «Iniciar consulta» abre o Google Meet numa janela ao lado. A ficha e os exames continuam à vista.',
+        'No telemóvel, a videochamada abre como antes.'
+      ]
+    },
+    {
       id: '2026-12-25i',
       date: '25/12/2026',
       title: 'Consultas online: o utente lê e aceita antes',

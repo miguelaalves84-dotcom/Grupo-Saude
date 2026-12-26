@@ -69,9 +69,15 @@ A ERS exige que o utente seja informado e aceite antes da consulta à distância
 ## No dia da consulta (médico)
 1. Abra a consulta em **Próximas**. O sino também avisa quando chegam exames.
 2. Carregue no nome de um exame para o abrir. Cada abertura fica registada.
-3. Carregue em **Entrar no Google Meet**.
+3. Carregue em **Iniciar consulta**. No computador, o Google Meet abre numa janela à esquerda e a ficha fica à direita, com os exames. No telemóvel, abre num separador ou na aplicação do Meet.
 4. No fim, escreva o relatório no **programa clínico**, com o que interessa dos exames.
 5. Marque que o relatório está feito e carregue em **Consulta terminada**.
+
+**Se a janela do Meet desaparecer**, está atrás do programa: carregue outra vez em **Iniciar consulta** ou escolha-a na barra de baixo do computador. Para ver as duas sempre, ponha-as lado a lado: no Windows, tecla **Windows + seta para a esquerda** numa e **Windows + seta para a direita** na outra.
+
+**Se o navegador bloquear a janela**, o Meet abre num separador novo.
+
+Quem marcou vê **Entrar no Google Meet** no mesmo sítio.
 
 O médico não vê o telemóvel nem o email do utente. Se precisar de falar com o utente, peça ao Call Center.
 
@@ -95,4 +101,4 @@ Quem marca vê quantos exames chegaram, mas não os abre.
 Em baixo aparecem as consultas terminadas, o total pago e a parte do médico, pela percentagem da ficha.
 É só para consulta: **não lança valores na conta corrente**.
 
-Atualizado em: 25/12/2026
+Atualizado em: 26/12/2026

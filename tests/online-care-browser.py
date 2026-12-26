@@ -63,6 +63,14 @@ with sync_playwright() as pw:
    row('next');t=p.locator(D).inner_text();check('quem marca vê quantos exames há, sem os abrir','2 exames recebidos' in t and p.locator(D+'[data-oc-file]').count()==0);shot('4-paga');close()
    as_user('test_med');items=p.evaluate('()=>(window.AttentionUIV4?.items?.()||[]).map(x=>x.kind)');check('sino do médico: consulta nova e exames','online-new' in items and 'online-exams' in items,items)
    view();row('next');check('médico vê os exames e a videochamada',p.locator(D+'[data-oc-file]').count()==2 and p.locator(D+'.oc-link').get_attribute('href')=='https://meet.google.com/abc-defg-hij');shot('5-medico')
+   if device=='desktop':
+    p.evaluate("()=>{window.__op=[];window.__real=window.open;window.open=(u,n,f)=>{const w={closed:false,n:0,focus(){this.n++}};window.__op.push([u,n,f,w]);return w}}")
+    go_btn=p.locator(D+'[data-oc-meet]');check('botão «Iniciar consulta»',go_btn.inner_text()=='Iniciar consulta');go_btn.click();r=p.evaluate("()=>({u:__op[0][0],f:__op[0][2],o:__op[0][3].opener,left:document.getElementById('ocDialog').getBoundingClientRect().left+screenX})")
+    w=int(r['f'].split('width=')[1].split(',')[0]);check('o Meet abre ao lado, sem tapar a ficha',r['u']=='https://meet.google.com/abc-defg-hij' and 'popup' in r['f'] and w<=max(560,r['left']+1) and r['o'] is None,r)
+    go_btn.click();check('carregar outra vez volta à mesma janela',p.evaluate('()=>__op.length===1&&__op[0][3].n===1'))
+    p.evaluate("()=>{__op[0][3].closed=true;window.open=()=>null}");x=p.evaluate("()=>{const a=document.querySelector('[data-oc-meet]');let d;const h=e=>{d=e.defaultPrevented;e.preventDefault()};addEventListener('click',h,{once:true});a.click();return d}");check('janela bloqueada: abre num separador',x is False);p.evaluate('()=>{window.open=__real}')
+   else:
+    x=p.evaluate("()=>{const a=document.querySelector('[data-oc-meet]');let d;addEventListener('click',e=>{d=e.defaultPrevented;e.preventDefault()},{once:true});a.click();return d}");check('telemóvel: segue a ligação normal',x is False)
    check('médico vê a data e a hora em que o utente aceitou','20/12/2026 às 10:32' in p.locator(D).inner_text() and 'ainda não aceitou' not in p.locator(D).inner_text())
    p.click(D+'[data-oc-act="finish"]');check('não termina antes da hora','ainda não começou' in p.locator('#ocErr').inner_text())
    p.evaluate('''k=>{const s=JSON.parse(localStorage.getItem(k)),x=s.onlineConsults[0];x.startsAt=new Date(Date.now()-6e5).toISOString();x.updatedAt='z';localStorage.setItem(k,JSON.stringify(s));document.dispatchEvent(new Event('gs:state-changed'))}''',K)

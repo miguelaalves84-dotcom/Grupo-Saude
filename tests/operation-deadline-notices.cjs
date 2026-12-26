@@ -21,6 +21,10 @@ const policy=now=>({active:true,can:()=>true,employee:()=>true,clinic:()=>true,r
  s=base();s.days['2026-12-07_x']={open:{saved:true}};s.currentUser='c';
  let bell=A.collect(s,policy(AT)).filter(x=>x.kind==='op-deadline');assert.equal(bell.length,1);assert.equal(bell[0].module,'operation');assert.match(bell[0].title,/^Faro: Abertura da clínica ainda não guardada \(até às 20:00\)$/);
  s.currentUser='m';assert.equal(A.collect(s,policy(AT)).filter(x=>x.kind==='op-deadline').length,0);pass('o sino mostra o aviso com a clínica e a hora-limite, só a quem deve');
+ {/* dias em que a clínica está fechada: sábado «Encerrado» e feriado do calendário; se alguém abriu, volta a contar */const H={sat:'Encerrado',tue:'8h às 20h'},z={...base(),days:{'2026-12-04_x':{open:{saved:true}}}};z.clinics=z.clinics.map(c=>c.id==='x'?{...c,hours:H}:c);
+  assert.equal(O.deadlineNotices(z,'c','2026-12-05T14:30:00Z').length,0,'sábado encerrado');assert.equal(O.deadlineNotices(z,'c',AT).length,1,'terça normal');
+  z.clinicCalendars={x:{2026:{national:[{date:'2026-12-08',name:'Feriado'}]}}};assert.equal(O.deadlineNotices(z,'c',AT).length,0,'feriado');z.clinicCalendars.x[2026].national[0].active=false;assert.equal(O.deadlineNotices(z,'c',AT).length,1,'feriado desligado');
+  z.days['2026-12-05_x']={open:{saved:true}};assert.equal(O.closedDay(z,'x','2026-12-05'),false);assert.equal(O.closedDay({clinics:[{id:'x'}]},'x','2026-12-05'),false,'sem horário na ficha não se assume nada');pass('sem avisos nos dias em que a clínica está fechada')}
  /* Telemóvel: o agendamento envia ao CEO e à Administração da clínica, uma vez por dia; tocar abre a Operação */
  const db=fake({clinics:[{id:'x',name:'Faro',active:true}],people:[{id:'ceo',name:'CEO',role:'CEO',clinics:['x'],active:true},{id:'adm',name:'Ana',role:'ADMINISTRAÇÃO',clinics:['x'],active:true}]});
  const ceo={id:'ceo',name:'CEO',role:'CEO',clinics:['x'],active:true,permissions:{}};

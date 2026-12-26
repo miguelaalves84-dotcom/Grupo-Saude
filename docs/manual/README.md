@@ -17,4 +17,4 @@ Cada módulo corresponde a uma área do menu do programa. O que cada pessoa vê 
 | [Financeiro](financeiro.md) | Faturas, caixa, prémios, conta corrente |
 | [Administração do sistema](administracao.md) | Tabelas, permissões, segurança, auditoria |
 
-Atualizado em: 25/12/2026
+Atualizado em: 26/12/2026

@@ -50,6 +50,16 @@ O programa não deixa marcar duas consultas online do mesmo médico à mesma hor
 
 O utente só consegue enviar exames e ver a videochamada depois de aceitar a consulta online e de o pagamento estar confirmado. A fatura faz-se como até aqui.
 
+## Lembrar o utente na véspera
+- **Com email na ficha:** o programa envia o lembrete sozinho, na véspera, durante o dia. Leva a ligação do utente e, se ainda não pagou, os dados para pagar.
+- **Sem email:** nos dois dias antes, abra a consulta e carregue em **Enviar lembrete por WhatsApp**.
+- Na ficha, a linha **Lembrete** diz se o email já saiu e a que horas.
+- Se mudar o dia ou a hora, o lembrete sai de novo para a data certa.
+- O lembrete não fala do motivo da consulta nem de exames concretos.
+
+## A página «Consultas online» do site
+Aparece sozinha no menu do site quando houver uma clínica com as consultas online ativas e pelo menos um médico. Até lá fica escondida, também do Google.
+
 ## O que o utente vê
 O utente abre a ligação que recebeu no WhatsApp. A página está no site, mas não aparece no Google.
 1. Lê como funciona a consulta online, marca a caixa e carrega em **Aceitar e continuar**. Pode fazê-lo antes de pagar.

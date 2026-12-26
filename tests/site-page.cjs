@@ -8,7 +8,7 @@ T('sem link público para o Backoffice',()=>assert.ok(!s.includes('href="#admin"
 T('o seguro do pedido vai no campo do seguro',()=>{assert.ok(s.includes('insurance:bk.seg'));assert.ok(!s.includes('period:bk.seg'))});
 T('assistente sem envio para IA externa',()=>{assert.ok(!s.includes('class="aiok"'));assert.match(s,/\{ai\.res=kwMatch\(all\);ai\.how="kw";aiPaint\(\);return\}/)});
 T('marketplace escondido',()=>assert.match(s,/const SHOP=false;/));
-T('marketplace na barra de cima, com endereço próprio',()=>{assert.match(s,/const MKT=true;/);assert.ok(s.includes('SHOP||MKT||k!=="marketplace"'));assert.ok(s.includes('k==="marketplace"?L(k)'));assert.ok(s.includes('class="ib mkt'))});
+T('marketplace na barra de cima, com endereço próprio',()=>{assert.match(s,/const MKT=true;/);assert.ok(s.includes('SHOP||MKT||k!=="marketplace"'));assert.ok(s.includes('k==="marketplace"||k==="consultas-online"?L(k)'));assert.ok(s.includes('class="ib mkt'))});
 T('sem a palavra protótipo na compra',()=>assert.ok(!s.includes('neste protótipo')));
 T('estatísticas próprias: conta a página vista sem cookies, sem a Vercel Web Analytics',()=>{assert.ok(s.includes('resource=site-hit')&&s.includes('sessionStorage'));assert.ok(!s.includes('/_vercel/insights')&&!/document\.cookie/.test(s))});
 T('telefones com +351 e nota do custo da chamada',()=>{assert.ok(s.includes('Chamada para a rede fixa nacional'));assert.ok(s.includes('Chamada para a rede móvel nacional'));assert.ok(!s.includes('contact("Telefone"'));assert.ok(s.includes('"tel:+351"+dig(t)'))});

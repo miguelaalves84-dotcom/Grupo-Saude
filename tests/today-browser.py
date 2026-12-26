@@ -81,6 +81,19 @@ with sync_playwright() as pw:
         c = browser.new_context(viewport={'width': 1366, 'height': 900}, service_workers='block'); p = c.new_page(); p.goto(URL); p.wait_for_function('window.TodayV4')
         p.evaluate(SEED, [K, 'test_admin', False]); p.goto(URL + '#agenda'); p.reload(); p.wait_for_function('window.TodayV4'); p.wait_for_timeout(400)
         check('a direct link (#agenda) still opens that view', p.evaluate("document.querySelector('main .view.active')?.id") == 'agenda'); c.close()
+        # «Abrir a clínica» só aparece nos dias em que a clínica abre (10/11/2026 é terça-feira)
+        for closed in (False, True):
+            scope = {'actor': 'test_adm', 'device': 'desktop', 'theme': 'light'}
+            c = browser.new_context(viewport={'width': 1366, 'height': 900}, service_workers='block'); p = c.new_page()
+            p.clock.install(time=datetime.datetime.fromisoformat('2026-11-10T09:30:00+00:00')); p.goto(URL); p.wait_for_function('window.TodayV4'); p.evaluate(SEED, [K, 'test_adm', False])
+            p.evaluate("([k,x])=>{const s=JSON.parse(localStorage.getItem(k));s.clinics.forEach(c=>c.hours={...(c.hours||{}),tue:x?'Encerrado':'8h às 20h'});localStorage.setItem(k,JSON.stringify(s))}", [K, closed]); p.reload(); p.wait_for_function('window.TodayV4'); p.wait_for_timeout(350)
+            n = p.locator('.today-myday .today-item').filter(has_text='Abrir a clínica').count()
+            check('closed clinic is not asked to open today' if closed else 'open clinic is asked to open today', n == 0 if closed else n >= 1); c.close()
+        # Livro de ponto: marcar a entrada vem antes da bolsa de horas
+        scope = {'actor': 'test_tec', 'device': 'mobile', 'theme': 'light'}
+        c = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); p = c.new_page(); p.goto(URL); p.wait_for_function('window.TodayV4')
+        p.evaluate(SEED, [K, 'test_tec', False]); p.goto(URL + '#clock'); p.reload(); p.wait_for_selector('#clockContent [data-hb]')
+        check('clocking in comes before the hour bank', p.evaluate("document.querySelector('[data-attendance-punch]').compareDocumentPosition(document.querySelector('[data-hb]'))&4") == 4); c.close()
     finally:
         (OUT / 'today-results.json').write_text(json.dumps(results, indent=2, ensure_ascii=False)); browser.close()
 print(json.dumps({'passed': sum(r['passed'] for r in results), 'total': len(results)}))

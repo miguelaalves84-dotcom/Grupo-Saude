@@ -8,6 +8,8 @@ const yes=v=>v===true||/^(sim|yes|true|1)$/i.test(String(v||'').trim());
 const fail=m=>{throw Object.assign(Error(m),{siteAdmin:true})};
 /* textos base das especialidades (site-specialty-texts-v4.js): no servidor por require, no programa pela variável global */
 const SPX=(()=>{try{if(typeof module==='object'&&typeof require==='function')return require('./site-specialty-texts-v4')}catch{}return globalThis.GSSiteSpecialties||{base:n=>({slug:String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),text:''})}})();
+/* consultas online: regras em online-care-core-v4.js */
+const OC=()=>{try{if(typeof module==='object'&&typeof require==='function')return require('./online-care-core-v4')}catch{}return globalThis.GSOnlineCare};
 const N=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
 function guard(s){const id=String(s.currentUser),u=(s.users||[]).find(p=>String(p.id)===id)||{},e=(s.employees||{})[id]||{},r=N(e.role||u.role);if(!['CEO','ADMINISTRACAO'].includes(r)&&id!=='u1')fail('Site: reservado ao CEO e à Administração.')}
 const site=s=>{s.siteContent||={};for(const k of ['clinics','staff','agreements'])s.siteContent[k]||={};for(const k of ['articles','products','sellers'])s.siteContent[k]||=[];s.siteContent.settings||={};return s.siteContent};
@@ -91,7 +93,9 @@ function publicContent(state){const site=state.siteContent||{},xc=site.clinics||
  const reviews=(state.siteReviews||[]).filter(r=>r.status==='approved'&&r.publish===true&&ids.has(String(r.clinic))).map(r=>({id:String(r.id),clinic:String(r.clinic),name:firstName(r.name),stars:Math.min(5,Math.max(1,Number(r.stars)||5)),text:clip(r.text,800),date:clip(r.at,10)})).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60);
  /* especialidades usadas nas clínicas: endereço e texto (o do Site › Especialidades ou o texto base) */
  const xt=site.specialtyTexts||{},specialties=[...new Set(clinics.flatMap(c=>c.specialties))].sort((a,b)=>a.localeCompare(b,'pt')).map(n=>{const b=SPX.base(n);return{name:n,slug:b.slug,text:clip(xt[n]?.text||b.text,4000)}});
+ /* clínicas onde já se podem marcar consultas online (ativas, com ERS, pagamento e pelo menos um médico). Vazio = a página fica escondida. */
+ const oc=OC(),online=oc&&state.onlineSettings?clinics.map(c=>c.id).filter(id=>oc.ready(state,id)&&oc.doctors(state,id).length):[];
  return{version:1,generatedAt:new Date().toISOString(),settings:{name:clip(settings.name||'Grupo Saúde',120),assistant:clip(settings.assistant||'Gui',40),email:clip(settings.email,200),rhEmail:clip(settings.rhEmail,200),ral:clip(settings.ral,300),about:clip(settings.about,6000),privacy:clip(settings.privacy,30000)},
-  seo:site.seo&&typeof site.seo==='object'?{title:clip(site.seo.title,120),description:clip(site.seo.description,300)}:{},clinics,specialties,staff,agreements:[...ag.values()],jobs,articles,products,sellers,reviews}}
+  seo:site.seo&&typeof site.seo==='object'?{title:clip(site.seo.title,120),description:clip(site.seo.description,300)}:{},clinics,specialties,staff,agreements:[...ag.values()],jobs,articles,products,sellers,reviews,online}}
 
 return{guard,canInvite,invite,inviteStatus,addReview,decideReview,deleteReview,reviewMessage,phoneWa,firstName,REVIEW_DAYS,publicContent,setSpecialtyText,saveSettings,setClinic,setStaff,setAgreement,missingLogos,setOpening,saveArticle,saveSeller,saveProduct,remove,site}});

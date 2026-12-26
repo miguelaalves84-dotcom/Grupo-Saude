@@ -100,10 +100,15 @@ const lisbonMonth=at=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',
 /* Mensagem de WhatsApp para o utente: dados do pagamento (se falta pagar) e a ligação da consulta. Sem dados de saúde. */
 const euro=c=>(c/100).toFixed(2).replace('.',',')+' €';
 function when(at){const d=new Date(at),f=o=>new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',...o}).format(d);return f({day:'2-digit',month:'2-digit',year:'numeric'})+' às '+f({hour:'2-digit',minute:'2-digit'})}
-function message(s,c,site){const name=(s.clinics||[]).find(x=>String(x.id)===String(c.clinicId))?.name||'Grupo Saúde',p=setting(s,c.clinicId),first=String(c.patient||'').split(' ')[0],link=site+'/consulta/'+c.code;
- return['Olá, '+first+'. A sua consulta online na clínica '+name+' é em '+when(c.startsAt)+' (hora de Portugal continental).',
+function message(s,c,site,{remind=false}={}){const cl=(s.clinics||[]).find(x=>String(x.id)===String(c.clinicId)),tel=text(cl?.phone,40),name=(s.clinics||[]).find(x=>String(x.id)===String(c.clinicId))?.name||'Grupo Saúde',p=setting(s,c.clinicId),first=String(c.patient||'').split(' ')[0],link=site+'/consulta/'+c.code;
+ return['Olá, '+first+'. '+(remind?'Lembramos que a':'A')+' sua consulta online na clínica '+name+' é em '+when(c.startsAt)+' (hora de Portugal continental).',
   ...(c.paid?['O pagamento está confirmado.',(accepted(c)?'Nesta ligação envia':'Nesta ligação aceita a consulta online, envia')+' os seus exames e entra na videochamada: '+link]:[...(accepted(c)?[]:['Primeiro, leia como funciona a consulta online e aceite-a nesta ligação: '+link]),'Para confirmar, pague '+euro(c.priceCents)+' antes da consulta:',...(p.mbway?['MB WAY: '+p.mbway]:[]),...(p.iban?['Transferência: '+p.iban+(p.holder?' ('+p.holder+')':'')]:[]),'Depois de confirmarmos o pagamento, '+(accepted(c)?'use esta ligação para enviar os exames e entrar na videochamada: '+link:'envia os exames e entra na videochamada na mesma ligação.')]),
-  'A ligação é só sua. Não a partilhe.'].join('\n')}
+  ...(remind?['Se não puder, avise a clínica'+(tel?' pelo telefone '+tel:'')+'.']:[]),'A ligação é só sua. Não a partilhe.'].join('\n')}
+/* Lembrete por email na véspera: uma vez por hora marcada (se a hora mudar, volta a sair), até 1 hora antes, e só a quem deu email.
+   Quem marcou há menos de 3 horas acabou de receber a mensagem: espera. */
+const HOUR=36e5,reminded=c=>c?.reminder?.at&&c.reminder.startsAt===c.startsAt?c.reminder.at:'';
+function remindDue(c,now){const t=Date.parse(now),left=Date.parse(c.startsAt)-t,r=c.reminder?.startsAt===c.startsAt?c.reminder:{};return c.status==='Marcada'&&!!c.email&&left>=HOUR&&left<=DAY&&t-Date.parse(c.at)>=3*HOUR&&!r.at&&!((r.tries||0)>=3)}
+const remindNow=(c,now)=>{const left=Date.parse(c.startsAt)-Date.parse(now);return c.status==='Marcada'&&left>0&&left<=2*DAY};
 /* ---------- Servidor: não confia no navegador ---------- */
 const deny=m=>{throw Object.assign(Error(m),{guard:true})};
 const run=fn=>{try{return fn()}catch(e){if(!e.onlineDomain)throw e;deny(e.message)}};
@@ -125,4 +130,4 @@ function guardSettings(state,a,old,next){if(a.system==='site')return next;if(!is
 /* Ao ler: o médico não recebe contactos nem o código; quem marca não recebe os nomes dos exames (só quantos são). */
 function redact(state,a,v){const s={...state,onlineConsults:copy(Array.isArray(v)?v:[])};if(a.system==='site')return s.onlineConsults;
  return visible(s,a).map(c=>{if(own(a,c)){const {phone,email,code,...x}=c;return{...x,history:[]}}const {files,...x}=c;return{...x,fileCount:(files||[]).length}})}
-return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,purgeAt,expired,canOpenFiles,byCode,accepted,accept,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,guard,guardSettings,redact}});
+return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,purgeAt,expired,canOpenFiles,byCode,accepted,accept,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,reminded,remindDue,remindNow,guard,guardSettings,redact}});

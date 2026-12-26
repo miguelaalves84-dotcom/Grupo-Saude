@@ -7,6 +7,19 @@
 
   const NOTES = [
     {
+      id: '2026-12-26b',
+      date: '26/12/2026',
+      title: 'Lembretes das consultas online e «Hoje» mais certo',
+      items: [
+        'Consultas online: na véspera, o utente recebe um lembrete por email. Sem email, há o botão «Enviar lembrete por WhatsApp».',
+        'Hoje: já não pede para abrir a clínica nos dias em que está fechada. Os avisos de prazos também param nesses dias.',
+        'Livro de ponto: o botão para marcar a entrada e a saída aparece logo no topo.',
+        'Stock e Ocupação da clínica: mensagens mais claras para quem não pode fazer a configuração.',
+        'Site: a página «Consultas online» aparece sozinha quando a primeira clínica estiver ativa.',
+        'Cópia de segurança diária: leva agora tudo o que é preciso para levantar uma base nova.'
+      ]
+    },
+    {
       id: '2026-12-26',
       date: '26/12/2026',
       title: 'Consultas online: videochamada ao lado da ficha',

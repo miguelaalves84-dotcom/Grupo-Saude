@@ -5,8 +5,13 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 
 ## Entrar
 1. Abra gruposaude.online.
-2. Escreva o seu email e a palavra-passe.
-3. Da primeira vez, use o convite que recebeu por email (vem de gruposaude.noreply@gmail.com).
+2. Carregue em **Entrar com Google**.
+3. Escolha a conta Google com o **email que está na sua ficha**.
+
+Também pode entrar com email e palavra-passe, se recebeu um convite por email para a definir.
+
+- **Diz que não tem acesso?** O email da conta Google é diferente do da sua ficha. Peça à Administração para confirmar.
+- **Pede para entrar outra vez?** É normal: a sessão termina ao fechar o separador ou depois de 30 minutos sem uso.
 
 ## O menu
 - **À esquerda** estão as áreas: Dashboard Geral, Área pessoal, Gestão, Operação, Call Center, Consultas online, Recursos Humanos, Financeiro e Administração do sistema.
@@ -54,4 +59,4 @@ Basta tocar no ecrã ou mexer no rato para atualizar. O que grava vai sempre log
 Serve só para consultar o que essa pessoa vê. Os botões que gravam ficam desligados.
 Para fazer pedidos ou aprovações, entre com a conta da própria pessoa.
 
-Atualizado em: 25/12/2026
+Atualizado em: 26/12/2026

@@ -10,6 +10,8 @@ O dia tem três partes: **Abertura**, **Durante o dia** e **Fecho**.
 1. Escolha a equipa do dia e as vagas dos técnicos.
 2. Guarde a abertura. A tarefa da abertura fica feita.
 
+Nos dias em que a clínica está fechada («Encerrado» no horário da ficha, ou feriado no calendário da clínica), o **Hoje** não pede a abertura e não saem avisos de prazos. Se abrir nesse dia, faça a abertura em **Operação › Operação diária**, como sempre.
+
 ### Durante o dia
 - Preencha os números: realizados, faltas, desmarcações…
 - **Mudar equipa:** junte quem chegou mais tarde ou retire quem saiu, com motivo (Doença, Urgência ou Outro) e hora.
@@ -82,4 +84,4 @@ Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a ent
 ## Alertas
 **Operação › Alertas** — avisos de prazos da Operação. Também chegam ao sino e ao telemóvel.
 
-Atualizado em: 25/12/2026
+Atualizado em: 26/12/2026

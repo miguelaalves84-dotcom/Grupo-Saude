@@ -17,6 +17,8 @@ Tudo o que é seu: dados, horário, ponto e agenda. Todos os colaboradores têm 
 
 ## Livro de ponto
 **Área pessoal › Livro de ponto**
+O botão para marcar a entrada e a saída aparece logo no topo. A bolsa de horas fica por baixo.
+
 Registe as entradas e saídas. Se se enganou, peça a correção; a resposta chega ao sino.
 
 ## Agenda
@@ -28,4 +30,4 @@ Para escolher o que ver:
 
 Use **Ver o dia completo** para os detalhes.
 
-Atualizado em: 25/12/2026
+Atualizado em: 26/12/2026

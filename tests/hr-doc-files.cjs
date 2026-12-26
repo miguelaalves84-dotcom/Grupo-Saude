@@ -1,0 +1,28 @@
+'use strict';
+/* Documentos da ficha no servidor: quem carrega/consulta, limites, e ficha arquivada/apagada → backup e só depois apaga. */
+const assert=require('node:assert/strict'),H=require('../lib/hr-doc-files-service');let n=0;const t=async(name,fn)=>{await fn();n++;console.log('PASS hr-doc-files: '+name)};
+function db(){const rows=new Map();return{rows,query:async(sql,p=[])=>{
+ if(/^select 1 from app_settings where key=\$1/.test(sql))return rows.has(p[0])?[{x:1}]:[];
+ if(/^insert into app_settings/.test(sql)){rows.set(p[0],JSON.parse(p[1]));return[]}
+ if(/^select value from app_settings where key=\$1/.test(sql))return rows.has(p[0])?[{value:rows.get(p[0])}]:[];
+ if(/like 'hrdoc:%' and value->>'employeeId'=\$1/.test(sql))return [...rows].filter(([k,v])=>k.startsWith('hrdoc:')&&v.employeeId===p[0]).map(([key,value])=>({key,value}));
+ if(/^delete from app_settings where key=\$1/.test(sql)){rows.delete(p[0]);return[]}
+ throw Error('SQL inesperado: '+sql)}}}
+const pdf='data:application/pdf;base64,'+Buffer.from('%PDF-1.4 teste').toString('base64');
+const ceo={id:'ceo',role:'CEO',active:true},tec={id:'tec',role:'Técnico/a',active:true},other={id:'out',role:'Técnico/a',active:true},adm={id:'adm',role:'Administrativa',active:true};
+(async()=>{
+ await t('o próprio carrega e consulta; outro técnico não consulta',async()=>{const s=db();await H.put(s,tec,{id:'hrdoc-aaaaaaaa1',employeeId:'tec',name:'cc.pdf',dataUrl:pdf});const f=await H.get(s,tec,'hrdoc-aaaaaaaa1');assert.equal(f.mime,'application/pdf');await assert.rejects(H.get(s,other,'hrdoc-aaaaaaaa1'),/autoriza/)});
+ await t('CEO carrega em nome do colaborador; técnico não carrega para outro',async()=>{const s=db();await H.put(s,ceo,{id:'hrdoc-aaaaaaaa2',employeeId:'tec',name:'x.pdf',dataUrl:pdf});await assert.rejects(H.put(s,other,{id:'hrdoc-aaaaaaaa3',employeeId:'tec',name:'x.pdf',dataUrl:pdf}),/reservado/)});
+ await t('só PDF/PNG/JPEG até 3 MB; sem repetidos; sem sessão é recusado',async()=>{const s=db();await assert.rejects(H.put(s,tec,{id:'hrdoc-aaaaaaaa4',employeeId:'tec',dataUrl:'data:text/plain;base64,'+Buffer.from('ola').toString('base64')}),/PDF/);await assert.rejects(H.put(s,tec,{id:'hrdoc-aaaaaaaa5',employeeId:'tec',dataUrl:'data:application/pdf;base64,'+Buffer.alloc(3*1024*1024+10,37).toString('base64')}),/3 MB/);await H.put(s,tec,{id:'hrdoc-aaaaaaaa6',employeeId:'tec',dataUrl:pdf});await assert.rejects(H.put(s,tec,{id:'hrdoc-aaaaaaaa6',employeeId:'tec',dataUrl:pdf}),/repetido/);await assert.rejects(H.put(s,{id:'',active:true},{id:'hrdoc-aaaaaaaa7',employeeId:'tec',dataUrl:pdf}),/Sessão/)});
+ await t('ficha arquivada: cada documento vai para o backup e só depois é apagado; outros colaboradores intactos',async()=>{const s=db();await H.put(s,ceo,{id:'hrdoc-bbbbbbbb1',employeeId:'tec',name:'a.pdf',dataUrl:pdf});await H.put(s,ceo,{id:'hrdoc-bbbbbbbb2',employeeId:'tec',name:'b.pdf',dataUrl:pdf});await H.put(s,ceo,{id:'hrdoc-bbbbbbbb3',employeeId:'out',name:'c.pdf',dataUrl:pdf});const sent=[];
+  const r=await H.purgeEmployee(s,ceo,'tec',{why:'Ficha arquivada',person:'Técnico',env:{GS_BACKUP_MAIL_ENABLED:'true'}},{backupFile:async(env,f)=>{sent.push(f.filename+'|'+f.meta.why)}});assert.equal(r.removed,2);assert.deepEqual(sent.sort(),['a.pdf|Ficha arquivada','b.pdf|Ficha arquivada']);assert.equal([...s.rows.keys()].filter(k=>k.startsWith('hrdoc:')).length,1)});
+ await t('se a cópia para o backup falhar, o documento não é apagado',async()=>{const s=db();await H.put(s,ceo,{id:'hrdoc-cccccccc1',employeeId:'tec',name:'a.pdf',dataUrl:pdf});await assert.rejects(H.purgeEmployee(s,ceo,'tec',{env:{GS_BACKUP_MAIL_ENABLED:'true'}},{backupFile:async()=>{throw Object.assign(Error('Gmail recusou'),{status:409,backup:true})}}),/Gmail/);assert.ok(s.rows.has('hrdoc:hrdoc-cccccccc1'))});
+ await t('gravar ficha arquivada no servidor: documentos vão para o backup e saem; se a cópia falhar, a ficha não é arquivada',async()=>{const St=require('../lib/app-state-service'),fake=require('./appstate-fake-db.cjs'),sent=[];const env={GS_BACKUP_MAIL_ENABLED:'true',GS_BACKUP_MAIL_USER:'gruposaude.backup@gmail.com',GS_BACKUP_MAIL_APP_PASSWORD:'abcdabcdabcdabcd'};
+  const boss={id:'11111111-1111-4111-8111-111111111111',name:'CEO',role:'CEO',active:true,permissions:{hrManage:true,settings:true}};
+  const db=fake({}),s={...db.s,env,backupSmtp:async(c,m)=>{sent.push(m);return{id:'x'}}};
+  await St.write(s,boss,{changes:[{key:'employees',sub:'e1',value:{name:'Vera Monteiro'},rev:0}]});await H.put(s,boss,{id:'hrdoc-dddddddd1',employeeId:'e1',name:'CC.pdf',dataUrl:pdf});
+  const r=await St.write(s,boss,{changes:[{key:'employees',sub:'e1',value:{name:'Vera Monteiro',archived:{at:'2026-12-02'},active:false,status:'Arquivado'},rev:1}]});
+  assert.equal(r.done.length,1);assert.equal(sent.length,1);assert.match(sent[0].subject,/Vera Monteiro/);assert.ok(!db.settings.has('hrdoc:hrdoc-dddddddd1'));
+  const db2=fake({}),s2={...db2.s,env,backupSmtp:async()=>{throw Error('sem ligação')}};await St.write(s2,boss,{changes:[{key:'employees',sub:'e2',value:{name:'Ana'},rev:0}]});await H.put(s2,boss,{id:'hrdoc-dddddddd2',employeeId:'e2',name:'x.pdf',dataUrl:pdf});
+  const r2=await St.write(s2,boss,{changes:[{key:'employees',sub:'e2',value:{name:'Ana',archived:{at:'2026-12-02'},active:false,status:'Arquivado'},rev:1}]});assert.equal(r2.done.length,0);assert.ok(r2.denied.some(d=>/backup|não foi apagado/i.test(d)));assert.ok(db2.settings.has('hrdoc:hrdoc-dddddddd2'))});
+ void adm;console.log(JSON.stringify({passed:n,scope:'Documentos da ficha no servidor'}))})().catch(e=>{console.error(e);process.exit(1)});

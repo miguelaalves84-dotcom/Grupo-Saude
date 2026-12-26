@@ -1,0 +1,2 @@
+/* Arranque: o ecrã «A carregar…» nunca fica preso (antes estava escrito dentro de index.html; saiu para a regra de segurança CSP). */
+(function(){var r=document.documentElement,t0=Date.now();r.classList.add('gs-booting');/* Segurança: nunca fica preso. Enquanto os dados do servidor estão a chegar espera até 30 s; sem servidor, 8 s. */function g(){if(!r.classList.contains('gs-booting'))return;var p=r.dataset.syncBoot==='pending',w=Date.now()-t0;if(w>=30000||(!p&&w>=8000)){r.classList.remove('gs-booting');return}setTimeout(g,500)}setTimeout(g,8000)})()

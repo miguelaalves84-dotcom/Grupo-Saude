@@ -1,0 +1,87 @@
+# Operação
+
+O dia a dia das clínicas. As **administrativas** só veem as clínicas a que estão associadas.
+
+## Operação diária
+**Operação › Operação diária**
+O dia tem três partes: **Abertura**, **Durante o dia** e **Fecho**.
+
+### Abertura
+1. Escolha a equipa do dia e as vagas dos técnicos.
+2. Guarde a abertura. A tarefa da abertura fica feita.
+
+Nos dias em que a clínica está fechada («Encerrado» no horário da ficha, ou feriado no calendário da clínica), o **Hoje** não pede a abertura e não saem avisos de prazos. Se abrir nesse dia, faça a abertura em **Operação › Operação diária**, como sempre.
+
+### Durante o dia
+- Preencha os números: realizados, faltas, desmarcações…
+- **Mudar equipa:** junte quem chegou mais tarde ou retire quem saiu, com motivo (Doença, Urgência ou Outro) e hora.
+- **Utentes que terminam o tratamento amanhã:** classifique cada um como **Alta** ou **Continua**. Cada utente classificado sai da lista. Também pode juntar utentes novos.
+- **Consultas por marcar:** o pedido fica na clínica do dia. O médico só aparece se tiver a especialidade e trabalhar nessa clínica; senão fica «Sem médico».
+  A data para voltar a contactar e o n.º de utente são opcionais.
+- Com muitas consultas, use a barra para procurar pelo n.º de utente ou filtrar pelo estado.
+
+### Fecho
+1. Confirme os números do dia. Quem saiu durante o dia aparece com «Saiu às…».
+2. Classifique os utentes que ainda faltam (Alta ou Continua) e carregue em **Guardar**.
+3. Confirme o quadro **Vagas dos técnicos** de hoje e de amanhã.
+
+As administrativas preenchem os números, mas não veem as percentagens. O separador **Estatísticas** e a ocupação em % são só para o CEO e a Administração.
+Há também uma folha em papel do dia e fecho para imprimir.
+
+## Pedidos de consulta
+**Operação › Pedidos de consulta**
+Pedidos das clínicas e do site (origem «Website»). Ligue ao utente e registe o resultado.
+
+## Ocupação da clínica
+**Operação › Ocupação da clínica**
+1. Preencha a **Semana tipo** ou um **Dia concreto**. Para vários dias, use **Preencher um intervalo**.
+2. Os seus pedidos ficam em **Os meus pedidos** até serem aprovados.
+3. A Administração **Aprova** ou **Recusa**. Recusar exige motivo, que chega a quem pediu.
+
+## Credenciais
+**Operação › Credenciais**
+1. Peça a credencial com a clínica e os tratamentos prescritos.
+2. A Administração/CEO **Aprova**, **Recusa** (com motivo obrigatório) ou pede para **Corrigir**.
+3. Depois de aprovada, imprima a folha A4 numerada.
+
+## Tabela de acordos
+**Operação › Tabela de acordos**
+Acordos de cada clínica: preços, condições e documentos.
+- A tabela aparece logo. Para criar um acordo ou uma coluna, ou mudar a data dos novos preços, carregue em **Editar estrutura** (CEO e Administração).
+- Se a clínica ainda não tiver acordos, **Editar estrutura** já aparece aberto.
+Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a entidade autorizou; esse logótipo aparece no site.
+
+## Configuração de tarefas
+**Operação › Configuração de tarefas** — as tarefas de abertura, do dia e de fecho de cada clínica.
+- Cada linha mostra o nome, a fase, as clínicas, o perfil, a hora limite e a lista a que a tarefa pertence (ex.: «Lista de suspensos»).
+- O botão **Arquivar** (ou **Reativar**) está sempre à vista, à direita. No telemóvel, deslize a tabela para o lado para ver o resto.
+
+## Stock
+**Operação › Stock**
+
+### Administrativas (três botões)
+- **O que gastei:** registe o que usou.
+- **Encomendar:**
+  1. Junte à encomenda da clínica o que faz falta (**Juntar à encomenda**).
+  2. Pode mudar ou retirar até ao dia 10.
+  3. No dia 10 a encomenda vai para a Administração e o CEO. O que juntar depois do dia 10 fica para o mês seguinte.
+- **O que recebi:** **Ver e confirmar a entrega** e **Registar o que recebi**.
+- **Produtos no mínimo:** quando um produto chega ao mínimo, o programa pergunta se o quer juntar à encomenda. Só tem de escrever a quantidade (ou **Agora não**).
+- **Pedir produto novo:** indique sempre a página da internet onde o encontrou. A Administração aceita ou recusa com motivo.
+
+### Administração e CEO
+- Uma só lista de produtos, categorias e fornecedores para todas as clínicas. Só as quantidades e os lotes são de cada clínica.
+- Aprovar a encomenda do mês (a partir do dia 10).
+- **Preços (dia 5):** todos os meses o programa procura na internet (Portugal e Espanha) o preço dos produtos das categorias marcadas e avisa no sino quando há mais barato. Nada muda sozinho.
+  Para incluir uma categoria: **Stock › Configuração › Editar categoria › Pesquisa de preços na internet › Incluir os produtos desta categoria**.
+
+## Chat interno
+**Operação › Chat interno**
+- Os contactos aparecem como numa lista telefónica: «Direção» primeiro, depois as suas clínicas. Tocar num contacto abre a conversa.
+- **Novo grupo:** carregue em **＋ › Novo grupo**, escolha os contactos e dê um nome.
+- Quem criou o grupo pode juntar ou retirar pessoas e mudar o nome. O CEO e a Administração podem sempre.
+
+## Alertas
+**Operação › Alertas** — avisos de prazos da Operação. Também chegam ao sino e ao telemóvel.
+
+Atualizado em: 26/12/2026

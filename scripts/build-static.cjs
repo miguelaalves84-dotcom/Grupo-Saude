@@ -28,14 +28,17 @@ for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.css'))){const fi
 // A ordem mantém-se; os ficheiros originais continuam em dist. O atributo data-files diz o que está dentro.
 // Ficam de fora os que precisam de ser carregados à parte (defer/async, inline, ou que leem o seu próprio <script>).
 if(process.env.GS_NO_BUNDLE!=='1'){const vm=require('node:vm'),SOLO=new Set(['local-test-only-v4.js']);let n=0;
+ // Módulos só de gestão (role-load-v4.js): ficam em ficheiros à parte, no mesmo sítio e pela mesma ordem, e só são descarregados por quem os pode abrir.
+ // Só entram aqui módulos que ninguém fora deste conjunto usa sem «?.» (verificado em tests/role-load.cjs).
+ const MANAGEMENT=require('./management-modules.cjs');
  for(const name of fs.readdirSync(output).filter(x=>x.endsWith('.html'))){const file=path.join(output,name),html=fs.readFileSync(file,'utf8');
   const next=html.replace(/(?:<script src="[^"#?:]+\.js(?:\?[^"]*)?"><\/script>\s*){2,}/g,run=>{
    const list=[...run.matchAll(/<script src="([^"#?:]+\.js)(?:\?[^"]*)?"><\/script>/g)].map(m=>m[1]);
-   const groups=[];let cur=[];for(const f of list){if(SOLO.has(f)||!fs.existsSync(path.join(output,f))){if(cur.length)groups.push(cur);groups.push([f,true]);cur=[]}else cur.push(f)}if(cur.length)groups.push(cur);
-   return groups.map(g=>{if(g[1]===true||g.length<2)return g.filter(x=>x!==true).map(f=>`<script src="${f}"></script>`).join('');
+   const groups=[];let cur=[];for(const f of list){const mg=name==='index.html'&&MANAGEMENT.has(f);if(cur.length&&MANAGEMENT.has(cur[0])!==mg&&name==='index.html'){groups.push(cur);cur=[]}if(SOLO.has(f)||!fs.existsSync(path.join(output,f))){if(cur.length)groups.push(cur);groups.push([f,true]);cur=[]}else cur.push(f)}if(cur.length)groups.push(cur);
+   return groups.map(g=>{const mg=name==='index.html'&&MANAGEMENT.has(g[0]);if(!mg&&(g[1]===true||g.length<2))return g.filter(x=>x!==true).map(f=>`<script src="${f}"></script>`).join('');
     const code=g.map(f=>`/* ${f} */\n`+fs.readFileSync(path.join(output,f),'utf8')).join('\n;\n');
     new vm.Script(code,{filename:'bundle'});/* falha a construção se, juntos, os ficheiros não compilarem */
-    const bn=`gs-bundle-${path.basename(name,'.html')}-${++n}.js`;fs.writeFileSync(path.join(output,bn),code);return `<script src="${bn}" data-files="${g.join(' ')}"></script>`}).join('')});
+    const bn=`gs-bundle-${path.basename(name,'.html')}-${++n}.js`;fs.writeFileSync(path.join(output,bn),code);if(mg)return `<script src="management-only-v4.js" data-src="${bn}" data-files="${g.join(' ')}"></script>`;return `<script src="${bn}" data-files="${g.join(' ')}"></script>`}).join('')});
   if(next!==html)fs.writeFileSync(file,next)}}
 for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.html'))){
  const file=path.join(output,name),html=fs.readFileSync(file,'utf8');

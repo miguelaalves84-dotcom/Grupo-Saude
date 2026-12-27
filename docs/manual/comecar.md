@@ -51,6 +51,12 @@ Cada registo aparece numa linha curta. Ao carregar nele, a ficha completa abre �
 ## Novidades
 A janela **Novidades** mostra o que mudou em cada versão do programa.
 
+## Se aparecer um aviso ao gravar
+- **«Sem ligação ao servidor»**: falta internet. O que escreveu fica neste aparelho e segue sozinho quando a ligação voltar. Não feche o programa antes disso.
+- **«Não foi possível gravar a última alteração»**: não é falta de internet. O programa volta a tentar. Se o aviso continuar, diga à Administração o que estava a fazer.
+
+A Administração e o CEO veem estes erros em **Administração do sistema › Auditoria › Erros do programa**.
+
 ## Pausa automática
 Se o programa estiver aberto mas ninguém mexer durante 15 minutos, faz uma pausa e mostra um aviso.
 Basta tocar no ecrã ou mexer no rato para atualizar. O que grava vai sempre logo para o servidor.
@@ -59,4 +65,4 @@ Basta tocar no ecrã ou mexer no rato para atualizar. O que grava vai sempre log
 Serve só para consultar o que essa pessoa vê. Os botões que gravam ficam desligados.
 Para fazer pedidos ou aprovações, entre com a conta da própria pessoa.
 
-Atualizado em: 26/12/2026
+Atualizado em: 27/12/2026

@@ -4,6 +4,8 @@
    Só aparece a quem entrou como CEO. */
 (()=>{'use strict';if(window.CEOViewAsV4)return;
 const K='grupo_saude_v4_demo_2',SNAP='gs-viewas-snapshot',LABEL='gs-viewas-label';
+/* A cópia da área do CEO também pode não caber no navegador: fica inteira em memória e, no separador, uma reduzida (serve se a página for recarregada; depois vem tudo do servidor). */
+let snapFull=null;const snapGet=()=>{const x=ss?.getItem(SNAP);return x&&snapFull||x},snapSet=raw=>{snapFull=null;try{ss?.setItem(SNAP,raw)}catch{snapFull=raw;for(const l of [1,2])try{ss.setItem(SNAP,GSBigStore.reduced(raw,l));return}catch{}ss.setItem(SNAP,'{}')}};
 const ss=(()=>{try{return sessionStorage}catch{return null}})();
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch{return{}}};
@@ -15,16 +17,16 @@ function realId(s){return s.authMode==='real'?String(s.ceoRealUser||s.authentica
 function isCEO(s){const id=realId(s);if(s.authMode!=='real'&&id==='u1')return true;const me=people(s).find(p=>p.id===id);return norm(me?.role)==='CEO'}
 function apply(){try{window.RoleAccessAdminV4?.apply?.()}catch{}document.dispatchEvent(new CustomEvent('gs:user-changed'));window.App?.renderAll?.();const cur=document.querySelector('section.view.active')?.id;if(!window.App?.showView?.(cur||'today')){const first=[...document.querySelectorAll('#nav [data-view]')].find(b=>window.RoleAccessAdminV4?.guard?.(b.dataset.view));if(first)window.App?.showView?.(first.dataset.view)}render()}
 function enter(kind,value){const raw=localStorage.getItem(K)||'{}',s=JSON.parse(raw);if(!isCEO(s)&&!viewing())return alert('Só o CEO pode ver como outras funções.');
- if(!viewing())ss?.setItem(SNAP,raw);else{const base=JSON.parse(ss.getItem(SNAP));Object.assign(s,base)}
+ if(!viewing())snapSet(raw);else{const base=JSON.parse(snapGet());Object.assign(s,base)}
  let target,label;
  if(kind==='role'){const role=String(value);target='__view_'+norm(role).replace(/[^A-Z]/g,'');label=(LABELS[role]||role)+' (função)';
   s.users=(s.users||[]).filter(u=>!u.virtualView);s.users.push({id:target,name:label,role,kind:role,clinics:(s.clinics||[]).filter(c=>c.active!==false).map(c=>String(c.id)),clinicIds:(s.clinics||[]).filter(c=>c.active!==false).map(c=>String(c.id)),active:true,virtualView:true})}
  else{const p=people(s).find(x=>x.id===String(value));if(!p)return alert('Pessoa não encontrada.');target=p.id;label=p.name+' · '+(LABELS[p.role]||p.role)}
  s.currentUser=target;s.ceoViewingAs=target;ss?.setItem(LABEL,label);localStorage.setItem(K,JSON.stringify(s));close();apply()}
-function leave(){const snap=ss?.getItem(SNAP);if(!snap)return;localStorage.setItem(K,snap);ss.removeItem(SNAP);ss.removeItem(LABEL);document.dispatchEvent(new CustomEvent('gs:state-changed'));apply()}
+function leave(){const snap=snapGet();if(!snap)return;localStorage.setItem(K,snap);ss.removeItem(SNAP);snapFull=null;ss.removeItem(LABEL);document.dispatchEvent(new CustomEvent('gs:state-changed'));apply()}
 /* ---- ecrã ---- */
 function close(){document.getElementById('gsViewAsDialog')?.close()}
-function open(){const s=viewing()?JSON.parse(ss.getItem(SNAP)):R();if(!isCEO(s))return;let d=document.getElementById('gsViewAsDialog');if(!d){d=document.createElement('dialog');d.id='gsViewAsDialog';d.className='gs-viewas';document.body.appendChild(d)}
+function open(){const s=viewing()?JSON.parse(snapGet()):R();if(!isCEO(s))return;let d=document.getElementById('gsViewAsDialog');if(!d){d=document.createElement('dialog');d.id='gsViewAsDialog';d.className='gs-viewas';document.body.appendChild(d)}
  const ps=people(s).filter(p=>p.id!==realId(s)),roles=(window.GSAccessPolicy?.ROLES||Object.keys(LABELS)).filter(r=>r!=='CEO');
  d.innerHTML=`<div class="gs-viewas-head"><h2>Ver como…</h2><button type="button" class="link" data-va-close aria-label="Fechar">✕</button></div><p class="meta">Mostra o programa exatamente como essa função ou pessoa o vê. Só de leitura: nada do que fizer enquanto vê é gravado.</p>
  <h3>Por função</h3><div class="gs-viewas-roles">${roles.map(r=>`<button type="button" class="secondary" data-va-role="${E(r)}">${E(LABELS[r]||r)}</button>`).join('')}</div>

@@ -28,6 +28,15 @@ Nos dias em que a clínica está fechada («Encerrado» no horário da ficha, ou
 As administrativas preenchem os números, mas não veem as percentagens. O separador **Estatísticas** e a ocupação em % são só para o CEO e a Administração.
 Há também uma folha em papel do dia e fecho para imprimir.
 
+### Histórico do dia
+No fim da página do dia está **Histórico de abertura, alterações e fecho**: quem mudou, quando, o que estava antes e o que ficou depois. Mostra só o que mudou.
+
+1. Abra **Operação** e escolha a clínica e o dia.
+2. Toque em **Histórico de abertura, alterações e fecho**.
+3. Nos dias com mais de uma semana, toque em **Ver o histórico deste dia**. É preciso ter ligação à internet.
+
+O histórico nunca se apaga nem se altera. Quem vê: quem tem acesso à Operação.
+
 ## Pedidos de consulta
 **Operação › Pedidos de consulta**
 Pedidos das clínicas e do site (origem «Website»). Ligue ao utente e registe o resultado.
@@ -84,4 +93,4 @@ Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a ent
 ## Alertas
 **Operação › Alertas** — avisos de prazos da Operação. Também chegam ao sino e ao telemóvel.
 
-Atualizado em: 26/12/2026
+Atualizado em: 27/12/2026

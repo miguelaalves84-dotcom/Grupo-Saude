@@ -59,6 +59,31 @@ try:
   pi.mouse.click(400,300);pi.wait_for_timeout(800)
   check('touching the screen updates at once and removes the notice',not pi.evaluate('GSServerSync.paused') and pi.locator('#gsSyncPaused').count()==0 and len(pulls)>n0)
   ci.close()
+  # limite do navegador: com mais dados do que ele guarda, o programa continua a trabalhar, grava no servidor e nunca apaga dias
+  K='grupo_saude_v4_demo_2';ck,pk,ek=open_as('u-ceo');p2=ck.new_page();e2=[];p2.on('pageerror',lambda e:e2.append(str(e)));p2.goto(U+'/index.html');p2.wait_for_function("document.documentElement.dataset.syncBoot==='done'&&window.App&&window.GSServerSync?.active",timeout=30000)
+  days0=len([k for k in server() if k.startswith('appstate:days/')])
+  pk.evaluate("""k=>{const s=JSON.parse(localStorage.getItem(k));s.days||={};for(let i=0;i<30;i++){const d=new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10);s.days[d+'_algarfisio']={date:d,clinic:'algarfisio',closed:true,taskStatus:{},open:{professionals:[],saved:true},close:{professionals:[],saved:true},indicators:{},pendingRows:[],revision:1,notes:'x'.repeat(i===29?100000:60000),history:[{id:d+'_algarfisio:0',at:d,by:'u-ceo',action:'SYN antigo',before:null,after:{booked:4}}]}}localStorage.setItem(k,JSON.stringify(s))}""",K)
+  pk.wait_for_function("()=>GSServerSync.diff().length===0",timeout=20000);p2.evaluate('GSServerSync.pull()');p2.wait_for_timeout(800)
+  live=lambda:len([k for k,v in server().items() if k.startswith('appstate:days/') and not v.get('deleted')])
+  check('30 days saved on the server and seen in the other tab',live()==days0+30 and p2.evaluate('k=>Object.keys(JSON.parse(localStorage.getItem(k)).days).length',K)>=30)
+  pk.evaluate("""k=>{const s=JSON.parse(localStorage.getItem(k));s.gsTestBatches=['z'.repeat(5200000)];localStorage.setItem(k,JSON.stringify(s))}""",K)
+  check('too much data for the browser: works in memory, no error',pk.evaluate("k=>GSBigStore.inMemory&&Object.keys(JSON.parse(localStorage.getItem(k)).days).length>=30",K) and not ek)
+  # o outro separador encontra a cópia reduzida: mantém os dados completos e não apaga nada
+  p2.wait_for_timeout(300);n2=p2.evaluate("k=>({days:Object.keys(JSON.parse(localStorage.getItem(k)).days).length,del:GSServerSync.diff().filter(c=>c.deleted).length})",K)
+  p2.evaluate("()=>GSServerSync.push?.()");pk.evaluate("()=>GSServerSync.push?.()");p2.wait_for_timeout(1500)
+  check('the other tab never sends deletions because of the reduced copy',n2['days']>=30 and n2['del']==0 and live()==days0+30)
+  # «Ver como» também cabe
+  pk.evaluate("()=>window.CEOViewAsV4?.enter?.('role','Técnico/a')");pk.wait_for_timeout(500);check('no errors with more data than the browser holds',not ek and not e2)
+  ck.close()
+  # dias antigos chegam sem histórico; abre-se a pedido
+  co,po,eo=open_as('u-ceo');old=po.evaluate("k=>{const d=JSON.parse(localStorage.getItem(k)).days['2025-01-05_algarfisio'];return[d.history.length,d.historyOmitted]}",K)
+  check('old days arrive without history, only its count',old==[0,1])
+  po.evaluate("()=>{const k='grupo_saude_v4_demo_2',s=JSON.parse(localStorage.getItem(k));s.opClinic='algarfisio';s.opDate='2025-01-05';localStorage.setItem(k,JSON.stringify(s))}");po.reload();po.wait_for_function("document.documentElement.dataset.syncBoot==='done'&&window.GSServerSync?.active",timeout=30000)
+  po.evaluate("App.showView('operation')");po.wait_for_timeout(500)
+  if po.locator('#opDate').count():po.evaluate("()=>{const d=document.getElementById('opDate');if(d.value!=='2025-01-05'){d.value='2025-01-05';d.dispatchEvent(new Event('change',{bubbles:true}))}}");po.wait_for_timeout(500)
+  po.evaluate("()=>document.querySelector('#operationAuditTrail').open=true");po.evaluate("()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close())");po.locator('[data-op-history-load]').click();po.locator('[data-history-event]').first.wait_for(timeout=8000)
+  check('history of an old day opens on request',po.locator('#operationAuditTrail').inner_text().count('SYN antigo')>=1 and not eo);po.screenshot(path=str(OUT/'historico-dia-antigo.png'),full_page=True)
+  co.close()
   # sem sessão: continua demonstração
   cd=b.new_context();pd=cd.new_page();pd.goto(U+'/index.html');pd.wait_for_function('window.App');pd.wait_for_timeout(1500)
   check('without a session the app stays in demonstration',pd.evaluate("document.documentElement.dataset.sync")!='server')

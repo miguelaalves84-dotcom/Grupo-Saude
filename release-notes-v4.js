@@ -7,6 +7,19 @@
 
   const NOTES = [
     {
+      id: '2026-12-27',
+      date: '27/12/2026',
+      title: 'Programa mais leve e mais seguro a gravar',
+      items: [
+        'Operação: o histórico de cada dia mostra só o que mudou, em vez de repetir a equipa inteira. Cada dia ocupa cerca de quatro vezes menos.',
+        'Operação: nos dias com mais de uma semana, o histórico abre com o botão «Ver o histórico deste dia».',
+        'Primeira abertura mais leve para administrativas, call center, médicos e técnicos: já não descarregam os ecrãs de gestão.',
+        'O programa continua a funcionar mesmo quando há mais dados do que o navegador consegue guardar.',
+        'Se uma gravação falhar, a mensagem diz o motivo. O erro fica em Auditoria › Erros do programa.',
+        'Relatórios: corrigido um erro ao abrir quando ainda não há relatórios.'
+      ]
+    },
+    {
       id: '2026-12-26b',
       date: '26/12/2026',
       title: 'Lembretes das consultas online e «Hoje» mais certo',

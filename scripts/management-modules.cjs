@@ -1,0 +1,3 @@
+'use strict';
+/* Módulos que só CEO, Administração e Sócio (ou quem tiver permissões extra) podem abrir. Ver role-load-v4.js. */
+module.exports=new Set(['rh-mailbox-ui','payroll-export-core','payroll-export-formats','payroll-export-ui','marketing-plan-core','marketing-plan-ui','ad-design','marketing-images-core','marketing-images-ui','social-stories-core','social-stories-ui','ad-approvals','accounting-core','accounting','contracts-core','contracts','ceo-panel','recruitment-board-core','recruitment-board','interview-eval-core','interview-eval','marketing-meta','partner-panel-core','partner-panel','commercial-core','commercial','site-admin'].map(x=>x+'-v4.js'));

@@ -27,6 +27,11 @@ Na primeira entrada, o programa mostra os dados que faltam na sua ficha.
 **Área pessoal › Livro de ponto**
 O botão para marcar a entrada e a saída aparece logo no topo. A bolsa de horas fica por baixo.
 
+Para testar a localização **sem picar o ponto**:
+1. Dentro da clínica, abra o **Livro de ponto** e escolha a **Clínica**.
+2. Carregue em **Verificar localização**. Se o telemóvel perguntar, autorize a localização precisa.
+3. Verde: pode picar. Vermelho: leia o motivo e a sugestão, aproxime-se de uma janela ou da entrada e tente de novo.
+
 Registe as entradas e saídas. Se se enganou, peça a correção; a resposta chega ao sino. Pode juntar um comprovativo (PDF ou fotografia).
 Os comprovativos e os seus documentos ficam cifrados no servidor. Só os pode abrir você e quem gere os Recursos Humanos.
 

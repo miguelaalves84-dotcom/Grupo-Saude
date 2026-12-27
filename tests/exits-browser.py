@@ -45,7 +45,8 @@ with sync_playwright() as pw:
    for label,uid in [('Administração','test_admin'),('CEO','u1')]:
     become(p,uid);p.wait_for_timeout(300);p.evaluate("App.showView('clock');AttendanceBookV4.pending()");p.wait_for_timeout(500);body=p.locator('#modalBody').inner_text()
     check(f'{label} vê o motivo e o botão do comprovativo','Motivo: Pessoal' in body and p.locator('#modalBody [data-gs-action="AttendanceBookV4.proof"]').count()>=1)
-    with p.expect_download() as d:p.locator('#modalBody [data-gs-action="AttendanceBookV4.proof"]').first.click()
+    p.locator('#modalBody [data-gs-action="AttendanceBookV4.proof"]').first.click();p.locator('#gsDocViewer[open] [data-dv-download]').wait_for()
+    with p.expect_download() as d:p.locator('#gsDocViewer [data-dv-download]').click()
     check(f'{label} descarrega o comprovativo',d.value.suggested_filename=='SYN-declaracao.pdf')
    check('sem erros na página',not [x for x in dialogs if 'Error' in x]);c.close()
  finally:b.close()

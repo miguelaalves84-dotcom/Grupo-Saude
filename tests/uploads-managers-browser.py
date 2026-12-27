@@ -18,7 +18,7 @@ def fetched(p,action):
   with p.expect_download(timeout=5000) as d:p.evaluate(action)
   return d.value.suggested_filename or True
  except Exception:
-  opened=p.evaluate("window.__opened");p.wait_for_timeout(1500);prev=p.locator('#gsDocViewer[open],dialog[open] iframe[src^="blob:"],dialog[open] img[src^="blob:"],dialog[open] iframe[src^="data:"],dialog[open] img[src^="data:"],#modalBody a[href^="data:"],dialog[open] a[href^="blob:"]').count()
+  opened=p.evaluate("window.__opened");p.wait_for_timeout(1500);prev=p.locator('#gsDocViewer[open] [data-dv-download],dialog[open] iframe[src^="blob:"],dialog[open] img[src^="blob:"],dialog[open] iframe[src^="data:"],dialog[open] img[src^="data:"],#modalBody a[href^="data:"],dialog[open] a[href^="blob:"]').count()
   if opened and opened[-1].startswith(('data:','blob:')):return 'janela'
   if prev:return 'pré-visualização'
   print('alerts',p.evaluate("window.__alerts"),p.evaluate("[...document.querySelectorAll('dialog[open]')].map(d=>d.id+':'+d.innerText.slice(0,200))"),p.evaluate("[...document.querySelectorAll('[role=status],.toast,.rhm-toast')].map(x=>x.innerText).join('|')"),flush=True);return False
@@ -50,7 +50,7 @@ def absence_medical(p):
 def sick_leave(p):
  as_employee(p);p.evaluate("App.showView('myhr');HRSeparationV4.sickLeave()");p.locator('#slType').select_option('Baixa');p.locator('#slStart').fill('2026-11-09');p.locator('#slEnd').fill('2026-11-10');p.locator('#slFile').set_input_files({'name':'SYN-CIT.pdf','mimeType':'application/pdf','buffer':PDF});p.locator("#modal button.primary",has_text="Enviar").click();p.wait_for_function('(k)=>(JSON.parse(localStorage.getItem(k)).leave||[]).some(x=>x.document?.name==="SYN-CIT.pdf")',arg=K)
  x=[x for x in state(p)['leave'] if (x.get('document') or {}).get('name')=='SYN-CIT.pdf'][0]
- return f"HRLeaveUIV4.open('{x['id']}')"
+ return f"HRLeaveUIV4.open('{x['id']}');document.querySelector('[data-leave-action=proof-open]').click()"
 def clock_proof(p):
  as_employee(p);p.evaluate("App.showView('clock');AttendanceBookV4.manual()");p.locator('#attendanceManualType').select_option('Entrada');p.locator('#attendanceDate').fill('2026-11-19');p.locator('#attendanceTime').fill('09:00');p.locator('#attendanceReason').fill('SYN GPS indisponível');p.locator('#attendanceEvidence').set_input_files({'name':'SYN-proof.pdf','mimeType':'application/pdf','buffer':PDF});p.locator('[data-gs-action="AttendanceBookV4.saveManual"]').click();p.wait_for_function('(k)=>(JSON.parse(localStorage.getItem(k)).timeOccurrences||[]).some(o=>o.evidence)',arg=K)
  o=[o for o in state(p)['timeOccurrences'] if o.get('evidence')][0]
@@ -63,7 +63,7 @@ def leave_proof(p):
  with p.expect_event('dialog') as d:p.locator('[data-leave-action="proof"]').click()
  check('Comprovativo de baixa: pedido alterado a meio é recusado','Reabra o pedido' in d.value.message and not state(p)['leave'][0].get('document'))
  p.evaluate("()=>{HRLeaveUIV4.open('syn-proof');window.__during=s=>{s.synOutroModulo=1}}");p.locator('#leaveProofFile').set_input_files({'name':'SYN-proof.pdf','mimeType':'application/pdf','buffer':PDF});p.locator('[data-leave-action="proof"]').click();p.wait_for_function('k=>JSON.parse(localStorage.getItem(k)).leave[0].document?.synthetic',arg=K);check('Comprovativo de baixa: gravação de outro módulo a meio não recusa',p.evaluate('window.__changed')==2)
- return "HRLeaveUIV4.open('syn-proof')"
+ return "HRLeaveUIV4.open('syn-proof');document.querySelector('[data-leave-action=proof-open]').click()"
 def clinic_docs(p):
  import base64
  du='data:application/pdf;base64,'+base64.b64encode(PDF).decode()

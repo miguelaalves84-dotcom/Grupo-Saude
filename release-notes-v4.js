@@ -17,6 +17,8 @@
         'Stock: duas clínicas podem pedir material no mesmo momento sem uma apagar o pedido da outra.',
         'Privacidade: cada pessoa recebe só os seus registos de recursos humanos e conta corrente. As reclamações chegam só a quem tem essa permissão, e só das suas clínicas.',
         'Reclamações, marcações do Call Center, bolsa de horas, acolhimento e picagens fora da zona: quem tem acesso já consegue gravar.',
+        'Comprovativos (baixas, livro de ponto, talões e documentos das clínicas): pode tirar a fotografia com o telemóvel. As fotografias grandes são reduzidas sozinhas e o ficheiro fica num arquivo privado.',
+        'Ficha do colaborador: já se consegue guardar com a fotografia da pessoa. Antes, o programa recusava.',
         'Complete a sua ficha: já se guarda à primeira, e os avisos de demonstração deixaram de aparecer no programa verdadeiro.'
       ]
     },

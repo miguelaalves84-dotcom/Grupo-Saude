@@ -20,6 +20,8 @@ As secções estão num só botão: **Outras áreas de RH ▾**. Carregue nele e
 ## Ficha do colaborador
 Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas e ausências; documentos; financeiro e conta corrente; permissões e histórico.
 
+**Fotografia:** escolha uma fotografia (JPEG ou PNG) e carregue em **Guardar**. O programa reduz sozinho as fotografias grandes. Quem o pode fazer: CEO e Administração.
+
 **Dá consultas online?** (só na ficha dos médicos): escolha se o médico tem acesso às consultas online. Um médico de fora pode ficar a ver só essa área. Veja [Consultas online](consultas-online.md).
 
 ## Recrutamento
@@ -52,4 +54,4 @@ Depois de ligada, corre uma vez por dia, de manhã cedo. O que for apagado não 
 
 Os pedidos de consulta já marcados são limpos 72 horas depois da marcação, como até aqui.
 
-Atualizado em: 25/12/2026
+Atualizado em: 27/12/2026

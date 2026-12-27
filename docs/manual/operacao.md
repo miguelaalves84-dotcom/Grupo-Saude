@@ -25,7 +25,7 @@ Nos dias em que a clínica está fechada («Encerrado» no horário da ficha, ou
 2. Classifique os utentes que ainda faltam (Alta ou Continua) e carregue em **Guardar**.
 3. Confirme o quadro **Vagas dos técnicos** de hoje e de amanhã. Se sobraram vagas, deixe o número certo: não impede de fechar o dia.
 4. Em **Produtos no fecho**, escreva o que gastou. Se não gastou nada, carregue em **Registar produtos** (na lista de tarefas), deixe a zero e carregue em **Guardar**.
-5. Faça a folha de caixa: **Abrir Fecho de Caixa › + Folha de caixa**. Escreva o total e o multibanco e guarde.
+5. Faça a folha de caixa: **Abrir Fecho de Caixa › + Folha de caixa**. Escreva o total e o multibanco e guarde. Para juntar a fotografia do talão, escreva primeiro o valor e a data do depósito.
 6. Volte a **Operação › Operação diária › Fecho** e carregue em **Fechar dia e criar resumo**. Se faltar alguma coisa, o programa diz o quê.
 
 Pode guardar as vezes que quiser durante o dia. Se o médico fez mais consultas do que as marcadas de manhã, escreva o número real: a abertura não muda.

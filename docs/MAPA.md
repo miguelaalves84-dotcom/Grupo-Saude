@@ -28,7 +28,7 @@ Resumo: 9 áreas · 210 ficheiros de ecrã · 28 funções de servidor · 313 te
 | 6 | `launch-mode-v4.js` | 4 | Login obrigatório em todos os endereços. Os dados simulados (sem login) só existem nos ambientes de testes | — |
 | 7 | `session-guard-v4.js` | 5 | Sessão segura no endereço real (com login): | `session-guard-browser.py` |
 | 8 | `state-stamp-core-v4.js` | 1 | Marca de um valor: igual no programa e no servidor para o mesmo conteúdo, seja qual for a ordem dos campos. | `appstate-load.cjs` `block-rules.cjs` |
-| 9 | `server-sync-v4.js` | 25 | Ligação de todos os módulos ao servidor (ambiente de testes). | `role-load-browser.py` `server-sync-browser.py` |
+| 9 | `server-sync-v4.js` | 27 | Ligação de todos os módulos ao servidor (ambiente de testes). | `role-load-browser.py` `server-sync-browser.py` |
 | 10 | `deep-links-v4.js` | 0 | Ligações diretas: «#operation», «#stock», … abre esse módulo, se o perfil atual tiver acesso. | `small-modules.cjs` |
 | 11 | `clinic-specialties-core-v4.js` | 1 | Canonical clinic-specialty catalogue reader. No grants, writers or duplicate tables. | `runtime.cjs` |
 | 12 | `marketing-core-v4.js` | 28 | Marketing shares campaigns and canonical Call Center requests. No provider calls or automatic publication. | `marketing-postgres.cjs` `marketing.cjs` |
@@ -70,7 +70,7 @@ Resumo: 9 áreas · 210 ficheiros de ecrã · 28 funções de servidor · 313 te
 | 48 | `requests-core-v4.js` | 12 | Pedidos de consulta — regras do call center e das administrativas (sem IO; reutiliza state.requests). | `requests.cjs` `site-retention.cjs` |
 | 49 | `requests-ui-v4.js` | 19 | Pedidos de consulta — separadores do call center e das administrativas. | `requests-browser.py` |
 | 50 | `hr-leave-domain-v4.js` | 25 | Regras únicas de férias: dias efetivos, saldos, contexto e alterações auditadas. | `approvals-flow-browser.py` `browser.py` `consolidation.cjs` `improvements.cjs` `own-requests-browser.py` `performance.cjs` +3 |
-| 51 | `hr-leave-ui-v4.js` | 26 | Ficha de ausência, contexto de equipa e reagendamento parcial partilhados. | `browser.py` `performance.cjs` `profile-audit-browser.py` `rh-followup-browser.py` `runtime.cjs` `uploads-managers-browser.py` |
+| 51 | `hr-leave-ui-v4.js` | 26 | Ficha de ausência, contexto de equipa e reagendamento parcial partilhados. | `browser.py` `performance.cjs` `profile-audit-browser.py` `rh-followup-browser.py` `runtime.cjs` `server-sync-browser.py` +1 |
 | 52 | `hr-performance-domain-v4.js` | 15 | Avaliação e questionários: propostas e eventos append-only, sem decisões financeiras. | `browser.py` `performance.cjs` `runtime.cjs` |
 | 53 | `hr-performance-ui-v4.js` | 17 | Interface RH de desempenho e questionários. Todas as escritas passam pelo domínio. | `browser.py` `performance.cjs` `rh-development-browser.py` `runtime.cjs` `text-fields-browser.py` |
 | 54 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
@@ -79,7 +79,7 @@ Resumo: 9 áreas · 210 ficheiros de ecrã · 28 funções de servidor · 313 te
 | 57 | `v4-master-integrations.js` | 6 | V4 — integração: state.clinics é a única fonte de clínicas | — |
 | 58 | `funnel-drag.js` | 8 | V4 — mover cartões entre as fases do funil dos pedidos de consulta (Call Center → Pedidos de consulta). | `funnel-drag-browser.py` |
 | 59 | `clinic-single-source-v4.js` | 3 | Grupo Saúde V4 — fonte única de clínicas: state.clinics | `consolidation.cjs` |
-| 60 | `hr-master-v4.js` | 81 | Vínculo jurídico deriva do «Tipo de contrato» (um só campo para o mesmo facto). | `agenda-rh-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-expanded-browser.py` `audit-regressions.cjs` `consolidation.cjs` +23 |
+| 60 | `hr-master-v4.js` | 82 | Vínculo jurídico deriva do «Tipo de contrato» (um só campo para o mesmo facto). | `agenda-rh-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-expanded-browser.py` `audit-regressions.cjs` `consolidation.cjs` +23 |
 | 61 | `hr-rosters-overtime-v4.js` | 5 | Grupo Saúde V4 — Escalas mensais + horas extra | `approvals-flow-browser.py` `attendance.cjs` `rh-20261022-browser.py` `rh-followup-browser.py` |
 | 62 | `clinic-hr-architecture.js` | 29 | V4 — RH colaboradores/candidatos + ficha + documentos + livro de ponto | `runtime.cjs` |
 | 63 | `gs-enterprise.js` | 49 | Grupo Saúde V4 — Enterprise modules: Marketing, Financeiro, Relatórios, Segurança, alertas e governação | `consolidation.cjs` `global-audit.cjs` `profile-audit-browser.py` `runtime.cjs` |
@@ -108,7 +108,7 @@ Resumo: 9 áreas · 210 ficheiros de ecrã · 28 funções de servidor · 313 te
 | 86 | `finance-demo-v4.js` | 30 | Adaptador explícito de demonstração. O modo persistente usa exclusivamente a API autenticada. | `agenda-rh-browser.py` `design-system-browser.py` `finance-bonus-browser.py` `finance-cash-browser.py` `finance-inbox-browser.py` `finance-reorganization-browser.py` +4 |
 | 87 | `finance-ui-v4.js` | 78 | Uma apresentação financeira; domínio partilhado com o backend. | `agenda-rh-browser.py` `cash-required-browser.py` `cloudflare-publication.py` `consolidation.cjs` `design-system-browser.py` `documents-browser.py` +10 |
 | 88 | `communications-core-v4.js` | 4 | Four communication functions; migration keeps every previous custom address. | `document-workflows.cjs` `email-association.cjs` `runtime.cjs` |
-| 89 | `doc-viewer-v4.js` | 13 | Pré-visualização de documentos dentro do programa (sem descarregar) com «Imprimir». | `doc-viewer-browser.py` |
+| 89 | `doc-viewer-v4.js` | 16 | Pré-visualização de documentos dentro do programa (sem descarregar) com «Imprimir». | `doc-viewer-browser.py` |
 | 90 | `operation-sheets-v4.js` | 13 | Folhas em papel da Operação diária (uma só face A4 cada), para preencher à mão e depois inserir no programa. | `operation-sheets-browser.py` |
 | 91 | `communications-v4.js` | 24 | Recrutamento e configuração de comunicações. Sem credenciais nem envios simulados. | `candidate-pointer-browser.py` `candidates-navigation.cjs` `consolidation.cjs` `documents-browser.py` `hr-archive-browser.py` `hr-lifecycle-browser.py` +6 |
 | 92 | `first-fill-core-v4.js` | 4 | Primeiro preenchimento da ficha pelo próprio colaborador — regras partilhadas (programa e servidor). | `first-fill.cjs` |

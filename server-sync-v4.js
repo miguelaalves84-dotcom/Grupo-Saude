@@ -61,14 +61,25 @@
  /* «Ver como» do CEO: enquanto está a ver outra área nada é enviado nem recebido (só leitura). */const viewing=()=>{try{return !!ss?.getItem('gs-viewas-snapshot')}catch{return false}};
  /* Trava: se a cópia deste separador foi apagada ou substituída (sessão terminada, dados de partida), não é a da pessoa ligada: nunca se envia, senão o que falta parecia apagado. */
  const mine=s=>!!subject&&String(s.authenticatedSubject||'')===subject;
+ /* O servidor recusa um envio muito grande, e com ele iam todas as outras alterações por gravar. Segue por partes; um registo que sozinho já não cabe
+    (ex.: ficheiro enorme) é retirado e a pessoa é avisada, para não travar o resto. */
+ const FIT=window.GS_SYNC_MAX_BYTES||3.2e6,bytes=x=>new Blob([JSON.stringify(x)??'']).size;
+ function portion(changes){if(JSON.stringify(changes).length<FIT/3||bytes(changes)<=FIT)return{send:changes,big:[],more:false};
+  const send=[],big=[];let room=FIT,more=false;
+  for(const c of changes){const n=bytes(c)+1;if(n<=room){send.push(c);room-=n;continue}
+   if(c.list){const rows=[];for(const x of c.list.upsert){const m=bytes(x)+1;if(m>FIT-300)big.push({key:c.key,row:String(x.id)});else if(m<=room-300){rows.push(x);room-=m}else more=true}if(rows.length||c.list.remove.length)send.push({key:c.key,list:{upsert:rows,remove:c.list.remove}});continue}
+   if(n>FIT)big.push({key:c.key,sub:c.sub});else more=true}
+  return{send,big,more}}
  async function push(){if(!active||viewing()||readLocal().ceoViewingAs)return;if(busy){again=true;return}busy=true;try{const cur=readLocal();if(!mine(cur))return;
    /* Blocos que este perfil não pode gravar (o servidor recusaria): normalmente arrumações automáticas dos módulos; ficam só neste aparelho e não são enviados. */
    const ro=[...new Set(diff(cur,true).map(c=>c.key).filter(k=>!mayWrite(k)))];if(ro.length)console.info('[GSServerSync] não enviado (sem permissão):',ro.join(', '));
-   const changes=diff(cur);if(!changes.length)return;
+   const all=diff(cur);if(!all.length)return;const {send:changes,big,more}=portion(all);
+   if(big.length){const s=readLocal();for(const c of big){if(c.row!==undefined){const old=(base[c.key]||[]).find(x=>String(x.id)===c.row);s[c.key]=(s[c.key]||[]).flatMap(x=>String(x.id)!==c.row?[x]:old?[clone(old)]:[])}else{const has=c.sub===undefined?c.key in base:c.sub in(base[c.key]||{});setPath(s,c.key,c.sub,c.sub===undefined?base[c.key]:base[c.key]?.[c.sub],!has)}}writeLocal(s);rerender();notice('Um registo é grande demais para guardar e foi anulado. Se juntou um ficheiro, escolha um mais pequeno (até 3 MB).','warn');window.GSClientErrorsV4?.capture({msg:'Registo grande demais: '+[...new Set(big.map(c=>c.key))].join(', '),src:'server-sync-v4.js',type:'TooLarge'})}
+   if(more||big.length)again=true;if(!changes.length)return;const parts=new Map(changes.filter(c=>c.list&&all.find(x=>x.key===c.key)!==c).map(c=>[c.key,c.list]));
    const r=await fetch(API,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'content-type':'application/json'},body:JSON.stringify({changes})});
    if(r.status===401){stop('A sessão terminou. Inicie sessão de novo para continuar a gravar no servidor.');return}
    const d=await r.json();if(!r.ok)throw Error(d.error||'Falha ao gravar');
-   for(const x of d.done||[]){const [k,sk]=x.key.split('/');revs[x.key]=x.rev;/* não avança seq: entre a última leitura e esta gravação outra pessoa pode ter mudado dados, e só a leitura seguinte (pull) os traz */setPath(base,k,sk,sk===undefined?cur[k]:cur[k]?.[sk],sk!==undefined&&!(cur[k]&&sk in cur[k]))}
+   for(const x of d.done||[]){const [k,sk]=x.key.split('/');revs[x.key]=x.rev;/* não avança seq: entre a última leitura e esta gravação outra pessoa pode ter mudado dados, e só a leitura seguinte (pull) os traz */if(parts.has(k)){/* só seguiu uma parte da lista */const p=parts.get(k),up=new Map(p.upsert.map(r=>[String(r.id),r])),gone=new Set(p.remove),next=(base[k]||[]).filter(r=>!gone.has(String(r.id))).map(r=>{const u=up.get(String(r.id));up.delete(String(r.id));return u||r});base[k]=clone([...next,...up.values()]);continue}setPath(base,k,sk,sk===undefined?cur[k]:cur[k]?.[sk],sk!==undefined&&!(cur[k]&&sk in cur[k]))}
    /* Conta de acesso que acompanha a ficha do colaborador: avisa quando não foi possível dar/cortar o acesso. */
    {const acc=(d.done||[]).filter(x=>x.access&&['conflict','denied','error'].includes(x.access.status));if(acc.length)notice('Acesso ao programa não atualizado: '+acc.map(x=>{const e=cur.employees?.[x.key.split('/')[1]];return(e?.name||'colaborador')+' — '+(x.access.reason||x.access.status)}).join('; ')+'.','warn');const ok=(d.done||[]).filter(x=>['created','disabled'].includes(x.access?.status));if((d.done||[]).some(x=>x.access?.migratedTo)){/* ficha antiga convertida no servidor: recarrega para ficar com o código novo */setTimeout(()=>{try{ss?.setItem(FLAG,'1')}catch{}location.reload()},2500)}if(ok.length)notice(ok.map(x=>{const e=cur.employees?.[x.key.split('/')[1]];return(e?.name||'Colaborador')+(x.access.status==='created'?': já pode entrar com o Google do email da ficha':': acesso ao programa cortado')}).join('; ')+'.','ok')}
    let changedLocal=false;const local=readLocal();

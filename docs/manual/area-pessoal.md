@@ -11,6 +11,7 @@ Tudo o que é seu: dados, horário, ponto e agenda. Todos os colaboradores têm 
 - **Férias e ausências:** peça férias ou ausências. A Administração e o CEO aprovam ou recusam; a resposta chega ao sino.
   As férias da Administração e do CEO ficam logo marcadas, sem aprovação.
   - Se aparecer «A sessão ou os dados mudaram» ao enviar um comprovativo, o pedido foi alterado entretanto: abra-o de novo e envie outra vez.
+  - **Comprovativo de uma ausência:** abra o pedido, escolha o ficheiro em **Comprovativo da ausência** e carregue em **Anexar comprovativo**. Pode ser um PDF ou uma fotografia do telemóvel. Só a própria pessoa, o CEO e a Administração o abrem, em **Abrir anexo**.
 - **Bolsa de horas, formação e proteção de dados:** cada pedido segue para o sino da Administração e do CEO.
 - **Desempenho:** consulte a sua avaliação e responda aos questionários entre colegas, quando houver.
 - **Faturas (prestadores):** quem tem a permissão envia as suas próprias faturas em «As minhas faturas».
@@ -26,7 +27,7 @@ Na primeira entrada, o programa mostra os dados que faltam na sua ficha.
 **Área pessoal › Livro de ponto**
 O botão para marcar a entrada e a saída aparece logo no topo. A bolsa de horas fica por baixo.
 
-Registe as entradas e saídas. Se se enganou, peça a correção; a resposta chega ao sino.
+Registe as entradas e saídas. Se se enganou, peça a correção; a resposta chega ao sino. Pode juntar um comprovativo (PDF ou fotografia).
 
 ## Agenda
 **Área pessoal › Agenda**

@@ -15,7 +15,7 @@
         'Operação: nos dias com mais de uma semana, o histórico abre com o botão «Ver o histórico deste dia».',
         'Primeira abertura mais leve para administrativas, call center, médicos e técnicos: já não descarregam os ecrãs de gestão.',
         'O programa continua a funcionar mesmo quando há mais dados do que o navegador consegue guardar.',
-        'Se uma gravação falhar, a mensagem diz o motivo. O erro fica em Auditoria › Erros do programa.',
+        'Se uma gravação falhar, a mensagem diz o motivo. O programa volta a tentar sozinho e o erro fica em Auditoria › Erros do programa.',
         'Relatórios: corrigido um erro ao abrir quando ainda não há relatórios.'
       ]
     },

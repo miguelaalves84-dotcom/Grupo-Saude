@@ -84,6 +84,17 @@ try:
   po.evaluate("()=>document.querySelector('#operationAuditTrail').open=true");po.evaluate("()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close())");po.locator('[data-op-history-load]').click();po.locator('[data-history-event]').first.wait_for(timeout=8000)
   check('history of an old day opens on request',po.locator('#operationAuditTrail').inner_text().count('SYN antigo')>=1 and not eo);po.screenshot(path=str(OUT/'historico-dia-antigo.png'),full_page=True)
   co.close()
+  # gravação recusada pelo servidor: diz o motivo, regista o erro e volta a tentar sozinha
+  cf,pf,ef=open_as('u-ceo');fails=[];pf.evaluate('window.GS_SYNC_RETRY_MS=1500')
+  def once(r):
+   if r.request.method=='POST' and not fails:fails.append(1);return r.fulfill(status=500,content_type='application/json',body='{"error":"SYN avaria"}')
+   r.continue_()
+  pf.route('**/api/v4-extensions?resource=appstate',once)
+  pf.evaluate("()=>{const k='grupo_saude_v4_demo_2',s=JSON.parse(localStorage.getItem(k));s.requests=(s.requests||[]).concat([{id:'req-retry',name:'SYN',clinic:'algarfisio',stage:'Novo pedido'}]);localStorage.setItem(k,JSON.stringify(s))}")
+  pf.wait_for_function("()=>/SYN avaria/.test(document.getElementById('gsSyncNotice')?.textContent||'')",timeout=8000)
+  check('failed save shows the real reason, not a network error','Sem ligação' not in pf.locator('#gsSyncNotice').inner_text() and pf.evaluate("GSClientErrorsV4.captured.some(x=>x.msg.includes('SYN avaria'))"))
+  pf.wait_for_function("()=>GSServerSync.diff().length===0",timeout=10000)
+  check('and is retried on its own until saved',any(r.get('id')=='req-retry' for r in server()['appstate:requests']['v']) and not ef);cf.close()
   # sem sessão: continua demonstração
   cd=b.new_context();pd=cd.new_page();pd.goto(U+'/index.html');pd.wait_for_function('window.App');pd.wait_for_timeout(1500)
   check('without a session the app stays in demonstration',pd.evaluate("document.documentElement.dataset.sync")!='server')

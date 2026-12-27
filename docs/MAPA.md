@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 9 áreas · 209 ficheiros de ecrã · 28 funções de servidor · 309 testes · 49 permissões.
+Resumo: 9 áreas · 209 ficheiros de ecrã · 28 funções de servidor · 310 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -21,13 +21,13 @@ Resumo: 9 áreas · 209 ficheiros de ecrã · 28 funções de servidor · 309 te
 | # | Ficheiro | KB | Para que serve | Testes que o referem |
 |---|---|---|---|---|
 | 1 | `inline-handlers-v4.js` | 8 | Segurança (CSP sem 'unsafe-inline'): os botões antigos com onclick="…", onchange="…", oninput="…" e onkeydown="…" | `csp-strict-browser.py` `inline-handlers.cjs` |
-| 2 | `boot-guard-v4.js` | 1 | Arranque: o ecrã «A carregar…» nunca fica preso (antes estava escrito dentro de index.html; saiu para a regra de segurança CSP). | `small-modules.cjs` |
+| 2 | `boot-guard-v4.js` | 3 | Arranque: o ecrã «A carregar…» nunca fica preso (antes estava escrito dentro de index.html; saiu para a regra de segurança CSP). | `boot-files-browser.py` `small-modules.cjs` |
 | 3 | `boot-text-v4.js` | 0 | Arranque: texto do ecrã de carregamento depois de uma atualização (antes estava escrito dentro de index.html). | — |
-| 4 | `client-errors-v4.js` | 6 | Erros do programa. | `errors-panel-browser.py` |
+| 4 | `client-errors-v4.js` | 6 | Erros do programa. | `errors-panel-browser.py` `server-sync-browser.py` |
 | 5 | `field-errors-v4.js` | 10 | V4 — campos em falta ou inválidos ficam assinalados a vermelho, em todo o programa. | `field-errors-browser.py` |
 | 6 | `launch-mode-v4.js` | 4 | Login obrigatório em todos os endereços. Os dados simulados (sem login) só existem nos ambientes de testes | — |
 | 7 | `session-guard-v4.js` | 5 | Sessão segura no endereço real (com login): | `session-guard-browser.py` |
-| 8 | `server-sync-v4.js` | 21 | Ligação de todos os módulos ao servidor (ambiente de testes). | `role-load-browser.py` `server-sync-browser.py` |
+| 8 | `server-sync-v4.js` | 22 | Ligação de todos os módulos ao servidor (ambiente de testes). | `role-load-browser.py` `server-sync-browser.py` |
 | 9 | `deep-links-v4.js` | 0 | Ligações diretas: «#operation», «#stock», … abre esse módulo, se o perfil atual tiver acesso. | `small-modules.cjs` |
 | 10 | `clinic-specialties-core-v4.js` | 1 | Canonical clinic-specialty catalogue reader. No grants, writers or duplicate tables. | `runtime.cjs` |
 | 11 | `marketing-core-v4.js` | 28 | Marketing shares campaigns and canonical Call Center requests. No provider calls or automatic publication. | `marketing-postgres.cjs` `marketing.cjs` |

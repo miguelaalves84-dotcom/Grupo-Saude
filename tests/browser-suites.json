@@ -88,6 +88,7 @@
  "injection-browser",
  "dialogs-browser",
  "accessibility-browser",
+ "boot-files-browser",
  "role-load-browser",
  "server-sync-browser",
  "callcenter-tasks-browser",

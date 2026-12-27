@@ -51,6 +51,12 @@ Cada registo aparece numa linha curta. Ao carregar nele, a ficha completa abre �
 ## Novidades
 A janela **Novidades** mostra o que mudou em cada versão do programa.
 
+## Se a ligação estiver fraca ao abrir
+1. Aparece **A ligação está fraca** e o programa tenta de novo sozinho, até duas vezes. Espere uns segundos.
+2. Se não conseguir, aparece o botão **Tentar de novo**. Verifique o Wi-Fi ou os dados móveis e toque no botão.
+
+O que já estava gravado não se perde. Isto é igual para todas as funções.
+
 ## Se aparecer um aviso ao gravar
 - **«Sem ligação ao servidor»**: falta internet. O que escreveu fica neste aparelho e segue sozinho quando a ligação voltar. Não feche o programa antes disso.
 - **«Não foi possível gravar a última alteração»**: não é falta de internet. O programa volta a tentar. Se o aviso continuar, diga à Administração o que estava a fazer.

@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-27b',
+      date: '27/12/2026',
+      title: 'Abertura segura com rede fraca',
+      items: [
+        'Se uma parte do programa não chegar por causa da rede, ele tenta de novo sozinho em vez de abrir incompleto.',
+        'Se continuar a falhar, aparece o botão «Tentar de novo».'
+      ]
+    },
+    {
       id: '2026-12-27',
       date: '27/12/2026',
       title: 'Programa mais leve e mais seguro a gravar',

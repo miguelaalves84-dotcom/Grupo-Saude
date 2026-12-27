@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 9 áreas · 209 ficheiros de ecrã · 28 funções de servidor · 310 testes · 49 permissões.
+Resumo: 9 áreas · 209 ficheiros de ecrã · 28 funções de servidor · 312 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -31,7 +31,7 @@ Resumo: 9 áreas · 209 ficheiros de ecrã · 28 funções de servidor · 310 te
 | 9 | `deep-links-v4.js` | 0 | Ligações diretas: «#operation», «#stock», … abre esse módulo, se o perfil atual tiver acesso. | `small-modules.cjs` |
 | 10 | `clinic-specialties-core-v4.js` | 1 | Canonical clinic-specialty catalogue reader. No grants, writers or duplicate tables. | `runtime.cjs` |
 | 11 | `marketing-core-v4.js` | 28 | Marketing shares campaigns and canonical Call Center requests. No provider calls or automatic publication. | `marketing-postgres.cjs` `marketing.cjs` |
-| 12 | `access-policy-core-v4.js` | 4 | Shared role names and defaults. Saved role/individual overrides remain authoritative. | `agenda.cjs` `finance-cash.cjs` `finance-ui.cjs` `global-audit.cjs` `hr-portal.cjs` `improvements.cjs` +12 |
+| 12 | `access-policy-core-v4.js` | 4 | Shared role names and defaults. Saved role/individual overrides remain authoritative. | `access-matrix.cjs` `agenda.cjs` `finance-cash.cjs` `finance-ui.cjs` `global-audit.cjs` `hr-portal.cjs` +13 |
 | 13 | `role-load-v4.js` | 3 | Arranque mais leve: os módulos só de gestão (marketing, site, contabilidade, contratos, painéis…) não são descarregados | `role-load-browser.py` `role-load.cjs` |
 | 14 | `attendance-core-v4.js` | 31 | Canonical attendance rules. Existing events remain immutable; corrections are approved projections. | `accounting.cjs` `administrative-rosters-postgres.cjs` `administrative-rosters.cjs` `attendance-postgres.cjs` `attendance.cjs` `global-audit.cjs` +5 |
 | 15 | `administrative-rosters-core-v4.js` | 8 | Approved administrative shifts project into existing monthlyRosters; pending requests never do. | `administrative-rosters-postgres.cjs` `administrative-rosters.cjs` `chat-assistant.cjs` `module-dashboards.cjs` |

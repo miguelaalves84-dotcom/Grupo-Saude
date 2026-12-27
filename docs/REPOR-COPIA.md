@@ -21,3 +21,4 @@ A cópia diária sai às 3h para a caixa gruposaude.backup, cifrada, e fica lá 
 ## Ensaios
 - `tests/db-restore.cjs` corre em cada bateria: copia uma base temporária, repõe noutra e compara tudo.
 - 26/12/2026: ensaio com a estrutura verdadeira (50 tabelas, 141 regras, 24 índices, 3 gatilhos) e dados inventados. Resultado igual ao original. Os dados verdadeiros não foram usados.
+- 27/12/2026: novo ensaio com a versão atual do programa (50 tabelas, 141 regras, 24 índices, 3 gatilhos) e dados inventados. Cópia igual ao original; o programa leu e gravou na base reposta. A cópia automática das 03:00 desse dia existe e traz a estrutura.

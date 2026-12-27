@@ -7,6 +7,8 @@ module.exports=function fakeDb({clinics=[],people=[],employees=[]}={}){const set
   if(t.startsWith('insert into app_settings(key,value,updated_at) values($1,\'{"n":1}\'')){const cur=settings.get(p[0]);const n=cur?Number(cur.n)+1:1;settings.set(p[0],{n});return[{value:{n}}]}
   if(t.startsWith('select value from app_settings where key=$1')){const v=settings.get(p[0]);return v?[{value:v}]:[]}
   if(t.startsWith('insert into app_settings(key,value,updated_at) values($1,$2::jsonb,now()) on conflict(key) do nothing')){if(settings.has(p[0]))return[];settings.set(p[0],JSON.parse(p[1]));return[{key:p[0]}]}
+  /* lib/appstate-sql.js: número de ordem e dados na mesma instrução */
+  if(t.startsWith('with n as (insert into app_settings')){const n=Number(settings.get('appstate:__seq')?.n||0)+1,up=t.includes('update app_settings t set'),cur=settings.get(p[0]);settings.set('appstate:__seq',{n});if(up?!cur||Number(cur.rev)!==Number(p[2]):!!cur)return[];settings.set(p[0],{...JSON.parse(p[1]),seq:n});return[{n}]}
   if(t.startsWith('update app_settings set value=$2::jsonb')){const cur=settings.get(p[0]);if(!cur||Number(cur.rev)!==Number(p[2]))return[];settings.set(p[0],JSON.parse(p[1]));return[{key:p[0]}]}
   if(t.startsWith('update app_settings set value=value||')){const cur=settings.get(p[0]);if(cur)settings.set(p[0],{...cur,deleted:true});return[]}
   if(t.startsWith("select key,value from app_settings where key like 'hrdoc:%'"))return[...settings].filter(([k,v])=>k.startsWith('hrdoc:')&&String(v?.employeeId)===String(p[0])).map(([key,value])=>({key,value}));

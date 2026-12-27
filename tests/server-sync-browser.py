@@ -58,6 +58,13 @@ try:
    for p in (pa,pb):p.evaluate('GSServerSync.pull()')
    pa.wait_for_timeout(1100)
   check('receiving updates does not make the program send again (no loop)',len(posts)==0)
+  # muita gente na mesma lista: se o servidor disser que ficou por gravar, o programa volta a enviar sozinho
+  lost=[]
+  def crowded(route):
+   if route.request.method!='POST' or lost:return route.continue_()
+   lost.append(1);route.fulfill(status=200,content_type='application/json',body=json.dumps({'done':[],'conflicts':[],'denied':[],'busy':['requests']}))
+  pa.route('**/api/v4-extensions?resource=appstate',crowded);pa.evaluate(ADD,'disputado');pa.wait_for_function("GSServerSync.diff().length===0",timeout=10000,polling=100);pa.unroute_all()
+  check('a save the server could not finish is sent again on its own',lost==[1] and any(r['id']=='disputado' for r in server()['appstate:requests']['v']))
   # poupança: sem ninguém mexer, deixa de perguntar ao servidor (mostra aviso); ao tocar, atualiza logo
   ci=b.new_context(viewport={'width':1366,'height':860});ci.add_init_script('window.GS_SYNC_IDLE_MS=2500');ci.add_cookies([{'name':'gs_test_user','value':'u-adm','url':U}]);pi=ci.new_page();pulls=[]
   pi.on('request',lambda r:pulls.append(r.url) if 'resource=appstate' in r.url and '&since=' in r.url else None)

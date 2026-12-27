@@ -7,6 +7,13 @@ Para o CEO e a Administração.
 - Clínicas (ativar ou inativar), especialidades, tabelas do programa.
 - **Catálogo mestre de documentos:** em **Datas exigidas** escolha «Sem datas», «Data de início», «Data de validade», «Início e validade» ou «Início e fim».
 - **Permissões:** o que cada perfil e cada pessoa pode ver e fazer (ex.: Stock, Call Center, Marketing, Reclamações).
+  1. Abra **Funções e permissões** e carregue em **Gerir permissões**.
+  2. Marque ou desmarque o que cada função pode fazer.
+  3. Carregue em **Guardar tabela de acessos**.
+  - O que escolher vale no ecrã e no servidor. A pessoa nota a mudança quando reabrir o programa.
+  - A exceção de uma pessoa passa à frente da função dela.
+  - Só o CEO muda as permissões do CEO. O CEO nunca perde o acesso às configurações e à segurança.
+  - O Sócio tem sempre só o Painel do Sócio.
 
 ## Segurança
 **Administração do sistema › Segurança** — contas de acesso, permissões especiais (ex.: Call Center) e cópias de segurança.

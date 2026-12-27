@@ -68,6 +68,7 @@
    for(const c of d.conflicts||[]){const [k,sk]=c.key.split('/');revs[c.key]=c.rev;setPath(base,k,sk,c.value);setPath(local,k,sk,c.value);changedLocal=true}
    for(const raw of d.denied||[]){const k=String(raw).split(':')[0].trim();if(k in base){local[k]=clone(base[k])}else delete local[k];changedLocal=true}
    if(changedLocal){writeLocal(local);rerender();if(d.conflicts?.length)notice('Outra pessoa alterou os mesmos dados ao mesmo tempo. Foram carregados os dados mais recentes do servidor.','warn');if(d.denied?.length){const msgs=[...new Set(d.denied.map(x=>String(x).includes(': ')?String(x).split(': ').slice(1).join(': '):''))].filter(Boolean),keys=[...new Set(d.denied.filter(x=>!String(x).includes(': ')))];notice((msgs.length?msgs.join(' '):'Sem permissão para gravar: '+keys.join(', ')+'.')+' A alteração foi anulada.','warn')}}
+   /* listas muito disputadas que o servidor não conseguiu gravar agora: continuam por enviar e seguem já a seguir */if(d.busy?.length)again=true;
    saveMeta()}catch(e){failed('gravar',e)}finally{busy=false;if(again){again=false;schedule()}}}
  /* Falha a gravar ou a receber: distingue «sem rede» de um erro verdadeiro, que fica registado em Auditoria › Erros do programa (antes parecia sempre falta de rede). */
  const offline=e=>navigator.onLine===false||e?.name==='TypeError'&&/fetch|network|load failed/i.test(String(e?.message));

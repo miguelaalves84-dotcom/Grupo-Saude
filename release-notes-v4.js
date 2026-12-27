@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-27e',
+      date: '27/12/2026',
+      title: 'Muita gente a gravar ao mesmo tempo, e permissões iguais em todo o lado',
+      items: [
+        'Quando várias clínicas gravam no mesmo segundo, já nada se perde: o programa volta a tentar sozinho até ficar guardado.',
+        'As alterações dos colegas chegam sempre aos outros computadores. Antes, uma em cada cem podia falhar até reabrir o programa.',
+        'Funções e permissões: o que o CEO ou a Administração escolhe passa a valer também no servidor, e não só nos botões do ecrã.',
+        'Só o CEO muda as permissões do CEO, e o CEO nunca fica sem acesso às configurações.'
+      ]
+    },
+    {
       id: '2026-12-27d',
       date: '27/12/2026',
       title: 'Dois separadores ao mesmo tempo',

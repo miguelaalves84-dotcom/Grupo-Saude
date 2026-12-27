@@ -65,6 +65,10 @@ Evite alterar a mesma ficha nos dois ao mesmo tempo. Ao terminar a sessão num, 
 - **«Sem ligação ao servidor»**: falta internet. O que escreveu fica neste aparelho e segue sozinho quando a ligação voltar. Não feche o programa antes disso.
 - **«Não foi possível gravar a última alteração»**: não é falta de internet. O programa volta a tentar. Se o aviso continuar, diga à Administração o que estava a fazer.
 
+Se muita gente gravar no mesmo segundo, pode demorar um pouco mais: o programa tenta sozinho até ficar guardado. Não precisa de repetir.
+
+Se duas pessoas mudarem **o mesmo dia da mesma clínica** ao mesmo tempo, fica o que chegou primeiro. A segunda pessoa vê um aviso e repete a sua alteração.
+
 A Administração e o CEO veem estes erros em **Administração do sistema › Auditoria › Erros do programa**.
 
 ## Pausa automática

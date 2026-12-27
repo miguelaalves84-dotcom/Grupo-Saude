@@ -131,6 +131,25 @@ try:
   check('failed save shows the real reason, not a network error','Sem ligação' not in pf.locator('#gsSyncNotice').inner_text() and pf.evaluate("GSClientErrorsV4.captured.some(x=>x.msg.includes('SYN avaria'))"))
   pf.wait_for_function("()=>GSServerSync.diff().length===0",timeout=10000)
   check('and is retried on its own until saved',any(r.get('id')=='req-retry' for r in server()['appstate:requests']['v']) and not ef);cf.close()
+  # primeiro dia: ficha sem os campos que os módulos arrumam sozinhos -> nada é recusado e «Complete a sua ficha» grava
+  cs=b.new_context();cs.add_cookies([{'name':'gs_test_user','value':'u-ceo','url':U}]);made=cs.request.post(U+'/api/v4-extensions?resource=appstate',data={'changes':[{'key':'employees','sub':'u-tec','rev':server().get('appstate:employees/u-tec',{}).get('rev',0),'value':{'id':'u-tec','name':'SYN Técnico','role':'TECNICO/A','active':True,'clinics':['algarfisio'],'hr':{}}}]}).json();assert made['done'],made;cs.close()
+  cg,pg,eg=open_as('u-tec');MINE='appstate:employees/u-tec';deny=[];pg.on('response',lambda r:deny.extend((r.json().get('denied') or []) if r.request.method=='POST' and 'appstate' in r.url and r.ok else []))
+  pg.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k)),e=s.employees['u-tec'];e.specialties=['SYN Fisioterapia'];e.specialtyIds=['syn'];localStorage.setItem(k,JSON.stringify(s))}",K);pg.wait_for_timeout(1500)
+  check('fields the modules tidy on their own are not sent from the own file',not deny and pg.evaluate("GSServerSync.diff().length")==0)
+  pg.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k)),e=s.employees['u-tec'];e.hr={...e.hr,nationality:'Portuguesa'};localStorage.setItem(k,JSON.stringify(s))}",K);pg.wait_for_function("()=>GSServerSync.diff().length===0",timeout=8000)
+  check('the first fill of the own file is saved',not deny and server()[MINE]['v']['hr'].get('nationality')=='Portuguesa' and 'specialties' not in server()[MINE]['v'])
+  pg.evaluate("App.showView('clock')");pg.wait_for_timeout(500);check('no demonstration wording with a real session','sintétic' not in pg.locator('#clock').inner_text() and not eg);cg.close()
+  # duas clínicas (partes do mesmo bloco) ao mesmo tempo: ficam as duas; e novidades que chegam antes de gravar não são tapadas
+  api=lambda c,ch:c.request.post(U+'/api/v4-extensions?resource=appstate',data={'changes':ch}).json();ck2=b.new_context();ck2.add_cookies([{'name':'gs_test_user','value':'u-ceo','url':U}]);rev=lambda k:server().get('appstate:'+k,{}).get('rev',0)
+  LED=lambda *r:{'revision':0,'categories':[],'products':[],'suppliers':[],'balances':[],'movements':[],'requests':list(r),'orders':[],'priceHistory':[],'receipts':{},'minSnooze':{}}
+  assert api(ck2,[{'key':'stockLedgers','rev':rev('stockLedgers'),'value':{'algarfisio':LED(),'outra':LED()}},{'key':'vacationAdmin','rev':rev('vacationAdmin'),'value':{'a':1}}])['done']
+  # os dois passos seguem antes dos 0,7 s em que o programa junta alterações: o colega grava sempre primeiro
+  cm,pm,em=open_as('u-ceo')
+  PEER="async ch=>{await fetch('/api/v4-extensions?resource=appstate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({changes:[ch]})})}"
+  pm.evaluate("async([k,ch])=>{const s=JSON.parse(localStorage.getItem(k));s.stockLedgers.algarfisio.requests.push({id:'r-aqui'});localStorage.setItem(k,JSON.stringify(s));await("+PEER+")(ch)}",[K,{'key':'stockLedgers','rev':rev('stockLedgers'),'value':{'algarfisio':LED(),'outra':LED({'id':'r-outra'})}}])
+  pm.wait_for_function("()=>GSServerSync.diff().length===0",timeout=8000);led=server()['appstate:stockLedgers']['v'];check('two clinics saving stock at the same moment keep both',[r['id'] for r in led['algarfisio']['requests']]==['r-aqui'] and [r['id'] for r in led['outra']['requests']]==['r-outra'])
+  pm.evaluate("async([k,ch])=>{const s=JSON.parse(localStorage.getItem(k));s.vacationAdmin={...s.vacationAdmin,aqui:2};localStorage.setItem(k,JSON.stringify(s));await("+PEER+")(ch);await GSServerSync.pull()}",[K,{'key':'vacationAdmin','rev':rev('vacationAdmin'),'value':{'a':1,'colega':3}}]);pm.wait_for_timeout(2500)
+  check('news arriving before a save are never written over',server()['appstate:vacationAdmin']['v'].get('colega')==3 and not em);cm.close();ck2.close()
   # sem sessão: continua demonstração
   cd=b.new_context();pd=cd.new_page();pd.goto(U+'/index.html');pd.wait_for_function('window.App');pd.wait_for_timeout(1500)
   check('without a session the app stays in demonstration',pd.evaluate("document.documentElement.dataset.sync")!='server')

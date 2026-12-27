@@ -7,6 +7,20 @@
 
   const NOTES = [
     {
+      id: '2026-12-27f',
+      date: '27/12/2026',
+      title: 'Ensaio do primeiro dia: o que corrigimos',
+      items: [
+        'Operação: gravar o mesmo dia mais do que uma vez já fica sempre guardado. Antes, a segunda gravação de uma administrativa podia ser recusada.',
+        'Fecho: pode registar mais consultas do que as marcadas de manhã, e as vagas que ninguém preencheu já não impedem de fechar o dia.',
+        'Fecho: em «Registar consumo diário de produtos», o botão «Registar produtos» leva ao quadro. Se não houve consumo, deixe a zero e carregue em Guardar.',
+        'Stock: duas clínicas podem pedir material no mesmo momento sem uma apagar o pedido da outra.',
+        'Privacidade: cada pessoa recebe só os seus registos de recursos humanos e conta corrente. As reclamações chegam só a quem tem essa permissão, e só das suas clínicas.',
+        'Reclamações, marcações do Call Center, bolsa de horas, acolhimento e picagens fora da zona: quem tem acesso já consegue gravar.',
+        'Complete a sua ficha: já se guarda à primeira, e os avisos de demonstração deixaram de aparecer no programa verdadeiro.'
+      ]
+    },
+    {
       id: '2026-12-27e',
       date: '27/12/2026',
       title: 'Muita gente a gravar ao mesmo tempo, e permissões iguais em todo o lado',

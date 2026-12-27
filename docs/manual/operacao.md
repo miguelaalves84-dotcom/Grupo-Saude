@@ -23,7 +23,12 @@ Nos dias em que a clínica está fechada («Encerrado» no horário da ficha, ou
 ### Fecho
 1. Confirme os números do dia. Quem saiu durante o dia aparece com «Saiu às…».
 2. Classifique os utentes que ainda faltam (Alta ou Continua) e carregue em **Guardar**.
-3. Confirme o quadro **Vagas dos técnicos** de hoje e de amanhã.
+3. Confirme o quadro **Vagas dos técnicos** de hoje e de amanhã. Se sobraram vagas, deixe o número certo: não impede de fechar o dia.
+4. Em **Produtos no fecho**, escreva o que gastou. Se não gastou nada, carregue em **Registar produtos** (na lista de tarefas), deixe a zero e carregue em **Guardar**.
+5. Faça a folha de caixa: **Abrir Fecho de Caixa › + Folha de caixa**. Escreva o total e o multibanco e guarde.
+6. Volte a **Operação › Operação diária › Fecho** e carregue em **Fechar dia e criar resumo**. Se faltar alguma coisa, o programa diz o quê.
+
+Pode guardar as vezes que quiser durante o dia. Se o médico fez mais consultas do que as marcadas de manhã, escreva o número real: a abertura não muda.
 
 As administrativas preenchem os números, mas não veem as percentagens. O separador **Estatísticas** e a ocupação em % são só para o CEO e a Administração.
 Há também uma folha em papel do dia e fecho para imprimir.

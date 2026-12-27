@@ -12,6 +12,7 @@
    Dados: state.onlineConsults = [ … ] e state.onlineSettings = { clinics: { <id>: { on, ers, mbway, iban, holder } } }.
    Os ficheiros ficam só no servidor (lib/online-care-service.js); aqui há apenas nome, tipo e tamanho. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.GSOnlineCare=api})(typeof globalThis!=='undefined'?globalThis:this,()=>{'use strict';
+const canon=v=>(typeof module==='object'&&module.exports?require('./state-stamp-core-v4'):globalThis.GSStateStamp).text(v);
 const CARE_TEXT='2026-12-25';/* versão do texto que o utente aceita (site/index.html, careHtml): mudar as duas em conjunto */
 const KEEP_DAYS=7,OPEN_DAYS=30,MAX_FILES=10,DAY=864e5;
 const METHODS=['MB WAY','Transferência'];
@@ -126,7 +127,7 @@ function guard(state,a,old,next,at=new Date().toISOString()){const o=Array.isArr
   if(x.status==='Cancelada')run(()=>cancel(s,a,x.id,x.cancelReason,{at}));else if(x.status==='Terminada')run(()=>finish(s,a,x.id,{report:x.reportDone},{at}));else if(x.status!=='Marcada')deny('Estado inválido.')}
  return s.onlineConsults}
 function guardSettings(state,a,old,next){if(a.system==='site')return next;if(!isManager(a))deny('Só o CEO e a Administração ativam as consultas online.');const s={...state,onlineSettings:copy(old||{})};
- for(const [id,v] of Object.entries(next?.clinics||{})){if(JSON.stringify(v)===JSON.stringify(old?.clinics?.[id]))continue;run(()=>saveSetting(s,a,id,v))}return s.onlineSettings}
+ for(const [id,v] of Object.entries(next?.clinics||{})){if(canon(v)===canon(old?.clinics?.[id]))continue;run(()=>saveSetting(s,a,id,v))}return s.onlineSettings}
 /* Ao ler: o médico não recebe contactos nem o código; quem marca não recebe os nomes dos exames (só quantos são). */
 function redact(state,a,v){const s={...state,onlineConsults:copy(Array.isArray(v)?v:[])};if(a.system==='site')return s.onlineConsults;
  return visible(s,a).map(c=>{if(own(a,c)){const {phone,email,code,...x}=c;return{...x,history:[]}}const {files,...x}=c;return{...x,fileCount:(files||[]).length}})}

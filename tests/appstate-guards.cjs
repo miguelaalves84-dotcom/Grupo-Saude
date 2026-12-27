@@ -46,6 +46,9 @@ const write=async(p,key,value,sub)=>{const r=await read(p),k=sub?key+'/'+sub:key
  await write(adm,'days',day,'2026-11-24_a');
  w=await write(adm,'days',{...day,cash:{...day.cash,status:'Validada'}},'2026-11-24_a');assert.ok(w.denied.length,'administrativa cannot validate cash');
  w=await write(adm,'days',{...day,open:{saved:true,professionals:[{...day.open.professionals[0],openingBooked:12,currentBooked:12}]}},'2026-11-24_a');assert.ok(w.denied.length,'cannot change locked opening');
+ w=await write(adm,'days',{...day,open:{saved:true,professionals:[{...day.open.professionals[0],currentBooked:12}]}},'2026-11-24_a');assert.ok(w.denied.length,'cannot change booked numbers without a closing');
+ w=await write(adm,'days',{...day,open:{saved:true,professionals:[{...day.open.professionals[0],currentBooked:17}]},close:{professionals:[{rowId:'d1',done:16,missed:1,finalBooked:17}]}},'2026-11-24_a');assert.deepEqual(w.denied,[],'closing with more consultations than booked in the morning is saved');
+ await write(boss,'days',day,'2026-11-24_a');
  w=await write(adm,'days',{...day,history:[]},'2026-11-24_a');assert.ok(w.denied.length,'cannot erase day history');
  w=await write(adm,'days',{...day,history:[...day.history,{action:'Período'}]},'2026-11-24_a');assert.equal(w.denied.length,0,'normal day update works');
  w=await write(boss,'days',{...day,history:[...day.history,{action:'Período'}],cash:{...day.cash,status:'Validada'}},'2026-11-24_a');assert.equal(w.denied.length,0,'Administração validates');

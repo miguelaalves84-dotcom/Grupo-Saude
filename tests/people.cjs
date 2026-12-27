@@ -25,6 +25,6 @@ const base=()=>({currentUser:'u1',users:[{id:'u1',name:'CEO',role:'CEO',active:t
   const now=new Date().toISOString();assert.equal((await w(people[1],'lastAccess',{tec:now})).denied.length,0);assert.equal((await w(people[2],'lastAccess',{med:now})).denied.length,0);
   assert.deepEqual(Object.keys(await rd(people[1],'lastAccess')),['tec']);assert.deepEqual(Object.keys(await rd(people[0],'lastAccess')).sort(),['med','tec']);
   assert.equal((await w(people[1],'lastAccess',{tec:now,med:'2020-01-01T00:00:00Z'})).denied.length,1,'não altera o de outro');
-  assert.equal((await w(people[1],'lastAccess',{tec:'2999-01-01T00:00:00Z'})).denied.length,1,'não regista no futuro');
+  assert.equal((await w(people[1],'lastAccess',{tec:'2999-01-01T00:00:00Z'})).denied.length,0);assert.ok(Date.parse((await rd(people[1],'lastAccess')).tec)<=Date.now(),'relógio adiantado: fica a hora do servidor');
   assert.equal((await w(people[1],'celebrationSettings',{birthday:'hack'})).denied.length,1)});
  console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error(e);process.exit(1)});

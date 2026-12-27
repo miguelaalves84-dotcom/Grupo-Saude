@@ -15,6 +15,13 @@ Tudo o que é seu: dados, horário, ponto e agenda. Todos os colaboradores têm 
 - **Desempenho:** consulte a sua avaliação e responda aos questionários entre colegas, quando houver.
 - **Faturas (prestadores):** quem tem a permissão envia as suas próprias faturas em «As minhas faturas».
 
+### Complete a sua ficha
+Na primeira entrada, o programa mostra os dados que faltam na sua ficha.
+1. Preencha o que souber e guarde. Pode carregar em **Mais tarde** e acabar noutro dia.
+2. Só se preenchem campos vazios. Para mudar um dado já preenchido, envie um pedido em **Os meus dados**.
+
+**Quem vê os seus registos:** só a pessoa, o CEO e a Administração (medicina do trabalho, avaliações, conversas individuais, bolsa de horas, acolhimento).
+
 ## Livro de ponto
 **Área pessoal › Livro de ponto**
 O botão para marcar a entrada e a saída aparece logo no topo. A bolsa de horas fica por baixo.
@@ -30,4 +37,4 @@ Para escolher o que ver:
 
 Use **Ver o dia completo** para os detalhes.
 
-Atualizado em: 26/12/2026
+Atualizado em: 27/12/2026

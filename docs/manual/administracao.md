@@ -22,5 +22,6 @@ Proteções que funcionam sozinhas (não é preciso fazer nada):
 **Administração do sistema › Auditoria**
 - Registo de quem fez o quê.
 - **Erros do programa:** erros do servidor e dos ecrãs, agrupados por semana. O CEO recebe um email quando surgem erros novos.
+- **Email de apoio da caixa de documentos:** é o contacto que aparece nos emails automáticos («Para qualquer dúvida escreva para…»). Fica nas definições do servidor. Para o mudar, o CEO pede a quem trata do programa.
 
-Atualizado em: 24/12/2026
+Atualizado em: 27/12/2026

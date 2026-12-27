@@ -7,6 +7,14 @@
 
   const NOTES = [
     {
+      id: '2026-12-27c',
+      date: '27/12/2026',
+      title: 'Contactos da equipa mais protegidos',
+      items: [
+        'O email de apoio da caixa de documentos passou do código para as definições do servidor. Os emails que recebe não mudam.'
+      ]
+    },
+    {
       id: '2026-12-27b',
       date: '27/12/2026',
       title: 'Abertura segura com rede fraca',

@@ -75,9 +75,9 @@ with sync_playwright() as pw:
                 # 1) Colaborador com escala: ecrã, regra dos 2 minutos e GPS
                 ctx, p = open_page(browser, 'test_adm', device, theme, '08:57', INSIDE)
                 check('big punch button shows next marking', 'Picar entrada' in p.locator('.punch-button').inner_text())
-                gps_ok = nudge_until(p, INSIDE, "document.getElementById('attendanceGpsCard').dataset.state==='ok'&&document.getElementById('attendanceGpsDetail').innerText.includes('precisão 12 m')")
+                gps_ok = nudge_until(p, INSIDE, "document.getElementById('attendanceGpsCard').dataset.state==='ok'&&document.getElementById('attendanceGpsDetail').innerText.includes('precisão 12 m')&&document.getElementById('attendanceGpsDetail').innerText.includes('a ~')")  # tudo na mesma leitura: uma nova verificação esvazia o cartão por instantes
                 if not gps_ok: print(json.dumps({'diagnostic': 'gps card', 'state': p.evaluate("document.getElementById('attendanceGpsCard').dataset.state"), 'detail': p.locator('#attendanceGpsDetail').inner_text()}, ensure_ascii=False), flush=True)
-                check('GPS card ok with approximate distance and precision', gps_ok and 'a ~' in p.locator('#attendanceGpsDetail').inner_text())
+                check('GPS card ok with approximate distance and precision', gps_ok)
                 check('entry blocked 3 minutes early with visible reason', nudge_until(p, INSIDE, "document.querySelector('.punch-button').disabled&&document.getElementById('attendancePunchWhy').textContent.includes('08:58')"))
                 p.clock.set_system_time(at('08:58')); relocate(p, INSIDE)
                 check('entry allowed 2 minutes early', nudge_until(p, INSIDE, "!document.querySelector('.punch-button').disabled"))
@@ -145,12 +145,12 @@ with sync_playwright() as pw:
                 p.evaluate('ClinicMasterV4.master()')
                 check('clinic list flags missing GPS', p.locator('[data-gps-missing]').count() == 1 and p.locator('[data-gps-state="missing"]').count() == 1)
                 p.evaluate("ClinicMasterV4.edit('syn-gps')")
-                check('radius range 20-100', p.locator('#cmRadius').get_attribute('min') == '20' and p.locator('#cmRadius').get_attribute('max') == '100')
+                check('radius range 20-150', p.locator('#cmRadius').get_attribute('min') == '20' and p.locator('#cmRadius').get_attribute('max') == '150')
                 ctx.set_geolocation(INSIDE); p.locator('[data-cm-action="testGPS"]').click(); p.wait_for_function("document.getElementById('cmGpsResult')&&/Nada foi gravado/.test(document.getElementById('cmGpsResult').textContent)")
                 check('test here reports inside without saving', 'seria aceite' in p.locator('#cmGpsResult').inner_text())
                 ctx.set_geolocation(INSIDE); p.locator('[data-cm-action="captureGPS"]').click(); p.wait_for_function("/Raio proposto/.test(document.getElementById('cmGpsResult').textContent)")
                 r = int(p.locator('#cmRadius').input_value())
-                check('assistant proposes radius from precision', 20 <= r <= 100 and p.locator('#cmLat').input_value().startswith('39.466'))
+                check('assistant proposes radius from precision', 20 <= r <= 150 and p.locator('#cmLat').input_value().startswith('39.466'))
                 ctx.close(); ctx.browser.close()
     finally:
         (OUT / 'attendance-gps-results.json').write_text(json.dumps(results, indent=2))

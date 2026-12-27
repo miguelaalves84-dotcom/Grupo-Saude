@@ -5,6 +5,14 @@ Para o CEO e a Administração (e quem tiver as permissões de cada separador).
 ## Clínicas
 **Gestão › Clínicas**
 Ficha de cada clínica: morada, contactos, horário, especialidades e equipa.
+
+**Distância para marcar o ponto.** Cada clínica tem um limite, entre 20 e 150 metros. Se alguém estiver dentro da clínica e o programa disser que está fora:
+1. Abra **Gestão › Clínicas** e a ficha da clínica.
+2. Vá a **Raio autorizado para marcação de ponto (metros)** e escreva um valor maior.
+3. Carregue em **Guardar alterações**.
+
+Quem o pode fazer: CEO e Administração.
+
 Uma clínica inativa continua na lista com a etiqueta «Inativa» e pode ser reativada. Enquanto inativa, não aparece na operação, nas marcações nem no site.
 
 ## Reclamações

@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-27g',
+      date: '27/12/2026',
+      title: 'Documentos pessoais cifrados e distância do ponto até 150 metros',
+      items: [
+        'Baixas, comprovativos do ponto, documentos dos colaboradores e documentos das clínicas ficam cifrados no servidor, como já acontecia com os recibos, as faturas e os talões. Só o programa os consegue abrir, e só para quem tem acesso.',
+        'Clínicas: a distância permitida para marcar o ponto pode ir até 150 metros (antes, até 100). Aumente-a se, dentro da clínica, a localização falhar.'
+      ]
+    },
+    {
       id: '2026-12-27f',
       date: '27/12/2026',
       title: 'Ensaio do primeiro dia: o que corrigimos',

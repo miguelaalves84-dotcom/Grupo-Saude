@@ -21,4 +21,6 @@ As caixas de email são lidas de 15 em 15 minutos, das 8h às 21h.
 ## Faturas dos prestadores
 Os prestadores enviam as suas faturas em **Área pessoal › As minhas faturas** (permissão «Enviar as próprias faturas»).
 
-Atualizado em: 24/12/2026
+**Médicos:** em **Financeiro**, cada médico vê a sua conta corrente e as suas faturas. Nunca vê as dos colegas.
+
+Atualizado em: 27/12/2026

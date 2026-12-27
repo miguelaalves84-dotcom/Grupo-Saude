@@ -18,7 +18,7 @@ Uma clínica inativa continua na lista com a etiqueta «Inativa» e pode ser rea
 ## Reclamações
 **Gestão › Reclamações**
 - Registar: preencha a reclamação, junte documentos e carregue em **Guardar reclamação e documentos**.
-- Quem não é da gestão vê e regista só as reclamações das suas clínicas. Uma reclamação nunca se apaga.
+- O Call Center, os técnicos e os médicos não têm acesso às reclamações. As administrativas veem e registam só as das suas clínicas. Uma reclamação nunca se apaga.
 - Cada reclamação tem **Prazo e etapa**, **Linha cronológica** e **Histórico auditável**.
 - **Preparar email à advogada** prepara o envio com os documentos.
 - No telemóvel, as datas também estão em **Filtros**, para a lista aparecer logo.

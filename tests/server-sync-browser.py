@@ -48,6 +48,16 @@ try:
   for v in ['operation','wait','dashboard','clinics','hr','clock']:pb.evaluate('v=>App.showView(v)',v);pb.wait_for_timeout(250)
   check('pages open in server mode without errors',not ea and not eb)
   pb.screenshot(path=str(OUT/'server-sync-ceo.png'))
+  # duas pessoas gravam quase ao mesmo tempo: quem grava em segundo também recebe o que a outra gravou antes
+  ADD="i=>{const k='grupo_saude_v4_demo_2',s=JSON.parse(localStorage.getItem(k));s.requests=(s.requests||[]).concat([{id:i,name:'SYN',clinic:'algarfisio',stage:'Novo pedido'}]);localStorage.setItem(k,JSON.stringify(s))}"
+  pa.evaluate(ADD,'quase-1');pa.wait_for_function("GSServerSync.diff().length===0",timeout=10000,polling=100);pb.evaluate(ADD,'quase-2');pb.wait_for_function("GSServerSync.diff().length===0",timeout=10000,polling=100)
+  pb.evaluate('GSServerSync.pull()');pb.wait_for_timeout(800)
+  check('saving right after someone else does not hide their change',pb.evaluate("()=>{const r=JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')).requests.map(x=>x.id);return r.includes('quase-1')&&r.includes('quase-2')}"))
+  posts=[];[p.on('request',lambda r:posts.append(r.url) if r.method=='POST' and 'appstate' in r.url else None) for p in (pa,pb)]
+  for _ in range(3):
+   for p in (pa,pb):p.evaluate('GSServerSync.pull()')
+   pa.wait_for_timeout(1100)
+  check('receiving updates does not make the program send again (no loop)',len(posts)==0)
   # poupança: sem ninguém mexer, deixa de perguntar ao servidor (mostra aviso); ao tocar, atualiza logo
   ci=b.new_context(viewport={'width':1366,'height':860});ci.add_init_script('window.GS_SYNC_IDLE_MS=2500');ci.add_cookies([{'name':'gs_test_user','value':'u-adm','url':U}]);pi=ci.new_page();pulls=[]
   pi.on('request',lambda r:pulls.append(r.url) if 'resource=appstate' in r.url and '&since=' in r.url else None)
@@ -59,6 +69,25 @@ try:
   pi.mouse.click(400,300);pi.wait_for_timeout(800)
   check('touching the screen updates at once and removes the notice',not pi.evaluate('GSServerSync.paused') and pi.locator('#gsSyncPaused').count()==0 and len(pulls)>n0)
   ci.close()
+  # dois separadores da mesma pessoa: o que o primeiro grava enquanto o segundo abre (com resposta lenta) não se perde nem leva dados de partida
+  WR="([i,n])=>{const k='grupo_saude_v4_demo_2',s=JSON.parse(localStorage.getItem(k));s.requests=(s.requests||[]).filter(x=>x.id!==i).concat([{id:i,name:'SYN',clinic:'algarfisio',stage:'Novo pedido',notes:n}]);localStorage.setItem(k,JSON.stringify(s))}"
+  RD="()=>Object.fromEntries((JSON.parse(localStorage.getItem('grupo_saude_v4_demo_2')).requests||[]).map(x=>[x.id,x.notes]))"
+  notes=lambda:{x['id']:x.get('notes') for x in server().get('appstate:requests',{}).get('v',[])}
+  ct,t1,et=open_as('u-ceo');SAVED="()=>GSServerSync.diff().length===0"
+  t1.evaluate(WR,['tab-a','v1']);t1.wait_for_function(SAVED,timeout=10000,polling=100);t2=ct.new_page();held=[];during=[]
+  def late(route):
+   if held:return route.continue_()
+   held.append(1);old=route.fetch();t1.evaluate(WR,['tab-b','novo']);t1.evaluate(WR,['tab-a','v2']);t1.wait_for_timeout(1800);during.append(notes());during.append([k for k in server() if '/test_' in k]);route.fulfill(response=old)
+  t2.route('**/api/v4-extensions?resource=appstate&since=0',late);t2.goto(U+'/index.html');t2.wait_for_function("document.documentElement.dataset.syncBoot==='done'&&window.App&&window.GSServerSync?.active",timeout=30000)
+  check('two tabs: what the first saves while the second opens reaches the server',during[0].get('tab-a')=='v2' and during[0].get('tab-b')=='novo')
+  check('two tabs: no demo data is sent while the second opens',during[1]==[])
+  t1.evaluate(WR,['tab-c','do 1']);t2.evaluate(WR,['tab-d','do 2'])
+  for t in (t1,t2):t.wait_for_function(SAVED,timeout=10000,polling=100)
+  for t in (t1,t2):t.evaluate('GSServerSync.pull()');t.wait_for_timeout(700)
+  want={'tab-a':'v2','tab-b':'novo','tab-c':'do 1','tab-d':'do 2'};has=lambda d:all(d.get(k)==v for k,v in want.items())
+  check('two tabs: changes from both are kept, on the server and in each tab',has(notes()) and has(t1.evaluate(RD)) and has(t2.evaluate(RD)))
+  t2.evaluate("()=>{localStorage.removeItem('grupo_saude_v4_demo_2')}");t1.wait_for_timeout(500);t1.evaluate(WR,['tab-e','depois']);t1.wait_for_function(SAVED,timeout=10000,polling=100)
+  check('two tabs: clearing the device copy in one never deletes data on the server',has(notes()) and notes().get('tab-e')=='depois' and not et);ct.close()
   # limite do navegador: com mais dados do que ele guarda, o programa continua a trabalhar, grava no servidor e nunca apaga dias
   K='grupo_saude_v4_demo_2';ck,pk,ek=open_as('u-ceo');p2=ck.new_page();e2=[];p2.on('pageerror',lambda e:e2.append(str(e)));p2.goto(U+'/index.html');p2.wait_for_function("document.documentElement.dataset.syncBoot==='done'&&window.App&&window.GSServerSync?.active",timeout=30000)
   days0=len([k for k in server() if k.startswith('appstate:days/')])

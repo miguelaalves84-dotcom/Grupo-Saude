@@ -27,7 +27,7 @@ Resumo: 9 áreas · 209 ficheiros de ecrã · 28 funções de servidor · 310 te
 | 5 | `field-errors-v4.js` | 10 | V4 — campos em falta ou inválidos ficam assinalados a vermelho, em todo o programa. | `field-errors-browser.py` |
 | 6 | `launch-mode-v4.js` | 4 | Login obrigatório em todos os endereços. Os dados simulados (sem login) só existem nos ambientes de testes | — |
 | 7 | `session-guard-v4.js` | 5 | Sessão segura no endereço real (com login): | `session-guard-browser.py` |
-| 8 | `server-sync-v4.js` | 22 | Ligação de todos os módulos ao servidor (ambiente de testes). | `role-load-browser.py` `server-sync-browser.py` |
+| 8 | `server-sync-v4.js` | 23 | Ligação de todos os módulos ao servidor (ambiente de testes). | `role-load-browser.py` `server-sync-browser.py` |
 | 9 | `deep-links-v4.js` | 0 | Ligações diretas: «#operation», «#stock», … abre esse módulo, se o perfil atual tiver acesso. | `small-modules.cjs` |
 | 10 | `clinic-specialties-core-v4.js` | 1 | Canonical clinic-specialty catalogue reader. No grants, writers or duplicate tables. | `runtime.cjs` |
 | 11 | `marketing-core-v4.js` | 28 | Marketing shares campaigns and canonical Call Center requests. No provider calls or automatic publication. | `marketing-postgres.cjs` `marketing.cjs` |
@@ -116,7 +116,7 @@ Resumo: 9 áreas · 209 ficheiros de ecrã · 28 funções de servidor · 310 te
 | 94 | `workspace-shell-v4.js` | 70 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 95 | `gs-topnav-v4.js` | 21 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 96 | `gs-searchbar-v4.js` | 6 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 97 | `release-notes-v4.js` | 42 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 97 | `release-notes-v4.js` | 43 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 98 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 99 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 100 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |

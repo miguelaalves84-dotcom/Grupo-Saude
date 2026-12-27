@@ -57,6 +57,10 @@ A janela **Novidades** mostra o que mudou em cada versão do programa.
 
 O que já estava gravado não se perde. Isto é igual para todas as funções.
 
+## Usar o programa em dois separadores
+Pode ter o programa aberto em dois separadores do mesmo navegador. O que muda num aparece no outro uns segundos depois.
+Evite alterar a mesma ficha nos dois ao mesmo tempo. Ao terminar a sessão num, termina nos dois.
+
 ## Se aparecer um aviso ao gravar
 - **«Sem ligação ao servidor»**: falta internet. O que escreveu fica neste aparelho e segue sozinho quando a ligação voltar. Não feche o programa antes disso.
 - **«Não foi possível gravar a última alteração»**: não é falta de internet. O programa volta a tentar. Se o aviso continuar, diga à Administração o que estava a fazer.

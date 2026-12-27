@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-27d',
+      date: '27/12/2026',
+      title: 'Dois separadores ao mesmo tempo',
+      items: [
+        'Corrigido: com o programa aberto em dois separadores, o que gravava num enquanto o outro abria podia perder-se. Agora fica tudo guardado.',
+        'Corrigido: se gravasse logo a seguir a um colega, a alteração dele podia só aparecer quando voltasse a abrir o programa.'
+      ]
+    },
+    {
       id: '2026-12-27c',
       date: '27/12/2026',
       title: 'Contactos da equipa mais protegidos',

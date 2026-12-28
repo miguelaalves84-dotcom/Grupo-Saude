@@ -24,6 +24,29 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
 
 **Dá consultas online?** (só na ficha dos médicos): escolha se o médico tem acesso às consultas online. Um médico de fora pode ficar a ver só essa área. Veja [Consultas online](consultas-online.md).
 
+## Terminais de ponto
+**Área pessoal › Livro de ponto › Terminais de ponto** (CEO e Administração)
+
+**Ainda não está a uso.** Começa quando os terminais chegarem às clínicas. Até lá, o ponto marca-se no telemóvel.
+
+O terminal reconhece a pessoa (cara, impressão digital ou cartão) e envia ao programa só o número, a data e a hora. A cara nunca chega ao programa.
+
+Para ligar um terminal:
+1. Em **Terminais**, escolha a clínica, escreva o nome (ex.: Entrada) e carregue em **Acrescentar**.
+2. Copie o endereço que aparece e escreva-o no terminal. O endereço só aparece uma vez. Se o perder, carregue em **Nova chave**.
+3. Em **Números**, carregue em **Dar número a quem falta**.
+4. Registe cada pessoa no terminal com o mesmo número.
+5. Volte a **Terminais** e carregue em **Ligar**.
+
+Como o programa regista:
+- Percebe pela ordem e pelo horário se é entrada, almoço, regresso ou saída.
+- Se a pessoa passar duas vezes em menos de 5 minutos, conta só uma.
+- Quem chega antes da hora fica com a hora real da chegada.
+- As saídas extraordinárias marcam-se no telemóvel. O regresso pode ser no terminal.
+- Sem internet, o terminal guarda as marcações e envia-as depois, com a hora certa.
+
+**Por resolver** mostra as marcações que não entraram no livro de ponto e o motivo (ex.: número sem colaborador, falta o regresso do almoço). Corrija a causa e registe o que faltar.
+
 ## Recrutamento
 **Recrutamento (Quadro e Vagas)**
 - As candidaturas chegam do site (origem «Site») e do email gruposaude.rh@gmail.com.
@@ -54,4 +77,4 @@ Depois de ligada, corre uma vez por dia, de manhã cedo. O que for apagado não 
 
 Os pedidos de consulta já marcados são limpos 72 horas depois da marcação, como até aqui.
 
-Atualizado em: 27/12/2026
+Atualizado em: 28/12/2026

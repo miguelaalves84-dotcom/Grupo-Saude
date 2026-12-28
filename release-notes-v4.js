@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-28',
+      date: '28/12/2026',
+      title: 'Preparação dos terminais de ponto',
+      items: [
+        'Livro de ponto: o CEO e a Administração têm o botão «Terminais de ponto», para ligar os terminais de reconhecimento facial quando chegarem às clínicas. A ligação está desligada: por agora, o ponto continua a marcar-se no telemóvel.',
+        'O terminal envia só o número da pessoa, a data e a hora. A cara fica no terminal e nunca chega ao programa.'
+      ]
+    },
+    {
       id: '2026-12-27g',
       date: '27/12/2026',
       title: 'Documentos pessoais cifrados e distância do ponto até 150 metros',

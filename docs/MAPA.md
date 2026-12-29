@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 315 testes · 49 permissões.
+Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 316 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 

@@ -50,6 +50,7 @@ Como o programa regista:
 ## Recrutamento
 **Recrutamento (Quadro e Vagas)**
 - As candidaturas chegam do site (origem «Site») e do email gruposaude.rh@gmail.com.
+- Se o programa não conseguir ler a caixa de email durante algum tempo, as candidaturas não se perdem: entram quando a leitura voltar.
 - Quem envia email sem currículo recebe um pedido automático de CV (no máximo uma vez por semana). O texto muda-se em **Recrutamento › Caixa de email › Pedido de currículo**.
 - **Criar colaborador a partir de um candidato:**
   1. Abra a candidatura e escolha criar colaborador.
@@ -77,4 +78,4 @@ Depois de ligada, corre uma vez por dia, de manhã cedo. O que for apagado não 
 
 Os pedidos de consulta já marcados são limpos 72 horas depois da marcação, como até aqui.
 
-Atualizado em: 28/12/2026
+Atualizado em: 29/12/2026

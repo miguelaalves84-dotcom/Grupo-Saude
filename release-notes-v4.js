@@ -7,6 +7,14 @@
 
   const NOTES = [
     {
+      id: '2026-12-29',
+      date: '29/12/2026',
+      title: 'Emails de candidaturas e de documentos',
+      items: [
+        'Corrigido: desde 22 de dezembro, o programa não lia os emails das candidaturas nem os da caixa de documentos. Os emails recebidos nesses dias não se perderam: entram no programa depois desta correção.'
+      ]
+    },
+    {
       id: '2026-12-28',
       date: '28/12/2026',
       title: 'Preparação dos terminais de ponto',

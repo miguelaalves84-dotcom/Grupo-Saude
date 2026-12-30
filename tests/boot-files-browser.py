@@ -30,5 +30,11 @@ try:
   check('button is big enough to touch',btn.bounding_box()['height']>=44)
   btn.click();p.wait_for_function(READY,timeout=20000);p.wait_for_load_state('load');check('button opens the program',not e and p.locator('#gsBootRetry').count()==0)
   p.evaluate("()=>{const s=document.createElement('script');s.src='nao-existe.js';document.body.append(s)}");p.wait_for_timeout(600);check('a file missing after opening does not interrupt the work',p.evaluate('!GSBootFiles.failed'));c.close()
+  # Livro de ponto pedido no arranque, antes de chegar o ficheiro das marcações: espera, sem erro; depois desenha
+  late=next(f for f in files if 'window.AttendanceBookV4={' in (ROOT/'dist'/f).read_text());held=[]
+  c=b.new_context(viewport={'width':390,'height':844},service_workers='block');p=c.new_page();e=[];p.on('pageerror',lambda x:e.append(str(x)));p.route('**/'+late+'*',lambda r:held.append(r));p.goto(U,wait_until='commit');p.wait_for_function('window.AttendanceV4&&window.App',timeout=20000)
+  early=p.evaluate("()=>{if(window.AttendanceBookV4)return 'já chegou';try{App.showView('clock');return ''}catch(e){return e.message}}")
+  held[0].continue_();p.wait_for_function(READY+'&&window.AttendanceBookV4');p.wait_for_load_state('load');p.evaluate("App.showView('clock')");p.wait_for_timeout(500)
+  check('time book asked for before its file arrives: waits without an error, then opens',early=='' and not e and 'livro de ponto' in p.inner_text('#clockContent').lower());c.close()
   b.close()
 finally:srv.shutdown();(OUT/'results.json').write_text(json.dumps(cases,indent=2,ensure_ascii=False))

@@ -12,7 +12,8 @@
       title: 'Acesso para o pessoal de limpeza e auxiliares',
       items: [
         'Recursos Humanos: quem tem o perfil Básico (limpeza, auxiliares) já pode entrar no programa com o email da ficha. Vê o ponto, as férias, os seus documentos, a conta corrente, o chat e o Stock da sua clínica. Não vê utentes nem consultas.',
-        'Atenção: mudar a função de alguém para Básico deixou de cortar o acesso. Para cortar o acesso, desative a ficha.'
+        'Atenção: mudar a função de alguém para Básico deixou de cortar o acesso. Para cortar o acesso, desative a ficha.',
+        'Livro de ponto: corrigido um erro que podia ficar registado quando o programa abria neste ecrã com a ligação lenta.'
       ]
     },
     {

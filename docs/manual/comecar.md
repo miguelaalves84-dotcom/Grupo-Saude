@@ -11,6 +11,7 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 Também pode entrar com email e palavra-passe, se recebeu um convite por email para a definir.
 
 - **Diz que não tem acesso?** O email da conta Google é diferente do da sua ficha. Peça à Administração para confirmar.
+- **Diz «Demasiadas tentativas»?** Espere 15 minutos e tente de novo. Acontece depois de 10 tentativas seguidas na mesma conta. A equipa toda pode entrar à mesma hora.
 - **Pede para entrar outra vez?** É normal: a sessão termina ao fechar o separador ou depois de 30 minutos sem uso.
 
 ## O menu

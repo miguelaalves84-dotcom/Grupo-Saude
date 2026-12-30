@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-30b',
+      date: '30/12/2026',
+      title: 'Entrada de muita gente ao mesmo tempo',
+      items: [
+        'Corrigido: quando muitas pessoas entravam no programa no mesmo quarto de hora, o programa podia responder «Demasiadas tentativas». Agora cada clínica conta à parte e a equipa toda pode entrar à mesma hora.',
+        'A proteção contra quem tenta adivinhar palavras-passe mantém-se: ao fim de 10 tentativas na mesma conta, é preciso esperar.'
+      ]
+    },
+    {
       id: '2026-12-30',
       date: '30/12/2026',
       title: 'Acesso para o pessoal de limpeza e auxiliares',

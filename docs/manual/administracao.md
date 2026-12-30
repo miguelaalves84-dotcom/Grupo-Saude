@@ -20,7 +20,7 @@ Para o CEO e a Administração.
 **Administração do sistema › Segurança** — contas de acesso, permissões especiais (ex.: Call Center) e cópias de segurança.
 
 Proteções que funcionam sozinhas (não é preciso fazer nada):
-- **CEO e Administração entram sempre com dois passos:** a palavra-passe e um código de 6 dígitos da aplicação do telemóvel. Sem o código, o programa não mostra dados.
+- **CEO e Administração que entram com código por email (ou com palavra-passe) têm um segundo passo:** um código de 6 dígitos da aplicação do telemóvel. Sem ele, o programa não mostra dados. Quem entra com Google confirma a entrada na própria Google: mantenha aí ligada a validação em dois passos.
 - **Palavras-passe guardadas de forma que não se podem ler** (nem por quem tem acesso à base de dados).
 - **Documentos, cópias de segurança e ligações ao Gmail guardados cifrados.**
 - **O navegador só corre código do próprio programa.** Se alguém tentar meter código numa página (por exemplo, num campo de texto), o navegador não o corre.

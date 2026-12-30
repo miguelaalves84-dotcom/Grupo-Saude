@@ -17,5 +17,8 @@ const env={GS_SECURITY_ENVIRONMENT:'synthetic-test',GS_IDENTITY_ENGINE:'better-a
  id=await make();const guess=await many(14,i=>hit(id,'signIn',{real:'198.51.100.'+i,body:{email:'alvo@example.invalid',password:'errada-errada-'+i}}));ok('adivinhar a palavra-passe de uma conta: travado depois de 10, mesmo mudando de endereço',blocked(guess)===4&&guess.slice(0,10).every(c=>c!==429));
  id=await make();ok('quem fala diretamente com o servidor não escolhe o seu endereço',blocked(await many(400,i=>hit(id,'googleStart',{remote:'198.51.100.8',real:'203.0.113.'+(i%250)})))>0);
  const rl=id.options.rateLimit;ok('o motor de contas não corta a entrada com Google aos 3 em 10 segundos',rl.enabled===true&&rl.customRules['/sign-in/social']?.max>=30&&rl.customRules['/sign-out']?.max>=60);
+ ok('nem o código por email aos 3 por minuto (várias pessoas na mesma clínica)',rl.customRules['/email-otp/send-verification-otp']?.max>=30&&rl.customRules['/sign-in/email-otp']?.max>=30);
+ id=await make();ok('20 pessoas da mesma clínica pedem e usam o código no mesmo quarto de hora',blocked(await many(20,i=>hit(id,'emailCodeSend',{real:'203.0.113.9',body:{email:'p'+i+'@example.invalid'}})))===0&&blocked(await many(20,i=>hit(id,'emailCodeVerify',{real:'203.0.113.9',body:{email:'p'+i+'@example.invalid',otp:'123456'}})))===0);
+ ok('adivinhar o código de uma pessoa: travado depois de 10, mesmo mudando de endereço',blocked(await many(14,i=>hit(id,'emailCodeVerify',{real:'198.51.100.'+i,body:{email:'alvo@example.invalid',otp:'00000'+(i%10)}})))===4);
  ok('recuperar a palavra-passe continua limitado a 3',rl.customRules['/request-password-reset'].max===3);
  console.log('login-limits: OK',n);process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});

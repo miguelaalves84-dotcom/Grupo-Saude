@@ -8,7 +8,26 @@ O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administra
 2. Carregue em **Entrar com Google**.
 3. Escolha a conta Google com o **email que está na sua ficha**.
 
-Também pode entrar com email e palavra-passe, se recebeu um convite por email para a definir.
+### Não tem Gmail? Entre com um código
+Para quem tem na ficha um email de outro serviço (Hotmail, Outlook, Sapo…):
+1. Abra gruposaude.online.
+2. Em **Entrar com código por email**, escreva o email que está na sua ficha.
+3. Carregue em **Enviar código**.
+4. Abra o seu email e copie o código de 6 dígitos. Se não o vir, procure no spam.
+5. Escreva o código no programa e carregue em **Entrar**.
+
+- O código vale 10 minutos e só serve uma vez. Cada vez que entra, pede um código novo.
+- Ao fim de 3 códigos errados, carregue em **Enviar outro código**.
+- Não dê o código a ninguém. O Grupo Saúde nunca lho pede.
+- **Não recebeu nada?** O email que escreveu pode não ser o da sua ficha. Peça à Administração para confirmar.
+
+**CEO e Administração que entram com código** têm mais um passo:
+1. Na primeira vez, instale no telemóvel uma aplicação de autenticação (Google Authenticator ou Microsoft Authenticator).
+2. No programa, carregue em **Preparar autenticador** e depois em **Abrir na aplicação**. No computador, escreva na aplicação a chave que aparece no ecrã.
+3. Guarde os códigos de recuperação num local seguro. Servem para entrar se ficar sem o telemóvel.
+4. Escreva o código de 6 dígitos da aplicação e carregue em **Verificar código**.
+
+Das vezes seguintes, basta o código do email e o código da aplicação.
 
 - **Diz que não tem acesso?** O email da conta Google é diferente do da sua ficha. Peça à Administração para confirmar.
 - **Diz «Demasiadas tentativas»?** Espere 15 minutos e tente de novo. Acontece depois de 10 tentativas seguidas na mesma conta. A equipa toda pode entrar à mesma hora.

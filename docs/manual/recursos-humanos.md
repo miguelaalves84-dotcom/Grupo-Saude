@@ -24,13 +24,20 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
 
 **Dá consultas online?** (só na ficha dos médicos): escolha se o médico tem acesso às consultas online. Um médico de fora pode ficar a ver só essa área. Veja [Consultas online](consultas-online.md).
 
+## Email de acesso
+**Recursos Humanos › Recursos Humanos › Colaboradores** (CEO e Administração)
+1. Abra a ficha da pessoa e carregue em **Enviar email de acesso**.
+2. A pessoa recebe a morada do programa e os passos para entrar: com Google, se o email for Gmail; com um código por email, nos restantes casos.
+
+Pode enviar até 5 vezes por dia à mesma pessoa. A forma de entrar está em [Começar](comecar.md).
+
 ## Pessoal de limpeza e auxiliares
 **Recursos Humanos › Recursos Humanos › Colaboradores** (CEO e Administração)
 1. Crie ou abra a ficha da pessoa.
 2. Na parte **Função e acesso**, escolha a função **BASICO**.
 3. Preencha o email, o telemóvel e a clínica. Carregue em **Guardar ficha**.
 
-A pessoa já pode entrar com o Google, com o email da ficha, para picar o ponto e pedir férias. Não vê utentes nem consultas.
+A pessoa já pode entrar com o email da ficha (com Google ou, se não for Gmail, com um código por email), para picar o ponto e pedir férias. Não vê utentes nem consultas.
 Para tirar o acesso a alguém, desative a ficha. Mudar a função para BASICO não corta o acesso.
 
 ## Terminais de ponto

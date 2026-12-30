@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-30c',
+      date: '30/12/2026',
+      title: 'Entrar com um código por email',
+      items: [
+        'Quem não tem Gmail já pode entrar no programa: escreve o email da ficha, recebe um código de 6 dígitos e entra. O código vale 10 minutos e só serve uma vez.',
+        'O CEO e a Administração, quando entram com código, confirmam também com uma aplicação de autenticação no telemóvel.',
+        'Recursos Humanos: o email de acesso, enviado na ficha do colaborador, explica agora a forma certa de entrar: com Google para quem tem Gmail, com código para os restantes.'
+      ]
+    },
+    {
       id: '2026-12-30b',
       date: '30/12/2026',
       title: 'Entrada de muita gente ao mesmo tempo',

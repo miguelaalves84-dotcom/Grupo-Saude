@@ -27,7 +27,8 @@ with sync_playwright() as p:
         manager = actor in ['u1', 'test_admin']
         assert page.evaluate('AttentionUIV4.items().some(x=>x.entityId==="browser-invoice")') == manager
         assert page.locator('html').get_attribute('data-theme') == 'light'
-        if page.locator('#gsMoreBtn').is_visible(): page.locator('#gsMoreBtn').click()  # no computador o modo escuro está no menu «Mais»
+        page.wait_for_selector('#gsMorePanel #themeToggle', state='attached')  # o menu «Mais» só nasce no desenho seguinte do ecrã; numa máquina lenta ainda não existe
+        page.locator('#gsMoreBtn').click()  # no computador o modo escuro está no menu «Mais»
         page.locator('#themeToggle').click()
         assert page.locator('html').get_attribute('data-theme') == 'dark'
         page.reload()

@@ -78,7 +78,7 @@ th{background:var(--soft);color:var(--muted)}
 
 
 /* Employee editor: existing controls grouped by subject, without duplicate forms. */
-.hr-subject{border:1px solid var(--line);border-radius:var(--radius-md);margin:12px 0;padding:16px;min-width:0}.hr-subject>summary{font-size:14px;font-weight:700;cursor:pointer;padding:10px 0;min-height:44px;color:var(--ink)}.hr-subject[open]>summary{margin-bottom:12px}.hr-subject input,.hr-subject select{max-width:100%;min-width:0}.hr-subject>.row{flex-wrap:wrap}.hr-subject>.row>div{min-width:min(100%,220px);flex:1}
+.hr-subject{border:1px solid var(--line);border-radius:var(--radius-md);margin:12px 0;padding:16px;min-width:0}.hr-subject>summary{font-size:14px;font-weight:700;cursor:pointer;padding:10px 0;min-height:44px;color:var(--ink)}.hr-subject[open]>summary{margin-bottom:12px}.hr-subject input,.hr-subject select{max-width:100%;min-width:0}.hr-subject>.row{flex-wrap:wrap}.hr-subject>.row>div{min-width:min(100%,220px);flex:1}[data-hr-schedule] .row>div[hidden]{display:none}#hrScheduleKind{width:min(100%,380px)}[data-hr-schedule] h4{margin:14px 0 8px}[data-hr-schedule] .row{flex-wrap:wrap}[data-hr-schedule] .row>div{min-width:min(100%,140px);flex:1}.hr-day{display:grid;grid-template-columns:90px minmax(0,220px);gap:4px 12px;align-items:center;padding:4px 0}.hr-day>label{margin:0}.hr-day>.row{grid-column:1/-1;padding:4px 0 10px}.hr-day>.row[hidden]{display:none}
 
 /* Responsive employee development and attendance metrics: no fixed-height clipping. */
 .attendance-daily-plan{display:flex;flex-direction:column;gap:6px;padding:12px;border-left:4px solid var(--primary,#16818a);line-height:1.6}.attendance-daily-plan span{font-size:1rem}

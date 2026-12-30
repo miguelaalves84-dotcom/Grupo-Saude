@@ -24,6 +24,22 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
 
 **Dá consultas online?** (só na ficha dos médicos): escolha se o médico tem acesso às consultas online. Um médico de fora pode ficar a ver só essa área. Veja [Consultas online](consultas-online.md).
 
+## Horário do colaborador
+**Recursos Humanos › Colaboradores › abrir a ficha › Horário** — CEO e Administração.
+
+É este horário que o ponto usa para saber as horas de entrada, almoço e saída.
+
+1. Em **Tipo de horário**, escolha:
+   - **Horário corrido**: seguido, sem pausa. Exemplo: 8:00 às 16:00.
+   - **Por turnos**: manhã e tarde, com pausa. Exemplo: 8:00 às 12:00 e 13:00 às 17:00.
+2. Em **Horário habitual**, escreva a entrada e a saída. Por turnos, escreva também a saída para a pausa e o regresso.
+3. Em **Dias da semana**, escolha para cada dia: **Horário habitual**, **Folga** ou **Outro horário**. Em «Outro horário», escreva as horas desse dia; sem pausa, deixe as duas horas da pausa vazias.
+4. Confirme o **Total** de horas por semana e carregue em **Guardar ficha**.
+
+- «Trabalha por escalas» é outra coisa: é para quem tem uma escala diferente todos os meses.
+- Quem ainda não tem horário vê «Sem horário definido». O programa não inventa horas.
+- A escala do mês, quando existe, vale mais do que este horário.
+
 ## Email de acesso
 **Recursos Humanos › Recursos Humanos › Colaboradores** (CEO e Administração)
 1. Abra a ficha da pessoa e carregue em **Enviar email de acesso**.

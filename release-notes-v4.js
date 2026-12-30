@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2026-12-30d',
+      date: '30/12/2026',
+      title: 'Horário certo na ficha do colaborador',
+      items: [
+        'Recursos Humanos: a ficha do colaborador mostra agora o horário que o ponto usa, dia a dia. Cada dia pode ser «Horário habitual», «Folga» ou «Outro horário», com o total de horas por semana.',
+        'Novo na ficha: «Tipo de horário». Escolha «Horário corrido» (seguido, sem pausa) ou «Por turnos» (manhã e tarde, com pausa).',
+        'Corrigido: a ficha mostrava um almoço das 13:00 às 14:00 a quem não tem hora de almoço, e das 9:00 às 18:00 a quem ainda não tinha horário. Agora mostra só o que está escrito.',
+        'Corrigido: mudar as horas na ficha passa a mudar também o horário usado no ponto.'
+      ]
+    },
+    {
       id: '2026-12-30c',
       date: '30/12/2026',
       title: 'Entrar com um código por email',

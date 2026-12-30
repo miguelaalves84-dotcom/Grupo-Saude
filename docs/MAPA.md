@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 316 testes · 49 permissões.
+Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 318 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -32,7 +32,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 316 te
 | 10 | `deep-links-v4.js` | 0 | Ligações diretas: «#operation», «#stock», … abre esse módulo, se o perfil atual tiver acesso. | `small-modules.cjs` |
 | 11 | `clinic-specialties-core-v4.js` | 1 | Canonical clinic-specialty catalogue reader. No grants, writers or duplicate tables. | `runtime.cjs` |
 | 12 | `marketing-core-v4.js` | 28 | Marketing shares campaigns and canonical Call Center requests. No provider calls or automatic publication. | `marketing-postgres.cjs` `marketing.cjs` |
-| 13 | `access-policy-core-v4.js` | 4 | Shared role names and defaults. Saved role/individual overrides remain authoritative. | `access-matrix.cjs` `agenda.cjs` `finance-cash.cjs` `finance-ui.cjs` `global-audit.cjs` `hr-portal.cjs` +13 |
+| 13 | `access-policy-core-v4.js` | 4 | Shared role names and defaults. Saved role/individual overrides remain authoritative. | `access-matrix.cjs` `agenda.cjs` `basic-role.cjs` `finance-cash.cjs` `finance-ui.cjs` `global-audit.cjs` +14 |
 | 14 | `role-load-v4.js` | 3 | Arranque mais leve: os módulos só de gestão (marketing, site, contabilidade, contratos, painéis…) não são descarregados | `role-load-browser.py` `role-load.cjs` |
 | 15 | `attendance-core-v4.js` | 31 | Canonical attendance rules. Existing events remain immutable; corrections are approved projections. | `accounting.cjs` `administrative-rosters-postgres.cjs` `administrative-rosters.cjs` `attendance-postgres.cjs` `attendance.cjs` `clock-terminals.cjs` +6 |
 | 16 | `administrative-rosters-core-v4.js` | 8 | Approved administrative shifts project into existing monthlyRosters; pending requests never do. | `administrative-rosters-postgres.cjs` `administrative-rosters.cjs` `chat-assistant.cjs` `module-dashboards.cjs` |
@@ -119,7 +119,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 316 te
 | 97 | `workspace-shell-v4.js` | 70 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 98 | `gs-topnav-v4.js` | 21 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 99 | `gs-searchbar-v4.js` | 6 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 100 | `release-notes-v4.js` | 46 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 100 | `release-notes-v4.js` | 47 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 101 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 102 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 103 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |

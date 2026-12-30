@@ -24,6 +24,15 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
 
 **Dá consultas online?** (só na ficha dos médicos): escolha se o médico tem acesso às consultas online. Um médico de fora pode ficar a ver só essa área. Veja [Consultas online](consultas-online.md).
 
+## Pessoal de limpeza e auxiliares
+**Recursos Humanos › Recursos Humanos › Colaboradores** (CEO e Administração)
+1. Crie ou abra a ficha da pessoa.
+2. Na parte **Função e acesso**, escolha a função **BASICO**.
+3. Preencha o email, o telemóvel e a clínica. Carregue em **Guardar ficha**.
+
+A pessoa já pode entrar com o Google, com o email da ficha, para picar o ponto e pedir férias. Não vê utentes nem consultas.
+Para tirar o acesso a alguém, desative a ficha. Mudar a função para BASICO não corta o acesso.
+
 ## Terminais de ponto
 **Área pessoal › Livro de ponto › Terminais de ponto** (CEO e Administração)
 
@@ -78,4 +87,4 @@ Depois de ligada, corre uma vez por dia, de manhã cedo. O que for apagado não 
 
 Os pedidos de consulta já marcados são limpos 72 horas depois da marcação, como até aqui.
 
-Atualizado em: 29/12/2026
+Atualizado em: 30/12/2026

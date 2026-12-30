@@ -1,7 +1,7 @@
 # Começar: entrar e mover-se no programa
 
 O programa abre em **gruposaude.online**. Cada pessoa entra com a sua conta.
-O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administração, CEO, Sócio) e das permissões.
+O que vê depende do perfil (Administrativa, Técnico/Fisioterapeuta, Administração, CEO, Sócio, Básico) e das permissões.
 
 ## Entrar
 1. Abra gruposaude.online.
@@ -79,4 +79,4 @@ Basta tocar no ecrã ou mexer no rato para atualizar. O que grava vai sempre log
 Serve só para consultar o que essa pessoa vê. Os botões que gravam ficam desligados.
 Para fazer pedidos ou aprovações, entre com a conta da própria pessoa.
 
-Atualizado em: 27/12/2026
+Atualizado em: 30/12/2026

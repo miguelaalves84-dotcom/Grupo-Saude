@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-30',
+      date: '30/12/2026',
+      title: 'Acesso para o pessoal de limpeza e auxiliares',
+      items: [
+        'Recursos Humanos: quem tem o perfil Básico (limpeza, auxiliares) já pode entrar no programa com o email da ficha. Vê o ponto, as férias, os seus documentos, a conta corrente, o chat e o Stock da sua clínica. Não vê utentes nem consultas.',
+        'Atenção: mudar a função de alguém para Básico deixou de cortar o acesso. Para cortar o acesso, desative a ficha.'
+      ]
+    },
+    {
       id: '2026-12-29',
       date: '29/12/2026',
       title: 'Emails de candidaturas e de documentos',

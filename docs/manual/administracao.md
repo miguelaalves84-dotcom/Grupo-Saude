@@ -14,6 +14,7 @@ Para o CEO e a Administração.
   - A exceção de uma pessoa passa à frente da função dela.
   - Só o CEO muda as permissões do CEO. O CEO nunca perde o acesso às configurações e à segurança.
   - O Sócio tem sempre só o Painel do Sócio.
+  - **Básico** é o perfil do pessoal de limpeza e dos auxiliares. Vê só o que é seu (livro de ponto, férias, documentos, conta corrente e chat) e o Stock da sua clínica (ver, registar consumo e pedir material). Não vê utentes, consultas nem reclamações.
 
 ## Segurança
 **Administração do sistema › Segurança** — contas de acesso, permissões especiais (ex.: Call Center) e cópias de segurança.
@@ -31,4 +32,4 @@ Proteções que funcionam sozinhas (não é preciso fazer nada):
 - **Erros do programa:** erros do servidor e dos ecrãs, agrupados por semana. O CEO recebe um email quando surgem erros novos.
 - **Email de apoio da caixa de documentos:** é o contacto que aparece nos emails automáticos («Para qualquer dúvida escreva para…»). Fica nas definições do servidor. Para o mudar, o CEO pede a quem trata do programa.
 
-Atualizado em: 27/12/2026
+Atualizado em: 30/12/2026

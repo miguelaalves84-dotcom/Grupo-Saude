@@ -37,7 +37,9 @@ const V='44444444-4444-4444-8444-444444444444',W='55555555-5555-4555-8555-555555
  ok('mudar o email desfaz a ligação ao Google antigo',(await P.provision(s,CEO,V,{...vera,email:'vera.nova@gmail.com'})).status==='updated'&&s.db.users[0].auth_subject===null);
  ok('desativar corta o acesso',(await P.provision(s,ADM,V,{...vera,active:false})).status==='disabled'&&!s.db.users[0].active&&s.db.employees[0].status==='Inativo');
  ok('reativar devolve o acesso',(await P.provision(s,ADM,V,vera)).status==='updated'&&s.db.users[0].active);
- ok('função sem acesso (Básico) corta o acesso',(await P.provision(s,ADM,V,{...vera,role:'BASICO'})).status==='disabled');
+ ok('perfil Básico (limpeza, auxiliares) mantém o acesso, com a função «Básico»',(await P.provision(s,ADM,V,{...vera,role:'BASICO'})).status==='updated'&&s.db.users[0].active&&s.db.users[0].role==='Básico');
+ ok('ficha nova com perfil Básico cria acesso',P.sqlRole('BASICO')==='Básico'&&P.sqlRole('Básico')==='Básico');
+ ok('função que o programa não conhece continua a cortar o acesso',(await P.provision(s,ADM,V,{...vera,role:'OUTRA COISA'})).status==='disabled');
  await P.provision(s,ADM,V,vera);
  ok('apagar a ficha corta o acesso',(await P.provision(s,ADM,V,null,{deleted:true})).status==='disabled');
 

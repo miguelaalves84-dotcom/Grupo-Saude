@@ -17,4 +17,15 @@ function defaults(r){
 
 /* Pessoa com perfil Sócio (não é colaborador: fica fora das listas de equipa, ponto, operação, escalas e pagamentos). */
 const isPartner=p=>norm(p&&typeof p==='object'?p.role||p.kind:p)==='SÓCIO';
-return{ROLES,actions,norm,defaults,isPartner};});
+/* Administrativa de férias ou de baixa aprovada: enquanto durar, só a Área pessoal (com os seus recibos e conta corrente) e o chat.
+   O CEO/Administração podem devolver o acesso por um dia (leaveAccess[pessoa].date), só em férias. */
+const PERSONAL_ONLY=['personal','clock','account','leaveRequest','performanceRead','peerReview'];
+const plain=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase(),shift=(d,n)=>new Date(Date.parse(d+'T12:00Z')+n*864e5).toISOString().slice(0,10),weekday=d=>new Date(d+'T12:00Z').getUTCDay();
+const today=(at=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(at);
+function leaveKind(s,id,d){let kind=null;for(const x of s?.leave||[]){if(String(x?.employeeId||x?.userId||x?.user||'')!==id||!/^APROVAD[AO]$/.test(plain(x.status))||x.changeOf||x.startTime||x.endTime||x.partial===true)continue;const t=plain(x.type||'Férias'),k=/ALTERACAO/.test(t)?null:/BAIXA/.test(t)?'Baixa':/FERIAS/.test(t)?'Férias':null;if(!k)continue;
+ const days=x.days?.length?x.days:x.dates?.length?x.dates:null;if(days?days.includes(d):x.start&&x.start<=d&&(x.end||x.start)>=d){kind=k;if(k==='Baixa')break}}return kind}
+/* sábado e domingo entre dias de férias ou de baixa também contam */
+function leaveOn(s,id,d){const w=weekday(d);return leaveKind(s,id,d)||(w===6||w===0?leaveKind(s,id,shift(d,w===6?-1:-2))&&leaveKind(s,id,shift(d,w===6?2:1)):null)||null}
+function away(s,p,d=today()){if(!p||norm(p.role||p.kind)!=='ADMINISTRATIVA')return null;const id=String(p.id||''),kind=leaveOn(s,id,d);if(!kind||kind==='Férias'&&s?.leaveAccess?.[id]?.date===d)return null;let until=d;for(let i=0;i<400&&leaveOn(s,id,shift(until,1));i++)until=shift(until,1);return{kind,until}}
+function limit(a,info){if(!info)return a;const own=k=>a.permissions?.[k]===undefined?defaults(norm(a.role)).includes(k):a.permissions[k]===true;return{...a,away:info,permissions:Object.fromEntries(actions.map(([k])=>[k,PERSONAL_ONLY.includes(k)&&own(k)]))}}
+return{ROLES,actions,norm,defaults,isPartner,PERSONAL_ONLY,today,away,limit};});

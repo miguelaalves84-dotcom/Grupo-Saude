@@ -43,6 +43,23 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
 - Quem ainda não tem horário vê «Sem horário definido». O programa não inventa horas.
 - A escala do mês, quando existe, vale mais do que este horário.
 
+## Acesso durante as férias e a baixa
+Quando uma **administrativa** está de férias ou de baixa **aprovada**, o programa fecha-lhe os módulos sozinho. Volta a abri-los no dia seguinte ao último dia.
+
+- **Continua a ver:** Área pessoal, os seus recibos e a sua conta corrente, e o chat.
+- **Deixa de ver:** Operação, pedidos, reclamações, credenciais, stock, agenda e todos os outros módulos.
+- O fim de semana no meio das férias ou da baixa também conta.
+- Um pedido ainda por aprovar não fecha nada. A regra não se aplica aos outros perfis.
+
+**Se for preciso que trabalhe num dia de férias** (CEO e Administração):
+1. Abra **Recursos Humanos › Recursos Humanos › Colaboradores** e a ficha da pessoa.
+2. Na parte **Estado**, carregue em **Dar acesso hoje**.
+3. Peça à pessoa para voltar a abrir o programa.
+
+O acesso acaba sozinho à meia-noite e fica registado quem o deu. Durante uma baixa não é possível dar acesso.
+
+Depois de aprovadas, a própria pessoa não consegue apagar as férias ou a baixa nem mudar os dias. Tem de pedir uma alteração.
+
 ## Email de acesso
 **Recursos Humanos › Recursos Humanos › Colaboradores** (CEO e Administração)
 1. Abra a ficha da pessoa e carregue em **Enviar email de acesso**.

@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-31b',
+      date: '31/12/2026',
+      title: 'Férias e baixas: acesso só à Área pessoal',
+      items: [
+        'Administrativas: durante as férias ou a baixa aprovadas, o programa mostra só a Área pessoal, os seus recibos e conta corrente e o chat. Os outros módulos voltam sozinhos no regresso.',
+        'Recursos Humanos: na ficha, em «Estado», o CEO e a Administração podem «Dar acesso hoje» a quem está de férias. Vale só nesse dia e fica registado. Não se aplica às baixas.',
+        'Férias e baixas já aprovadas: a própria pessoa deixa de as poder apagar ou mudar. Pede uma alteração à gestão.'
+      ]
+    },
+    {
       id: '2026-12-31',
       date: '31/12/2026',
       title: 'Isento de horário',

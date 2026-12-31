@@ -44,4 +44,8 @@ Para escolher o que ver:
 
 Use **Ver o dia completo** para os detalhes.
 
-Atualizado em: 27/12/2026
+## Quando está de férias ou de baixa (administrativas)
+Durante as férias ou a baixa aprovadas, o programa mostra só a **Área pessoal**, os seus **recibos** e a sua **conta corrente** (em **Financeiro**) e o **chat**. No topo aparece até que dia.
+Os outros módulos voltam sozinhos no dia do regresso. Se precisar de entrar num dia de férias, peça ao CEO ou à Administração.
+
+Atualizado em: 31/12/2026

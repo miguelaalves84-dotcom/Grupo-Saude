@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 testes · 49 permissões.
+Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 322 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -32,7 +32,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 te
 | 10 | `deep-links-v4.js` | 0 | Ligações diretas: «#operation», «#stock», … abre esse módulo, se o perfil atual tiver acesso. | `small-modules.cjs` |
 | 11 | `clinic-specialties-core-v4.js` | 1 | Canonical clinic-specialty catalogue reader. No grants, writers or duplicate tables. | `runtime.cjs` |
 | 12 | `marketing-core-v4.js` | 28 | Marketing shares campaigns and canonical Call Center requests. No provider calls or automatic publication. | `marketing-postgres.cjs` `marketing.cjs` |
-| 13 | `access-policy-core-v4.js` | 4 | Shared role names and defaults. Saved role/individual overrides remain authoritative. | `access-matrix.cjs` `agenda.cjs` `basic-role.cjs` `finance-cash.cjs` `finance-ui.cjs` `global-audit.cjs` +14 |
+| 13 | `access-policy-core-v4.js` | 6 | Shared role names and defaults. Saved role/individual overrides remain authoritative. | `access-matrix.cjs` `agenda.cjs` `basic-role.cjs` `finance-cash.cjs` `finance-ui.cjs` `global-audit.cjs` +15 |
 | 14 | `role-load-v4.js` | 3 | Arranque mais leve: os módulos só de gestão (marketing, site, contabilidade, contratos, painéis…) não são descarregados | `role-load-browser.py` `role-load.cjs` |
 | 15 | `attendance-core-v4.js` | 31 | Canonical attendance rules. Existing events remain immutable; corrections are approved projections. | `accounting.cjs` `administrative-rosters-postgres.cjs` `administrative-rosters.cjs` `attendance-postgres.cjs` `attendance.cjs` `clock-terminals.cjs` +6 |
 | 16 | `administrative-rosters-core-v4.js` | 8 | Approved administrative shifts project into existing monthlyRosters; pending requests never do. | `administrative-rosters-postgres.cjs` `administrative-rosters.cjs` `chat-assistant.cjs` `module-dashboards.cjs` |
@@ -54,7 +54,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 te
 | 32 | `online-care-v4.js` | 23 | «Consultas online» — ecrã. Call Center, Administração e CEO marcam, confirmam o pagamento e enviam a ligação ao utente; | `online-care-browser.py` |
 | 33 | `clock-terminal-core-v4.js` | 8 | Terminais de ponto (reconhecimento facial, impressão digital ou cartão): regras. | `clock-terminals.cjs` |
 | 34 | `clock-terminals-v4.js` | 9 | Livro de ponto › Terminais de ponto (CEO e Administração): ligar os terminais das clínicas, números de ponto e marcações por resolver. | `clock-terminals-browser.py` |
-| 35 | `credentials-core-v4.js` | 16 | «Credenciais» (menu Operação) — regras puras, usadas no navegador e no servidor. | `credentials.cjs` |
+| 35 | `credentials-core-v4.js` | 16 | «Credenciais» (menu Operação) — regras puras, usadas no navegador e no servidor. | `credentials.cjs` `leave-access.cjs` |
 | 36 | `credentials-v4.js` | 24 | «Credenciais» (menu Operação) — ecrã. Só Administrativas, Administração e CEO. | `common-components-browser.py` `credentials-browser.py` |
 | 37 | `boot-ready-v4.js` | 1 | Ecrã de carregamento: a página só aparece quando o programa está pronto (menu organizado, perfil e ecrã inicial escolhidos | — |
 | 38 | `operation-core-v4.js` | 78 | Canonical operation rules extracted from App. Mutations return a clone; no transport or production access. | `chat-assistant.cjs` `day-history.cjs` `finance-cash.cjs` `opening-lists.cjs` `operation-deadline-notices.cjs` `operation-defaults.cjs` +9 |
@@ -81,7 +81,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 te
 | 59 | `v4-master-integrations.js` | 6 | V4 — integração: state.clinics é a única fonte de clínicas | — |
 | 60 | `funnel-drag.js` | 8 | V4 — mover cartões entre as fases do funil dos pedidos de consulta (Call Center → Pedidos de consulta). | `funnel-drag-browser.py` |
 | 61 | `clinic-single-source-v4.js` | 3 | Grupo Saúde V4 — fonte única de clínicas: state.clinics | `consolidation.cjs` |
-| 62 | `hr-master-v4.js` | 87 | Vínculo jurídico deriva do «Tipo de contrato» (um só campo para o mesmo facto). | `agenda-rh-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-expanded-browser.py` `audit-regressions.cjs` `consolidation.cjs` +24 |
+| 62 | `hr-master-v4.js` | 89 | Vínculo jurídico deriva do «Tipo de contrato» (um só campo para o mesmo facto). | `agenda-rh-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-expanded-browser.py` `audit-regressions.cjs` `consolidation.cjs` +25 |
 | 63 | `hr-rosters-overtime-v4.js` | 5 | Grupo Saúde V4 — Escalas mensais + horas extra | `approvals-flow-browser.py` `attendance.cjs` `rh-20261022-browser.py` `rh-followup-browser.py` |
 | 64 | `clinic-hr-architecture.js` | 29 | V4 — RH colaboradores/candidatos + ficha + documentos + livro de ponto | `runtime.cjs` |
 | 65 | `gs-enterprise.js` | 49 | Grupo Saúde V4 — Enterprise modules: Marketing, Financeiro, Relatórios, Segurança, alertas e governação | `consolidation.cjs` `global-audit.cjs` `profile-audit-browser.py` `runtime.cjs` |
@@ -97,7 +97,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 te
 | 75 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 76 | `vacation-calendar-v4.js` | 4 | Seleção individual de dias; todas as regras pertencem a HRLeaveV4. | `runtime.cjs` |
 | 77 | `clinic-calendars-v4.js` | 6 | Grupo Saúde V4 — calendários/feriados por clínica nas Tabelas | `global-audit.cjs` |
-| 78 | `role-access-admin-v4.js` | 13 | Grupo Saúde V4 — matriz de acessos por função + aprovação de férias | `agenda-rh-browser.py` `agreements-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-regressions.cjs` `browser.py` +37 |
+| 78 | `role-access-admin-v4.js` | 15 | Grupo Saúde V4 — matriz de acessos por função + aprovação de férias | `agenda-rh-browser.py` `agreements-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-regressions.cjs` `browser.py` +38 |
 | 79 | `hr-vacation-planning-v4.js` | 1 | Planeamento partilhado; mantém os pontos de entrada antigos. | `runtime.cjs` |
 | 80 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
 | 81 | `attendance-dashboard-v4.js` | 19 | Grupo Saúde V4 — painel visual de assiduidade, férias e ausências | `attendance-gps-browser.py` `boot-files-browser.py` `g3-design-browser.py` `hr-schedule-browser.py` `inline-handlers.cjs` `text-fields-browser.py` +1 |
@@ -119,7 +119,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 te
 | 97 | `workspace-shell-v4.js` | 70 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 98 | `gs-topnav-v4.js` | 21 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 99 | `gs-searchbar-v4.js` | 6 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 100 | `release-notes-v4.js` | 49 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 100 | `release-notes-v4.js` | 50 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 101 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 102 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 103 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |
@@ -261,7 +261,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 te
 | `api/v4-extensions.js` | access-email, ad-ai, ad-asset, ad-asset-put, ad-img, ad-publish-run, ad-queue, alerts-run, appstate, chat-file, chat-file-put, client-error, commercial-run, commercial-status, daily-check-run, db-backup-run, docs-mail-run, errors, findoc-assign, findoc-delete, findoc-get, findoc-put, findoc-queue, findoc-supplier, geocode, health, hrdoc-get, hrdoc-put, interview-ai, mail-check, mail-tick, maps-key, online-exam, online-exams-erase, partner-panel, push-key, push-run, push-subscribe, push-test, push-unsubscribe, rh-cv, rh-mail-run, rh-mail-status, security-txt, site-admin-stats, stock-prices-run, survey-answer, survey-results, survey-status, vat-check, whatsapp | access-email, ad-ai-service, ad-queue-service, app-state-service, authorization-service, chat-files-service, commercial-service, daily-check, db-backup-service, docs-mail-service, error-log, finance-files-service, github-oidc, hr-doc-files-service, interview-ai-service, launch-environment, lookup-service, mail-check-service, mail-hours, online-care-service, partner-panel-service, push-service, rh-mailbox-service, security-txt, send-json, site-public-service, site-retention-service, site-stats, stock-price-search, supplier-invoices-service, surveys-service, v4-extensions-service, whatsapp-service |
 | `api/v4-finance-email-job.js` | — | finance-payment-email, gmail-automation-service |
 | `api/v4-finance.js` | — | attention-service, authorization-service, development-mode, document-archive-service, document-security-service, document-storage-service, email-settings-service, error-log, finance-authorization-service, finance-cash-service, finance-email-alerts, finance-email-ingest, finance-mail-queue, finance-payment-email, finance-service, finance-turnover-service, gmail-oauth-service, gmail-sync-service, identity-runtime, private-storage-envelope |
-| `api/v4-gmail-callback.js` | — | gmail-oauth-service |
+| `api/v4-gmail-callback.js` | — | authorization-service, gmail-oauth-service |
 | `api/v4-retention.js` | — | — |
 | `api/v4-upload.js` | — | authorization-service, document-storage-service |
 | `api/v4.js` | alerts, audit-log, candidate-email-ingest, candidates, clinics, document-compliance, document-requirement, employee-documents, management-report, me, monthly-consolidation, notification-deliveries, permissions, privacy-export, process-alert-escalations, settings, supersede-document, sync-document-alerts, system-health, technician-sales, users | authorization-service, error-log |

@@ -19,7 +19,7 @@ const fail=m=>{throw Object.assign(Error(m),{credentialsDomain:true})};
 const copy=x=>JSON.parse(JSON.stringify(x));
 const norm=v=>String(v??'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toUpperCase();
 const text=(v,max)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,max);
-function role(a){const r=norm(a?.role);if(r==='CEO'||r==='ADMINISTRACAO')return'manager';if(r==='ADMINISTRATIVA'||r==='ADMINISTRATIVO')return'clerk';return null}
+function role(a){if(a?.away)return null;const r=norm(a?.role);if(r==='CEO'||r==='ADMINISTRACAO')return'manager';if(r==='ADMINISTRATIVA'||r==='ADMINISTRATIVO')return'clerk';return null}
 const isManager=a=>role(a)==='manager',canUse=a=>!!role(a)&&a?.active!==false;
 const ids=p=>[...(p?.clinics||[]),...(p?.clinicIds||[]),p?.clinic,p?.clinicId].filter(Boolean).map(String);
 function operational(s){return(s.clinics||[]).filter(c=>c&&c.active!==false&&c.operational!==false&&!c.virtual&&!/^administra/i.test(String(c.id)))}

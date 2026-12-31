@@ -81,7 +81,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 te
 | 59 | `v4-master-integrations.js` | 6 | V4 — integração: state.clinics é a única fonte de clínicas | — |
 | 60 | `funnel-drag.js` | 8 | V4 — mover cartões entre as fases do funil dos pedidos de consulta (Call Center → Pedidos de consulta). | `funnel-drag-browser.py` |
 | 61 | `clinic-single-source-v4.js` | 3 | Grupo Saúde V4 — fonte única de clínicas: state.clinics | `consolidation.cjs` |
-| 62 | `hr-master-v4.js` | 86 | Vínculo jurídico deriva do «Tipo de contrato» (um só campo para o mesmo facto). | `agenda-rh-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-expanded-browser.py` `audit-regressions.cjs` `consolidation.cjs` +24 |
+| 62 | `hr-master-v4.js` | 87 | Vínculo jurídico deriva do «Tipo de contrato» (um só campo para o mesmo facto). | `agenda-rh-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-expanded-browser.py` `audit-regressions.cjs` `consolidation.cjs` +24 |
 | 63 | `hr-rosters-overtime-v4.js` | 5 | Grupo Saúde V4 — Escalas mensais + horas extra | `approvals-flow-browser.py` `attendance.cjs` `rh-20261022-browser.py` `rh-followup-browser.py` |
 | 64 | `clinic-hr-architecture.js` | 29 | V4 — RH colaboradores/candidatos + ficha + documentos + livro de ponto | `runtime.cjs` |
 | 65 | `gs-enterprise.js` | 49 | Grupo Saúde V4 — Enterprise modules: Marketing, Financeiro, Relatórios, Segurança, alertas e governação | `consolidation.cjs` `global-audit.cjs` `profile-audit-browser.py` `runtime.cjs` |
@@ -100,7 +100,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 te
 | 78 | `role-access-admin-v4.js` | 13 | Grupo Saúde V4 — matriz de acessos por função + aprovação de férias | `agenda-rh-browser.py` `agreements-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-regressions.cjs` `browser.py` +37 |
 | 79 | `hr-vacation-planning-v4.js` | 1 | Planeamento partilhado; mantém os pontos de entrada antigos. | `runtime.cjs` |
 | 80 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
-| 81 | `attendance-dashboard-v4.js` | 19 | Grupo Saúde V4 — painel visual de assiduidade, férias e ausências | `attendance-gps-browser.py` `boot-files-browser.py` `g3-design-browser.py` `inline-handlers.cjs` `text-fields-browser.py` `uploads-managers-browser.py` |
+| 81 | `attendance-dashboard-v4.js` | 19 | Grupo Saúde V4 — painel visual de assiduidade, férias e ausências | `attendance-gps-browser.py` `boot-files-browser.py` `g3-design-browser.py` `hr-schedule-browser.py` `inline-handlers.cjs` `text-fields-browser.py` +1 |
 | 82 | `hr-separation-v4.js` | 12 | Grupo Saúde V4 — separação definitiva: Livro de Ponto = dia; Meu RH = vida laboral | `employee-documents-browser.py` `profile-audit-browser.py` `stabilization-browser.py` `uploads-managers-browser.py` |
 | 83 | `approvals-center-v4.js` | 13 | Grupo Saúde V4 — Central de Aprovações CEO/Administração | `approvals-flow-browser.py` `candidates-navigation.cjs` `design-system-browser.py` `own-requests-browser.py` `performance.cjs` `runtime.cjs` |
 | 84 | `tables-canonical-controller-v4.js` | 1 | Tabelas usa a mesma navegação e autorização de todos os módulos. | `audit-domain-findings.cjs` `consolidation.cjs` |
@@ -147,7 +147,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 320 te
 | 125 | `agenda-ui-v4.js` | 32 | Administrative agenda; canonical identity/cadastres, local synthetic adapter only. | `agenda-improvements-browser.py` `agenda-phone-browser.py` `agenda-rh-browser.py` `design-system-browser.py` `search-browser.py` `text-editing-browser.py` +1 |
 | 126 | `visual-runtime-v4.js` | 5 | Presentation only: never writes values, selection, focus or application state. | `reference-layout-browser.py` `visual-renewal-browser.py` |
 | 127 | `hr-occupational-core-v4.js` | 8 | Administrative occupational health only. No clinical notes, diagnoses or test results. | `hr-occupational.cjs` `runtime.cjs` |
-| 128 | `hr-declarations-core-v4.js` | 20 | Twelve declaration data projections. Existing HR portal owns requests, versions and audit. | `declaration-layout-examples.cjs` `hr-declarations.cjs` |
+| 128 | `hr-declarations-core-v4.js` | 21 | Twelve declaration data projections. Existing HR portal owns requests, versions and audit. | `declaration-layout-examples.cjs` `hr-declarations.cjs` |
 | 129 | `hr-portal-core-v4.js` | 17 | Institutional HR workflows only. Personal documents, leave, attendance and finance remain in their existing domains. | `declaration-layout-examples.cjs` `docs-communications.cjs` `hr-declarations.cjs` `hr-management.cjs` `hr-occupational.cjs` `hr-portal.cjs` +1 |
 | 130 | `hr-management-core-v4.js` | 9 | Read-only HR consolidation and referential organisation in the existing institutional store. | `hr-management.cjs` `hr-portal-postgres.cjs` `runtime.cjs` |
 | 131 | `hr-portal-ui-v4.js` | 38 | Integrated institutional document panel; existing personal RH controllers remain authoritative. | `candidates-navigation.cjs` `hr-occupational-browser.py` `hr-portal-browser.py` `notice-categories-browser.py` `people-browser.py` `sst-browser.py` |

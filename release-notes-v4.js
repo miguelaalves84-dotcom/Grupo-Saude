@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2026-12-31',
+      date: '31/12/2026',
+      title: 'Isento de horário',
+      items: [
+        'Recursos Humanos: em «Tipo de horário», na ficha do colaborador, há uma opção nova: «Isento de horário». Serve para quem não tem horas marcadas, como os médicos.',
+        'Livro de ponto: quem está isento pica a qualquer hora, sem aparecer como atrasado ou em falta e sem precisar de aprovação. As horas trabalhadas continuam registadas.'
+      ]
+    },
+    {
       id: '2026-12-30d',
       date: '30/12/2026',
       title: 'Horário certo na ficha do colaborador',

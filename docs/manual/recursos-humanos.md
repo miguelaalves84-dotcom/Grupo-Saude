@@ -32,10 +32,13 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
 1. Em **Tipo de horário**, escolha:
    - **Horário corrido**: seguido, sem pausa. Exemplo: 8:00 às 16:00.
    - **Por turnos**: manhã e tarde, com pausa. Exemplo: 8:00 às 12:00 e 13:00 às 17:00.
+   - **Isento de horário**: sem horas marcadas, por exemplo os médicos. Não há mais nada a escrever: carregue em **Guardar ficha**.
 2. Em **Horário habitual**, escreva a entrada e a saída. Por turnos, escreva também a saída para a pausa e o regresso.
 3. Em **Dias da semana**, escolha para cada dia: **Horário habitual**, **Folga** ou **Outro horário**. Em «Outro horário», escreva as horas desse dia; sem pausa, deixe as duas horas da pausa vazias.
 4. Confirme o **Total** de horas por semana e carregue em **Guardar ficha**.
 
+- Quem está **isento de horário** pica o ponto a qualquer hora. Não aparece como atrasado nem em falta, e as marcações não precisam de aprovação. As horas trabalhadas ficam registadas.
+- Um médico novo não fica isento sozinho: escolha «Isento de horário» na ficha dele.
 - «Trabalha por escalas» é outra coisa: é para quem tem uma escala diferente todos os meses.
 - Quem ainda não tem horário vê «Sem horário definido». O programa não inventa horas.
 - A escala do mês, quando existe, vale mais do que este horário.
@@ -110,4 +113,4 @@ Depois de ligada, corre uma vez por dia, de manhã cedo. O que for apagado não 
 
 Os pedidos de consulta já marcados são limpos 72 horas depois da marcação, como até aqui.
 
-Atualizado em: 30/12/2026
+Atualizado em: 31/12/2026

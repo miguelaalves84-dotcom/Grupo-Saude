@@ -55,6 +55,12 @@ check('saída mais de 2 minutos depois fica pendente e a gestão corrige a hora 
  s=run(s,'decide',{confirmed:true,id:o.id,revision:0,status:'Aprovada',reason:'Saiu à hora; esqueceu-se de picar',correctedTime:'18:00'},'18:40',admin).state;
  assert.equal(s.timeEntries.at(-1).at,entry.at);assert.equal(A.localTime(A.events(s,'e1','2026-10-20').at(-1).at),'18:00');assert.equal(A.summary(s,employee,'c1','2026-10-20',A.instant('2026-10-20','19:00')).minutes,480);
  const c=s.timeOccurrences.find(x=>x.sourceOccurrenceId===o.id);assert.equal(c.status,'Aprovada');assert.equal(c.reviewedBy,'a1');assert.equal(s.timeOccurrences[0].correctedAt,A.instant('2026-10-20','18:00'))});
+check('isento de horário: pica a qualquer hora, sem aprovações nem horas em falta, mesmo com horário antigo na ficha',()=>{const livre={...employee,hr:{...employee.hr,scheduleExempt:true,weeklySchedule:{2:{startTime:'09:00',endTime:'18:00'}}}};let s=base();s.users[0]=livre;
+ assert.equal(A.exempt(livre),true);assert.equal(A.exempt(employee),false);assert.equal(A.dailyPlan(s,livre,'c1','2026-10-20').status,'Isento de horário');
+ let r=run(s,'clock',{type:'Entrada',gps:point},'06:10');s=r.state;assert.equal(r.result.lateMinutes,0);assert.equal(A.next(s,livre,'c1','2026-10-20').exempt,true);assert.throws(()=>run(s,'clock',{type:'Saída'},'21:40'),/GPS obrigatório/);
+ s=run(s,'clock',{type:'Saída',gps:point},'21:40').state;assert.equal(s.timeOccurrences.length,0);const x=A.summary(s,livre,'c1','2026-10-20',A.instant('2026-10-20','22:00'));assert.equal(x.minutes,930);assert.equal(x.balanceMinutes,null);
+ assert.deepEqual(A.summary(base(),livre,'c1','2026-10-19',A.instant('2026-10-20','22:00')).alerts,[]);
+ s.monthlyRosters={'2026-10|c1':{e1:{days:{'2026-10-21':{startTime:'10:00',endTime:'14:00'}}}}};assert.equal(A.schedule(s,livre,'c1','2026-10-21').startTime,'10:00')});
 check('colaborador sem escala pica com GPS e cria ocorrência para aprovação',()=>{let s=base();s.users[0]={...employee,hr:{}};const free={...employee,hr:{}};
  let r=run(s,'clock',{type:'Entrada',gps:point},'07:30');s=r.state;assert.equal(r.result.noSchedule,true);const o=s.timeOccurrences.find(x=>x.type==='Marcação sem escala');assert.equal(o.status,'Pendente');assert.equal(o.entryId,r.result.id);
  assert.deepEqual(A.next(s,free,'c1','2026-10-20').options,['Saída','Saída para almoço']);

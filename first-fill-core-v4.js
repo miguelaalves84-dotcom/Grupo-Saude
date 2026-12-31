@@ -27,11 +27,14 @@ function check(type,v){v=String(v||'').trim();if(!v)return'';if(v.length>200)thr
  if(type==='tel'&&!/^[+\d][\d\s]{8,18}$/.test(v))throw Error('Telefone inválido.');
  return['nif','niss','iban'].includes(type)?v.replace(/\s/g,'').toUpperCase():v}
 const typeOf=k=>FIELDS.flatMap(g=>g[2]).find(f=>f[0]===k)?.[2]||'text';
-/* Servidor: a gravação do colaborador na própria ficha só pode acrescentar valores a campos vazios desta lista. */
+/* Escolhas de sim ou não que são da própria pessoa: pode mudá-las sempre. */
+const CHOICES=['birthdayVisible'];
+/* Servidor: a gravação do colaborador na própria ficha só pode acrescentar valores a campos vazios desta lista, ou mudar uma dessas escolhas. */
 function onlyFills(cur,next){if(!cur||typeof cur!=='object'||!next||typeof next!=='object')return false;
- const strip=o=>{const c=JSON.parse(JSON.stringify(o||{}));c.hr=c.hr||{};for(const k of keys())delete c.hr[k];return JSON.stringify(sortKeys(c))};
+ const strip=o=>{const c=JSON.parse(JSON.stringify(o||{}));c.hr=c.hr||{};for(const k of [...keys(),...CHOICES])delete c.hr[k];return JSON.stringify(sortKeys(c))};
  if(strip(cur)!==strip(next))return false;let added=0;
  for(const k of keys()){const a=String((cur.hr||{})[k]??'').trim(),b=String((next.hr||{})[k]??'').trim();if(a===b)continue;if(a)return false;try{if(check(typeOf(k),b)!==b)return false}catch{return false}added++}
+ for(const k of CHOICES){const a=(cur.hr||{})[k],b=(next.hr||{})[k];if(a===b)continue;if(typeof b!=='boolean')return false;added++}
  return added>0}
 function sortKeys(o){if(Array.isArray(o))return o.map(sortKeys);if(o&&typeof o==='object')return Object.fromEntries(Object.keys(o).sort().map(k=>[k,sortKeys(o[k])]));return o}
-return{FIELDS,groups,missing,check,typeOf,onlyFills,keys,clinical}});
+return{FIELDS,groups,missing,check,typeOf,onlyFills,keys,CHOICES,clinical}});

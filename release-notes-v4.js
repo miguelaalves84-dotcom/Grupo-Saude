@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2026-12-31c',
+      date: '31/12/2026',
+      title: 'Dados dos colegas mais protegidos',
+      items: [
+        'Os dados pessoais dos colegas (telemóvel, email, morada, NIF, IBAN, ordenado e contrato) já não saem do servidor. Só os recebem a própria pessoa e quem gere os Recursos Humanos.',
+        'Ausências dos colegas: vêem-se os dias, nunca o motivo, a nota ou o comprovativo.',
+        'Ponto, ocorrências, documentos e avisos: cada pessoa recebe só os seus. As administrativas mantêm os mapas da equipa.'
+      ]
+    },
+    {
       id: '2026-12-31b',
       date: '31/12/2026',
       title: 'Férias e baixas: acesso só à Área pessoal',

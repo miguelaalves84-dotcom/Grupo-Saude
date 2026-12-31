@@ -44,7 +44,7 @@
  function notice(text,kind){let el=document.getElementById('gsSyncNotice');if(!el){el=document.createElement('div');el.id='gsSyncNotice';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;width:max-content;max-width:min(560px,calc(100vw - 32px));padding:10px 16px;border-radius:12px;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2)';document.body.append(el)}el.style.background=kind==='warn'?'#7a4b00':'#0f5f5a';el.style.color='#fff';el.textContent=text;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true},6000)}
  function isList(v){return Array.isArray(v)&&v.every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&x.id!=null)}
  const MAPS=new Set(window.GSStateStamp?.MAPS||[]),plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
- function ownFill(a,b){const v=clone(a);for(const f of GSFirstFill.keys())if(!eq(a.hr?.[f],b.hr?.[f])&&b.hr?.[f]!==undefined)v.hr={...v.hr,[f]:clone(b.hr[f])};return v}
+ function ownFill(a,b){const v=clone(a);for(const f of [...GSFirstFill.keys(),...GSFirstFill.CHOICES])if(!eq(a.hr?.[f],b.hr?.[f])&&b.hr?.[f]!==undefined)v.hr={...v.hr,[f]:clone(b.hr[f])};return v}
  /* Diferenças entre o que o servidor tem (base) e o estado local atual. */
  function diff(cur,all){const out=[];const keys=new Set([...Object.keys(cur),...Object.keys(base)]);
   for(const k of keys){if(LOCAL.has(k)||k.startsWith('__'))continue;/* exceção: a própria ficha (1.º preenchimento) segue sempre; o servidor só aceita se for preencher campos vazios */const own=k==='employees'&&!all&&!mayWrite(k);if(!all&&!mayWrite(k)&&!own)continue;const a=base[k],b=cur[k];if(eq(a,b))continue;

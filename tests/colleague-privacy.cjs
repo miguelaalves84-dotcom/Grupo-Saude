@@ -1,0 +1,39 @@
+'use strict';
+/* O que o servidor entrega a cada perfil sobre os colegas: o programa não mostra estes dados, mas também não podem ir no que o navegador recebe. */
+const assert=require('assert'),St=require('../lib/app-state-service'),fake=require('./appstate-fake-db.cjs');let n=0;const ok=(c,m)=>{assert.ok(c,m);n++;console.log('PASS',m)};
+const SECRET=['iban','nif','niss','cc','ccValidUntil','nationality','gender','phone','address','postalCode','city','emergencyName','emergencyPhone','dependents','grossSalary','hourlyRate','percentageRate','percentageHistory','payrollContracts','billingProfiles','bonusRateHistory','seniorityRules','mealAllowance','mealMethod','mealCardAccount','consultationFixed','variablePayRule','contractType','terminationReason','authEmailChange'];
+const hr=Object.fromEntries(SECRET.map(k=>[k,'SEGREDO_'+k])),who=(id,role,clinics=['a'])=>({id,name:'SYN '+id,role,active:true,clinics,email:'SEGREDO_email',phone:'SEGREDO_tel',hr:{...hr,birthDate:'1987-05-12',schedule:'09-18',scheduleExempt:true,admissionDate:'2020-01-01'}});
+const U=[who('ceo','CEO'),who('boss','Administração'),who('adm','Administrativa'),who('call','Call Center'),who('med','Médico/a'),who('tec','Técnico/a'),who('bas','Básico'),who('col','Técnico/a')];
+const act=id=>({...U.find(u=>u.id===id),permissions:{}}),STAFF=['adm','call','med','tec','bas'];
+(async()=>{const {s}=fake(),ceo=act('ceo'),read=async id=>(await St.read(s,act(id),0)).state,write=async(id,key,value,extra={})=>{const cur=await St._service.get(s,key);return St.write(s,act(id),{changes:[{key,value,rev:cur?.rev||0,...extra}]})};
+ await write('ceo','users',U);for(const u of U)await St.write(s,ceo,{changes:[{key:'employees',sub:u.id,value:u,rev:0}]});
+ await write('ceo','leave',[{id:'l1',employeeId:'col',type:'Baixa médica',start:'2027-01-05',end:'2027-01-08',status:'Aprovado',note:'SEGREDO_nota',document:{name:'SEGREDO_atestado'}},{id:'l2',employeeId:'col',type:'Férias',days:['2027-02-01'],status:'Aprovado',note:'SEGREDO_nota2'},...STAFF.map(x=>({id:'own_'+x,employeeId:x,type:'Baixa médica',start:'2027-01-05',end:'2027-01-05',status:'Pendente',note:'minha'}))]);
+ await write('ceo','timeEntries',[{id:'t1',user:'col',type:'Entrada',at:'2027-01-04T09:00:00Z',clinic:'a',lat:'SEGREDO_gps',note:'SEGREDO_n'},...STAFF.map(x=>({id:'te_'+x,user:x,type:'Entrada',at:'2027-01-04T09:00:00Z',lat:1}))]);
+ await write('ceo','timeOccurrences',[{id:'o1',user:'col',type:'Atraso',reason:'SEGREDO_motivo',status:'Pendente'},{id:'r1',recordType:'roster-change',requestedBy:'col',clinic:'a',cells:[],status:'Pendente'}]);
+ await write('ceo','employeeDocuments',{col:[{id:'d1',title:'SEGREDO_documento'}],tec:[{id:'d2',title:'Meu documento'}]});
+ await write('ceo','alerts',[{id:'a1',to:'col',title:'SEGREDO_aviso'},{id:'a2',title:'Para todos'},{id:'a3',to:'tec',title:'Meu aviso'}]);
+ for(const id of STAFF){const v=await read(id),t=JSON.stringify({...v,users:v.users.filter(u=>u.id!==id),employees:Object.fromEntries(Object.entries(v.employees).filter(([k])=>k!==id))}),leaks=[...new Set(t.match(/SEGREDO_\w+/g)||[])];
+  assert.deepEqual(leaks,[],id+' recebe dados privados de colegas');ok(!t.includes('1987'),id+': nada privado dos colegas, nem o ano de nascimento');
+  const c=v.users.find(u=>u.id==='col');ok(c.name==='SYN col'&&c.hr.schedule==='09-18'&&c.hr.scheduleExempt&&c.clinics[0]==='a'&&/^\d{4}-05-12$/.test(c.hr.birthDate),id+': continua a ver nome, clínica, horário e o dia de anos');
+  const me=v.users.find(u=>u.id===id);ok(me.hr.iban==='SEGREDO_iban'&&me.hr.birthDate==='1987-05-12'&&v.employees[id].hr.nif==='SEGREDO_nif',id+': vê a sua ficha completa');
+  ok(v.leave.find(x=>x.id==='own_'+id).note==='minha'&&v.leave.find(x=>x.id==='l1').start==='2027-01-05'&&v.leave.find(x=>x.id==='l2').type==='Férias',id+': vê as suas ausências por inteiro e os dias dos colegas')}
+ const adm=await read('adm'),tec=await read('tec');
+ ok(adm.leave.find(x=>x.id==='l1').type==='Baixa','administrativa: os mapas da equipa mantêm «Baixa»');ok(tec.leave.find(x=>x.id==='l1').type==='Ausência','técnico: um colega de baixa aparece só como ausente');
+ ok(adm.timeEntries.some(x=>x.id==='t1'&&x.type==='Entrada'),'administrativa: os mapas da equipa mantêm a entrada');ok(!tec.timeEntries.some(x=>x.user==='col')&&tec.timeEntries.some(x=>x.id==='te_tec'&&x.lat===1),'técnico: só as suas marcações');
+ ok(tec.timeOccurrences.some(x=>x.id==='r1')&&!tec.timeOccurrences.some(x=>x.id==='o1'),'trocas de escala continuam; ocorrências dos colegas não');
+ ok(tec.alerts.map(x=>x.id).join()==='a2,a3','avisos: só os gerais e os seus');ok(tec.employeeDocuments.tec[0].title==='Meu documento'&&!tec.employeeDocuments.col,'documentos: só os seus');
+ const hidden=structuredClone(U);hidden.find(u=>u.id==='col').hr.birthdayVisible=false;await write('ceo','users',hidden);await St.write(s,ceo,{changes:[{key:'employees',sub:'col',value:hidden.find(u=>u.id==='col'),rev:(await St._service.get(s,'employees/col')).rev}]});ok(!JSON.stringify((await read('tec')).users.find(u=>u.id==='col')).includes('05-12'),'quem escondeu o dia de anos continua escondido');
+ for(const id of ['ceo','boss']){const v=await read(id);ok(v.users.find(u=>u.id==='col').hr.iban==='SEGREDO_iban'&&v.leave[0].note==='SEGREDO_nota'&&v.employeeDocuments.col&&v.timeEntries[0].lat==='SEGREDO_gps',id+': a gestão vê tudo')}
+ /* a própria pessoa escolhe se o seu dia de anos aparece: fica gravado, e só isso muda */
+ const own=async(id,sub,ch)=>{const c=await St._service.get(s,'employees/'+sub);return St.write(s,act(id),{changes:[{key:'employees',sub,value:{...c.v,...ch.top,hr:{...c.v.hr,...ch.hr}},rev:c.rev}]})};
+ let b=await own('adm','adm',{hr:{birthdayVisible:false}});ok(b.done.length===1&&!b.denied.length,'esconder o meu dia de anos fica gravado');
+ const col=(await read('tec'));ok(!JSON.stringify([col.users.find(u=>u.id==='adm'),col.employees.adm]).includes('05-12'),'e deixa logo de seguir para os colegas');
+ b=await own('adm','adm',{hr:{birthdayVisible:true}});ok(b.done.length===1,'voltar a mostrar também fica gravado');
+ for(const [m,x] of [['ordenado',{hr:{birthdayVisible:false,grossSalary:'9999'}}],['função',{top:{role:'CEO'},hr:{birthdayVisible:false}}],['valor estranho',{hr:{birthdayVisible:'x'}}]])ok((await own('adm','adm',x)).denied.length===1,'não serve para mudar outra coisa: '+m);
+ ok((await own('adm','col',{hr:{birthdayVisible:false}})).denied.length===1,'nem para mexer na ficha de um colega');
+ /* gravar: quem só vê a sua parte não apaga nem muda a dos outros */
+ let w=await write('tec','employeeDocuments',{tec:[{id:'d3',title:'Atestado'},{id:'d2',title:'Meu documento'}]}),raw=(await St._service.get(s,'employeeDocuments')).v;ok(!w.denied.length&&raw.col?.length===1&&raw.tec.length===2,'guardar um documento seu não apaga os dos colegas');
+ await write('tec','employeeDocuments',{...raw,col:[]});raw=(await St._service.get(s,'employeeDocuments')).v;ok(raw.col.length===1,'ninguém mexe nos documentos de um colega');
+ w=await St.write(s,act('bas'),{changes:[{key:'employeeDocuments',map:{set:{bas:[{id:'d9',title:'Novo'}]},was:{bas:''}}}]});raw=(await St._service.get(s,'employeeDocuments')).v;ok(w.done.length===1&&raw.bas.length===1&&raw.col.length===1&&raw.tec.length===2,'duas pessoas guardam documentos ao mesmo tempo sem se atropelarem');
+ w=await St.write(s,act('tec'),{changes:[{key:'leave',list:{upsert:[{id:'n1',employeeId:'tec',type:'Férias',days:['2027-03-01'],status:'Pendente'}]}},{key:'timeEntries',list:{upsert:[{id:'n2',user:'tec',type:'Saída',at:'2027-01-04T18:00:00Z'}]}}]});const L=(await St._service.get(s,'leave')).v,T=(await St._service.get(s,'timeEntries')).v;ok(!w.denied.length&&L.find(x=>x.id==='l1').note==='SEGREDO_nota'&&T.find(x=>x.id==='t1').lat==='SEGREDO_gps','pedir férias e marcar ponto não estraga os registos dos colegas');
+ console.log(JSON.stringify({passed:n}))})().catch(e=>{console.error('FAIL',e.message);process.exit(1)});

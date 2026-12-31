@@ -48,4 +48,10 @@ Use **Ver o dia completo** para os detalhes.
 Durante as férias ou a baixa aprovadas, o programa mostra só a **Área pessoal**, os seus **recibos** e a sua **conta corrente** (em **Financeiro**) e o **chat**. No topo aparece até que dia.
 Os outros módulos voltam sozinhos no dia do regresso. Se precisar de entrar num dia de férias, peça ao CEO ou à Administração.
 
+## O que os colegas veem de si
+- **Veem:** o seu nome, função, clínicas, horário e os dias em que está ausente. Na Agenda, o dia de anos (nunca o ano). Pode escondê-lo na própria Agenda.
+- **Não veem:** telemóvel, email, morada, NIF, IBAN, ordenado, contrato, documentos, ponto, nem o motivo de uma ausência.
+- As administrativas têm os mapas da equipa: veem se está de férias ou de baixa e as horas de entrada, sem mais pormenores.
+- O CEO, a Administração e quem gere os Recursos Humanos veem a ficha completa.
+
 Atualizado em: 31/12/2026

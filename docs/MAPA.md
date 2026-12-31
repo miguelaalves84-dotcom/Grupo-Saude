@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 323 testes · 49 permissões.
+Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 324 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -76,7 +76,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 323 te
 | 54 | `hr-performance-domain-v4.js` | 15 | Avaliação e questionários: propostas e eventos append-only, sem decisões financeiras. | `browser.py` `performance.cjs` `runtime.cjs` |
 | 55 | `hr-performance-ui-v4.js` | 17 | Interface RH de desempenho e questionários. Todas as escritas passam pelo domínio. | `browser.py` `performance.cjs` `rh-development-browser.py` `runtime.cjs` `text-fields-browser.py` |
 | 56 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |
-| 57 | `audit-detail-v4.js` | 5 | Auditoria: clicar numa linha abre o detalhe desse registo exato (pelo identificador da linha). | `legacy-cleanup-browser.py` |
+| 57 | `audit-detail-v4.js` | 5 | Auditoria: clicar numa linha abre o detalhe desse registo exato (pelo identificador da linha). | `legacy-cleanup-browser.py` `tables-audit-browser.py` |
 | 58 | `scheduled-indicators.js` | 3 | Grupo Saúde V4 — atualizações fixas dos indicadores: 10:00, 12:00, 14:00, 16:00, 18:00 | — |
 | 59 | `v4-master-integrations.js` | 6 | V4 — integração: state.clinics é a única fonte de clínicas | — |
 | 60 | `funnel-drag.js` | 8 | V4 — mover cartões entre as fases do funil dos pedidos de consulta (Call Center → Pedidos de consulta). | `funnel-drag-browser.py` |
@@ -90,7 +90,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 323 te
 | 68 | `active-clinic-filter-v4.js` | 1 | Filtragem explícita por identificadores; não esconde texto ou históricos. | `small-modules.cjs` |
 | 69 | `clinic-relations-v4.js` | 5 | V4 — fonte única Clínica ↔ Especialidade ↔ Profissional + sincronização RH | `small-modules.cjs` |
 | 70 | `clinic-structure-renderer-v4.js` | 3 | V4 — renderizador final: Clínicas · Especialidades · Profissionais usa APENAS state.clinics | — |
-| 71 | `contract-types-v4.js` | 9 | Grupo Saúde V4 — contratos/documentos isolados do formulário RH | `legacy-cleanup-browser.py` `stock-tables-browser.py` `text-fields-browser.py` |
+| 71 | `contract-types-v4.js` | 9 | Grupo Saúde V4 — contratos/documentos isolados do formulário RH | `legacy-cleanup-browser.py` `stock-tables-browser.py` `tables-audit-browser.py` `text-fields-browser.py` |
 | 72 | `v4-data-integrity.js` | 2 | Grupo Saúde V4 — integridade transversal das Tabelas Mestre. | `global-audit.cjs` |
 | 73 | `access-scope-v4.js` | 8 | Fonte única do âmbito clínico e dos dados do Dashboard. | `audit-corrections-browser.py` `audit-regressions.cjs` `clinic-scope-browser.py` `complaints-browser.py` `consolidation.cjs` `executive-design-browser.py` +9 |
 | 74 | `local-test-only-v4.js` | 1 | Ficheiros só do servidor local de testes (dados simulados): o seletor antigo de utilizadores, o Agente de Testes e as | — |

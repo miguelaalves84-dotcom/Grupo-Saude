@@ -13,7 +13,9 @@
       items: [
         'Os dados pessoais dos colegas (telemóvel, email, morada, NIF, IBAN, ordenado e contrato) já não saem do servidor. Só os recebem a própria pessoa e quem gere os Recursos Humanos.',
         'Ausências dos colegas: vêem-se os dias, nunca o motivo, a nota ou o comprovativo.',
-        'Ponto, ocorrências, documentos e avisos: cada pessoa recebe só os seus. As administrativas mantêm os mapas da equipa.'
+        'Ponto, ocorrências, documentos e avisos: cada pessoa recebe só os seus. As administrativas mantêm os mapas da equipa.',
+        'Agenda: a escolha «Mostrar o meu aniversário» passa a ficar gravada.',
+        'Auditoria: todas as linhas abrem o seu detalhe. Tabelas: adicionar sem nome avisa o que falta.'
       ]
     },
     {

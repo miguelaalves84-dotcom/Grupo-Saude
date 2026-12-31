@@ -49,9 +49,11 @@ Durante as férias ou a baixa aprovadas, o programa mostra só a **Área pessoal
 Os outros módulos voltam sozinhos no dia do regresso. Se precisar de entrar num dia de férias, peça ao CEO ou à Administração.
 
 ## O que os colegas veem de si
-- **Veem:** o seu nome, função, clínicas, horário e os dias em que está ausente. Na Agenda, o dia de anos (nunca o ano). Pode escondê-lo na própria Agenda.
-- **Não veem:** telemóvel, email, morada, NIF, IBAN, ordenado, contrato, documentos, ponto, nem o motivo de uma ausência.
+- **Veem:** o seu nome, função, clínicas, horário e os dias em que está ausente. Na Agenda, o dia de anos (nunca o ano). Quem tem a Agenda (administrativas, Call Center e gestão) pode escondê-lo lá: **Filtros › Mostrar o meu aniversário**.
+- **Não veem:** telemóvel, email, morada, NIF, IBAN, ordenado, contrato, documentos, ponto, nem o motivo de uma ausência ou as decisões do CEO sobre o seu prémio.
 - As administrativas têm os mapas da equipa: veem se está de férias ou de baixa e as horas de entrada, sem mais pormenores.
+- As administrativas recebem ainda a indicação de quem cumpriu o regulamento, porque entra na conta do prémio delas.
+- Os seus avisos só os pode mudar ou apagar a gestão. Cada pessoa apenas os marca como lidos.
 - O CEO, a Administração e quem gere os Recursos Humanos veem a ficha completa.
 
 Atualizado em: 31/12/2026

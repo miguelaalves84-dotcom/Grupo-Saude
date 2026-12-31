@@ -157,7 +157,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 324 te
 | 135 | `hr-seniority-ui-v4.js` | 5 |  | — |
 | 136 | `module-dashboards-core-v4.js` | 24 | Read-only dashboards over existing sources. No new business registry or notification counter. | `hr-portal-postgres.cjs` `module-dashboards.cjs` |
 | 137 | `module-dashboards-ui-v4.js` | 16 |  | `module-dashboards-browser.py` `module-dashboards-ui.cjs` |
-| 138 | `finance-bonus-core-v4.js` | 17 | Bónus trimestral por vendas (regras aprovadas pelo responsável): | `finance-bonus.cjs` `hr-growth.cjs` |
+| 138 | `finance-bonus-core-v4.js` | 17 | Bónus trimestral por vendas (regras aprovadas pelo responsável): | `colleague-privacy.cjs` `finance-bonus.cjs` `hr-growth.cjs` |
 | 139 | `hour-bank-core-v4.js` | 4 | Bolsa de horas: as horas fora da escala só contam depois de autorizadas pela Administração/CEO | `attendance.cjs` `hour-bank.cjs` `own-requests.cjs` |
 | 140 | `hour-bank-ui-v4.js` | 5 | Cartão «Bolsa de horas» no Livro de ponto: saldo, pedido para gozar horas e decisões da gestão. | — |
 | 141 | `finance-bonus-ui-v4.js` | 15 | Bónus trimestral no separador «Faturas»: cada pessoa vê o seu valor a crescer a cada fecho; CEO/Administração | `finance-bonus-browser.py` |

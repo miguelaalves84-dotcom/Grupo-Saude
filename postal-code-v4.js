@@ -4,7 +4,8 @@
 (function(root,make){const api=make();if(typeof module==='object')module.exports=api;else{root.GSPostalCode=api;api.install(root.document)}})(typeof window==='undefined'?globalThis:window,function(){'use strict';
 const SMALL=new Set(['de','da','do','das','dos','e']);
 const nice=x=>String(x).split(' ').map((w,i)=>{const l=w.toLowerCase();return i&&SMALL.has(l)?l:i&&/^[A-Z]{3}$/.test(w)&&!/[AEIOU]/.test(w)?w:l.replace(/(^|[-(.'])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())}).join(' ');
-function format(v){const d=String(v??'').replace(/\D/g,'').slice(0,7);return d.length>4?d.slice(0,4)+'-'+d.slice(4):d}
+/* só arruma números: letras (código de outro país) ficam como foram escritas */
+function format(v){if(/[^\d\s-]/.test(String(v??'')))return String(v);const d=String(v??'').replace(/\D/g,'').slice(0,7);return d.length>4?d.slice(0,4)+'-'+d.slice(4):d}
 function find(data,code){const m=/^(\d{4})-(\d{3})$/.exec(String(code??'').trim()),zone=m&&data?.[m[1]];if(!zone)return'';if(typeof zone==='string')return nice(zone);for(const [name,codes] of Object.entries(zone[1]))for(let i=0;i<codes.length;i+=3)if(codes.slice(i,i+3)===m[2])return nice(name);return nice(zone[0])}
 /* «Rua X 43, 2740-105 Porto Salvo» → morada, código e localidade em separado */
 function split(text){const m=/^(.*?)[\s,;]*(?<!\d)(\d{4})-(\d{3})(?!\d)[\s,;]*(.*)$/.exec(String(text??'').trim());return m?{address:m[1].trim(),postalCode:m[2]+'-'+m[3],city:m[4].trim()}:null}

@@ -47,7 +47,8 @@
   const box=document.createElement('div');box.innerHTML=markup;const next=box.firstElementChild;if(old){if(old.dataset.sig===markup.length+''+sel.start+sel.end)return;old.replaceWith(next)}else{const anchor=host.querySelector('#portalPersonalEntry')||host.querySelector('.page-head')||host.firstElementChild;anchor?anchor.after(next):host.prepend(next)}
   next.dataset.sig=markup.length+''+sel.start+sel.end;
   next.querySelector('#myActivityForm').addEventListener('submit',e=>{e.preventDefault();const a=next.querySelector('#myActStart').value,b=next.querySelector('#myActEnd').value;if(a&&b&&a>b){window.GSDialog?GSDialog.alert('A data «De» tem de ser anterior a «Até».'):alert('A data «De» tem de ser anterior a «Até».');return}sel.start=a;sel.end=b;document.getElementById('myActivity')?.remove();mount()})}
- let t=0;const run=()=>{clearTimeout(t);t=setTimeout(mount,120)};
+ /* no máximo 120 ms depois da primeira mudança: se cada mudança adiasse a espera, num ecrã ocupado o bloco nunca aparecia */
+ let t=0;const run=()=>{if(!t)t=setTimeout(()=>{t=0;mount()},120)};
  const start=()=>{new MutationObserver(run).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});document.addEventListener('gs:state-changed',run);run()};
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start();
  window.MyActivityV4={compute,bonus,privateSessions,mount};

@@ -19,6 +19,7 @@
         'Ficha: o contrato com dados em falta (por exemplo, a referência do contrato assinado) já não impede de guardar. Fica como tarefa em «Hoje» até estar completo.',
         'Onde é pedido um comprovativo (cédula, ERS, onboarding, aptidão, formação e despesas), há o botão «Procurar e anexar» no próprio sítio. É opcional.',
         'Ficha e «O meu perfil»: o código postal fica por baixo da morada e preenche sozinho a localidade.',
+        '«A minha atividade» (Meu RH) aparece logo, mesmo com o programa ocupado.',
         'Fichas das clínicas: o endereço do site passa a ser o da página de cada clínica em gruposaude.website, e o que escrever nesse campo já não volta atrás.',
         'Ficha nova com percentagens: se não indicar o início da vigência, contam desde a data de admissão. Já não impede de guardar.',
         'Ficha: o subsídio de alimentação pode ter um IBAN próprio, diferente do IBAN do ordenado.'

@@ -17,6 +17,8 @@ with sync_playwright() as pw:
    p=c.new_page();p.set_default_timeout(8000);dialogs=[];p.on('dialog',lambda d:(dialogs.append(d.message),d.accept()));errs=[];p.on('pageerror',lambda e:errs.append(str(e)));p.goto(URL);p.wait_for_function('window.MyProfileV4&&window.GSHRGrowth')
    p.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.hrDataRequests=[];for(const u of [...s.users,...Object.values(s.employees||{})])if(u.id==='test_tec')u.hr={...(u.hr||{}),iban:'PT50000201231234567890154',nif:'123456789',phone:'912345678',contractType:'Contrato sem termo',admissionDate:'2025-01-02'};localStorage.setItem(k,JSON.stringify(s))}",K)
    become(p,'test_tec');p.evaluate("MyProfileV4.open('personal')");p.wait_for_selector('#modal[open] .mp-tabs')
+   # «A minha atividade» não pode ficar à espera que o ecrã pare de mudar: aparece mesmo com mudanças constantes.
+   check('a minha atividade aparece com o ecrã sempre a mudar',p.evaluate('''async()=>{App.showView('myhr');const d=document.createElement('i');document.body.append(d);const busy=setInterval(()=>d.classList.toggle('x'),40);document.getElementById('myActivity')?.remove();await new Promise(r=>setTimeout(r,900));clearInterval(busy);d.remove();return!!document.getElementById('myActivity')}'''));p.evaluate("MyProfileV4.open('personal')");p.wait_for_selector('#modal[open] .mp-tabs')
    check('5 separadores',p.locator('[data-mp-tab]').count()==5)
    p.locator('[data-mp-tab="sensitive"]').click();txt=p.locator('.mp-panel').inner_text()
    check('dados sensíveis escondidos (IBAN e NIF não aparecem)','PT50' not in txt and '123456789' not in txt and '••••••' in txt)

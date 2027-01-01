@@ -41,7 +41,7 @@ Resumo: 9 áreas · 213 ficheiros de ecrã · 29 funções de servidor · 327 te
 | 19 | `server-clock-v4.js` | 1 | Hora oficial: as regras com prazo (faltas até às 14h/20h, seguros, marcações por hora) usam a hora do servidor, | `server-clock.cjs` |
 | 20 | `gs-dialog-v4.js` | 3 | Janelas próprias da aplicação em vez das caixas cinzentas do navegador (alert/confirm/prompt). | — |
 | 21 | `a11y-v4.js` | 1 | Acessibilidade: zonas que deslizam (tabelas largas, funil, marcações por hora) ficam acessíveis pelo teclado | — |
-| 22 | `my-activity-v4.js` | 10 | «A minha atividade» (Meu RH), com pesquisa por datas: | — |
+| 22 | `my-activity-v4.js` | 11 | «A minha atividade» (Meu RH), com pesquisa por datas: | — |
 | 23 | `gs-compact-v4.js` | 7 | Listas compactas em todo o programa: na lista fica só uma linha com o principal (ex.: nome + subsistema); | `common-components-browser.py` |
 | 24 | `gs-search-v4.js` | 6 | Grupo Saúde V4 — componente comum «Barra de pesquisa»: Procurar sempre visível + botão «Filtros» com os restantes filtros. | `candidates-navigation.cjs` `common-components-browser.py` `search-browser.py` `search-populated.py` |
 | 25 | `callcenter-tasks-v4.js` | 19 | Módulo «Call Center» (fora da Operação): tarefas do dia definidas pela gestão, emails do call center com pendências | `callcenter-tasks-browser.py` |

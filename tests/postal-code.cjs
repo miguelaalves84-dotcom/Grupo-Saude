@@ -9,4 +9,14 @@ assert.deepEqual(P.split('Rua SYN 43, 1º, 2740-105 Porto Salvo'),{address:'Rua 
 assert.deepEqual(P.split('Rua SYN 43, 2740-105'),{address:'Rua SYN 43',postalCode:'2740-105',city:''});
 assert.equal(P.split('Rua SYN 2740, 1º'),null,'sem código postal fica como está');
 assert.equal(P.split('Rua SYN 1234-567890'),null);
+/* moradas guardadas num só texto (clínica, fornecedor, empresa…): vêem-se em três campos e gravam-se na mesma num só */
+assert.equal(P.join({address:'Rua SYN 43, 1º',postalCode:'2740-105',city:'Porto Salvo'}),'Rua SYN 43, 1º, 2740-105 Porto Salvo');
+assert.equal(P.join({address:'Rua SYN 43',postalCode:'',city:''}),'Rua SYN 43');assert.equal(P.join({address:'',postalCode:'2740-105',city:'Porto Salvo'}),'2740-105 Porto Salvo');assert.equal(P.join({address:'Rua SYN',city:'Abrantes'}),'Rua SYN, Abrantes');assert.equal(P.join({}),'');
+{const full='Rua SYN "43", 2740-105 Porto Salvo',h=P.fields('id="cmAddress"',full,'Morada fiscal');
+ assert.match(h,/<input type="hidden" id="cmAddress" data-postal-full value="Rua SYN &quot;43&quot;, 2740-105 Porto Salvo">/,'o valor guardado não muda só por abrir');
+ for(const re of [/Morada fiscal/,/data-postal-address[^>]*value="Rua SYN &quot;43&quot;"/,/data-postal-code[^>]*value="2740-105"/,/data-postal-city[^>]*value="Porto Salvo"/])assert.match(h,re);
+ assert.match(P.fields('name="address"',undefined),/data-postal-address[^>]*value=""/);assert.match(P.fields('name="address"','Rua sem código'),/data-postal-address[^>]*value="Rua sem código"/)}
+/* nenhum ecrã volta a pedir a morada num só campo */
+for(const f of fs.readdirSync(path.join(__dirname,'..')).filter(f=>f.endsWith('.js')&&!/^(release-notes|demo)/.test(f))){const t=fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+ for(const m of t.matchAll(/<label>\s*Morada[^<]*(?:<\/label>)?\s*<input(?![^>]*data-postal-address)[^>]*>|(?:field|input|inp)\('address'(?![^)]*data-postal-address)[^)]*\)/g))assert.fail(f+': morada sem código postal separado: '+m[0].slice(0,90))}
 console.log('PASS postal code: localidade, formato e separação da morada');

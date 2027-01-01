@@ -16,6 +16,7 @@
         'Recursos Humanos › Colaboradores: o filtro «Profissão / cargo» passa a mostrar os cargos de toda a equipa, sem as especialidades dos médicos (essas procuram-se em «Pesquisar»), e cada perfil aparece escrito sempre da mesma maneira.',
         'Ficha dos médicos: há uma linha para o «Nome profissional», que é o nome que a equipa e os utentes veem. O nome completo continua nas contas e nos contratos.',
         'Colaborador novo: quando a ficha é criada e a pessoa fica com acesso, recebe logo um email a informar, com os passos para entrar.',
+        'Moradas: em todos os ecrãs, o código postal fica num campo separado e a localidade aparece sozinha (clínicas, fornecedores, candidatos, entrevistas, empresas de faturação, vendedores do site e pedidos de alteração de dados).',
         'Financeiro: as faturas que cada pessoa envia chegam à Administração, e os recibos de vencimento validados aparecem a cada colaborador. Antes, o servidor recusava-os.',
         'Emails: todos os emails do programa saem só do endereço «não responder» do Grupo Saúde. Nenhum sai de outra caixa.',
         'Ficha: novo campo «Género». Nos médicos, o nome profissional fica com «Dr.» ou «Dra.» conforme o género, e é esse que aparece no site.',

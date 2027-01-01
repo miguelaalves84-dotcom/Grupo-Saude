@@ -6,6 +6,8 @@ Para o CEO e a Administração (e quem tiver as permissões de cada separador).
 **Gestão › Clínicas**
 Ficha de cada clínica: morada, contactos, horário, especialidades e equipa.
 
+Na morada, escreva o **Código postal**: a **Localidade** aparece sozinha e pode corrigi-la.
+
 **Distância para marcar o ponto.** Cada clínica tem um limite, entre 20 e 150 metros. Se alguém estiver dentro da clínica e o programa disser que está fora:
 1. Abra **Gestão › Clínicas** e a ficha da clínica.
 2. Vá a **Raio autorizado para marcação de ponto (metros)** e escreva um valor maior.
@@ -36,4 +38,4 @@ Cada parte tem a sua permissão: gerir campanhas, aprovar, orçamentos, calendá
 ## Site
 Ver o módulo [Site](site.md).
 
-Atualizado em: 27/12/2026
+Atualizado em: 01/01/2027

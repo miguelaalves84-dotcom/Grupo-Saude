@@ -50,6 +50,7 @@ O nome profissional aparece na lista de colaboradores, por baixo do nome, e é o
 1. Escreva o **Código postal**. O traço entra sozinho e a **Localidade** aparece preenchida. Pode corrigi-la.
 2. Se escrever a morada toda seguida (ex.: «Rua X 43, 2740-105 Porto Salvo»), o código e a localidade passam para os seus campos.
 - Morada no estrangeiro: escreva o código desse país tal como é e a localidade à mão.
+- Funciona da mesma forma na ficha do candidato, na entrevista presencial e na empresa de faturação. Em todo o programa, a morada, o código postal e a localidade estão em campos separados.
 - Se o código não for encontrado, aparece um aviso por baixo. Escreva a localidade à mão; a ficha guarda-se na mesma.
 
 **Anexar um comprovativo logo no sítio onde é pedido** (CEO e Administração): cédula, inscrição na ERS, tarefas do onboarding e ficha de aptidão.

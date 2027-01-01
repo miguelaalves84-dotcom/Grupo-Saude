@@ -30,3 +30,9 @@ input[type="date"],input[type="time"],input[type="month"],input[type="datetime-l
 label:has(> input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])),label:has(> select),label:has(> textarea){display:grid;gap:4px;align-content:start}
 
 /* Renovação de cache: 2026-11-29 (força o navegador a ir buscar esta versão) */
+
+/* Morada, código postal e localidade (GSPostalCode.fields) */
+.postal-box{display:grid;gap:10px;grid-column:1/-1;min-width:0}
+.postal-box label{display:block;min-width:0}.postal-box input{width:100%;box-sizing:border-box}
+.postal-row{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+@media(max-width:420px){.postal-row{grid-template-columns:1fr}}

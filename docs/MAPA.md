@@ -50,8 +50,8 @@ Resumo: 9 áreas · 218 ficheiros de ecrã · 29 funções de servidor · 333 te
 | 28 | `clinic-occupancy-v4.js` | 17 | «Ocupação da clínica» (menu Operação) — ecrã. | `approvals-flow-browser.py` `click-guards-browser.py` `clinic-occupancy-browser.py` `own-requests-browser.py` |
 | 29 | `supplier-invoices-core-v4.js` | 7 | Faturas de fornecedores por clínica (conta corrente do fornecedor). | `supplier-invoices.cjs` |
 | 30 | `supplier-invoices-v4.js` | 7 | Financeiro › Fornecedores: conta corrente de cada fornecedor, por clínica (CEO e Administração com gestão financeira). | — |
-| 31 | `online-care-core-v4.js` | 22 | «Consultas online» — regras puras, usadas no navegador e no servidor. | `clinical-name.cjs` `online-care.cjs` |
-| 32 | `online-care-v4.js` | 25 | «Consultas online» — ecrã. Call Center, Administração e CEO marcam, confirmam o pagamento e enviam a ligação ao utente; | `online-care-browser.py` `online-rehearsal-browser.py` |
+| 31 | `online-care-core-v4.js` | 24 | «Consultas online» — regras puras, usadas no navegador e no servidor. | `clinical-name.cjs` `online-care.cjs` |
+| 32 | `online-care-v4.js` | 27 | «Consultas online» — ecrã. Call Center, Administração e CEO marcam, confirmam o pagamento e enviam a ligação ao utente; | `online-care-browser.py` `online-rehearsal-browser.py` |
 | 33 | `shop-orders-v4.js` | 12 | «Encomendas do site» (menu Operação) — ecrã. CEO e Administração veem tudo; as administrativas veem as encomendas das suas | `shop-browser.py` |
 | 34 | `clock-terminal-core-v4.js` | 8 | Terminais de ponto (reconhecimento facial, impressão digital ou cartão): regras. | `clock-terminals.cjs` |
 | 35 | `clock-terminals-v4.js` | 9 | Livro de ponto › Terminais de ponto (CEO e Administração): ligar os terminais das clínicas, números de ponto e marcações por resolver. | `clock-terminals-browser.py` |

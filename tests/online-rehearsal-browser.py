@@ -40,6 +40,12 @@ with tempfile.TemporaryDirectory() as tmp:
     bell=lambda:p.evaluate("()=>(window.AttentionUIV4?.items?.()||[]).filter(x=>x.kind==='online-collect').length")
     who('call');t=p.locator('#onlinecareContent').inner_text();check(dev+': Call Center vê quando cobrar','Cobrar a ' in t and 'Cobrar hoje' in t and bell()==1,bell());p.locator('#onlinecareContent .gs-cl-row',has_text='Cobrar hoje').click();p.wait_for_selector('#ocMethod');check(dev+': ficha diz para cobrar hoje','Cobre hoje' in p.locator('#ocDialog').inner_text());p.screenshot(path=str(OUT/f'cobrar-{dev}.png'))
     p.select_option('#ocMethod','MB WAY');p.click('#ocDialog [data-oc-act="pay"]');p.wait_for_selector('#ocDialog .oc-tag.ok');check(dev+': depois de paga, o aviso desaparece',bell()==0);p.click('#ocDialog [data-oc-act="close"]')
+    # o utente faltou: o médico marca a falta, o Call Center remarca sem nova cobrança
+    who('medico');p.locator('#onlinecareContent .gs-cl-row',has_text='Carlos').click();p.once('dialog',lambda d:d.accept());p.click('#ocDialog [data-oc-act="miss"]');ok=p.locator('dialog[open] button',has_text='Utente faltou')
+    if ok.count():ok.first.click()
+    p.wait_for_selector('#ocDialog >> text=não conta para a sua parte');p.screenshot(path=str(OUT/f'faltou-{dev}.png'));p.click('#ocDialog [data-oc-act="close"]')
+    who('call');p.locator('#onlinecareContent [data-oc-sec="missed"] .gs-cl-row',has_text='Carlos').click();p.wait_for_selector('#ocRebookDate');p.wait_for_timeout(300);p.screenshot(path=str(OUT/f'remarcar-{dev}.png'));p.fill('#ocRebookDate',day);p.fill('#ocRebookTime','15:00');p.click('#ocDialog [data-oc-act="rebook"]');p.wait_for_selector('#ocDialog .oc-tag.ok')
+    z=next(y for y in st()['onlineConsults'] if y['patient'].startswith('Carlos'));check(dev+': remarcada sem nova cobrança',z['status']=='Marcada' and z['paid'] and len(z['missed'])==1 and p.locator('#ocMethod').count()==0);p.click('#ocDialog [data-oc-act="close"]')
     who('ceo');check(dev+': CEO ativa clínicas',p.locator('#onlinecareContent [data-oc-act="setup"]').is_visible())
     # página do utente, com os mesmos dados
     x=next(x for x in st()['onlineConsults'] if x['paid'] and not x.get('care') and x['status']=='Marcada');msg=p.evaluate("id=>{let u='';const o=window.open;window.open=v=>{u=decodeURIComponent(v)};OnlineCareV4.open(id);document.querySelector('#ocDialog [data-oc-act=\"whats\"]').click();window.open=o;return u}",x['id'])

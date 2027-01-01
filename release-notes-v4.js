@@ -9,11 +9,12 @@
     {
       id: '2027-01-01e',
       date: '01/01/2027',
-      title: 'Consultas online: próxima consulta',
+      title: 'Consultas online: próxima consulta e faltas',
       items: [
         'O médico marca a próxima consulta do utente na própria ficha da consulta, em «Próxima consulta».',
         'O Call Center vê em «Por pagar» o dia em que deve cobrar e recebe um aviso no sino na véspera da consulta (à sexta-feira, se for fim de semana).',
-        'As administrativas veem as consultas online da sua clínica e podem reenviar a ligação ao utente, sem exames e sem alterar nada.'
+        'As administrativas veem as consultas online da sua clínica e podem reenviar a ligação ao utente, sem exames e sem alterar nada.',
+        'Se o utente faltar, o médico carrega em «O utente faltou» e o Call Center remarca sem novo pagamento. A falta não conta para a parte do médico.'
       ]
     },
     {

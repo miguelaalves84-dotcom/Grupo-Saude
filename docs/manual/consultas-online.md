@@ -96,6 +96,21 @@ A ERS exige que o utente seja informado e aceite antes da consulta à distância
 
 Quem marcou vê **Entrar no Google Meet** no mesmo sítio.
 
+## O utente faltou
+**Médico** (ou Call Center e gestão), depois da hora marcada:
+1. Abra a consulta e carregue em **O utente faltou**.
+2. Confirme. A consulta sai das **Próximas**.
+
+A falta **não conta para a parte do médico**. Conta quando a consulta remarcada for dada e terminada.
+
+**Call Center**, para remarcar:
+1. O sino avisa. Abra a consulta em **Faltaram: por remarcar**.
+2. Combine a nova data com o utente. Escolha o dia e a hora e carregue em **Remarcar consulta**.
+3. Carregue em **Enviar ligação por WhatsApp**. A ligação é a mesma e leva a nova data.
+
+O utente não paga outra vez. A aceitação e os exames mantêm-se; se não for remarcada, os exames são apagados 30 dias depois da hora marcada.
+Se o utente não quiser remarcar, carregue em **Cancelar consulta**.
+
 ## Marcar a próxima consulta (médico)
 1. Abra a consulta do utente, durante ou depois da videochamada. Tem de estar paga.
 2. Em **Próxima consulta**, escolha o dia, a hora e a duração.
@@ -118,6 +133,7 @@ O médico não vê o telemóvel nem o email do utente. Se precisar de falar com 
 |---|---|
 | Consulta terminada | 7 dias depois |
 | O médico carrega em **Apagar exames agora** | Logo |
+| O utente faltou e não foi remarcada | 30 dias depois da hora marcada |
 | Consulta cancelada | No dia seguinte. Deixam logo de abrir |
 | Ninguém deu a consulta como terminada | 30 dias depois da hora marcada |
 

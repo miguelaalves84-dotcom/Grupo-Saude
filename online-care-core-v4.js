@@ -15,7 +15,7 @@
    Os ficheiros ficam só no servidor (lib/online-care-service.js); aqui há apenas nome, tipo e tamanho. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.GSOnlineCare=api})(typeof globalThis!=='undefined'?globalThis:this,()=>{'use strict';
 const canon=v=>(typeof module==='object'&&module.exports?require('./state-stamp-core-v4'):globalThis.GSStateStamp).text(v);
-const CARE_TEXT='2026-12-25';/* versão do texto que o utente aceita (site/index.html, careHtml): mudar as duas em conjunto */
+const CARE_TEXT='2027-01-01';/* versão do texto que o utente aceita (site/index.html, careHtml): mudar as duas em conjunto */
 const KEEP_DAYS=7,OPEN_DAYS=30,MAX_FILES=10,DAY=864e5;
 const METHODS=['MB WAY','Transferência'];
 const fail=m=>{throw Object.assign(Error(m),{onlineDomain:true})};
@@ -77,19 +77,25 @@ function pay(s,a,id,{method,ref}={},meta={}){const c=find(s,id);booker(s,a,c.cli
  const at=meta.at||new Date().toISOString();c.paid={at,by:String(a.id),method,ref:text(ref,60)};return log(c,a,at,'Pagamento confirmado',{method})}
 /* Ligação do Google Meet: também o médico da consulta a pode pôr. */
 function setMeet(s,a,id,url,meta={}){const c=find(s,id);if(!own(a,c))booker(s,a,c.clinicId);if(c.status!=='Marcada')fail('Esta consulta já não está marcada.');const v=meetLink(url);if(!v)fail('Cole a ligação do Google Meet.');if(v===c.meet)fail('A ligação é a mesma.');c.meet=v;return log(c,a,meta.at||new Date().toISOString(),'Ligação da videochamada')}
-function cancel(s,a,id,reason,meta={}){const c=find(s,id);booker(s,a,c.clinicId);if(c.status!=='Marcada')fail('Só se cancelam consultas marcadas.');const why=text(reason,300);if(why.length<3)fail('Escreva o motivo.');const at=meta.at||new Date().toISOString();Object.assign(c,{status:'Cancelada',cancelledAt:at,cancelReason:why});return log(c,a,at,'Cancelada',{reason:why})}
+function cancel(s,a,id,reason,meta={}){const c=find(s,id);booker(s,a,c.clinicId);if(!['Marcada','Faltou'].includes(c.status))fail('Só se cancelam consultas marcadas.');const why=text(reason,300);if(why.length<3)fail('Escreva o motivo.');const at=meta.at||new Date().toISOString();Object.assign(c,{status:'Cancelada',cancelledAt:at,cancelReason:why});return log(c,a,at,'Cancelada',{reason:why})}
 /* ---------- Médico ---------- */
 const own=(a,c)=>isDoctor(a)&&a.active!==false&&String(c.doctorId)===String(a.id);
 function finish(s,a,id,{report}={},meta={}){const c=find(s,id);if(!own(a,c))fail('Só o médico da consulta a dá como terminada.');if(c.status!=='Marcada')fail('Esta consulta já não está marcada.');if(!c.paid)fail('O pagamento ainda não está confirmado.');
  const at=meta.at||new Date().toISOString();if(Date.parse(at)<Date.parse(c.startsAt))fail('A consulta ainda não começou.');if(report!==true)fail('Confirme que o relatório ficou no programa clínico. Os exames vão ser apagados.');
  Object.assign(c,{status:'Terminada',endedAt:at,reportDone:true});return log(c,a,at,'Terminada')}
+/* O utente faltou: a consulta fica à espera de nova data. O Call Center remarca a mesma consulta (pagamento, aceitação, exames e ligação
+   mantêm-se, sem nova cobrança). O médico só recebe quando a der: totals() conta apenas as terminadas. */
+function miss(s,a,id,meta={}){const c=find(s,id);if(!own(a,c)&&!(isBooker(a)&&a.active!==false&&canClinic(s,a,c.clinicId)))fail('Só o médico da consulta, o Call Center ou a gestão marcam a falta.');if(c.status!=='Marcada')fail('Esta consulta já não está marcada.');if(!c.paid)fail('O pagamento não está confirmado. Se o utente não vem, cancele a consulta.');
+ const at=meta.at||new Date().toISOString();if(Date.parse(at)<Date.parse(c.startsAt))fail('A consulta ainda não começou.');c.status='Faltou';c.missed=[...(c.missed||[]),{at,startsAt:c.startsAt,by:String(a.id)}].slice(-20);return log(c,a,at,'O utente faltou')}
+function rebook(s,a,id,{startsAt,minutes}={},meta={}){const c=find(s,id);booker(s,a,c.clinicId);if(c.status!=='Faltou')fail('Só se remarcam consultas a que o utente faltou.');const at=meta.at||new Date().toISOString(),t=Date.parse(startsAt),m=Number(minutes??c.minutes);if(!Number.isFinite(t))fail('Indique o dia e a hora.');if(t<Date.parse(at))fail('A hora marcada já passou.');if(!Number.isInteger(m)||m<10||m>120)fail('A duração vai de 10 a 120 minutos.');
+ const n={startsAt:new Date(t).toISOString(),minutes:m};if(clash(s,{...c,...n}))fail('O médico já tem uma consulta online a essa hora.');Object.assign(c,n,{status:'Marcada'});return log(c,a,at,'Remarcada depois de falta')}
 /* Próxima consulta: o médico marca-a a partir de uma consulta sua já paga. Utente, contactos, clínica e preço são os da consulta de origem
    (o médico não vê os contactos); o código do utente é novo. Fica por pagar: o Call Center cobra na véspera (collectDay). */
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
 function newCode(){const out=[];while(out.length<28)for(const b of globalThis.crypto.getRandomValues(new Uint8Array(40)))if(b<ABC.length*4&&out.length<28)out.push(ABC[b%ABC.length]);return out.join('')}
-const nextOf=(s,c)=>list(s).find(x=>x.from===c.id&&x.status==='Marcada')||null;
-const canBookNext=(a,c)=>own(a,c)&&c.status!=='Cancelada'&&!!c.paid;
-function bookNext(s,a,id,{startsAt,minutes}={},meta={}){const p=find(s,id);if(!own(a,p))fail('Só o médico da consulta marca a próxima.');if(p.status==='Cancelada')fail('Esta consulta foi cancelada.');if(!p.paid)fail('O pagamento desta consulta ainda não está confirmado.');if(nextOf(s,p))fail('Já marcou a próxima consulta deste utente.');
+const nextOf=(s,c)=>list(s).find(x=>x.from===c.id&&['Marcada','Faltou'].includes(x.status))||null;
+const canBookNext=(a,c)=>own(a,c)&&['Marcada','Terminada'].includes(c.status)&&!!c.paid;
+function bookNext(s,a,id,{startsAt,minutes}={},meta={}){const p=find(s,id);if(!own(a,p))fail('Só o médico da consulta marca a próxima.');if(p.status==='Cancelada')fail('Esta consulta foi cancelada.');if(p.status==='Faltou')fail('O utente faltou. O Call Center remarca esta consulta.');if(!p.paid)fail('O pagamento desta consulta ainda não está confirmado.');if(nextOf(s,p))fail('Já marcou a próxima consulta deste utente.');
  if(s.onlineSettings&&!ready(s,p.clinicId))fail('Esta clínica já não tem as consultas online ativas.');
  const at=meta.at||new Date().toISOString(),nid=String(meta.id||'');if(!/^[A-Za-z0-9_-]{6,80}$/.test(nid)||list(s).some(x=>x.id===nid))fail('Identificador inválido.');
  const t=Date.parse(startsAt);if(!Number.isFinite(t))fail('Indique o dia e a hora.');const m=Number(minutes);if(!Number.isInteger(m)||m<10||m>120)fail('A duração vai de 10 a 120 minutos.');if(t<Date.parse(at))fail('A hora marcada já passou.');
@@ -109,11 +115,11 @@ function byCode(s,code){return/^[A-Za-z0-9]{24,40}$/.test(String(code||''))?list
 const accepted=c=>c?.care?.at&&c.care.priceCents===c.priceCents?c.care.at:'';
 function accept(s,code,{consent,priceCents}={},at=new Date().toISOString()){const v=patientView(s,code,at);if(!v.ok)fail('Esta ligação já não é válida. Fale com a clínica.');if(consent!==true)fail('Para continuar, é preciso aceitar a consulta online.');
  const c=byCode(s,code);if(accepted(c))return c;if(priceCents!==c.priceCents)fail('Os dados da consulta mudaram. Abra a página de novo.');c.care={at,version:CARE_TEXT,priceCents:c.priceCents,channel:'site'};return log(c,{id:'site',name:'Utente'},at,'Consulta online aceite pelo utente')}
-function patientView(s,code,now){const c=byCode(s,code);if(!c)return{ok:false,reason:'missing'};if(c.status!=='Marcada'||Date.parse(now)>Date.parse(c.startsAt)+DAY)return{ok:false,reason:c.status==='Cancelada'?'cancelled':'ended'};
+function patientView(s,code,now){const c=byCode(s,code);if(!c)return{ok:false,reason:'missing'};if(c.status!=='Marcada'||Date.parse(now)>Date.parse(c.startsAt)+DAY)return{ok:false,reason:c.status==='Cancelada'?'cancelled':c.status==='Faltou'?'missed':'ended'};
  return{ok:true,clinic:String(c.clinicId),doctor:c.doctorName,startsAt:c.startsAt,minutes:c.minutes,priceCents:c.priceCents,accepted:accepted(c),paid:!!c.paid,meet:c.paid&&accepted(c)?c.meet||'':'',files:(c.files||[]).length,max:MAX_FILES}}
 /* ---------- Listas ---------- */
 function visible(s,a){if(!canUse(a))return[];if(isDoctor(a))return list(s).filter(c=>own(a,c));const mine=new Set(clinicsOf(s,a).map(c=>String(c.id)));return list(s).filter(c=>mine.has(String(c.clinicId)))}
-function groups(s,a){const v=visible(s,a),up=(x,y)=>x.startsAt.localeCompare(y.startsAt),down=(x,y)=>y.startsAt.localeCompare(x.startsAt);return{unpaid:v.filter(c=>c.status==='Marcada'&&!c.paid).sort(up),next:v.filter(c=>c.status==='Marcada'&&c.paid).sort(up),past:v.filter(c=>c.status!=='Marcada').sort(down)}}
+function groups(s,a){const v=visible(s,a),up=(x,y)=>x.startsAt.localeCompare(y.startsAt),down=(x,y)=>y.startsAt.localeCompare(x.startsAt);return{unpaid:v.filter(c=>c.status==='Marcada'&&!c.paid).sort(up),next:v.filter(c=>c.status==='Marcada'&&c.paid).sort(up),missed:v.filter(c=>c.status==='Faltou').sort(up),past:v.filter(c=>c.status!=='Marcada'&&c.status!=='Faltou').sort(down)}}
 const fileCount=c=>c.files?.length||Number(c.fileCount)||0;
 /* Contas do mês: consultas terminadas e pagas. A percentagem é a da ficha («Percentagem por consulta/ato»). */
 function totals(s,a,month){const by=new Map();for(const c of visible(s,a)){if(c.status!=='Terminada'||!c.paid||lisbonMonth(c.startsAt)!==month)continue;const t=by.get(c.doctorId)||{doctorId:c.doctorId,name:c.doctorName,count:0,cents:0};t.count++;t.cents+=c.priceCents;by.set(c.doctorId,t)}
@@ -142,15 +148,16 @@ function guard(state,a,old,next,at=new Date().toISOString()){const o=Array.isArr
   if(!p&&x.from&&isDoctor(a)){run(()=>bookNext(s,a,String(x.from),{startsAt:x.startsAt,minutes:x.minutes},{id:x.id,at}));continue}
   if(!p){run(()=>book(s,a,x,{id:x.id,code:x.code,at}));if(x.paid)run(()=>pay(s,a,x.id,x.paid,{at}));continue}
   if(!visible(s,a).includes(p))continue;
+  if(p.status==='Faltou'&&x.status!=='Faltou'){if(x.status==='Cancelada')run(()=>cancel(s,a,x.id,x.cancelReason,{at}));else if(x.status==='Marcada'&&x.startsAt!==p.startsAt)run(()=>rebook(s,a,x.id,{startsAt:x.startsAt,minutes:x.minutes},{at}));else deny('Esta consulta está à espera de nova data.');continue}
   if(p.status!=='Marcada'){if(x.status!==p.status)deny('Esta consulta já não se altera.');continue}
   if(own(a,p)){if((x.meet||'')!==(p.meet||''))run(()=>setMeet(s,a,x.id,x.meet,{at}))}
   else if(EDIT.some(k=>(x[k]??'')!==(p[k]??'')))run(()=>edit(s,a,x.id,Object.fromEntries(EDIT.map(k=>[k,x[k]])),{at}));
   if(x.paid&&!p.paid)run(()=>pay(s,a,x.id,x.paid,{at}));
-  if(x.status==='Cancelada')run(()=>cancel(s,a,x.id,x.cancelReason,{at}));else if(x.status==='Terminada')run(()=>finish(s,a,x.id,{report:x.reportDone},{at}));else if(x.status!=='Marcada')deny('Estado inválido.')}
+  if(x.status==='Cancelada')run(()=>cancel(s,a,x.id,x.cancelReason,{at}));else if(x.status==='Terminada')run(()=>finish(s,a,x.id,{report:x.reportDone},{at}));else if(x.status==='Faltou')run(()=>miss(s,a,x.id,{at}));else if(x.status!=='Marcada')deny('Estado inválido.')}
  return s.onlineConsults}
 function guardSettings(state,a,old,next){if(a.system==='site')return next;if(!isManager(a))deny('Só o CEO e a Administração ativam as consultas online.');const s={...state,onlineSettings:copy(old||{})};
  for(const [id,v] of Object.entries(next?.clinics||{})){if(canon(v)===canon(old?.clinics?.[id]))continue;run(()=>saveSetting(s,a,id,v))}return s.onlineSettings}
 /* Ao ler: o médico não recebe contactos nem o código; quem marca não recebe os nomes dos exames (só quantos são). */
 function redact(state,a,v){const s={...state,onlineConsults:copy(Array.isArray(v)?v:[])};if(a.system==='site')return s.onlineConsults;
  return visible(s,a).map(c=>{if(own(a,c)){const {phone,email,code,...x}=c;return{...x,history:[]}}const {files,...x}=c;if(isDesk(a)){delete x.fileCount;delete x.filesErased;return{...x,paid:c.paid?{at:c.paid.at}:null,history:[]}}return{...x,fileCount:(files||[]).length}})}
-return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDesk,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,nextOf,canBookNext,bookNext,collectDay,toCollect,collectNow,purgeAt,expired,canOpenFiles,byCode,accepted,accept,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,reminded,remindDue,remindNow,guard,guardSettings,redact}});
+return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDesk,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,miss,rebook,nextOf,canBookNext,bookNext,collectDay,toCollect,collectNow,purgeAt,expired,canOpenFiles,byCode,accepted,accept,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,reminded,remindDue,remindNow,guard,guardSettings,redact}});

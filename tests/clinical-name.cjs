@@ -10,4 +10,6 @@ assert.deepEqual(C.doctors(s,'a').map(d=>d.name).sort(),['Dra. SYN Ana Costa','S
 const site={clinics:s.clinics,professionals:{m:{id:'m',name:med.name,clinicalName:med.clinicalName,active:true,clinicIds:['a'],specialtyIds:['o']}},masterSpecialties:s.masterSpecialties,siteContent:{staff:{m:{public:true,consentAt:'2027-01-01'}}}};
 assert.equal(S.publicContent(site).staff[0].name,'Dra. SYN Ana Costa','site');
 site.siteContent.staff.m.displayName='Escolhido no site';assert.equal(S.publicContent(site).staff[0].name,'Escolhido no site','o nome escolhido no site ganha');
+/* o IBAN do subsídio de alimentação é dado pessoal: os colegas não o recebem */
+{const R=require('../lib/app-state-service').redactEmployee,e={id:'m',name:'SYN',hr:{iban:'X',mealIban:'Y',phone:'9'}};assert.equal(R({id:'z',role:'TECNICO/A',active:true,permissions:{}},'m',e).hr.mealIban,undefined);assert.equal(R({id:'m',role:'MEDICO/A',active:true,permissions:{}},'m',e).hr.mealIban,'Y');}
 console.log('PASS nome clínico dos médicos: Operação, consultas online e site; ficha e técnicos sem alteração');

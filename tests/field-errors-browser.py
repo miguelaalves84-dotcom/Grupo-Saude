@@ -13,8 +13,18 @@ with sync_playwright() as pw:
   for device,w,h in [('desktop',1366,900),('tablet',1280,800),('mobile',390,844)]:
    scope={'device':device};c=b.new_context(viewport={'width':w,'height':h},has_touch=device!='desktop',is_mobile=device!='desktop',service_workers='block');c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(ORIGIN+'/') else r.abort());p=c.new_page();p.set_default_timeout(8000);msgs=[];p.on('dialog',lambda d:(msgs.append(d.message),d.accept()));p.goto(URL);p.wait_for_function('window.HRMasterV4&&window.GSFieldErrors');p.wait_for_timeout(300)
    p.evaluate('''k=>{const s=JSON.parse(localStorage.getItem(k));s.currentUser='u1';s.ceoViewingAs=null;localStorage.setItem(k,JSON.stringify(s))}''',K);p.reload();p.wait_for_function('window.HRMasterV4&&window.GSFieldErrors');p.wait_for_timeout(300)
-   # 1. Percentagens sem início de vigência (o caso do ecrã do utilizador)
-   p.evaluate('HRMasterV4.open("test_med")');p.locator('#hrTechniquePercentage').evaluate('e=>{e.value="30"}');p.locator('#hrTreatmentPercentage').evaluate('e=>{e.value="20"}');p.locator('#hrPercentageFrom').evaluate('e=>{e.value=""}')
+   # 0. Primeiras percentagens sem data: guarda com a data de admissão; o subsídio pode ir para outro IBAN
+   hr=lambda:p.evaluate('JSON.parse(localStorage.getItem("grupo_saude_v4_demo_2")).employees.test_med?.hr||{}')
+   setv=lambda sel,v:p.locator(sel).evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}))}',v)
+   save=lambda:(p.locator('[data-gs-action="HRMasterV4.save"]').first.click(),p.wait_for_timeout(1000))
+   p.evaluate('HRMasterV4.open("test_med")');setv('#hrTechniquePercentage','30');setv('#hrTreatmentPercentage','20');setv('#hrPercentageFrom','');setv('#hrAdmission','2026-11-02');setv('#hrMealMethod','recibo');setv('#hrMealIban','PT50 0000');save()
+   check('wrong meal IBAN is refused and red',any('IBAN do subsídio' in m for m in msgs) and flagged(p)==['hrMealIban']);msgs.clear()
+   setv('#hrMealIban','PT50 0002 0123 1234 5678 9015 4');save();print('M0',msgs)
+   check('first percentages start on the admission date',not msgs and [(x['from'],x['technique'],x['treatment']) for x in hr().get('percentageHistory',[])]==[('2026-11-02',30,20)])
+   check('meal allowance keeps its own IBAN',hr().get('mealIban')=='PT50000201231234567890154')
+   p.evaluate('HRMasterV4.open("test_med")');setv('#hrMealMethod','cartao');check('meal IBAN hidden when paid by card',p.locator('#hrMealIbanWrap').evaluate('e=>e.style.display')=='none');p.evaluate('document.querySelectorAll("dialog[open]").forEach(d=>d.close())');msgs.clear()
+   # 1. Mudar percentagens que já existem exige dizer a partir de quando
+   p.evaluate('HRMasterV4.open("test_med")');p.locator('#hrTechniquePercentage').evaluate('e=>{e.value="35"}');p.locator('#hrTreatmentPercentage').evaluate('e=>{e.value="20"}');p.locator('#hrPercentageFrom').evaluate('e=>{e.value=""}')
    p.locator('[data-gs-action="HRMasterV4.save"]').first.click();p.wait_for_timeout(1300)
    check('clear message names the missing date',any('Início da vigência' in m for m in msgs))
    print('FLAGGED',flagged(p),msgs);check('only the missing date is red',flagged(p)==['hrPercentageFrom'])
@@ -23,11 +33,12 @@ with sync_playwright() as pw:
    check('field is focused',p.evaluate('document.activeElement?.id')=='hrPercentageFrom')
    p.locator('#hrPercentageFrom').fill('2026-11-01');check('red disappears when corrected',flagged(p)==[] and p.locator('.gs-field-error-note').count()==0)
    p.evaluate('document.querySelectorAll("dialog[open]").forEach(d=>d.close())');msgs.clear()
-   # 2. ERS «Sim» sem data/referência/comprovativo
+   # 2. ERS «Sim» sem data/referência/comprovativo: guarda e fica como tarefa (a inscrição não se faz na hora)
    p.evaluate('HRMasterV4.open("test_med")');p.locator('#hrERS').evaluate('e=>{e.value="yes";e.dispatchEvent(new Event("change",{bubbles:true}))}');p.locator('[data-gs-action="HRMasterV4.save"]').first.click();p.wait_for_timeout(1300)
-   f=flagged(p);check('ERS: date and reference red',set(['hrERSDate','hrERSReference'])<=set(f) and 'hrName' not in f)
-   print('ERSF',f);check('ERS field in view',in_view(p,'#'+f[0]))
-   if device=='tablet':p.screenshot(path=str(OUT/'ers-red.png'))
+   check('ERS yes without data is saved',not msgs and p.evaluate('JSON.parse(localStorage.getItem("grupo_saude_v4_demo_2")).employees.test_med.hr.ers.required')=='yes')
+   p.evaluate('App.showView("today")');t=p.locator('[data-today-ers="test_med"]');check('ERS appears as a task in Hoje',t.count()==1)
+   t.click();p.wait_for_timeout(500);check('task opens the record at the ERS date',p.locator('#hrERSDate').is_visible() and in_view(p,'#hrERSDate'))
+   if device=='tablet':p.screenshot(path=str(OUT/'ers-task.png'))
    p.evaluate('document.querySelectorAll("dialog[open]").forEach(d=>d.close())');msgs.clear()
    # 3. Nome/email em falta numa ficha nova
    p.evaluate('HRMasterV4.open("test_med")');p.locator('#hrName').evaluate('e=>{e.value=""}');p.locator('[data-gs-action="HRMasterV4.save"]').first.click();p.wait_for_timeout(1300)

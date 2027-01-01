@@ -39,6 +39,15 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
 
 O nome clínico aparece na lista de colaboradores, por baixo do nome, e é o que se vê na Operação, nas consultas online e no site (se o médico autorizou aparecer). Contas, recibos e contratos continuam com o nome completo. Os dias e as consultas já gravados ficam com o nome que tinham.
 
+**Inscrição na ERS** (CEO e Administração): a inscrição não se faz na hora, por isso não impede de guardar.
+1. Na ficha, em «Dados profissionais», escolha **Sim** em «Inscrição na ERS necessária?» e carregue em **Guardar**.
+2. Fica uma tarefa em **Hoje › Precisa de si**: «Inscrição na ERS por fazer». Com mais de duas pessoas, aparece uma só linha com o total. Na lista de colaboradores, a pessoa fica marcada com «Inscrição na ERS por fazer».
+3. Quando a inscrição estiver feita, carregue na tarefa e preencha a **data** e a **referência** (ou associe o comprovativo). A tarefa sai sozinha.
+
+**Percentagens de médicos e técnicos** (CEO e Administração): na ficha, na secção «7. Atividade e remuneração variável», preencha a técnica e o tratamento. Na primeira vez, se deixar vazio o «Início da vigência das percentagens», contam desde a data de admissão (ou desde hoje, se não houver). Quando as mudar mais tarde, tem de dizer desde que dia valem.
+
+**IBAN do subsídio de alimentação** (CEO e Administração): na ficha, na secção «6. Remuneração e subsídio de alimentação», em «Pagamento subsídio», com «Recibo», preencha este IBAN só se o subsídio for pago para uma conta diferente da do ordenado. Com «Cartão», preencha o número do cartão. Os colegas não veem estes dados.
+
 **Dá consultas online?** (só na ficha dos médicos): escolha se o médico tem acesso às consultas online. Um médico de fora pode ficar a ver só essa área. Veja [Consultas online](consultas-online.md).
 
 **Apagar uma ficha** (CEO e Administração; ninguém apaga a própria):

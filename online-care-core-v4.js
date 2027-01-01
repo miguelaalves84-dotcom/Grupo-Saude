@@ -38,7 +38,7 @@ const setting=(s,id)=>s.onlineSettings?.clinics?.[String(id)]||{};
 const ready=(s,id)=>{const c=setting(s,id);return c.on===true&&c.ers===true&&!!(c.mbway||c.iban)};
 /* Pessoas: a ficha (employees) manda sobre a lista de utilizadores. */
 function person(s,id){const u=(s.users||[]).find(x=>String(x.id)===String(id)),e=s.employees?.[id];return u||e?{...u,...e,id:String(id),hr:{...u?.hr,...e?.hr},active:(e?.active??u?.active)!==false}:null}
-function doctors(s,clinicId){const all=new Set([...(s.users||[]).map(u=>String(u.id)),...Object.keys(s.employees||{})]);return[...all].map(id=>person(s,id)).filter(p=>p&&p.active&&!p.archived&&isDoctor(p)&&(!clinicId||ids(p).includes(String(clinicId)))).sort((x,y)=>String(x.name||'').localeCompare(String(y.name||''),'pt'))}
+function doctors(s,clinicId){const all=new Set([...(s.users||[]).map(u=>String(u.id)),...Object.keys(s.employees||{})]);return[...all].map(id=>person(s,id)).filter(p=>p&&p.active&&!p.archived&&isDoctor(p)&&(!clinicId||ids(p).includes(String(clinicId)))).map(p=>p.clinicalName?{...p,name:p.clinicalName}:p).sort((x,y)=>String(x.name||'').localeCompare(String(y.name||''),'pt'))}
 /* ---------- Clínicas ---------- */
 const phoneOk=v=>/^\+?\d{9,15}$/.test(v);
 function saveSetting(s,a,clinicId,input,at=new Date().toISOString()){if(!isManager(a)||!canClinic(s,a,clinicId))fail('Só o CEO e a Administração ativam as consultas online.');

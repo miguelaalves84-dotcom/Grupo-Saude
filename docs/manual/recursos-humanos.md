@@ -17,10 +17,27 @@ As secções estão num só botão: **Outras áreas de RH ▾**. Carregue nele e
 - **Pedidos de dados** (proteção de dados).
 - **Painel de pessoas**.
 
+## Procurar na lista de colaboradores
+**Recursos Humanos › Recursos Humanos › Colaboradores** (CEO e Administração)
+
+1. Escreva o nome, o email ou a função em **Pesquisar**.
+2. Ou escolha em **Filtros**: clínica, perfil de acesso, estado, profissão / cargo e departamento.
+3. **Limpar pesquisa** volta a mostrar todos.
+
+Em **Profissão / cargo** aparece a «Função profissional confirmada» da ficha. Quem ainda não a tem preenchida aparece pela especialidade e pelo perfil (ex.: «Fisiatria (MFR)», «Médico/a», «Técnico/a»). Para separar, por exemplo, fisioterapeutas de auxiliares, preencha essa função na ficha de cada pessoa.
+
+O número ao lado de **Colaboradores** no menu são os assuntos por tratar, não o número de pessoas.
+
 ## Ficha do colaborador
 Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas e ausências; documentos; financeiro e conta corrente; permissões e histórico.
 
 **Fotografia:** escolha uma fotografia (JPEG ou PNG) e carregue em **Guardar**. O programa reduz sozinho as fotografias grandes. Quem o pode fazer: CEO e Administração.
+
+**Nome clínico** (só na ficha dos médicos): o nome por que o médico é conhecido, ex.: «Dra. Ana Costa». Quem o pode mudar: CEO e Administração.
+1. Abra a ficha do médico (ou **+ Colaborador**; a linha aparece depois de escolher a função **Médico/a**).
+2. Em «Dados pessoais», por baixo do nome, escreva o **Nome clínico** e carregue em **Guardar**.
+
+O nome clínico aparece na lista de colaboradores, por baixo do nome, e é o que se vê na Operação, nas consultas online e no site (se o médico autorizou aparecer). Contas, recibos e contratos continuam com o nome completo. Os dias e as consultas já gravados ficam com o nome que tinham.
 
 **Dá consultas online?** (só na ficha dos médicos): escolha se o médico tem acesso às consultas online. Um médico de fora pode ficar a ver só essa área. Veja [Consultas online](consultas-online.md).
 

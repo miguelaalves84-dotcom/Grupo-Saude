@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 325 testes · 49 permissões.
+Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 326 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -50,14 +50,14 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 325 te
 | 28 | `clinic-occupancy-v4.js` | 17 | «Ocupação da clínica» (menu Operação) — ecrã. | `approvals-flow-browser.py` `click-guards-browser.py` `clinic-occupancy-browser.py` `own-requests-browser.py` |
 | 29 | `supplier-invoices-core-v4.js` | 7 | Faturas de fornecedores por clínica (conta corrente do fornecedor). | `supplier-invoices.cjs` |
 | 30 | `supplier-invoices-v4.js` | 7 | Financeiro › Fornecedores: conta corrente de cada fornecedor, por clínica (CEO e Administração com gestão financeira). | — |
-| 31 | `online-care-core-v4.js` | 19 | «Consultas online» — regras puras, usadas no navegador e no servidor. | `online-care.cjs` |
+| 31 | `online-care-core-v4.js` | 19 | «Consultas online» — regras puras, usadas no navegador e no servidor. | `clinical-name.cjs` `online-care.cjs` |
 | 32 | `online-care-v4.js` | 23 | «Consultas online» — ecrã. Call Center, Administração e CEO marcam, confirmam o pagamento e enviam a ligação ao utente; | `online-care-browser.py` |
 | 33 | `clock-terminal-core-v4.js` | 8 | Terminais de ponto (reconhecimento facial, impressão digital ou cartão): regras. | `clock-terminals.cjs` |
 | 34 | `clock-terminals-v4.js` | 9 | Livro de ponto › Terminais de ponto (CEO e Administração): ligar os terminais das clínicas, números de ponto e marcações por resolver. | `clock-terminals-browser.py` |
 | 35 | `credentials-core-v4.js` | 16 | «Credenciais» (menu Operação) — regras puras, usadas no navegador e no servidor. | `credentials.cjs` `leave-access.cjs` |
 | 36 | `credentials-v4.js` | 24 | «Credenciais» (menu Operação) — ecrã. Só Administrativas, Administração e CEO. | `common-components-browser.py` `credentials-browser.py` |
 | 37 | `boot-ready-v4.js` | 1 | Ecrã de carregamento: a página só aparece quando o programa está pronto (menu organizado, perfil e ecrã inicial escolhidos | — |
-| 38 | `operation-core-v4.js` | 78 | Canonical operation rules extracted from App. Mutations return a clone; no transport or production access. | `chat-assistant.cjs` `day-history.cjs` `finance-cash.cjs` `opening-lists.cjs` `operation-deadline-notices.cjs` `operation-defaults.cjs` +9 |
+| 38 | `operation-core-v4.js` | 78 | Canonical operation rules extracted from App. Mutations return a clone; no transport or production access. | `chat-assistant.cjs` `clinical-name.cjs` `day-history.cjs` `finance-cash.cjs` `opening-lists.cjs` `operation-deadline-notices.cjs` +10 |
 | 39 | `candidate-drag-v4.js` | 8 | Shared pointer/native drag controller; domain validation and persistence remain with each board. All persistence/permissions stay in the dom | `candidate-pointer-browser.py` |
 | 40 | `complaints-core-v4.js` | 13 | Canonical complaints rules: 15 calendar days in Europe/Lisbon; no legal advice or transport. | `complaints.cjs` `interviews-complaints-postgres.cjs` |
 | 41 | `recruitment-core-v4.js` | 15 | Shared recruitment rules. No transport, credentials or persistence in this module. | `recruitment-mails.cjs` `recruitment.cjs` `rh-followup.cjs` `runtime.cjs` |
@@ -83,7 +83,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 325 te
 | 61 | `clinic-single-source-v4.js` | 3 | Grupo Saúde V4 — fonte única de clínicas: state.clinics | `consolidation.cjs` |
 | 62 | `hr-master-v4.js` | 89 | Vínculo jurídico deriva do «Tipo de contrato» (um só campo para o mesmo facto). | `agenda-rh-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-expanded-browser.py` `audit-regressions.cjs` `consolidation.cjs` +25 |
 | 63 | `hr-rosters-overtime-v4.js` | 5 | Grupo Saúde V4 — Escalas mensais + horas extra | `approvals-flow-browser.py` `attendance.cjs` `rh-20261022-browser.py` `rh-followup-browser.py` |
-| 64 | `clinic-hr-architecture.js` | 29 | V4 — RH colaboradores/candidatos + ficha + documentos + livro de ponto | `runtime.cjs` |
+| 64 | `clinic-hr-architecture.js` | 30 | V4 — RH colaboradores/candidatos + ficha + documentos + livro de ponto | `runtime.cjs` |
 | 65 | `gs-enterprise.js` | 49 | Grupo Saúde V4 — Enterprise modules: Marketing, Financeiro, Relatórios, Segurança, alertas e governação | `consolidation.cjs` `global-audit.cjs` `profile-audit-browser.py` `runtime.cjs` |
 | 66 | `clinic-master-v4.js` | 29 | Grupo Saúde V4 — ficha mestre completa das clínicas | `attendance-gps-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-regressions.cjs` `clinic-map-picker.cjs` `clinic-occupancy-browser.py` +5 |
 | 67 | `global-search-v4.js` | 6 | Grupo Saúde V4 — pesquisa transversal por escrita em todos os separadores. | `candidates-navigation.cjs` `search-browser.py` `search-populated.py` |
@@ -119,7 +119,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 325 te
 | 97 | `workspace-shell-v4.js` | 70 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 98 | `gs-topnav-v4.js` | 21 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 99 | `gs-searchbar-v4.js` | 6 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 100 | `release-notes-v4.js` | 51 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 100 | `release-notes-v4.js` | 52 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 101 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 102 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 103 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |
@@ -228,7 +228,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 325 te
 | 206 | `commercial-core-v4.js` | 10 | Comercial (IA) — regras partilhadas pelo programa e pelo servidor. Só o CEO. | `commercial.cjs` |
 | 207 | `commercial-v4.js` | 18 | Comercial (IA) — ecrã do CEO. Separadores: Por validar · Validadas (email) · Contactadas · Rejeitadas · Definições. | `commercial-browser.py` |
 | 208 | `site-specialty-texts-v4.js` | 9 | Site — textos base de cada especialidade, para as páginas «localidade + especialidade» (ex.: /portimao/fisioterapia). | — |
-| 209 | `site-admin-core-v4.js` | 20 | Site — backoffice no programa (só CEO e Administração) e conteúdos públicos. | `site-public.cjs` `site-render.cjs` `site-retention.cjs` |
+| 209 | `site-admin-core-v4.js` | 20 | Site — backoffice no programa (só CEO e Administração) e conteúdos públicos. | `clinical-name.cjs` `site-public.cjs` `site-render.cjs` `site-retention.cjs` |
 | 210 | `site-admin-v4.js` | 30 | Site — backoffice (CEO e Administração). Gestão › Site. | `role-load-browser.py` `site-admin-browser.py` |
 | 211 | `whatsapp-v4.js` | 8 | Call Center › WhatsApp (IA). Um número para todas as clínicas, em coexistência com a app WhatsApp Business. | `whatsapp-browser.py` |
 | 212 | `lookup-ui-v4.js` | 5 | Botões de consulta externa (feita pelo servidor): | `lookup-browser.py` |

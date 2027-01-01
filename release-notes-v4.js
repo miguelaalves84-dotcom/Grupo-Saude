@@ -12,7 +12,9 @@
       title: 'Fichas apagadas deixam de voltar à lista',
       items: [
         'Quando a Administração ou o CEO apaga uma ficha, a pessoa sai da lista e já não volta a aparecer como inativa.',
-        'Site: o assistente deixa de dar Lagoa como exemplo, porque essa clínica não está ativa.'
+        'Site: o assistente deixa de dar Lagoa como exemplo, porque essa clínica não está ativa.',
+        'Recursos Humanos › Colaboradores: o filtro «Profissão / cargo» passa a mostrar os cargos de toda a equipa, e cada perfil aparece escrito sempre da mesma maneira.',
+        'Ficha dos médicos: há uma linha para o «Nome clínico», que é o nome que a equipa e os utentes veem. O nome completo continua nas contas e nos contratos.'
       ]
     },
     {

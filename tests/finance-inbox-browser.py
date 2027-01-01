@@ -63,7 +63,14 @@ with sync_playwright() as pw:
   p.wait_for_timeout(1200)
   p.evaluate("document.getElementById('modal').close()")
   b64=base64.b64encode(PDF.replace(b'%%EOF',b'% fev\n%%EOF')).decode()
-  up=p.evaluate(f"FinanceDemoV4.call('receipt-upload',{{employeeId:'test_tec',month:2,year:2026,documentDate:'2026-02-28',document:{{name:'fev.pdf',dataUrl:'data:application/pdf;base64,{b64}'}}}})")
+  # Falhou duas vezes na bateria neste passo com «Execution context was destroyed» sem se saber porquê: o Playwright 1.56 usa essa
+  # mensagem para vários erros. Se voltar a falhar, diz se a página navegou mesmo (a marca desaparece) e se o recibo ficou gravado.
+  navs=[];p.on('framenavigated',lambda f:navs.append(f.url));p.evaluate("window.__marca=1")
+  try:
+   up=p.evaluate(f"FinanceDemoV4.call('receipt-upload',{{employeeId:'test_tec',month:2,year:2026,documentDate:'2026-02-28',document:{{name:'fev.pdf',dataUrl:'data:application/pdf;base64,{b64}'}}}})")
+  except Exception:
+   p.wait_for_timeout(1500)
+   print('DIAGNOSTICO',json.dumps({'navegacoes':navs,'marca':p.evaluate("window.__marca||0"),'puts':sum(c[0]=='findoc-put' for c in srv['calls']),'recibos':p.evaluate(f"(JSON.parse(localStorage.getItem('{K}')).financeV2?.payslips||[]).length"),'erros':errs}),flush=True);raise
   puts=[c for c in srv['calls'] if c[0]=='findoc-put']
   check('com sessão real, carregar um recibo guarda o PDF no servidor (dono = a pessoa)',len(puts)==1 and puts[0][2]['kind']=='payslip' and puts[0][2]['owner']=='test_tec' and up['documentId'].startswith('findoc-'))
   doc=p.evaluate(f"FinanceDemoV4.call('document',{{id:'findoc-mail-aaaa1111'}})")

@@ -7,6 +7,14 @@
 
   const NOTES = [
     {
+      id: '2027-01-01',
+      date: '01/01/2027',
+      title: 'Fichas apagadas deixam de voltar à lista',
+      items: [
+        'Quando a Administração ou o CEO apaga uma ficha, a pessoa sai da lista e já não volta a aparecer como inativa.'
+      ]
+    },
+    {
       id: '2026-12-31c',
       date: '31/12/2026',
       title: 'Dados dos colegas mais protegidos',

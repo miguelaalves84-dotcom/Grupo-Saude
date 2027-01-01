@@ -24,6 +24,13 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
 
 **Dá consultas online?** (só na ficha dos médicos): escolha se o médico tem acesso às consultas online. Um médico de fora pode ficar a ver só essa área. Veja [Consultas online](consultas-online.md).
 
+**Apagar uma ficha** (CEO e Administração; ninguém apaga a própria):
+1. Abra a ficha da pessoa e carregue em **Apagar ficha**.
+2. Confirme. A pessoa perde o acesso ao programa e sai da lista de colaboradores.
+3. Os documentos da ficha seguem para a caixa de cópias antes de serem apagados.
+
+Uma ficha apagada não volta à lista. Se a pessoa regressar, crie uma ficha nova. Se quer guardar os dados de quem saiu, peça ao CEO para **arquivar** em vez de apagar.
+
 ## Horário do colaborador
 **Recursos Humanos › Colaboradores › abrir a ficha › Horário** — CEO e Administração.
 
@@ -130,4 +137,4 @@ Depois de ligada, corre uma vez por dia, de manhã cedo. O que for apagado não 
 
 Os pedidos de consulta já marcados são limpos 72 horas depois da marcação, como até aqui.
 
-Atualizado em: 31/12/2026
+Atualizado em: 01/01/2027

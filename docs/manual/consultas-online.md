@@ -9,7 +9,7 @@ Para marcar e dar consultas por videochamada, receber os exames do utente e apag
 |---|---|
 | CEO e Administração | Ativar as clínicas, marcar, confirmar pagamentos, cancelar e ver os totais do mês |
 | Call Center | Marcar, confirmar pagamentos, enviar mensagens e cancelar |
-| Médico com consultas online | Ver só as suas consultas, abrir os exames, entrar na videochamada e terminar |
+| Médico com consultas online | Ver só as suas consultas, abrir os exames, entrar na videochamada, terminar e marcar a próxima consulta do utente |
 
 As administrativas não veem esta área.
 
@@ -89,6 +89,21 @@ A ERS exige que o utente seja informado e aceite antes da consulta à distância
 
 Quem marcou vê **Entrar no Google Meet** no mesmo sítio.
 
+## Marcar a próxima consulta (médico)
+1. Abra a consulta do utente, durante ou depois da videochamada. Tem de estar paga.
+2. Em **Próxima consulta**, escolha o dia, a hora e a duração.
+3. Carregue em **Marcar próxima consulta**.
+
+Fica com o mesmo utente, a mesma clínica e o mesmo preço. Para mudar ou cancelar, fale com o Call Center.
+
+## Cobrar a próxima consulta (Call Center)
+1. As consultas marcadas pelo médico aparecem em **Por pagar**, com **Cobrar a** e o dia: a véspera da consulta. Se a véspera for fim de semana, é na sexta-feira.
+2. Nesse dia, o sino avisa o Call Center e a linha passa a dizer **Cobrar hoje**.
+3. Abra a consulta e carregue em **Enviar pagamento por WhatsApp**.
+4. Junte a **ligação do Google Meet**, se ainda não a tiver.
+5. Quando o dinheiro entrar, carregue em **Pagamento recebido**. O aviso desaparece.
+
+## Contactos do utente
 O médico não vê o telemóvel nem o email do utente. Se precisar de falar com o utente, peça ao Call Center.
 
 ## Quando são apagados os exames
@@ -111,4 +126,4 @@ Quem marca vê quantos exames chegaram, mas não os abre.
 Em baixo aparecem as consultas terminadas, o total pago e a parte do médico, pela percentagem da ficha.
 É só para consulta: **não lança valores na conta corrente**.
 
-Atualizado em: 26/12/2026
+Atualizado em: 01/01/2027

@@ -7,6 +7,15 @@
 
   const NOTES = [
     {
+      id: '2027-01-01e',
+      date: '01/01/2027',
+      title: 'Consultas online: próxima consulta',
+      items: [
+        'O médico marca a próxima consulta do utente na própria ficha da consulta, em «Próxima consulta».',
+        'O Call Center vê em «Por pagar» o dia em que deve cobrar e recebe um aviso no sino na véspera da consulta (à sexta-feira, se for fim de semana).'
+      ]
+    },
+    {
       id: '2027-01-01d',
       date: '01/01/2027',
       title: 'Emails para fornecedores pelo noreply',

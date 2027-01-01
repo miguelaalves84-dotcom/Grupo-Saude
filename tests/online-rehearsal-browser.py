@@ -32,6 +32,13 @@ with tempfile.TemporaryDirectory() as tmp:
     who('medico');check(dev+': médico só as suas',p.locator('#onlinecareContent [data-oc-act="new"]').count()==0 and rows()>0)
     who('adm');check(dev+': administrativa sem a área',not p.evaluate("()=>{const b=document.querySelector('#nav [data-view=\"onlinecare\"]');return !!b&&b.dataset.permissionVisible==='1'}"))
     who('fora');check(dev+': médico de fora',rows()>0);p.screenshot(path=str(OUT/f'programa-{dev}.png'))
+    # próxima consulta: o médico marca, o Call Center cobra
+    who('medico');p.locator('#onlinecareContent .gs-cl-row',has_text='Rita').click();p.wait_for_selector('#ocNextDate');day=p.evaluate("()=>{const d=new Date(Date.now()+20*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}")
+    p.click('#ocDialog [data-oc-act="next"]');check(dev+': próxima consulta pede o dia','dia e a hora' in p.locator('#ocErr').inner_text());p.fill('#ocNextDate',day);p.fill('#ocNextTime','10:15');p.locator('#ocNextDate').scroll_into_view_if_needed();p.screenshot(path=str(OUT/f'proxima-{dev}.png'));p.click('#ocDialog [data-oc-act="next"]');p.wait_for_selector('#ocDialog >> text=Marcada para')
+    check(dev+': não repete a marcação',p.locator('#ocNextDate').count()==0);p.click('#ocDialog [data-oc-act="close"]')
+    bell=lambda:p.evaluate("()=>(window.AttentionUIV4?.items?.()||[]).filter(x=>x.kind==='online-collect').length")
+    who('call');t=p.locator('#onlinecareContent').inner_text();check(dev+': Call Center vê quando cobrar','Cobrar a ' in t and 'Cobrar hoje' in t and bell()==1,bell());p.locator('#onlinecareContent .gs-cl-row',has_text='Cobrar hoje').click();p.wait_for_selector('#ocMethod');check(dev+': ficha diz para cobrar hoje','Cobre hoje' in p.locator('#ocDialog').inner_text());p.screenshot(path=str(OUT/f'cobrar-{dev}.png'))
+    p.select_option('#ocMethod','MB WAY');p.click('#ocDialog [data-oc-act="pay"]');p.wait_for_selector('#ocDialog .oc-tag.ok');check(dev+': depois de paga, o aviso desaparece',bell()==0);p.click('#ocDialog [data-oc-act="close"]')
     who('ceo');check(dev+': CEO ativa clínicas',p.locator('#onlinecareContent [data-oc-act="setup"]').is_visible())
     # página do utente, com os mesmos dados
     x=next(x for x in st()['onlineConsults'] if x['paid'] and not x.get('care') and x['status']=='Marcada');msg=p.evaluate("id=>{let u='';const o=window.open;window.open=v=>{u=decodeURIComponent(v)};OnlineCareV4.open(id);document.querySelector('#ocDialog [data-oc-act=\"whats\"]').click();window.open=o;return u}",x['id'])

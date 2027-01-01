@@ -50,8 +50,8 @@ Resumo: 9 áreas · 218 ficheiros de ecrã · 29 funções de servidor · 333 te
 | 28 | `clinic-occupancy-v4.js` | 17 | «Ocupação da clínica» (menu Operação) — ecrã. | `approvals-flow-browser.py` `click-guards-browser.py` `clinic-occupancy-browser.py` `own-requests-browser.py` |
 | 29 | `supplier-invoices-core-v4.js` | 7 | Faturas de fornecedores por clínica (conta corrente do fornecedor). | `supplier-invoices.cjs` |
 | 30 | `supplier-invoices-v4.js` | 7 | Financeiro › Fornecedores: conta corrente de cada fornecedor, por clínica (CEO e Administração com gestão financeira). | — |
-| 31 | `online-care-core-v4.js` | 19 | «Consultas online» — regras puras, usadas no navegador e no servidor. | `clinical-name.cjs` `online-care.cjs` |
-| 32 | `online-care-v4.js` | 23 | «Consultas online» — ecrã. Call Center, Administração e CEO marcam, confirmam o pagamento e enviam a ligação ao utente; | `online-care-browser.py` `online-rehearsal-browser.py` |
+| 31 | `online-care-core-v4.js` | 22 | «Consultas online» — regras puras, usadas no navegador e no servidor. | `clinical-name.cjs` `online-care.cjs` |
+| 32 | `online-care-v4.js` | 25 | «Consultas online» — ecrã. Call Center, Administração e CEO marcam, confirmam o pagamento e enviam a ligação ao utente; | `online-care-browser.py` `online-rehearsal-browser.py` |
 | 33 | `shop-orders-v4.js` | 12 | «Encomendas do site» (menu Operação) — ecrã. CEO e Administração veem tudo; as administrativas veem as encomendas das suas | `shop-browser.py` |
 | 34 | `clock-terminal-core-v4.js` | 8 | Terminais de ponto (reconhecimento facial, impressão digital ou cartão): regras. | `clock-terminals.cjs` |
 | 35 | `clock-terminals-v4.js` | 9 | Livro de ponto › Terminais de ponto (CEO e Administração): ligar os terminais das clínicas, números de ponto e marcações por resolver. | `clock-terminals-browser.py` |
@@ -119,11 +119,11 @@ Resumo: 9 áreas · 218 ficheiros de ecrã · 29 funções de servidor · 333 te
 | 97 | `doctor-name-v4.js` | 1 | Nome profissional do médico (Operação, consultas online e site). | `clinical-name.cjs` |
 | 98 | `shop-core-v4.js` | 19 | Encomendas do site (marketplace) — regras puras, usadas no navegador e no servidor. | `shop-browser.py` `shop.cjs` |
 | 99 | `attention-core-v4.js` | 31 | Attention is derived from canonical records. Reading is separate from resolving. | `agenda.cjs` `chat.cjs` `complaints.cjs` `hr-portal.cjs` `improvements.cjs` `online-care.cjs` +7 |
-| 100 | `attention-ui-v4.js` | 10 | One notification renderer; never copies or approves business records. Demo only. | `agenda-phone-browser.py` `agenda-rh-browser.py` `approvals-flow-browser.py` `cash-required-browser.py` `chat-browser.py` `clinic-occupancy-browser.py` +17 |
+| 100 | `attention-ui-v4.js` | 10 | One notification renderer; never copies or approves business records. Demo only. | `agenda-phone-browser.py` `agenda-rh-browser.py` `approvals-flow-browser.py` `cash-required-browser.py` `chat-browser.py` `clinic-occupancy-browser.py` +18 |
 | 101 | `workspace-shell-v4.js` | 71 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
 | 102 | `gs-topnav-v4.js` | 21 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
 | 103 | `gs-searchbar-v4.js` | 6 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 104 | `release-notes-v4.js` | 55 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 104 | `release-notes-v4.js` | 56 | Novidades («O que há de novo»). | `release-notes-browser.py` |
 | 105 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
 | 106 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
 | 107 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |

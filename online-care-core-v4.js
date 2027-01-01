@@ -3,7 +3,8 @@
      na ERS confirmado e dados de pagamento preenchidos).
    - O médico só entra se a ficha disser que dá consultas online: hr.onlineCare = 'yes' (além do acesso normal) ou 'only' (médico de fora:
      só vê este separador). Vê só as suas consultas, sem o telemóvel nem o email do utente.
-   - Marcam: Call Center, Administração e CEO. Veem quantos exames há, mas não os abrem: só o médico da consulta os abre.
+   - Marcam: Call Center, Administração e CEO. O médico marca só a próxima consulta de um utente seu (bookNext) e o Call Center cobra-a na véspera.
+     O Call Center e a gestão veem quantos exames há, mas não os abrem: só o médico da consulta os abre.
    - Consentimento: antes de enviar exames ou entrar na videochamada, o utente lê como funciona a consulta à distância e aceita-a na sua
      página (regra da ERS, Alerta de Supervisão 7/2024). Fica a data, a versão do texto e o preço que leu; se o preço mudar, aceita de novo.
    - Pagamento antecipado (MB WAY ou transferência): sem pagamento confirmado o utente não envia exames nem vê a videochamada.
@@ -79,6 +80,23 @@ const own=(a,c)=>isDoctor(a)&&a.active!==false&&String(c.doctorId)===String(a.id
 function finish(s,a,id,{report}={},meta={}){const c=find(s,id);if(!own(a,c))fail('Só o médico da consulta a dá como terminada.');if(c.status!=='Marcada')fail('Esta consulta já não está marcada.');if(!c.paid)fail('O pagamento ainda não está confirmado.');
  const at=meta.at||new Date().toISOString();if(Date.parse(at)<Date.parse(c.startsAt))fail('A consulta ainda não começou.');if(report!==true)fail('Confirme que o relatório ficou no programa clínico. Os exames vão ser apagados.');
  Object.assign(c,{status:'Terminada',endedAt:at,reportDone:true});return log(c,a,at,'Terminada')}
+/* Próxima consulta: o médico marca-a a partir de uma consulta sua já paga. Utente, contactos, clínica e preço são os da consulta de origem
+   (o médico não vê os contactos); o código do utente é novo. Fica por pagar: o Call Center cobra na véspera (collectDay). */
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+function newCode(){const out=[];while(out.length<28)for(const b of globalThis.crypto.getRandomValues(new Uint8Array(40)))if(b<ABC.length*4&&out.length<28)out.push(ABC[b%ABC.length]);return out.join('')}
+const nextOf=(s,c)=>list(s).find(x=>x.from===c.id&&x.status==='Marcada')||null;
+const canBookNext=(a,c)=>own(a,c)&&c.status!=='Cancelada'&&!!c.paid;
+function bookNext(s,a,id,{startsAt,minutes}={},meta={}){const p=find(s,id);if(!own(a,p))fail('Só o médico da consulta marca a próxima.');if(p.status==='Cancelada')fail('Esta consulta foi cancelada.');if(!p.paid)fail('O pagamento desta consulta ainda não está confirmado.');if(nextOf(s,p))fail('Já marcou a próxima consulta deste utente.');
+ if(s.onlineSettings&&!ready(s,p.clinicId))fail('Esta clínica já não tem as consultas online ativas.');
+ const at=meta.at||new Date().toISOString(),nid=String(meta.id||'');if(!/^[A-Za-z0-9_-]{6,80}$/.test(nid)||list(s).some(x=>x.id===nid))fail('Identificador inválido.');
+ const t=Date.parse(startsAt);if(!Number.isFinite(t))fail('Indique o dia e a hora.');const m=Number(minutes);if(!Number.isInteger(m)||m<10||m>120)fail('A duração vai de 10 a 120 minutos.');if(t<Date.parse(at))fail('A hora marcada já passou.');
+ const c={id:nid,code:newCode(),clinicId:p.clinicId,patient:p.patient,phone:p.phone,email:p.email,doctorId:p.doctorId,doctorName:p.doctorName,startsAt:new Date(t).toISOString(),minutes:m,priceCents:p.priceCents,meet:'',status:'Marcada',paid:null,files:[],from:p.id,at,by:String(a.id),history:[]};
+ if(clash(s,c))fail('Já tem uma consulta online a essa hora.');log(c,a,at,'Marcada pelo médico');list(s).unshift(c);return c}
+/* Dia de cobrar: a véspera, em dias úteis (segunda-feira e domingo → sexta-feira). */
+const lisbonDay=at=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at));
+function collectDay(c){const d=new Date(lisbonDay(c.startsAt)+'T12:00:00Z');do d.setUTCDate(d.getUTCDate()-1);while([0,6].includes(d.getUTCDay()));return d.toISOString().slice(0,10)}
+const toCollect=c=>!!c.from&&c.status==='Marcada'&&!c.paid;
+const collectNow=(c,now)=>toCollect(c)&&Date.parse(now)<Date.parse(c.startsAt)&&lisbonDay(now)>=collectDay(c);
 /* Quando os exames deixam de existir (null = ainda não há data). */
 function purgeAt(c){if(c.filesPurgedAt)return c.filesPurgedAt;if(c.status==='Cancelada')return c.cancelledAt;if(c.status==='Terminada')return new Date(Date.parse(c.endedAt)+KEEP_DAYS*DAY).toISOString();return new Date(Date.parse(c.startsAt)+OPEN_DAYS*DAY).toISOString()}
 const expired=(c,now)=>Date.parse(purgeAt(c))<=Date.parse(now);
@@ -118,6 +136,7 @@ const run=fn=>{try{return fn()}catch(e){if(!e.onlineDomain)throw e;deny(e.messag
 function guard(state,a,old,next,at=new Date().toISOString()){const o=Array.isArray(old)?old:[],n=Array.isArray(next)?next.filter(x=>x&&typeof x==='object'&&x.id):deny('Dados inválidos.');if(a.system==='site')return n;if(!canUse(a))deny('Sem acesso às consultas online.');
  const s={...state,onlineConsults:copy(o)};
  for(const x of [...n].reverse()){const p=s.onlineConsults.find(y=>String(y.id)===String(x.id));
+  if(!p&&x.from&&isDoctor(a)){run(()=>bookNext(s,a,String(x.from),{startsAt:x.startsAt,minutes:x.minutes},{id:x.id,at}));continue}
   if(!p){run(()=>book(s,a,x,{id:x.id,code:x.code,at}));if(x.paid)run(()=>pay(s,a,x.id,x.paid,{at}));continue}
   if(!visible(s,a).includes(p))continue;
   if(p.status!=='Marcada'){if(x.status!==p.status)deny('Esta consulta já não se altera.');continue}
@@ -131,4 +150,4 @@ function guardSettings(state,a,old,next){if(a.system==='site')return next;if(!is
 /* Ao ler: o médico não recebe contactos nem o código; quem marca não recebe os nomes dos exames (só quantos são). */
 function redact(state,a,v){const s={...state,onlineConsults:copy(Array.isArray(v)?v:[])};if(a.system==='site')return s.onlineConsults;
  return visible(s,a).map(c=>{if(own(a,c)){const {phone,email,code,...x}=c;return{...x,history:[]}}const {files,...x}=c;return{...x,fileCount:(files||[]).length}})}
-return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,purgeAt,expired,canOpenFiles,byCode,accepted,accept,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,reminded,remindDue,remindNow,guard,guardSettings,redact}});
+return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,nextOf,canBookNext,bookNext,collectDay,toCollect,collectNow,purgeAt,expired,canOpenFiles,byCode,accepted,accept,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,reminded,remindDue,remindNow,guard,guardSettings,redact}});

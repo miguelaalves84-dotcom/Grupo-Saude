@@ -18,7 +18,7 @@
  "development-browser",
  "sst-browser",
  "contracts-browser",
- "payslip-batch-browser",
+ "payslip-batch-browser", "medical-receipts-browser",
  "accounting-browser",
  "team-maps-browser",
  "people-browser",

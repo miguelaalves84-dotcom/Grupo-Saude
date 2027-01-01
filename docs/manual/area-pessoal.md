@@ -17,6 +17,7 @@ Tudo o que é seu: dados, horário, ponto e agenda. Todos os colaboradores têm 
 - **Certificados e comprovativos** (formação e despesas): no próprio formulário, carregue em **📎 Procurar e anexar** e escolha o ficheiro (PDF ou fotografia, até 3 MB). É opcional e o que já escreveu não se perde.
 - **Desempenho:** consulte a sua avaliação e responda aos questionários entre colegas, quando houver.
 - **Faturas (prestadores):** quem tem a permissão envia as suas próprias faturas em «As minhas faturas».
+- **Os meus recibos:** os seus recibos de vencimento. Os médicos conferem aqui o recibo de cada mês, antes de enviarem a fatura (**Está certo** ou **Há um erro**).
 
 ### Complete a sua ficha
 Na primeira entrada, o programa mostra os dados que faltam na sua ficha.

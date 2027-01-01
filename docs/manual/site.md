@@ -91,6 +91,14 @@ Carregue em **Atualizar** para ver os números mais recentes.
 
 ### Loja
 Vendedores e produtos do Marketplace.
+
+**Pôr um produto à venda** (Gestão › Site › Loja):
+1. Preencha o **Vendedor** e marque **Aprovado**. Carregue em **Acrescentar vendedor**.
+2. Só depois aparece a parte **Produto**. Escreva nome, vendedor, categoria, preço com IVA, stock, marca, fotografia e descrição.
+3. Carregue em **Acrescentar produto**.
+
+Para mudar um produto, retire-o e volte a criá-lo.
+- No site ainda não se paga nem se encomenda: a página diz para contactar o vendedor ou a clínica. Por isso o programa não emite faturas destas vendas.
 - O **Marketplace** só aparece no menu do site e no Google quando há pelo menos um produto publicado. Publique o primeiro produto e o menu volta sozinho. Sem produtos, a página gruposaude.website/marketplace continua a abrir para quem tiver a ligação.
 - Só aparecem produtos de vendedores **aprovados**.
 - Os dispositivos médicos precisam de **Marcação CE**.

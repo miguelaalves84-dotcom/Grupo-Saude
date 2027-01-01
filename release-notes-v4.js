@@ -7,6 +7,16 @@
 
   const NOTES = [
     {
+      id: '2027-01-01b',
+      date: '01/01/2027',
+      title: 'Recibos de conferência para médicos',
+      items: [
+        'Financeiro › Recibos para médicos: a Administração cria o recibo do mês a partir das consultas do fecho do dia, confere os valores e envia ao médico. Não tem valor contabilístico.',
+        'Área pessoal › Os meus recibos: o médico confere o recibo. Se estiver certo, a fatura abre já com o valor e a clínica; se houver um erro, a Administração recebe o aviso.',
+        'Se a fatura do médico tiver um valor diferente do recibo, a Administração vê um aviso.'
+      ]
+    },
+    {
       id: '2027-01-01',
       date: '01/01/2027',
       title: 'Fichas apagadas deixam de voltar à lista',

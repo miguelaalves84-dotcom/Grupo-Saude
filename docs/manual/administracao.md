@@ -33,4 +33,9 @@ Carregue em qualquer linha para ver o detalhe desse registo.
 - **Erros do programa:** erros do servidor e dos ecrãs, agrupados por semana. O CEO recebe um email quando surgem erros novos.
 - **Email de apoio da caixa de documentos:** é o contacto que aparece nos emails automáticos («Para qualquer dúvida escreva para…»). Fica nas definições do servidor. Para o mudar, o CEO pede a quem trata do programa.
 
-Atualizado em: 31/12/2026
+## Emails do programa para empresas de fora
+- Saem sempre da caixa noreply do Grupo Saúde, nunca de um email pessoal.
+- As respostas vão para o endereço que o CEO ou a Administração indicar.
+- Ainda não há botão para isto: os envios são preparados a pedido do CEO.
+
+Atualizado em: 01/01/2027

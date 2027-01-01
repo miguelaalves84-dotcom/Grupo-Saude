@@ -94,12 +94,12 @@ window.V4Notify={push,go,reminders};window.V4Chat={send,unread,markChat};documen
 /* V4 — migração das clínicas reais do Grupo Saúde (dados editáveis) */
 (()=>{'use strict';const K='grupo_saude_v4_demo_2',R=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch{return{}}},W=s=>localStorage.setItem(K,JSON.stringify(s));
 const REAL=[
-{id:'abranfir',name:'Abranfir',city:'Abrantes',website:'abranfir.gruposaude.pt'},
-{id:'loures',name:'Grupo Saúde — Loures',city:'Loures',website:'loures.gruposaude.pt'},
+{id:'abranfir',name:'Abranfir',city:'Abrantes',website:'https://gruposaude.website/abrantes'},
+{id:'loures',name:'Grupo Saúde — Loures',city:'Loures',website:'https://gruposaude.website/loures'},
 {id:'lagoa',name:'Clínica Particular de Lagoa',city:'Lagoa',website:'lagoa.gruposaude.pt'},
-{id:'medisobral',name:'MediSobral',city:'Sobral de Monte Agraço',website:'medisobral.gruposaude.pt'},
-{id:'algarfisio',name:'AlgarFisio',city:'Portimão',website:'algarfisio.gruposaude.pt'}];
-function migrate(){const s=R();s.clinics=s.clinics||[];REAL.forEach(c=>{const old=s.clinics.find(x=>x.id===c.id||x.website===c.website||String(x.name||'').toLowerCase()===c.name.toLowerCase());if(old)Object.assign(old,c,{...old,id:c.id,name:old.name||c.name,city:old.city||c.city,website:c.website,active:old.active!==false});else s.clinics.push({...c,active:true,address:'',phone:'',email:'',specialtyIds:[],notes:'Dados importados da estrutura pública; confirmar/corrigir na Tabela de Clínicas.'})});s.clinics.forEach(c=>{if(/^c[123]$/.test(c.id)&&/Clínica (Central|Norte|Sul)/.test(c.name||''))c.legacyDemo=true});s.clinicSpecialties=s.clinicSpecialties||{};REAL.forEach(c=>s.clinicSpecialties[c.id]=s.clinicSpecialties[c.id]||[]);W(s)}
+{id:'medisobral',name:'MediSobral',city:'Sobral de Monte Agraço',website:'https://gruposaude.website/sobral-de-monte-agraco'},
+{id:'algarfisio',name:'AlgarFisio',city:'Portimão',website:'https://gruposaude.website/portimao'}];
+function migrate(){const s=R();s.clinics=s.clinics||[];REAL.forEach(c=>{const old=s.clinics.find(x=>x.id===c.id||x.website===c.website||String(x.name||'').toLowerCase()===c.name.toLowerCase());if(old)Object.assign(old,c,{...old,id:c.id,name:old.name||c.name,city:old.city||c.city,website:old.website||c.website,active:old.active!==false});else s.clinics.push({...c,active:true,address:'',phone:'',email:'',specialtyIds:[],notes:'Dados importados da estrutura pública; confirmar/corrigir na Tabela de Clínicas.'})});s.clinics.forEach(c=>{if(/^c[123]$/.test(c.id)&&/Clínica (Central|Norte|Sul)/.test(c.name||''))c.legacyDemo=true});s.clinicSpecialties=s.clinicSpecialties||{};REAL.forEach(c=>s.clinicSpecialties[c.id]=s.clinicSpecialties[c.id]||[]);W(s)}
 window.V4RealClinics={REAL,migrate};document.addEventListener('DOMContentLoaded',migrate);})();
 
 /* V4 — migração assistida de dados legacy para clínicas reais */

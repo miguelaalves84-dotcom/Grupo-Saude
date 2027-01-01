@@ -2,7 +2,7 @@
 
 > Gerado por `npm run map` (scripts/build-map.cjs). Não editar à mão.
 
-Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 326 testes · 49 permissões.
+Resumo: 9 áreas · 213 ficheiros de ecrã · 29 funções de servidor · 327 testes · 49 permissões.
 
 ## 1. Áreas do menu → ecrãs
 
@@ -81,7 +81,7 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 326 te
 | 59 | `v4-master-integrations.js` | 6 | V4 — integração: state.clinics é a única fonte de clínicas | — |
 | 60 | `funnel-drag.js` | 8 | V4 — mover cartões entre as fases do funil dos pedidos de consulta (Call Center → Pedidos de consulta). | `funnel-drag-browser.py` |
 | 61 | `clinic-single-source-v4.js` | 3 | Grupo Saúde V4 — fonte única de clínicas: state.clinics | `consolidation.cjs` |
-| 62 | `hr-master-v4.js` | 91 | Vínculo jurídico deriva do «Tipo de contrato» (um só campo para o mesmo facto). | `agenda-rh-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-expanded-browser.py` `audit-regressions.cjs` `consolidation.cjs` +25 |
+| 62 | `hr-master-v4.js` | 92 | Vínculo jurídico deriva do «Tipo de contrato» (um só campo para o mesmo facto). | `agenda-rh-browser.py` `audit-corrections-browser.py` `audit-domain-findings.cjs` `audit-expanded-browser.py` `audit-regressions.cjs` `consolidation.cjs` +25 |
 | 63 | `hr-rosters-overtime-v4.js` | 5 | Grupo Saúde V4 — Escalas mensais + horas extra | `approvals-flow-browser.py` `attendance.cjs` `rh-20261022-browser.py` `rh-followup-browser.py` |
 | 64 | `clinic-hr-architecture.js` | 30 | V4 — RH colaboradores/candidatos + ficha + documentos + livro de ponto | `runtime.cjs` |
 | 65 | `gs-enterprise.js` | 49 | Grupo Saúde V4 — Enterprise modules: Marketing, Financeiro, Relatórios, Segurança, alertas e governação | `consolidation.cjs` `global-audit.cjs` `profile-audit-browser.py` `runtime.cjs` |
@@ -114,124 +114,125 @@ Resumo: 9 áreas · 212 ficheiros de ecrã · 29 funções de servidor · 326 te
 | 92 | `operation-sheets-v4.js` | 13 | Folhas em papel da Operação diária (uma só face A4 cada), para preencher à mão e depois inserir no programa. | `operation-sheets-browser.py` |
 | 93 | `communications-v4.js` | 24 | Recrutamento e configuração de comunicações. Sem credenciais nem envios simulados. | `candidate-pointer-browser.py` `candidates-navigation.cjs` `consolidation.cjs` `documents-browser.py` `hr-archive-browser.py` `hr-lifecycle-browser.py` +6 |
 | 94 | `first-fill-core-v4.js` | 4 | Primeiro preenchimento da ficha pelo próprio colaborador — regras partilhadas (programa e servidor). | `first-fill.cjs` |
-| 95 | `attention-core-v4.js` | 29 | Attention is derived from canonical records. Reading is separate from resolving. | `agenda.cjs` `chat.cjs` `complaints.cjs` `hr-portal.cjs` `improvements.cjs` `online-care.cjs` +6 |
-| 96 | `attention-ui-v4.js` | 10 | One notification renderer; never copies or approves business records. Demo only. | `agenda-phone-browser.py` `agenda-rh-browser.py` `approvals-flow-browser.py` `cash-required-browser.py` `chat-browser.py` `clinic-occupancy-browser.py` +16 |
-| 97 | `workspace-shell-v4.js` | 70 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
-| 98 | `gs-topnav-v4.js` | 21 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
-| 99 | `gs-searchbar-v4.js` | 6 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
-| 100 | `release-notes-v4.js` | 52 | Novidades («O que há de novo»). | `release-notes-browser.py` |
-| 101 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
-| 102 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
-| 103 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |
-| 104 | `recruitment-ui-v4.js` | 30 | One recruitment editor for synthetic demo and authenticated test transport. | `candidate-pointer-browser.py` `interview-browser.py` `recruitment-workflow-runtime.cjs` `text-fields-browser.py` `uploads-managers-browser.py` |
-| 105 | `rh-mailbox-ui-v4.js` | 11 | V4 — Caixa de candidaturas (gruposaude.rh) no ecrã Candidatos. | `rh-mailbox-browser.py` |
-| 106 | `complaints-ui-v4.js` | 32 | One complaints UI for synthetic demonstration and isolated authenticated transport. | `complaints-browser.py` `complaints-documents-browser.py` `complaints-enhancements-browser.py` `uploads-managers-browser.py` |
-| 107 | `marketing-ui-v4.js` | 42 | One Marketing entry, same local demo state or explicitly enabled isolated API. | `marketing-browser.py` `marketing-meta-browser.py` `opening-composition-browser.py` `profile-audit-browser.py` `search-populated.py` `text-fields-browser.py` |
-| 108 | `stock-demo-v4.js` | 3 | Static synthetic preview adapter. Identity here is simulation, never an API credential. | `approvals-flow-browser.py` `goto-links-browser.py` `profile-audit-browser.py` `stock-flow-browser.py` `stock-simple-browser.py` `stock-tables-browser.py` +2 |
-| 109 | `stock-ui-v4.js` | 50 |  | `profile-audit-browser.py` `stock-flow-browser.py` `stock-simple-browser.py` `stock-tables-browser.py` `supplier-companies-browser.py` `text-fields-browser.py` |
-| 110 | `stock-simple-v4.js` | 11 | Stock simples das administrativas: três botões — «O que gastei», «Encomendar» e «O que recebi». | — |
-| 111 | `supplier-companies-ui-v4.js` | 11 | CEO-only view within Stock; existing requests/orders remain the single operational ledger. | `lookup-browser.py` `supplier-companies-browser.py` `text-fields-browser.py` |
-| 112 | `document-catalog-ui-v4.js` | 4 | Independent catalogue and one authorised entry to all legacy contract editors. | `legacy-cleanup-browser.py` `stock-tables-browser.py` `text-fields-browser.py` `ux-workspaces-browser.py` |
-| 113 | `attendance-ui-v4.js` | 35 | One controller for the existing Livro de Ponto. Synthetic preview has no authenticated writer. | `agenda-phone-browser.py` `agenda-rh-browser.py` `attendance-browser.py` `attendance-gps-browser.py` `attendance.cjs` `audit-complete-browser.py` +28 |
-| 114 | `employee-documents-core-v4.js` | 10 | Employee evidence uses the existing catalogue and employeeDocuments; no parallel registry. | `documents-by-role.cjs` `employee-documents.cjs` `hr-development.cjs` `runtime.cjs` |
-| 115 | `employee-documents-ui-v4.js` | 16 | Personal documents and existing RH checklist share one upload/review controller. | `docs-tabs-browser.py` `employee-documents-browser.py` `ers-proof-browser.py` `hr-archive-browser.py` `payroll-export-browser.py` `rh-20261022-browser.py` +4 |
-| 116 | `administrative-rosters-ui-v4.js` | 12 | Weekly roster editor reuses HRRostersV4 and monthlyRosters; all edits remain requests. | — |
-| 117 | `hr-development-core-v4.js` | 14 | Functional operations over existing hrTraining/hrEquipment/hrExpenses. Shared by UI and isolated API. | `hr-development.cjs` `hr-portal.cjs` |
-| 118 | `hr-development-ui-v4.js` | 14 | Existing employee development areas; documents and performance remain their canonical modules. | `rh-development-browser.py` `text-fields-browser.py` |
-| 119 | `section-accordion-v4.js` | 1 | Keep controls mounted. Close siblings before native summary activation; toggle also covers programmatic opening. | — |
-| 120 | `payroll-export-core-v4.js` | 31 | Versioned payroll preparation. Read-only projections reuse attendance, leave and finance. | `module-dashboards.cjs` `payroll-export.cjs` `payroll-reconciliation.cjs` `runtime.cjs` |
-| 121 | `payroll-export-formats-v4.js` | 10 | Universal files, not proprietary import schemas. No third-party scripts or remote calls. | `payroll-export.cjs` |
-| 122 | `payroll-export-ui-v4.js` | 14 | One manager-only entry point under RH. Static preview is explicitly synthetic. | `payroll-export-browser.py` `ux-workspaces-browser.py` |
-| 123 | `agenda-core-v4.js` | 21 | Agenda administrativa. One owner and one explicit clinic per event; no clinical data. | `agenda.cjs` `recruitment-workflow.cjs` `runtime.cjs` |
-| 124 | `recruitment-workflow-v4.js` | 7 | Synthetic workflow joins existing recruitment and administrative Agenda domains. No external IO. | `recruitment-workflow.cjs` `runtime.cjs` |
-| 125 | `agenda-ui-v4.js` | 32 | Administrative agenda; canonical identity/cadastres, local synthetic adapter only. | `agenda-improvements-browser.py` `agenda-phone-browser.py` `agenda-rh-browser.py` `design-system-browser.py` `search-browser.py` `text-editing-browser.py` +1 |
-| 126 | `visual-runtime-v4.js` | 5 | Presentation only: never writes values, selection, focus or application state. | `reference-layout-browser.py` `visual-renewal-browser.py` |
-| 127 | `hr-occupational-core-v4.js` | 8 | Administrative occupational health only. No clinical notes, diagnoses or test results. | `hr-occupational.cjs` `runtime.cjs` |
-| 128 | `hr-declarations-core-v4.js` | 21 | Twelve declaration data projections. Existing HR portal owns requests, versions and audit. | `declaration-layout-examples.cjs` `hr-declarations.cjs` |
-| 129 | `hr-portal-core-v4.js` | 17 | Institutional HR workflows only. Personal documents, leave, attendance and finance remain in their existing domains. | `declaration-layout-examples.cjs` `docs-communications.cjs` `hr-declarations.cjs` `hr-management.cjs` `hr-occupational.cjs` `hr-portal.cjs` +1 |
-| 130 | `hr-management-core-v4.js` | 10 | Read-only HR consolidation and referential organisation in the existing institutional store. | `hr-management.cjs` `hr-portal-postgres.cjs` `runtime.cjs` |
-| 131 | `hr-portal-ui-v4.js` | 38 | Integrated institutional document panel; existing personal RH controllers remain authoritative. | `candidates-navigation.cjs` `hr-occupational-browser.py` `hr-portal-browser.py` `notice-categories-browser.py` `people-browser.py` `sst-browser.py` |
-| 132 | `hr-management-ui-v4.js` | 22 | Consolidates the existing Colaboradores view; native editors remain authoritative. | `hr-lifecycle-browser.py` `hr-management-browser.py` `hr-occupational-browser.py` `hr-portal-browser.py` `payroll-export-browser.py` `ux-workspaces-browser.py` |
-| 133 | `hr-declarations-ui-v4.js` | 12 | Declaration catalogue in the institutional RH portal, sharing its command pipeline. | `hr-declarations-browser.py` |
-| 134 | `hr-seniority-core-v4.js` | 5 | Explicit, legally reviewed rules; a calculation is never a payment or automatic entitlement. | `module-dashboards.cjs` |
-| 135 | `hr-seniority-ui-v4.js` | 5 |  | — |
-| 136 | `module-dashboards-core-v4.js` | 24 | Read-only dashboards over existing sources. No new business registry or notification counter. | `hr-portal-postgres.cjs` `module-dashboards.cjs` |
-| 137 | `module-dashboards-ui-v4.js` | 16 |  | `module-dashboards-browser.py` `module-dashboards-ui.cjs` |
-| 138 | `finance-bonus-core-v4.js` | 17 | Bónus trimestral por vendas (regras aprovadas pelo responsável): | `colleague-privacy.cjs` `finance-bonus.cjs` `hr-growth.cjs` |
-| 139 | `hour-bank-core-v4.js` | 4 | Bolsa de horas: as horas fora da escala só contam depois de autorizadas pela Administração/CEO | `attendance.cjs` `hour-bank.cjs` `own-requests.cjs` |
-| 140 | `hour-bank-ui-v4.js` | 5 | Cartão «Bolsa de horas» no Livro de ponto: saldo, pedido para gozar horas e decisões da gestão. | — |
-| 141 | `finance-bonus-ui-v4.js` | 15 | Bónus trimestral no separador «Faturas»: cada pessoa vê o seu valor a crescer a cada fecho; CEO/Administração | `finance-bonus-browser.py` |
-| 142 | `onboarding-models-core-v4.js` | 6 | Modelos de onboarding (Admissão) e offboarding (Rescisão) — regras. Só CEO e Administração editam. | `onboarding-models.cjs` |
-| 143 | `hr-lifecycle-core-v4.js` | 21 | Ciclo de vida do colaborador (acolhimento, saída) e obrigações legais (mapa de férias, 40 h de formação, | `hr-lifecycle.cjs` `onboarding-models.cjs` `training.cjs` |
-| 144 | `hr-lifecycle-ui-v4.js` | 18 | RH — «Entradas e saídas» (acolhimento e saída) e «Obrigações legais» (mapa de férias, 40 h, seguro AT, | `goto-links-browser.py` `hr-growth-browser.py` `hr-lifecycle-browser.py` |
-| 145 | `employee-onboarding-v4.js` | 13 | Ficha do colaborador → «Onboarding» (só CEO e Administração). | `employee-onboarding-browser.py` |
-| 146 | `goto-links-v4.js` | 9 | Ligações em todo o programa: qualquer elemento com data-goto="tipo:id[:campo]" abre o sítio certo e, quando | `goto-links-browser.py` |
-| 147 | `v4-ext-store.js` | 4 | Intermediário dos módulos V4 novos (bónus, bolsa de horas, RH C/D/E e ocorrências, histórias, imagens). | `marketing-plan-browser.py` `social-stories-browser.py` `v4-extensions-browser.py` |
-| 148 | `hr-growth-core-v4.js` | 22 | RH blocos C, D e E + ocorrências. | `hr-growth.cjs` `my-profile.cjs` `own-requests.cjs` |
-| 149 | `hr-growth-ui-v4.js` | 27 | RH — «Pedidos de dados», «Painel de pessoas», «Objetivos e competências» e «Ocorrências» (gestão), | `hr-growth-browser.py` `v4-extensions-browser.py` |
-| 150 | `clinic-profile-core-v4.js` | 2 | Dados de identificação da clínica usados na publicidade e nos documentos: telefone, entidade jurídica, NIF e | `small-modules.cjs` |
-| 151 | `health-ad-compliance-v4.js` | 9 | Verificação de publicidade em saúde (Portugal) — Decreto-Lei n.º 238/2015 (regime jurídico das práticas de | `marketing-images.cjs` `social-stories.cjs` |
-| 152 | `marketing-plan-core-v4.js` | 11 | Plano de ações de marketing do mês. | `marketing-plan.cjs` |
-| 153 | `marketing-plan-ui-v4.js` | 7 | Marketing › Assistente IA: cartão «Plano de ações do mês». Com o backend de testes chama /api/marketing | `marketing-plan-browser.py` |
-| 154 | `ad-design-v4.js` | 23 | Desenho das peças de publicidade (SVG → PNG no navegador), com a marca Grupo Saúde: | — |
-| 155 | `marketing-images-core-v4.js` | 9 | Imagens para publicações (feed 4:5 e 1:1, história 9:16) geradas no próprio programa — ilustrações vetoriais, | `ad-ai.cjs` `marketing-images.cjs` |
-| 156 | `marketing-images-ui-v4.js` | 15 | Marketing › Assistente IA: «Imagens para publicações». Escolhe clínica, especialidade, modelo, dica e formato; | `goto-links-browser.py` `marketing-plan-browser.py` |
-| 157 | `social-stories-core-v4.js` | 9 | Histórias diárias para as redes sociais a partir da abertura da clínica. | `social-stories.cjs` |
-| 158 | `social-stories-ui-v4.js` | 10 | Histórias do dia: cartão na Operação (depois de gravar a abertura), aviso no «Hoje» e autorização do nome no Meu RH. | `social-stories-browser.py` |
-| 159 | `ad-approvals-v4.js` | 8 | Publicidade: envio para aprovação e aprovação (CEO/Administração). | — |
-| 160 | `today-v4.js` | 19 | Ecrã «Hoje» e navegação (barra inferior no telemóvel, «Hoje» no menu). | `stock-flow-browser.py` `today-browser.py` |
-| 161 | `chat-assistant-v4.js` | 12 | V4 — «Assistente Grupo Saúde» no Chat: avisa as tarefas obrigatórias do dia, uma mensagem por tarefa por dia, | `chat-assistant.cjs` |
-| 162 | `push-notifications-v4.js` | 6 | V4 — Notificações no telemóvel/computador (Web Push) para as tarefas do Assistente Grupo Saúde. | `push-notifications-browser.py` |
-| 163 | `surveys-core-v4.js` | 9 | Inquéritos anónimos (inclui caixa de sugestões e a consulta anual de segurança e saúde no trabalho). | `surveys.cjs` |
-| 164 | `surveys-v4.js` | 15 | Inquéritos anónimos — ecrã. Colaborador: responde (anónimo). CEO/Administração: cria, publica, fecha e vê resultados. | `rgpd-browser.py` `surveys-browser.py` |
-| 165 | `my-schedule-v4.js` | 6 | «O meu horário»: a semana do colaborador com as horas esperadas em cada dia. | `clinic-occupancy-browser.py` `inline-handlers.cjs` `my-schedule-browser.py` |
-| 166 | `my-profile-v4.js` | 13 | «O meu perfil» (Área pessoal) — separadores Pessoal, Contacto, Profissional, Sensível e CV, mais «Alterações pendentes». | `my-profile-browser.py` |
-| 167 | `first-fill-v4.js` | 4 | «Complete a sua ficha» — em cada entrada, enquanto faltarem dados, o colaborador vê esta janela com os campos em falta | `first-fill-browser.py` |
-| 168 | `support-core-v4.js` | 3 | Suporte: o colaborador abre um pedido ao RH (horário, picagens, recibos…); recebem e respondem o CEO e a Administração. | `support.cjs` |
-| 169 | `support-v4.js` | 6 | Suporte — ecrã. Colaborador: abre pedidos e conversa com o RH. CEO/Administração: recebem todos, respondem e mudam o estado. | `support-browser.py` |
-| 170 | `notifications-page-v4.js` | 4 | Página «Notificações»: tudo o que está no sino, com «Todas» / «Por ler», filtro por tipo e «Marcar todas como lidas». | `notifications-page-browser.py` |
-| 171 | `sick-list-v4.js` | 4 | «Baixas/Licenças» em lista: tipo, datas, total de dias, estado, n.º de anexos e detalhe ao abrir. | `sick-list-browser.py` |
-| 172 | `team-maps-core-v4.js` | 17 | Mapas da equipa — regras (sem ecrã). | `team-maps.cjs` |
-| 173 | `team-maps-v4.js` | 12 | Mapas da equipa — ecrã. Separadores: Horários (semana) · Ausências · Saldos de férias · Ponto. | `team-maps-browser.py` |
-| 174 | `team-maps-balances-v4.js` | 9 | Mapas da equipa → Saldos de férias (só CEO e Administração). | — |
-| 175 | `team-maps-clock-v4.js` | 9 | Mapas da equipa → Ponto: registos, horas, média por dia, dias sem picagem (por pessoa e por clínica), | — |
-| 176 | `people-core-v4.js` | 6 | Pessoas — regras (sem ecrã): cédulas em falta, fichas incompletas, datas comemorativas e último acesso. | `people.cjs` |
-| 177 | `people-v4.js` | 15 | Pessoas (CEO e Administração): lista com cédulas e fichas incompletas, «Reporta a» e ações em massa, | `people-browser.py` |
-| 178 | `accounting-core-v4.js` | 9 | Contabilidade — resumo mensal para a contabilidade (de 26 do mês anterior a 25) e pacote com comprovativos. | `accounting.cjs` |
-| 179 | `accounting-v4.js` | 13 | Contabilidade — ecrã (CEO e Administração). Resumo do mês (26 a 25), Excel, pacote ZIP com comprovativos, | `accounting-browser.py` |
-| 180 | `sst-core-v4.js` | 7 | Segurança e Saúde no Trabalho — regras (sem ecrã). Só CEO e Administração. | `sst.cjs` |
-| 181 | `sst-v4.js` | 9 | Segurança e Saúde no Trabalho — ecrã (CEO e Administração). | `sst-browser.py` |
-| 182 | `contracts-core-v4.js` | 12 | Contratos — regras (sem ecrã). Só CEO e Administração. | `contracts.cjs` |
-| 183 | `contracts-v4.js` | 14 | Contratos — ecrã (CEO e Administração): lista, a expirar, criar/editar, renovar, terminar, documento assinado, modelos. | `contracts-browser.py` |
-| 184 | `payslip-batch-core-v4.js` | 5 | Recibos em lote — regras (sem ecrã). Encontra a pessoa de cada recibo pelo NIF lido no PDF ou pelo nome do ficheiro | `payslip-batch.cjs` |
-| 185 | `payslip-batch-v4.js` | 10 | Carregar recibos do mês — ecrã (CEO e Administração). | `payslip-batch-browser.py` |
-| 186 | `finance-inbox-v4.js` | 12 | Documentos por classificar — faturas e recibos que chegaram por email (CEO e Administração). | `finance-inbox-browser.py` |
-| 187 | `ceo-panel-v4.js` | 25 | Painel do CEO — todas as clínicas numa só página (só CEO). | `ceo-panel-browser.py` `g3-design-browser.py` `role-load-browser.py` |
-| 188 | `onboarding-models-v4.js` | 7 | Modelos de onboarding (Admissão) e offboarding (Rescisão) — ecrã (CEO e Administração). | `development-browser.py` |
-| 189 | `recruitment-board-core-v4.js` | 4 | Recrutamento — quadro (regras). Colunas Novas → Entrevista → Proposta → Admitido e «Recusado / Desistiu», | `recruitment-board.cjs` |
-| 190 | `recruitment-board-v4.js` | 11 | Recrutamento — quadro de arrastar (CEO e Administração). Painel, colunas Novas/Entrevista/Proposta/Admitido, | `development-browser.py` |
-| 191 | `interview-eval-core-v4.js` | 5 | Avaliador de entrevistas — regras. Grelha humana de 1 a 5 por critério (com peso) → nota A/B/C. | `interview-eval.cjs` |
-| 192 | `interview-eval-v4.js` | 10 | Avaliador de entrevistas — ecrã (CEO e Administração): painel, lista, nova avaliação, grelha 1–5 → A/B/C, | `development-browser.py` |
-| 193 | `training-core-v4.js` | 7 | Formação — plano anual, catálogo e atribuição, e formação submetida pelo colaborador. Regras (sem ecrã). | `own-requests.cjs` `training.cjs` |
-| 194 | `training-v4.js` | 13 | Formação — ecrãs. Gestão (CEO e Administração): Plano de formação, Catálogo (+ atribuir), Formações a validar, Horas. | `development-browser.py` |
-| 195 | `rgpd-core-v4.js` | 9 | Proteção de dados (RGPD) — regras (sem ecrã). | `own-requests.cjs` `rgpd.cjs` |
-| 196 | `site-retention-core-v4.js` | 5 | Prazos dos dados recebidos pelo site (regras, sem ecrã nem servidor). Cumprem o que a política de privacidade promete: | `site-retention.cjs` |
-| 197 | `rgpd-v4.js` | 18 | Proteção de dados — ecrãs. | `rgpd-browser.py` |
-| 198 | `declaration-templates-v4.js` | 5 | Modelos de declarações — ecrã (CEO e Administração): ativo/inativo, nome e texto de abertura com campos automáticos. | `rgpd-browser.py` |
-| 199 | `patient-makeups-core-v4.js` | 4 | Utentes a compensar — regras (sem ecrã). | `patient-makeups.cjs` |
-| 200 | `patient-makeups-v4.js` | 12 | Utentes a compensar — tabela na Operação diária, logo a seguir a «Utentes que faltaram no turno anterior». | `patient-makeups-browser.py` |
-| 201 | `meta-core-v4.js` | 12 | Meta (Facebook / Instagram) — regras partilhadas pelo programa e pelo servidor. | `meta.cjs` |
-| 202 | `marketing-meta-v4.js` | 21 | Marketing ↔ Meta (Facebook/Instagram) — ecrãs. | `marketing-meta-browser.py` |
-| 203 | `ceo-view-as-v4.js` | 12 | «Ver como» do CEO — por função e por pessoa, também com login real. Sempre só de leitura: | `server-sync-browser.py` |
-| 204 | `partner-panel-core-v4.js` | 4 | Painel do Sócio — cálculo (o mesmo no servidor e no navegador). | `partner.cjs` |
-| 205 | `partner-panel-v4.js` | 19 | Painel do Sócio — o único ecrã do perfil Sócio. | `partner-panel-browser.py` |
-| 206 | `commercial-core-v4.js` | 10 | Comercial (IA) — regras partilhadas pelo programa e pelo servidor. Só o CEO. | `commercial.cjs` |
-| 207 | `commercial-v4.js` | 18 | Comercial (IA) — ecrã do CEO. Separadores: Por validar · Validadas (email) · Contactadas · Rejeitadas · Definições. | `commercial-browser.py` |
-| 208 | `site-specialty-texts-v4.js` | 9 | Site — textos base de cada especialidade, para as páginas «localidade + especialidade» (ex.: /portimao/fisioterapia). | — |
-| 209 | `site-admin-core-v4.js` | 20 | Site — backoffice no programa (só CEO e Administração) e conteúdos públicos. | `clinical-name.cjs` `site-public.cjs` `site-render.cjs` `site-retention.cjs` |
-| 210 | `site-admin-v4.js` | 30 | Site — backoffice (CEO e Administração). Gestão › Site. | `role-load-browser.py` `site-admin-browser.py` |
-| 211 | `whatsapp-v4.js` | 8 | Call Center › WhatsApp (IA). Um número para todas as clínicas, em coexistência com a app WhatsApp Business. | `whatsapp-browser.py` |
-| 212 | `lookup-ui-v4.js` | 5 | Botões de consulta externa (feita pelo servidor): | `lookup-browser.py` |
+| 95 | `postal-code-v4.js` | 3 | Código postal → localidade. | `postal-code.cjs` |
+| 96 | `attention-core-v4.js` | 29 | Attention is derived from canonical records. Reading is separate from resolving. | `agenda.cjs` `chat.cjs` `complaints.cjs` `hr-portal.cjs` `improvements.cjs` `online-care.cjs` +6 |
+| 97 | `attention-ui-v4.js` | 10 | One notification renderer; never copies or approves business records. Demo only. | `agenda-phone-browser.py` `agenda-rh-browser.py` `approvals-flow-browser.py` `cash-required-browser.py` `chat-browser.py` `clinic-occupancy-browser.py` +16 |
+| 98 | `workspace-shell-v4.js` | 70 | Apresentação partilhada: usa permissões e agregações canónicas, sem outro estado clínico. | `audit-expanded-browser.py` `audit-regressions.cjs` `complaints-browser.py` `complaints-documents-browser.py` `consolidation.cjs` `design-system-browser.py` +12 |
+| 99 | `gs-topnav-v4.js` | 21 | Navegação em três sítios (computador e tablet, ≥ 761 px): | — |
+| 100 | `gs-searchbar-v4.js` | 6 | Grupo Saúde V4 — barra de pesquisa padrão: Procurar sempre visível, restantes filtros atrás do botão «Filtros». | — |
+| 101 | `release-notes-v4.js` | 53 | Novidades («O que há de novo»). | `release-notes-browser.py` |
+| 102 | `deployment-version-v4.js` | 1 | Deployment identity is informational; it never changes the active user or data. | `cloudflare-publication.py` |
+| 103 | `interview-services-ui-v4.js` | 10 | Existing audio/transcription controls, mounted once in the canonical center. | — |
+| 104 | `interview-questions-ui-v4.js` | 5 | Human-editable professional guides. No external service or candidate scoring by AI. | `interview-browser.py` |
+| 105 | `recruitment-ui-v4.js` | 30 | One recruitment editor for synthetic demo and authenticated test transport. | `candidate-pointer-browser.py` `interview-browser.py` `recruitment-workflow-runtime.cjs` `text-fields-browser.py` `uploads-managers-browser.py` |
+| 106 | `rh-mailbox-ui-v4.js` | 11 | V4 — Caixa de candidaturas (gruposaude.rh) no ecrã Candidatos. | `rh-mailbox-browser.py` |
+| 107 | `complaints-ui-v4.js` | 32 | One complaints UI for synthetic demonstration and isolated authenticated transport. | `complaints-browser.py` `complaints-documents-browser.py` `complaints-enhancements-browser.py` `uploads-managers-browser.py` |
+| 108 | `marketing-ui-v4.js` | 42 | One Marketing entry, same local demo state or explicitly enabled isolated API. | `marketing-browser.py` `marketing-meta-browser.py` `opening-composition-browser.py` `profile-audit-browser.py` `search-populated.py` `text-fields-browser.py` |
+| 109 | `stock-demo-v4.js` | 3 | Static synthetic preview adapter. Identity here is simulation, never an API credential. | `approvals-flow-browser.py` `goto-links-browser.py` `profile-audit-browser.py` `stock-flow-browser.py` `stock-simple-browser.py` `stock-tables-browser.py` +2 |
+| 110 | `stock-ui-v4.js` | 50 |  | `profile-audit-browser.py` `stock-flow-browser.py` `stock-simple-browser.py` `stock-tables-browser.py` `supplier-companies-browser.py` `text-fields-browser.py` |
+| 111 | `stock-simple-v4.js` | 11 | Stock simples das administrativas: três botões — «O que gastei», «Encomendar» e «O que recebi». | — |
+| 112 | `supplier-companies-ui-v4.js` | 11 | CEO-only view within Stock; existing requests/orders remain the single operational ledger. | `lookup-browser.py` `supplier-companies-browser.py` `text-fields-browser.py` |
+| 113 | `document-catalog-ui-v4.js` | 4 | Independent catalogue and one authorised entry to all legacy contract editors. | `legacy-cleanup-browser.py` `stock-tables-browser.py` `text-fields-browser.py` `ux-workspaces-browser.py` |
+| 114 | `attendance-ui-v4.js` | 35 | One controller for the existing Livro de Ponto. Synthetic preview has no authenticated writer. | `agenda-phone-browser.py` `agenda-rh-browser.py` `attendance-browser.py` `attendance-gps-browser.py` `attendance.cjs` `audit-complete-browser.py` +28 |
+| 115 | `employee-documents-core-v4.js` | 10 | Employee evidence uses the existing catalogue and employeeDocuments; no parallel registry. | `documents-by-role.cjs` `employee-documents.cjs` `hr-development.cjs` `runtime.cjs` |
+| 116 | `employee-documents-ui-v4.js` | 21 | Personal documents and existing RH checklist share one upload/review controller. | `docs-tabs-browser.py` `employee-documents-browser.py` `ers-proof-browser.py` `hr-archive-browser.py` `payroll-export-browser.py` `rh-20261022-browser.py` +4 |
+| 117 | `administrative-rosters-ui-v4.js` | 12 | Weekly roster editor reuses HRRostersV4 and monthlyRosters; all edits remain requests. | — |
+| 118 | `hr-development-core-v4.js` | 14 | Functional operations over existing hrTraining/hrEquipment/hrExpenses. Shared by UI and isolated API. | `hr-development.cjs` `hr-portal.cjs` |
+| 119 | `hr-development-ui-v4.js` | 15 | Existing employee development areas; documents and performance remain their canonical modules. | `rh-development-browser.py` `text-fields-browser.py` |
+| 120 | `section-accordion-v4.js` | 1 | Keep controls mounted. Close siblings before native summary activation; toggle also covers programmatic opening. | — |
+| 121 | `payroll-export-core-v4.js` | 32 | Versioned payroll preparation. Read-only projections reuse attendance, leave and finance. | `module-dashboards.cjs` `payroll-export.cjs` `payroll-reconciliation.cjs` `runtime.cjs` |
+| 122 | `payroll-export-formats-v4.js` | 10 | Universal files, not proprietary import schemas. No third-party scripts or remote calls. | `payroll-export.cjs` |
+| 123 | `payroll-export-ui-v4.js` | 14 | One manager-only entry point under RH. Static preview is explicitly synthetic. | `payroll-export-browser.py` `ux-workspaces-browser.py` |
+| 124 | `agenda-core-v4.js` | 21 | Agenda administrativa. One owner and one explicit clinic per event; no clinical data. | `agenda.cjs` `recruitment-workflow.cjs` `runtime.cjs` |
+| 125 | `recruitment-workflow-v4.js` | 7 | Synthetic workflow joins existing recruitment and administrative Agenda domains. No external IO. | `recruitment-workflow.cjs` `runtime.cjs` |
+| 126 | `agenda-ui-v4.js` | 32 | Administrative agenda; canonical identity/cadastres, local synthetic adapter only. | `agenda-improvements-browser.py` `agenda-phone-browser.py` `agenda-rh-browser.py` `design-system-browser.py` `search-browser.py` `text-editing-browser.py` +1 |
+| 127 | `visual-runtime-v4.js` | 5 | Presentation only: never writes values, selection, focus or application state. | `reference-layout-browser.py` `visual-renewal-browser.py` |
+| 128 | `hr-occupational-core-v4.js` | 8 | Administrative occupational health only. No clinical notes, diagnoses or test results. | `hr-occupational.cjs` `runtime.cjs` |
+| 129 | `hr-declarations-core-v4.js` | 21 | Twelve declaration data projections. Existing HR portal owns requests, versions and audit. | `declaration-layout-examples.cjs` `hr-declarations.cjs` |
+| 130 | `hr-portal-core-v4.js` | 17 | Institutional HR workflows only. Personal documents, leave, attendance and finance remain in their existing domains. | `declaration-layout-examples.cjs` `docs-communications.cjs` `hr-declarations.cjs` `hr-management.cjs` `hr-occupational.cjs` `hr-portal.cjs` +1 |
+| 131 | `hr-management-core-v4.js` | 10 | Read-only HR consolidation and referential organisation in the existing institutional store. | `hr-management.cjs` `hr-portal-postgres.cjs` `runtime.cjs` |
+| 132 | `hr-portal-ui-v4.js` | 38 | Integrated institutional document panel; existing personal RH controllers remain authoritative. | `candidates-navigation.cjs` `hr-occupational-browser.py` `hr-portal-browser.py` `notice-categories-browser.py` `people-browser.py` `sst-browser.py` |
+| 133 | `hr-management-ui-v4.js` | 22 | Consolidates the existing Colaboradores view; native editors remain authoritative. | `hr-lifecycle-browser.py` `hr-management-browser.py` `hr-occupational-browser.py` `hr-portal-browser.py` `payroll-export-browser.py` `ux-workspaces-browser.py` |
+| 134 | `hr-declarations-ui-v4.js` | 12 | Declaration catalogue in the institutional RH portal, sharing its command pipeline. | `hr-declarations-browser.py` |
+| 135 | `hr-seniority-core-v4.js` | 5 | Explicit, legally reviewed rules; a calculation is never a payment or automatic entitlement. | `module-dashboards.cjs` |
+| 136 | `hr-seniority-ui-v4.js` | 5 |  | — |
+| 137 | `module-dashboards-core-v4.js` | 24 | Read-only dashboards over existing sources. No new business registry or notification counter. | `hr-portal-postgres.cjs` `module-dashboards.cjs` |
+| 138 | `module-dashboards-ui-v4.js` | 16 |  | `module-dashboards-browser.py` `module-dashboards-ui.cjs` |
+| 139 | `finance-bonus-core-v4.js` | 17 | Bónus trimestral por vendas (regras aprovadas pelo responsável): | `colleague-privacy.cjs` `finance-bonus.cjs` `hr-growth.cjs` |
+| 140 | `hour-bank-core-v4.js` | 4 | Bolsa de horas: as horas fora da escala só contam depois de autorizadas pela Administração/CEO | `attendance.cjs` `hour-bank.cjs` `own-requests.cjs` |
+| 141 | `hour-bank-ui-v4.js` | 5 | Cartão «Bolsa de horas» no Livro de ponto: saldo, pedido para gozar horas e decisões da gestão. | — |
+| 142 | `finance-bonus-ui-v4.js` | 15 | Bónus trimestral no separador «Faturas»: cada pessoa vê o seu valor a crescer a cada fecho; CEO/Administração | `finance-bonus-browser.py` |
+| 143 | `onboarding-models-core-v4.js` | 6 | Modelos de onboarding (Admissão) e offboarding (Rescisão) — regras. Só CEO e Administração editam. | `onboarding-models.cjs` |
+| 144 | `hr-lifecycle-core-v4.js` | 21 | Ciclo de vida do colaborador (acolhimento, saída) e obrigações legais (mapa de férias, 40 h de formação, | `hr-lifecycle.cjs` `onboarding-models.cjs` `training.cjs` |
+| 145 | `hr-lifecycle-ui-v4.js` | 18 | RH — «Entradas e saídas» (acolhimento e saída) e «Obrigações legais» (mapa de férias, 40 h, seguro AT, | `goto-links-browser.py` `hr-growth-browser.py` `hr-lifecycle-browser.py` |
+| 146 | `employee-onboarding-v4.js` | 13 | Ficha do colaborador → «Onboarding» (só CEO e Administração). | `employee-onboarding-browser.py` |
+| 147 | `goto-links-v4.js` | 9 | Ligações em todo o programa: qualquer elemento com data-goto="tipo:id[:campo]" abre o sítio certo e, quando | `goto-links-browser.py` |
+| 148 | `v4-ext-store.js` | 4 | Intermediário dos módulos V4 novos (bónus, bolsa de horas, RH C/D/E e ocorrências, histórias, imagens). | `marketing-plan-browser.py` `social-stories-browser.py` `v4-extensions-browser.py` |
+| 149 | `hr-growth-core-v4.js` | 22 | RH blocos C, D e E + ocorrências. | `hr-growth.cjs` `my-profile.cjs` `own-requests.cjs` |
+| 150 | `hr-growth-ui-v4.js` | 27 | RH — «Pedidos de dados», «Painel de pessoas», «Objetivos e competências» e «Ocorrências» (gestão), | `hr-growth-browser.py` `v4-extensions-browser.py` |
+| 151 | `clinic-profile-core-v4.js` | 2 | Dados de identificação da clínica usados na publicidade e nos documentos: telefone, entidade jurídica, NIF e | `small-modules.cjs` |
+| 152 | `health-ad-compliance-v4.js` | 9 | Verificação de publicidade em saúde (Portugal) — Decreto-Lei n.º 238/2015 (regime jurídico das práticas de | `marketing-images.cjs` `social-stories.cjs` |
+| 153 | `marketing-plan-core-v4.js` | 11 | Plano de ações de marketing do mês. | `marketing-plan.cjs` |
+| 154 | `marketing-plan-ui-v4.js` | 7 | Marketing › Assistente IA: cartão «Plano de ações do mês». Com o backend de testes chama /api/marketing | `marketing-plan-browser.py` |
+| 155 | `ad-design-v4.js` | 23 | Desenho das peças de publicidade (SVG → PNG no navegador), com a marca Grupo Saúde: | — |
+| 156 | `marketing-images-core-v4.js` | 9 | Imagens para publicações (feed 4:5 e 1:1, história 9:16) geradas no próprio programa — ilustrações vetoriais, | `ad-ai.cjs` `marketing-images.cjs` |
+| 157 | `marketing-images-ui-v4.js` | 15 | Marketing › Assistente IA: «Imagens para publicações». Escolhe clínica, especialidade, modelo, dica e formato; | `goto-links-browser.py` `marketing-plan-browser.py` |
+| 158 | `social-stories-core-v4.js` | 9 | Histórias diárias para as redes sociais a partir da abertura da clínica. | `social-stories.cjs` |
+| 159 | `social-stories-ui-v4.js` | 10 | Histórias do dia: cartão na Operação (depois de gravar a abertura), aviso no «Hoje» e autorização do nome no Meu RH. | `social-stories-browser.py` |
+| 160 | `ad-approvals-v4.js` | 8 | Publicidade: envio para aprovação e aprovação (CEO/Administração). | — |
+| 161 | `today-v4.js` | 19 | Ecrã «Hoje» e navegação (barra inferior no telemóvel, «Hoje» no menu). | `stock-flow-browser.py` `today-browser.py` |
+| 162 | `chat-assistant-v4.js` | 12 | V4 — «Assistente Grupo Saúde» no Chat: avisa as tarefas obrigatórias do dia, uma mensagem por tarefa por dia, | `chat-assistant.cjs` |
+| 163 | `push-notifications-v4.js` | 6 | V4 — Notificações no telemóvel/computador (Web Push) para as tarefas do Assistente Grupo Saúde. | `push-notifications-browser.py` |
+| 164 | `surveys-core-v4.js` | 9 | Inquéritos anónimos (inclui caixa de sugestões e a consulta anual de segurança e saúde no trabalho). | `surveys.cjs` |
+| 165 | `surveys-v4.js` | 15 | Inquéritos anónimos — ecrã. Colaborador: responde (anónimo). CEO/Administração: cria, publica, fecha e vê resultados. | `rgpd-browser.py` `surveys-browser.py` |
+| 166 | `my-schedule-v4.js` | 6 | «O meu horário»: a semana do colaborador com as horas esperadas em cada dia. | `clinic-occupancy-browser.py` `inline-handlers.cjs` `my-schedule-browser.py` |
+| 167 | `my-profile-v4.js` | 13 | «O meu perfil» (Área pessoal) — separadores Pessoal, Contacto, Profissional, Sensível e CV, mais «Alterações pendentes». | `my-profile-browser.py` |
+| 168 | `first-fill-v4.js` | 4 | «Complete a sua ficha» — em cada entrada, enquanto faltarem dados, o colaborador vê esta janela com os campos em falta | `first-fill-browser.py` |
+| 169 | `support-core-v4.js` | 3 | Suporte: o colaborador abre um pedido ao RH (horário, picagens, recibos…); recebem e respondem o CEO e a Administração. | `support.cjs` |
+| 170 | `support-v4.js` | 6 | Suporte — ecrã. Colaborador: abre pedidos e conversa com o RH. CEO/Administração: recebem todos, respondem e mudam o estado. | `support-browser.py` |
+| 171 | `notifications-page-v4.js` | 4 | Página «Notificações»: tudo o que está no sino, com «Todas» / «Por ler», filtro por tipo e «Marcar todas como lidas». | `notifications-page-browser.py` |
+| 172 | `sick-list-v4.js` | 4 | «Baixas/Licenças» em lista: tipo, datas, total de dias, estado, n.º de anexos e detalhe ao abrir. | `sick-list-browser.py` |
+| 173 | `team-maps-core-v4.js` | 17 | Mapas da equipa — regras (sem ecrã). | `team-maps.cjs` |
+| 174 | `team-maps-v4.js` | 12 | Mapas da equipa — ecrã. Separadores: Horários (semana) · Ausências · Saldos de férias · Ponto. | `team-maps-browser.py` |
+| 175 | `team-maps-balances-v4.js` | 9 | Mapas da equipa → Saldos de férias (só CEO e Administração). | — |
+| 176 | `team-maps-clock-v4.js` | 9 | Mapas da equipa → Ponto: registos, horas, média por dia, dias sem picagem (por pessoa e por clínica), | — |
+| 177 | `people-core-v4.js` | 6 | Pessoas — regras (sem ecrã): cédulas em falta, fichas incompletas, datas comemorativas e último acesso. | `people.cjs` |
+| 178 | `people-v4.js` | 15 | Pessoas (CEO e Administração): lista com cédulas e fichas incompletas, «Reporta a» e ações em massa, | `people-browser.py` |
+| 179 | `accounting-core-v4.js` | 9 | Contabilidade — resumo mensal para a contabilidade (de 26 do mês anterior a 25) e pacote com comprovativos. | `accounting.cjs` |
+| 180 | `accounting-v4.js` | 13 | Contabilidade — ecrã (CEO e Administração). Resumo do mês (26 a 25), Excel, pacote ZIP com comprovativos, | `accounting-browser.py` |
+| 181 | `sst-core-v4.js` | 7 | Segurança e Saúde no Trabalho — regras (sem ecrã). Só CEO e Administração. | `sst.cjs` |
+| 182 | `sst-v4.js` | 9 | Segurança e Saúde no Trabalho — ecrã (CEO e Administração). | `sst-browser.py` |
+| 183 | `contracts-core-v4.js` | 12 | Contratos — regras (sem ecrã). Só CEO e Administração. | `contracts.cjs` |
+| 184 | `contracts-v4.js` | 14 | Contratos — ecrã (CEO e Administração): lista, a expirar, criar/editar, renovar, terminar, documento assinado, modelos. | `contracts-browser.py` |
+| 185 | `payslip-batch-core-v4.js` | 5 | Recibos em lote — regras (sem ecrã). Encontra a pessoa de cada recibo pelo NIF lido no PDF ou pelo nome do ficheiro | `payslip-batch.cjs` |
+| 186 | `payslip-batch-v4.js` | 10 | Carregar recibos do mês — ecrã (CEO e Administração). | `payslip-batch-browser.py` |
+| 187 | `finance-inbox-v4.js` | 12 | Documentos por classificar — faturas e recibos que chegaram por email (CEO e Administração). | `finance-inbox-browser.py` |
+| 188 | `ceo-panel-v4.js` | 25 | Painel do CEO — todas as clínicas numa só página (só CEO). | `ceo-panel-browser.py` `g3-design-browser.py` `role-load-browser.py` |
+| 189 | `onboarding-models-v4.js` | 7 | Modelos de onboarding (Admissão) e offboarding (Rescisão) — ecrã (CEO e Administração). | `development-browser.py` |
+| 190 | `recruitment-board-core-v4.js` | 4 | Recrutamento — quadro (regras). Colunas Novas → Entrevista → Proposta → Admitido e «Recusado / Desistiu», | `recruitment-board.cjs` |
+| 191 | `recruitment-board-v4.js` | 11 | Recrutamento — quadro de arrastar (CEO e Administração). Painel, colunas Novas/Entrevista/Proposta/Admitido, | `development-browser.py` |
+| 192 | `interview-eval-core-v4.js` | 5 | Avaliador de entrevistas — regras. Grelha humana de 1 a 5 por critério (com peso) → nota A/B/C. | `interview-eval.cjs` |
+| 193 | `interview-eval-v4.js` | 10 | Avaliador de entrevistas — ecrã (CEO e Administração): painel, lista, nova avaliação, grelha 1–5 → A/B/C, | `development-browser.py` |
+| 194 | `training-core-v4.js` | 7 | Formação — plano anual, catálogo e atribuição, e formação submetida pelo colaborador. Regras (sem ecrã). | `own-requests.cjs` `training.cjs` |
+| 195 | `training-v4.js` | 13 | Formação — ecrãs. Gestão (CEO e Administração): Plano de formação, Catálogo (+ atribuir), Formações a validar, Horas. | `development-browser.py` |
+| 196 | `rgpd-core-v4.js` | 9 | Proteção de dados (RGPD) — regras (sem ecrã). | `own-requests.cjs` `rgpd.cjs` |
+| 197 | `site-retention-core-v4.js` | 5 | Prazos dos dados recebidos pelo site (regras, sem ecrã nem servidor). Cumprem o que a política de privacidade promete: | `site-retention.cjs` |
+| 198 | `rgpd-v4.js` | 18 | Proteção de dados — ecrãs. | `rgpd-browser.py` |
+| 199 | `declaration-templates-v4.js` | 5 | Modelos de declarações — ecrã (CEO e Administração): ativo/inativo, nome e texto de abertura com campos automáticos. | `rgpd-browser.py` |
+| 200 | `patient-makeups-core-v4.js` | 4 | Utentes a compensar — regras (sem ecrã). | `patient-makeups.cjs` |
+| 201 | `patient-makeups-v4.js` | 12 | Utentes a compensar — tabela na Operação diária, logo a seguir a «Utentes que faltaram no turno anterior». | `patient-makeups-browser.py` |
+| 202 | `meta-core-v4.js` | 12 | Meta (Facebook / Instagram) — regras partilhadas pelo programa e pelo servidor. | `meta.cjs` |
+| 203 | `marketing-meta-v4.js` | 21 | Marketing ↔ Meta (Facebook/Instagram) — ecrãs. | `marketing-meta-browser.py` |
+| 204 | `ceo-view-as-v4.js` | 12 | «Ver como» do CEO — por função e por pessoa, também com login real. Sempre só de leitura: | `server-sync-browser.py` |
+| 205 | `partner-panel-core-v4.js` | 4 | Painel do Sócio — cálculo (o mesmo no servidor e no navegador). | `partner.cjs` |
+| 206 | `partner-panel-v4.js` | 19 | Painel do Sócio — o único ecrã do perfil Sócio. | `partner-panel-browser.py` |
+| 207 | `commercial-core-v4.js` | 10 | Comercial (IA) — regras partilhadas pelo programa e pelo servidor. Só o CEO. | `commercial.cjs` |
+| 208 | `commercial-v4.js` | 18 | Comercial (IA) — ecrã do CEO. Separadores: Por validar · Validadas (email) · Contactadas · Rejeitadas · Definições. | `commercial-browser.py` |
+| 209 | `site-specialty-texts-v4.js` | 9 | Site — textos base de cada especialidade, para as páginas «localidade + especialidade» (ex.: /portimao/fisioterapia). | — |
+| 210 | `site-admin-core-v4.js` | 20 | Site — backoffice no programa (só CEO e Administração) e conteúdos públicos. | `clinical-name.cjs` `site-public.cjs` `site-render.cjs` `site-retention.cjs` |
+| 211 | `site-admin-v4.js` | 30 | Site — backoffice (CEO e Administração). Gestão › Site. | `role-load-browser.py` `site-admin-browser.py` |
+| 212 | `whatsapp-v4.js` | 8 | Call Center › WhatsApp (IA). Um número para todas as clínicas, em coexistência com a app WhatsApp Business. | `whatsapp-browser.py` |
+| 213 | `lookup-ui-v4.js` | 5 | Botões de consulta externa (feita pelo servidor): | `lookup-browser.py` |
 
 ## 3. Servidor (api/) → recursos e serviços
 

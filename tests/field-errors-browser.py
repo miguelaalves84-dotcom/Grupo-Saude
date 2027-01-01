@@ -23,6 +23,13 @@ with sync_playwright() as pw:
    check('first percentages start on the admission date',not msgs and [(x['from'],x['technique'],x['treatment']) for x in hr().get('percentageHistory',[])]==[('2026-11-02',30,20)])
    check('meal allowance keeps its own IBAN',hr().get('mealIban')=='PT50000201231234567890154')
    p.evaluate('HRMasterV4.open("test_med")');setv('#hrMealMethod','cartao');check('meal IBAN hidden when paid by card',p.locator('#hrMealIbanWrap').evaluate('e=>e.style.display')=='none');p.evaluate('document.querySelectorAll("dialog[open]").forEach(d=>d.close())');msgs.clear()
+   # 0b. Código postal por baixo da morada: a localidade aparece sozinha; morada escrita toda seguida separa-se
+   p.evaluate('HRMasterV4.open("test_med")');p.locator('#hrPostalCode').evaluate('e=>{e.closest("details")?.setAttribute("open","")}');setv('#hrAddress','Rua SYN 1');p.locator('#hrPostalCode').fill('2740105');p.wait_for_function('document.getElementById("hrCity").value==="Porto Salvo"');check('postal code fills the town',p.locator('#hrPostalCode').input_value()=='2740-105')
+   check('postal code sits below the address',p.evaluate('hrPostalCode.getBoundingClientRect().top>=hrAddress.getBoundingClientRect().bottom&&hrPostalCode.getBoundingClientRect().top<hrNif.getBoundingClientRect().top'))
+   if device!='desktop':p.locator('#hrAddress').scroll_into_view_if_needed();p.screenshot(path=str(OUT/('postal-'+device+'.png')))
+   p.locator('#hrPostalCode').fill('0000-000');p.wait_for_selector('[data-postal-note]:not(:empty)');check('unknown code never blocks',p.locator('#hrCity').input_value()=='Porto Salvo')
+   p.locator('#hrPostalCode').fill('');setv('#hrAddress','Rua SYN 2, 1º, 2200-001 Abrantes');check('address typed in one line is separated',[p.locator(x).input_value() for x in ('#hrAddress','#hrPostalCode','#hrCity')]==['Rua SYN 2, 1º','2200-001','Abrantes'])
+   save();check('postal code and town saved',not msgs and [hr().get(k) for k in ('address','postalCode','city')]==['Rua SYN 2, 1º','2200-001','Abrantes']);msgs.clear()
    # 1. Mudar percentagens que já existem exige dizer a partir de quando
    p.evaluate('HRMasterV4.open("test_med")');p.locator('#hrTechniquePercentage').evaluate('e=>{e.value="35"}');p.locator('#hrTreatmentPercentage').evaluate('e=>{e.value="20"}');p.locator('#hrPercentageFrom').evaluate('e=>{e.value=""}')
    p.locator('[data-gs-action="HRMasterV4.save"]').first.click();p.wait_for_timeout(1300)
@@ -39,6 +46,18 @@ with sync_playwright() as pw:
    p.evaluate('App.showView("today")');t=p.locator('[data-today-ers="test_med"]');check('ERS appears as a task in Hoje',t.count()==1)
    t.click();p.wait_for_timeout(500);check('task opens the record at the ERS date',p.locator('#hrERSDate').is_visible() and in_view(p,'#hrERSDate'))
    if device=='tablet':p.screenshot(path=str(OUT/'ers-task.png'))
+   p.evaluate('document.querySelectorAll("dialog[open]").forEach(d=>d.close())');msgs.clear()
+   # 2b. Contrato com dados em falta: guarda, não perde o que foi escrito e fica como tarefa até estar completo
+   p.evaluate('HRMasterV4.open("test_med")');p.locator('#hrContract').evaluate('e=>{e.value="Prestação de serviços";e.dispatchEvent(new Event("change",{bubbles:true}))}');check('service contract chosen',p.locator('#hrPayrollRegime').input_value()=='independent')
+   setv('#hrPayrollFrom','');setv('#hrPayrollEmployerName','SYN Entidade');setv('#hrPayrollEmployerNif','987654321');setv('#hrPayrollLegalReference','');setv('#hrGross','');setv('#hrMeal','');save();print('C0',msgs)
+   check('contract without reference is saved',not msgs and hr().get('contractType')=='Prestação de serviços' and not hr().get('payrollContracts'));check('draft keeps what was typed',hr().get('payrollDraft',{}).get('employerName')=='SYN Entidade' and hr()['payrollDraft']['missing']==['Referência do contrato confirmado'])
+   p.evaluate('App.showView("today")');t=p.locator('[data-today-contract="test_med"]');check('contract appears as a task in Hoje',t.count()==1)
+   if device=='tablet':t.scroll_into_view_if_needed();p.screenshot(path=str(OUT/'contract-task.png'))
+   t.click();p.wait_for_timeout(500);check('task opens the record at the contract reference',p.locator('#hrPayrollLegalReference').is_visible() and in_view(p,'#hrPayrollLegalReference'));check('typed data is still there',p.locator('#hrPayrollEmployerNif').input_value()=='987654321')
+   if device=='tablet':p.screenshot(path=str(OUT/'contract-form.png'))
+   setv('#hrPayrollLegalReference','SYN Contrato de 02/11/2026');save();print('C1',msgs);x=(hr().get('payrollContracts') or [{}])[-1]
+   check('complete contract is confirmed and task leaves',not msgs and x.get('legalReference')=='SYN Contrato de 02/11/2026' and x.get('from')=='2026-11-02' and not hr().get('payrollDraft'))
+   p.evaluate('App.showView("today")');check('no contract task left',p.locator('[data-today-contract]').count()==0)
    p.evaluate('document.querySelectorAll("dialog[open]").forEach(d=>d.close())');msgs.clear()
    # 3. Nome/email em falta numa ficha nova
    p.evaluate('HRMasterV4.open("test_med")');p.locator('#hrName').evaluate('e=>{e.value=""}');p.locator('[data-gs-action="HRMasterV4.save"]').first.click();p.wait_for_timeout(1300)

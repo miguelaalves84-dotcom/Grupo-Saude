@@ -35,6 +35,11 @@ with sync_playwright() as pw:
   s=p.evaluate(ST,K);t1=s['hrOnboarding'][emp['id']]['tasks'][1]
   check('data real, nota e documento da ficha guardados',t1['done']['date']=='2025-02-03' and t1['note']=='Original no dossier' and t1['doc']['id']=='syn-doc-contrato')
   check('a linha mostra «Feito a 03/02/2025» e o documento','Feito a 03/02/2025' in d.inner_text() and 'Contrato assinado SYN.pdf' in d.inner_text())
+  box=d.locator('[data-eo-kind=onboarding]').nth(2);box.locator('details.eo-more summary').click();box.locator('[data-eo-note]').fill('Nota escrita antes')
+  with p.expect_file_chooser() as fc:box.locator('[data-eo-upload]').click()
+  fc.value.set_files({'name':'SYN-acolhimento.pdf','mimeType':'application/pdf','buffer':b'%PDF-1.4\nSYN ACOLHIMENTO\n%%EOF'});p.wait_for_function("()=>document.querySelectorAll('[data-eo-kind=onboarding]')[2].querySelector('[data-eo-doc]').value")
+  check('procurar e anexar: a janela fica aberta e a nota não se perde',d.is_visible() and box.locator('[data-eo-note]').input_value()=='Nota escrita antes' and 'SYN-acolhimento.pdf' in box.locator('[data-eo-note-file]').inner_text())
+  box.locator('[data-eo-save]').click();p.wait_for_timeout(500);s=p.evaluate(ST,K);t2=s['hrOnboarding'][emp['id']]['tasks'][2];check('o ficheiro anexado fica ligado à tarefa',any(x['id']==(t2.get('doc') or {}).get('id') and x['fileName']=='SYN-acolhimento.pdf' for x in s['employeeDocuments'][emp['id']]))
   f=d.locator('form[data-eo-add=onboarding]');f.locator('[name=title]').fill('Cacifo n.º 4 entregue SYN');f.locator('button[type=submit]').click();p.wait_for_timeout(500)
   check('tarefa extra só desta pessoa',d.locator('.eo-task',has_text='Cacifo n.º 4 entregue SYN').locator('.eo-tag',has_text='Extra').count()==1)
   items=p.evaluate("(id)=>{const s=JSON.parse(localStorage.getItem('%s'));return GSHRLifecycle.todayItems(s,AttendanceBookV4.actor(s)).filter(x=>x.employeeId===id).map(x=>x.title)}"%K,emp['id'])

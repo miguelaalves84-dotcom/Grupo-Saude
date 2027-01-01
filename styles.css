@@ -213,6 +213,7 @@ th{background:var(--soft);color:var(--muted)}
 .exit-motives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;padding:0;margin:8px 0}.exit-motives legend{font-weight:600;margin-bottom:6px}
 .exit-motive{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--surface,#fff)}
 .exit-motive input{width:auto;margin:0}.exit-motive:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--soft);font-weight:600}
+.gs-attach{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 2px}.gs-attach button{min-height:40px}.gs-attach small{flex:1 1 160px;overflow-wrap:anywhere}.gs-attach .lookup-bad{color:var(--danger,#b91c1c)}
 .exit-proof-later{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
 /* Ponto: cartões de totais (sessão, hoje, semana) */
 .punch-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}

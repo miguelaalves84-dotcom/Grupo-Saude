@@ -16,6 +16,10 @@
         'Recursos Humanos › Colaboradores: o filtro «Profissão / cargo» passa a mostrar os cargos de toda a equipa, sem as especialidades dos médicos (essas procuram-se em «Pesquisar»), e cada perfil aparece escrito sempre da mesma maneira.',
         'Ficha dos médicos: há uma linha para o «Nome clínico», que é o nome que a equipa e os utentes veem. O nome completo continua nas contas e nos contratos.',
         'Ficha: quando a inscrição na ERS é necessária e ainda não está feita, a ficha guarda-se na mesma. Fica como tarefa em «Hoje» até estar completa.',
+        'Ficha: o contrato com dados em falta (por exemplo, a referência do contrato assinado) já não impede de guardar. Fica como tarefa em «Hoje» até estar completo.',
+        'Onde é pedido um comprovativo (cédula, ERS, onboarding, aptidão, formação e despesas), há o botão «Procurar e anexar» no próprio sítio. É opcional.',
+        'Ficha e «O meu perfil»: o código postal fica por baixo da morada e preenche sozinho a localidade.',
+        'Fichas das clínicas: o endereço do site passa a ser o da página de cada clínica em gruposaude.website, e o que escrever nesse campo já não volta atrás.',
         'Ficha nova com percentagens: se não indicar o início da vigência, contam desde a data de admissão. Já não impede de guardar.',
         'Ficha: o subsídio de alimentação pode ter um IBAN próprio, diferente do IBAN do ordenado.'
       ]

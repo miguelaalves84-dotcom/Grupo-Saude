@@ -44,6 +44,25 @@ O nome clínico aparece na lista de colaboradores, por baixo do nome, e é o que
 2. Fica uma tarefa em **Hoje › Precisa de si**: «Inscrição na ERS por fazer». Com mais de duas pessoas, aparece uma só linha com o total. Na lista de colaboradores, a pessoa fica marcada com «Inscrição na ERS por fazer».
 3. Quando a inscrição estiver feita, carregue na tarefa e preencha a **data** e a **referência** (ou associe o comprovativo). A tarefa sai sozinha.
 
+**Morada e código postal** (CEO e Administração): na ficha, em «Dados pessoais», por baixo da **Morada**.
+1. Escreva o **Código postal**. O traço entra sozinho e a **Localidade** aparece preenchida. Pode corrigi-la.
+2. Se escrever a morada toda seguida (ex.: «Rua X 43, 2740-105 Porto Salvo»), o código e a localidade passam para os seus campos.
+- Se o código não for encontrado, aparece um aviso por baixo. Escreva a localidade à mão; a ficha guarda-se na mesma.
+
+**Anexar um comprovativo logo no sítio onde é pedido** (CEO e Administração): cédula, inscrição na ERS, tarefas do onboarding e ficha de aptidão.
+1. Carregue em **📎 Procurar e anexar**, por baixo do campo, e escolha o ficheiro (PDF ou fotografia, até 3 MB).
+2. O ficheiro fica logo selecionado e o resto do que escreveu não se perde.
+- É opcional: pode guardar sem anexar e fazê-lo mais tarde.
+- Numa **ficha nova**, o ficheiro é anexado quando carregar em **Guardar ficha**.
+- Também pode escolher na lista um documento que já esteja na ficha.
+
+**Contrato por confirmar** (CEO e Administração): se ainda não tiver todos os dados do contrato, pode guardar a ficha na mesma.
+1. Na ficha, em «5. Contrato», escolha o **Tipo de contrato** e preencha o que souber. A «Referência do contrato confirmado» é o nome e a data do contrato assinado (ex.: «Contrato de prestação de serviços de 01/01/2027»).
+2. Carregue em **Guardar ficha**. O que escreveu fica guardado e aparece uma tarefa em **Hoje › Precisa de si**: «Contrato por confirmar», com o que falta. Com mais de duas pessoas, aparece uma só linha com o total. Na lista de colaboradores, a pessoa fica marcada com «Contrato por confirmar».
+3. Carregue na tarefa e complete os dados. A tarefa sai sozinha.
+- Na prestação de serviços não é preciso ordenado base nem subsídio de alimentação.
+- Enquanto o contrato estiver por confirmar, não conta para o processamento de ordenados.
+
 **Percentagens de médicos e técnicos** (CEO e Administração): na ficha, na secção «7. Atividade e remuneração variável», preencha a técnica e o tratamento. Na primeira vez, se deixar vazio o «Início da vigência das percentagens», contam desde a data de admissão (ou desde hoje, se não houver). Quando as mudar mais tarde, tem de dizer desde que dia valem.
 
 **IBAN do subsídio de alimentação** (CEO e Administração): na ficha, na secção «6. Remuneração e subsídio de alimentação», em «Pagamento subsídio», com «Recibo», preencha este IBAN só se o subsídio for pago para uma conta diferente da do ordenado. Com «Cartão», preencha o número do cartão. Os colegas não veem estes dados.

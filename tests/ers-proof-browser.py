@@ -1,4 +1,4 @@
-"""Ficha do colaborador: «Carregar novo comprovativo» na cédula e na ERS, para cada função clínica (médico e técnico), em computador, tablet e telemóvel."""
+"""Ficha do colaborador: «Procurar e anexar» na cédula e na ERS, para cada função clínica (médico e técnico), em computador, tablet e telemóvel."""
 import os,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -20,11 +20,10 @@ with sync_playwright() as pw:
      btn=p.locator(f'.hr-proof-upload[data-proof-for="{field}"]')
      check('upload button visible next to the field',btn.count()==1 and btn.is_visible())
      check('both proof fields have their own button',p.locator('.hr-proof-upload').count()==2)
-     btn.click();p.wait_for_selector('#employeeDocumentFile')
-     p.locator('#employeeDocumentFile').set_input_files({'name':'SYN-proof.pdf','mimeType':'application/pdf','buffer':b'%PDF-1.4\nSYN PROOF\n%%EOF'});p.locator('[data-gs-action="EmployeeDocumentsV4.save"]').click()
-     p.wait_for_function('([k,id])=>(JSON.parse(localStorage.getItem(k)).employeeDocuments[id]||[]).length>0',arg=[K,target])
-     if p.locator('[data-gs-action="EmployeeDocumentsV4.back"]').count():p.locator('[data-gs-action="EmployeeDocumentsV4.back"]').first.click()
-     p.wait_for_selector('#'+field)
+     with p.expect_file_chooser() as fc:btn.click()
+     fc.value.set_files({'name':'SYN-proof.pdf','mimeType':'application/pdf','buffer':b'%PDF-1.4\nSYN PROOF\n%%EOF'})
+     p.wait_for_function('([k,id])=>(JSON.parse(localStorage.getItem(k)).employeeDocuments[id]||[]).length>0',arg=[K,target]);p.wait_for_function('f=>document.getElementById(f).value',arg=field)
+     check('the record stays open and the field says what was attached',p.locator('#'+field).is_visible() and 'SYN-proof.pdf' in p.locator(f'[data-attach-note="{field}"]').inner_text())
      new_id=state(p)['employeeDocuments'][target][0]['id']
      check('new document selected automatically in the right field',p.locator('#'+field).input_value()==new_id)
      other='hrLicenseProof' if field=='hrERSProof' else 'hrERSProof'
@@ -37,5 +36,22 @@ with sync_playwright() as pw:
      check('no horizontal overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'))
      if device=='tablet':p.screenshot(path=str(OUT/f'{target}-{field}.png'))
      c.close()
+  # Ficha nova: escolhe-se logo o ficheiro; fica anexado quando a ficha é guardada. Cancelar não deixa nada para trás.
+  for device,w,h in [('desktop',1366,1000),('tablet',1280,800),('mobile',390,844)]:
+   scope={'employee':'nova','device':device};c=b.new_context(viewport={'width':w,'height':h},has_touch=device!='desktop',is_mobile=device!='desktop',service_workers='block');c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(ORIGIN+'/') else r.abort());p=c.new_page();p.set_default_timeout(8000);msgs=[];p.on('dialog',lambda d:(msgs.append(d.message),d.accept()));p.goto(URL);p.wait_for_function('window.HRMasterV4&&window.EmployeeDocumentsV4');p.wait_for_timeout(400)
+   p.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.currentUser='u1';s.ceoViewingAs=null;localStorage.setItem(k,JSON.stringify(s))}",K);p.reload();p.wait_for_function('window.HRMasterV4&&window.EmployeeDocumentsV4');p.wait_for_timeout(400)
+   docs=lambda:sum(len(v) for v in (state(p).get('employeeDocuments') or {}).values());before=docs();known=set(state(p)['employees'])
+   p.evaluate('HRMasterV4.create()');setv=lambda sel,v:p.locator(sel).evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}))}',v)
+   setv('#hrName','SYN Nova Pessoa');setv('#hrEmail','syn.nova@example.pt');p.evaluate('()=>{const r=document.getElementById("hrRole");r.value=[...r.options].find(o=>/m[eé]dic/i.test(o.textContent)).value;r.dispatchEvent(new Event("change",{bubbles:true}));const c=document.querySelector(".hrClinic");c.checked=true;c.dispatchEvent(new Event("change",{bubbles:true}))}')
+   p.locator('.hr-subject > summary').filter(has_text='Dados profissionais').click();p.select_option('#hrERS','yes')
+   for field in ['hrLicenseProof','hrERSProof']:
+    with p.expect_file_chooser() as fc:p.locator(f'.hr-proof-upload[data-proof-for="{field}"]').click()
+    fc.value.set_files({'name':'SYN-'+field+'.pdf','mimeType':'application/pdf','buffer':('%PDF-1.4\nSYN '+field+'\n%%EOF').encode()});p.wait_for_function('f=>document.getElementById(f).value',arg=field)
+   check('nothing is stored before saving',docs()==before and 'quando guardar' in p.locator('[data-attach-note="hrERSProof"]').inner_text())
+   if device!='desktop':p.locator('#hrERSProof').scroll_into_view_if_needed();p.screenshot(path=str(OUT/('nova-'+device+'.png')))
+   p.locator('[data-gs-action="HRMasterV4.save"]').first.click();p.wait_for_function('([k,n])=>Object.values(JSON.parse(localStorage.getItem(k)).employeeDocuments||{}).flat().length>=n',arg=[K,before+2]);p.wait_for_timeout(500)
+   s=state(p);new=[k for k in s['employees'] if k not in known];check('one new record',len(new)==1 and not msgs);hr=s['employees'][new[0]]['hr'];ids={d['id']:d['fileName'] for d in s['employeeDocuments'][new[0]]}
+   check('each proof goes to its own field',ids.get(hr.get('professionalLicenseProof'))=='SYN-hrLicenseProof.pdf' and ids.get((hr.get('ers') or {}).get('documentId'))=='SYN-hrERSProof.pdf')
+   c.close()
  finally:
   (OUT/'ers-proof-results.json').write_text(json.dumps(results,indent=2));b.close()

@@ -11,5 +11,5 @@ const site={clinics:s.clinics,professionals:{m:{id:'m',name:med.name,clinicalNam
 assert.equal(S.publicContent(site).staff[0].name,'Dra. SYN Ana Costa','site');
 site.siteContent.staff.m.displayName='Escolhido no site';assert.equal(S.publicContent(site).staff[0].name,'Escolhido no site','o nome escolhido no site ganha');
 /* o IBAN do subsídio de alimentação é dado pessoal: os colegas não o recebem */
-{const R=require('../lib/app-state-service').redactEmployee,e={id:'m',name:'SYN',hr:{iban:'X',mealIban:'Y',phone:'9'}};assert.equal(R({id:'z',role:'TECNICO/A',active:true,permissions:{}},'m',e).hr.mealIban,undefined);assert.equal(R({id:'m',role:'MEDICO/A',active:true,permissions:{}},'m',e).hr.mealIban,'Y');}
+{const R=require('../lib/app-state-service').redactEmployee,e={id:'m',name:'SYN',hr:{iban:'X',mealIban:'Y',phone:'9'}};assert.equal(R({id:'z',role:'TECNICO/A',active:true,permissions:{}},'m',e).hr.mealIban,undefined);assert.equal(R({id:'z',role:'TECNICO/A',active:true,permissions:{}},'m',{...e,hr:{payrollDraft:{employerNif:'1'}}}).hr.payrollDraft,undefined,'contrato por confirmar não chega aos colegas');assert.equal(R({id:'m',role:'MEDICO/A',active:true,permissions:{}},'m',e).hr.mealIban,'Y');}
 console.log('PASS nome clínico dos médicos: Operação, consultas online e site; ficha e técnicos sem alteração');

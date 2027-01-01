@@ -6,6 +6,7 @@ Tudo o que é seu: dados, horário, ponto e agenda. Todos os colaboradores têm 
 **Área pessoal › Meu RH** — cada área tem um cartão com o seu símbolo; carregue nele para abrir. No telemóvel, os cartões aparecem dois a dois.
 - **Os meus dados:** dados pessoais, contacto de emergência, formação académica, idiomas, competências e currículo.
   1. Altere o que precisa.
+     Na morada, escreva o **Código postal**: a **Localidade** aparece sozinha e pode corrigi-la.
   2. Carregue em **Enviar pedido de alteração**.
   3. O pedido fica em **Alterações pendentes** até a Administração aprovar. A resposta chega ao sino.
 - **Férias e ausências:** peça férias ou ausências. A Administração e o CEO aprovam ou recusam; a resposta chega ao sino.
@@ -13,6 +14,7 @@ Tudo o que é seu: dados, horário, ponto e agenda. Todos os colaboradores têm 
   - Se aparecer «A sessão ou os dados mudaram» ao enviar um comprovativo, o pedido foi alterado entretanto: abra-o de novo e envie outra vez.
   - **Comprovativo de uma ausência:** abra o pedido, escolha o ficheiro em **Comprovativo da ausência** e carregue em **Anexar comprovativo**. Pode ser um PDF ou uma fotografia do telemóvel. Só a própria pessoa, o CEO e a Administração o abrem, em **Abrir anexo**.
 - **Bolsa de horas, formação e proteção de dados:** cada pedido segue para o sino da Administração e do CEO.
+- **Certificados e comprovativos** (formação e despesas): no próprio formulário, carregue em **📎 Procurar e anexar** e escolha o ficheiro (PDF ou fotografia, até 3 MB). É opcional e o que já escreveu não se perde.
 - **Desempenho:** consulte a sua avaliação e responda aos questionários entre colegas, quando houver.
 - **Faturas (prestadores):** quem tem a permissão envia as suas próprias faturas em «As minhas faturas».
 

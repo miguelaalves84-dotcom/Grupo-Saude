@@ -23,4 +23,11 @@ Os prestadores enviam as suas faturas em **Área pessoal › As minhas faturas**
 
 **Médicos:** em **Financeiro**, cada médico vê a sua conta corrente e as suas faturas. Nunca vê as dos colegas.
 
-Atualizado em: 27/12/2026
+**O que acontece a uma fatura enviada:**
+1. A pessoa envia a fatura. Fica «Pendente» e pode corrigi-la enquanto ninguém decidir.
+2. A Administração recebe um aviso no sino e valida ou recusa em **Financeiro › Faturas**.
+3. Depois de validada, entra na conta corrente da pessoa.
+
+**Recibos de vencimento:** a Administração carrega o PDF em **Financeiro › Recibos de Vencimento** e escolhe **Validar / associar**. Só depois disso o colaborador o vê.
+
+Atualizado em: 01/01/2027

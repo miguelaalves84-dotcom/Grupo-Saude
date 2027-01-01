@@ -11,7 +11,8 @@
       date: '01/01/2027',
       title: 'Fichas apagadas deixam de voltar à lista',
       items: [
-        'Quando a Administração ou o CEO apaga uma ficha, a pessoa sai da lista e já não volta a aparecer como inativa.'
+        'Quando a Administração ou o CEO apaga uma ficha, a pessoa sai da lista e já não volta a aparecer como inativa.',
+        'Site: o assistente deixa de dar Lagoa como exemplo, porque essa clínica não está ativa.'
       ]
     },
     {

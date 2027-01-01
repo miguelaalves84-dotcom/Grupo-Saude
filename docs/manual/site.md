@@ -127,6 +127,7 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
 - **O que dizem os utentes:** no início e na página de cada clínica aparecem os comentários aprovados, com as estrelas e o primeiro nome. Por baixo há uma nota a explicar que são de utentes convidados depois da consulta, publicados com autorização. Na página da clínica há o botão **Ver as opiniões no Google**, se a clínica tiver a ligação do Google. Enquanto não houver comentários aprovados, aparece só esse botão, com uma frase a explicar.
 - **Página do comentário** (a ligação que o utente recebe no WhatsApp): estrelas de 1 a 5, comentário, primeiro nome (opcional), autorização para publicar e o botão **Avaliar também no Google**. Esta página não aparece no Google.
 - **Gui:** o assistente mostra uma mensagem só uma vez por visita, uns segundos depois de a página abrir. A mensagem fecha sozinha quando a pessoa começa a descer a página.
+- Uma clínica desativada no programa não tem página no site nem aparece nos exemplos do assistente. Neste momento é o caso de Lagoa.
 - **Política de privacidade** (Informação legal): uma linha curta e sem ponto final aparece como subtítulo. Para criar um subtítulo no texto, escreva-o numa linha só dele, sem ponto final.
 - **Formulários (pedido de consulta e candidatura):** têm várias proteções contra robôs.
   - um campo armadilha escondido;
@@ -138,4 +139,4 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
 - **Modo escuro e modo claro:** o site segue o modo do telemóvel ou do computador. No modo escuro, o topo também fica escuro e o símbolo das folhas fica claro. Os logótipos dos acordos ficam sempre em cartões brancos, com o nome legível por baixo.
 - **Acessibilidade:** o site usa-se só com o teclado, funciona com leitores de ecrã e reduz o movimento para quem o pede.
 
-Atualizado em: 26/12/2026
+Atualizado em: 01/01/2027

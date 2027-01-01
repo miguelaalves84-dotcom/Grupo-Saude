@@ -58,4 +58,4 @@ Os outros módulos voltam sozinhos no dia do regresso. Se precisar de entrar num
 - Os seus avisos só os pode mudar ou apagar a gestão. Cada pessoa apenas os marca como lidos.
 - O CEO, a Administração e quem gere os Recursos Humanos veem a ficha completa.
 
-Atualizado em: 31/12/2026
+Atualizado em: 01/01/2027

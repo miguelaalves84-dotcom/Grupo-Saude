@@ -58,6 +58,18 @@ try:
    for p in (pa,pb):p.evaluate('GSServerSync.pull()')
    pa.wait_for_timeout(1100)
   check('receiving updates does not make the program send again (no loop)',len(posts)==0)
+  # colaborador novo: a conta é criada e a pessoa recebe logo o email a informar (uma vez; alterar a ficha não repete)
+  mails=[];pb.route('**/api/v4-extensions?resource=access-email',lambda r:(mails.append(json.loads(r.request.post_data)),r.fulfill(status=200,content_type='application/json',body='{"sent":true,"to":"syn…@example.pt"}')))
+  NEW='77777777-7777-4777-8777-777777777777'
+  def reply(route):
+   if route.request.method!='POST':return route.continue_()
+   r=route.fetch();d=r.json()
+   for x in d.get('done',[]):
+    if x['key']=='employees/'+NEW:x['access']={'status':'unchanged' if mails else 'created'}
+   route.fulfill(response=r,json=d)
+  pb.route('**/api/v4-extensions?resource=appstate',reply);SAVE="([i,n])=>{const k='grupo_saude_v4_demo_2',s=JSON.parse(localStorage.getItem(k));s.employees={...(s.employees||{}),[i]:{id:i,name:n,email:'syn.nova@example.pt',role:'Técnico/a',active:true,clinics:['algarfisio'],hr:{}}};localStorage.setItem(k,JSON.stringify(s))}"
+  for n in ['SYN Nova','SYN Nova Silva']:pb.evaluate(SAVE,[NEW,n]);pb.wait_for_function("GSServerSync.diff().length===0",timeout=10000,polling=100);pb.wait_for_timeout(500)
+  check('new employee is told by email, once',mails==[{'employeeId':NEW,'welcome':True}]);pb.unroute_all()
   # muita gente na mesma lista: se o servidor disser que ficou por gravar, o programa volta a enviar sozinho
   lost=[]
   def crowded(route):

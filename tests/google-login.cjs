@@ -31,7 +31,7 @@ let hasAuth=true;try{require.resolve('better-auth')}catch{hasAuth=false}
  const BOX={GS_NOREPLY_MAIL_USER:'naoresponder@example.com',GS_NOREPLY_MAIL_APP_PASSWORD:'abcdabcdabcdabcd'},status=async id=>(await (await id.handle(new Request('https://identity.example.invalid/api/auth?action=googleStatus'))).json()).emailCode;
  await test('código por email: ligado com a caixa «não responder» (ou, sem ela, com a de RH)',async()=>{
   assert.equal(await status((await make()).id),false);assert.equal(await status((await make(BOX)).id),true);
-  assert.equal(await status((await make({GS_RH_MAIL_USER:'rh@example.com',GS_RH_MAIL_APP_PASSWORD:'abcdabcdabcdabcd'})).id),true)});
+  assert.equal(await status((await make({GS_NOREPLY_MAIL_USER:'noreply@example.com',GS_NOREPLY_MAIL_APP_PASSWORD:'abcdabcdabcdabcd'})).id),true)});
  await test('código por email: só colaboradores registados recebem; o resto é recusado em silêncio e fica registado',async()=>{const sent=[],mailer=async box=>({sendMail:async m=>{sent.push({box:box.user,...m});return{messageId:'x'}}});
   const {id,pool}=await make({...BOX,GS_IDENTITY_GOOGLE_MAP:'pessoa@hotmail.com=syn.ceo@example.invalid'},undefined,null,mailer);
   await id.sendLoginCode('pessoa@hotmail.com','123456');assert.equal(sent.length,1);assert.equal(sent[0].to,'pessoa@hotmail.com');assert.equal(sent[0].box,'naoresponder@example.com');assert.match(sent[0].text,/123456/);assert.match(sent[0].text,/10 minutos/);assert.match(sent[0].text,/Ninguém do Grupo Saúde lhe pede este código/);assert.doesNotMatch(sent[0].subject,/123456/);

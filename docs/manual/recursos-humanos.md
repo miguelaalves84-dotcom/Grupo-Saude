@@ -33,11 +33,13 @@ Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas
 
 **Fotografia:** escolha uma fotografia (JPEG ou PNG) e carregue em **Guardar**. O programa reduz sozinho as fotografias grandes. Quem o pode fazer: CEO e Administração.
 
-**Nome clínico** (só na ficha dos médicos): o nome por que o médico é conhecido, ex.: «Dra. Ana Costa». Quem o pode mudar: CEO e Administração.
+**Nome profissional** (só na ficha dos médicos): o nome por que o médico é conhecido, ex.: «Dra. Ana Costa». Quem o pode mudar: CEO e Administração.
 1. Abra a ficha do médico (ou **+ Colaborador**; a linha aparece depois de escolher a função **Médico/a**).
-2. Em «Dados pessoais», por baixo do nome, escreva o **Nome clínico** e carregue em **Guardar**.
+2. Em «Dados pessoais», escolha o **Género**. O programa propõe o nome profissional: «Dr.» ou «Dra.», o primeiro e o último nome.
+3. Se o médico usa outro nome, mude-o em **Nome profissional**, por baixo do nome. O «Dr.» ou «Dra.» é posto sozinho.
+4. Carregue em **Guardar**.
 
-O nome clínico aparece na lista de colaboradores, por baixo do nome, e é o que se vê na Operação, nas consultas online e no site (se o médico autorizou aparecer). Contas, recibos e contratos continuam com o nome completo. Os dias e as consultas já gravados ficam com o nome que tinham.
+O nome profissional aparece na lista de colaboradores, por baixo do nome, e é o que se vê na Operação, nas consultas online e no site (se o médico autorizou aparecer). Contas, recibos e contratos continuam com o nome completo. Os dias e as consultas já gravados ficam com o nome que tinham.
 
 **Inscrição na ERS** (CEO e Administração): a inscrição não se faz na hora, por isso não impede de guardar.
 1. Na ficha, em «Dados profissionais», escolha **Sim** em «Inscrição na ERS necessária?» e carregue em **Guardar**.
@@ -115,6 +117,12 @@ Depois de aprovadas, a própria pessoa não consegue apagar as férias ou a baix
 
 ## Email de acesso
 **Recursos Humanos › Recursos Humanos › Colaboradores** (CEO e Administração)
+
+**Automático:** quando cria um colaborador com email e função, a pessoa recebe logo um email a informar que a ficha foi criada e como entrar. Segue só uma vez. Se não seguir, o programa avisa.
+
+Este e todos os emails do programa saem do endereço «não responder» do Grupo Saúde. No fim de cada email estão os contactos certos para cada assunto.
+
+**Enviar outra vez:**
 1. Abra a ficha da pessoa e carregue em **Enviar email de acesso**.
 2. A pessoa recebe a morada do programa e os passos para entrar: com Google, se o email for Gmail; com um código por email, nos restantes casos.
 

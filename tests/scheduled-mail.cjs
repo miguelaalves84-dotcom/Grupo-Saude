@@ -16,4 +16,9 @@ const at='2027-01-04T07:30:00Z',now=new Date('2027-01-04T08:00:00Z');
  r=await M.run(s,ENV,now,deps);assert.equal(r.sent,0);assert.equal(sent.length,2,'não repete');
  const f=db([{id:'1',at,userId:A,subject:'S',text:'T'}]);r=await M.run(f,ENV,now,{transport:async()=>({sendMail:async()=>{throw Error('535')}})});assert.equal(r.failed,1);assert.equal(f.st.v.items[0].status,'Falhou');assert.equal((await M.run(f,ENV,now,deps)).sent,0,'falhado não repete sozinho');
  assert.ok(!JSON.stringify(s.st.audit).includes('@'),'auditoria sem emails');
+ /* empresas de fora: destino escrito na linha, com endereço de resposta; sem o rodapé «não responda» */
+ const out=[],od={transport:async b=>({sendMail:async m=>{out.push({box:b.user,...m});return{messageId:'x'}}})},e=db([{id:'1',at,to:'info@empresa.pt',replyTo:'compras@gmail.com',subject:'Condições de revenda',text:'Bom dia,\n\nTexto'},{id:'2',at,to:'info@empresa.pt',subject:'S',text:'T'},{id:'3',at,to:'a@b.pt, c@d.pt',replyTo:'compras@gmail.com',subject:'S',text:'T'}]);
+ r=await M.run(e,ENV,now,od);assert.equal(r.sent,1);assert.equal(r.failed,2,'sem endereço de resposta, ou com vários destinos, não sai');
+ assert.equal(out[0].box,'gruposaude.noreply@gmail.com');assert.equal(out[0].to,'info@empresa.pt');assert.equal(out[0].replyTo,'compras@gmail.com');assert.equal(out[0].text,'Bom dia,\n\nTexto');assert.equal(out[0].from.name,'Grupo Saúde');
+ assert.ok(!JSON.stringify(e.st.audit).includes('@'));assert.equal((await M.run(e,ENV,now,od)).sent,0,'não repete');
  console.log('PASS emails agendados pelo noreply')})().catch(e=>{console.error(e);process.exit(1)});

@@ -7,6 +7,14 @@
 
   const NOTES = [
     {
+      id: '2027-01-01d',
+      date: '01/01/2027',
+      title: 'Emails para fornecedores pelo noreply',
+      items: [
+        'O programa já pode enviar emails a empresas de fora pela caixa noreply, com a resposta para o endereço que a Administração indicar.'
+      ]
+    },
+    {
       id: '2027-01-01',
       date: '01/01/2027',
       title: 'Fichas apagadas deixam de voltar à lista',

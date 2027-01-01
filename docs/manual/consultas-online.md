@@ -10,8 +10,9 @@ Para marcar e dar consultas por videochamada, receber os exames do utente e apag
 | CEO e Administração | Ativar as clínicas, marcar, confirmar pagamentos, cancelar e ver os totais do mês |
 | Call Center | Marcar, confirmar pagamentos, enviar mensagens e cancelar |
 | Médico com consultas online | Ver só as suas consultas, abrir os exames, entrar na videochamada, terminar e marcar a próxima consulta do utente |
+| Administrativa | Ver as consultas da sua clínica (utente, hora, médico e se está paga) e reenviar a ligação. Não abre exames, não marca, não confirma pagamentos e não cancela |
 
-As administrativas não veem esta área.
+As administrativas só veem esta área quando a sua clínica tiver as consultas online ativas.
 
 ## Antes de começar: ativar a clínica (CEO e Administração)
 1. Confirme que a clínica tem o **registo de telemedicina na ERS**. Sem ele não pode dar consultas online.
@@ -42,6 +43,12 @@ Para deixar de marcar numa clínica, desmarque **Consultas online ativas**. As c
 Antes de marcar, explique ao utente que a consulta é por videochamada, quanto custa e que também pode escolher uma consulta presencial.
 
 O programa não deixa marcar duas consultas online do mesmo médico à mesma hora. Não vê a agenda do programa clínico: confirme lá também.
+
+## O utente ligou para a clínica (administrativa)
+1. Abra **Consultas online** e procure pelo nome ou pelo telemóvel.
+2. Abra a consulta. Vê a hora, o médico, se está paga e se o utente já a aceitou.
+3. Se o utente perdeu a ligação, carregue em **Enviar ligação por WhatsApp** ou em **Copiar mensagem**.
+4. Para mudar a hora, pagar ou cancelar, passe ao Call Center.
 
 ## Confirmar o pagamento
 1. Quando o dinheiro entrar, abra a consulta em **Por pagar**.

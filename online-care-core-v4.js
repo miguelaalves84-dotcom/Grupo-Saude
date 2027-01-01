@@ -4,6 +4,7 @@
    - O médico só entra se a ficha disser que dá consultas online: hr.onlineCare = 'yes' (além do acesso normal) ou 'only' (médico de fora:
      só vê este separador). Vê só as suas consultas, sem o telemóvel nem o email do utente.
    - Marcam: Call Center, Administração e CEO. O médico marca só a próxima consulta de um utente seu (bookNext) e o Call Center cobra-a na véspera.
+     A Administrativa só vê as da sua clínica e reenvia a ligação (sem exames nem alterações).
      O Call Center e a gestão veem quantos exames há, mas não os abrem: só o médico da consulta os abre.
    - Consentimento: antes de enviar exames ou entrar na videochamada, o utente lê como funciona a consulta à distância e aceita-a na sua
      página (regra da ERS, Alerta de Supervisão 7/2024). Fica a data, a versão do texto e o preço que leu; se o preço mudar, aceita de novo.
@@ -27,11 +28,13 @@ const isDoctorRole=p=>norm(p?.role||p?.kind).includes('MEDIC');
 const mode=p=>isDoctorRole(p)&&['yes','only'].includes(p?.hr?.onlineCare)?p.hr.onlineCare:'';
 const isDoctor=a=>!!mode(a);
 const onlyOnline=a=>mode(a)==='only';
-const canUse=a=>!!a?.id&&a.active!==false&&(isBooker(a)||isDoctor(a));
+/* Administrativa: só consulta. Vê as da sua clínica, sem exames, e reenvia a ligação ao utente. */
+const isDesk=a=>norm(a?.role)==='ADMINISTRATIVA';
 const ids=p=>[...new Set([...(p?.clinics||[]),...(p?.clinicIds||[]),p?.clinic,p?.clinicId].filter(Boolean).map(String))];
+const canUse=a=>!!a?.id&&a.active!==false&&(isBooker(a)||isDoctor(a)||isDesk(a)&&ids(a).length>0);
 const operational=s=>(s.clinics||[]).filter(c=>c&&c.active!==false&&c.operational!==false&&!c.virtual&&!/^administra/i.test(String(c.id)));
 /* CEO e Call Center: todas. Administração: as suas (sem clínicas atribuídas = todas). Médico: as da ficha. */
-function clinicsOf(s,a){if(!canUse(a))return[];const all=operational(s);if(!isDoctor(a)&&norm(a.role)!=='ADMINISTRACAO')return all;const mine=new Set(ids(a));if(isManager(a)&&!mine.size)return all;return all.filter(c=>mine.has(String(c.id)))}
+function clinicsOf(s,a){if(!canUse(a))return[];const all=operational(s);if(!isDoctor(a)&&!isDesk(a)&&norm(a.role)!=='ADMINISTRACAO')return all;const mine=new Set(ids(a));if(isManager(a)&&!mine.size)return all;return all.filter(c=>mine.has(String(c.id)))}
 const canClinic=(s,a,id)=>clinicsOf(s,a).some(c=>String(c.id)===String(id));
 const list=s=>{if(!Array.isArray(s.onlineConsults))s.onlineConsults=[];return s.onlineConsults};
 const find=(s,id)=>list(s).find(x=>String(x.id)===String(id))||fail('Consulta não encontrada.');
@@ -149,5 +152,5 @@ function guardSettings(state,a,old,next){if(a.system==='site')return next;if(!is
  for(const [id,v] of Object.entries(next?.clinics||{})){if(canon(v)===canon(old?.clinics?.[id]))continue;run(()=>saveSetting(s,a,id,v))}return s.onlineSettings}
 /* Ao ler: o médico não recebe contactos nem o código; quem marca não recebe os nomes dos exames (só quantos são). */
 function redact(state,a,v){const s={...state,onlineConsults:copy(Array.isArray(v)?v:[])};if(a.system==='site')return s.onlineConsults;
- return visible(s,a).map(c=>{if(own(a,c)){const {phone,email,code,...x}=c;return{...x,history:[]}}const {files,...x}=c;return{...x,fileCount:(files||[]).length}})}
-return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,nextOf,canBookNext,bookNext,collectDay,toCollect,collectNow,purgeAt,expired,canOpenFiles,byCode,accepted,accept,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,reminded,remindDue,remindNow,guard,guardSettings,redact}});
+ return visible(s,a).map(c=>{if(own(a,c)){const {phone,email,code,...x}=c;return{...x,history:[]}}const {files,...x}=c;if(isDesk(a)){delete x.fileCount;delete x.filesErased;return{...x,paid:c.paid?{at:c.paid.at}:null,history:[]}}return{...x,fileCount:(files||[]).length}})}
+return{KEEP_DAYS,OPEN_DAYS,MAX_FILES,METHODS,mode,isManager,isBooker,isDesk,isDoctor,onlyOnline,canUse,clinicsOf,canClinic,list,find,setting,ready,person,doctors,saveSetting,book,edit,pay,setMeet,cancel,finish,nextOf,canBookNext,bookNext,collectDay,toCollect,collectNow,purgeAt,expired,canOpenFiles,byCode,accepted,accept,patientView,visible,groups,fileCount,totals,lisbonMonth,euro,when,message,reminded,remindDue,remindNow,guard,guardSettings,redact}});

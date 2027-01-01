@@ -30,7 +30,8 @@ with tempfile.TemporaryDirectory() as tmp:
     rows=lambda:p.locator('#onlinecareContent .gs-cl-row').count()
     who('call');check(dev+': Call Center marca',p.locator('#onlinecareContent [data-oc-act="new"]').is_visible())
     who('medico');check(dev+': médico só as suas',p.locator('#onlinecareContent [data-oc-act="new"]').count()==0 and rows()>0)
-    who('adm');check(dev+': administrativa sem a área',not p.evaluate("()=>{const b=document.querySelector('#nav [data-view=\"onlinecare\"]');return !!b&&b.dataset.permissionVisible==='1'}"))
+    who('adm');t=p.locator('#onlinecareContent').inner_text();check(dev+': administrativa vê só a sua clínica, sem marcar',rows()>0 and 'Jorge' not in t and 'exame' not in t and p.locator('#onlinecareContent [data-oc-act="new"],#onlinecareContent [data-oc-act="setup"]').count()==0,t[:300])
+    p.locator('#onlinecareContent .gs-cl-row',has_text='Rita').click();p.wait_for_selector('#ocDialog .oc-view');a=p.locator('#ocDialog [data-oc-act]').evaluate_all('l=>[...new Set(l.map(x=>x.dataset.ocAct))].sort()');check(dev+': administrativa só reenvia a ligação',a==['close','copy','remind','whats'] or a==['close','copy','whats'],a);check(dev+': administrativa sem exames nem videochamada','Exames' not in p.locator('#ocDialog').inner_text() and p.locator('#ocDialog [data-oc-meet]').count()==0);p.wait_for_timeout(300);p.screenshot(path=str(OUT/f'administrativa-{dev}.png'));p.click('#ocDialog [data-oc-act="close"]')
     who('fora');check(dev+': médico de fora',rows()>0);p.screenshot(path=str(OUT/f'programa-{dev}.png'))
     # próxima consulta: o médico marca, o Call Center cobra
     who('medico');p.locator('#onlinecareContent .gs-cl-row',has_text='Rita').click();p.wait_for_selector('#ocNextDate');day=p.evaluate("()=>{const d=new Date(Date.now()+20*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}")

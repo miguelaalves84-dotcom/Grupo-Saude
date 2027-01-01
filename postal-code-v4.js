@@ -21,7 +21,7 @@ function gather(box){const full=box&&part(box,'full');if(full)full.value=join({a
 /* escrever uma morada completa a partir do programa (ex.: «Usar nome e morada oficiais») */
 function set(el,text){el.value=text;const box=el.closest?.('[data-postal-box]');if(!box)return;const x=split(text)||{address:text};part(box,'address').value=x.address||'';part(box,'code').value=x.postalCode||'';part(box,'city').value=x.city||''}
 let list=null;
-function load(){return list||=fetch('vendor/codigos-postais.txt').then(r=>{if(!r.ok)throw Error('lista');return r.json()}).catch(e=>{list=null;throw e})}
+function load(){return list||=fetch('/vendor/codigos-postais.txt').then(r=>{if(!r.ok)throw Error('lista');return r.json()}).catch(e=>{list=null;throw e})}
 const around=el=>el.closest('[data-postal-box]')||el.closest('form,dialog,[data-employee-id]'),cityOf=el=>around(el)?.querySelector('[data-postal-city]');
 function note(el,text){let n=el.parentElement.querySelector('[data-postal-note]');if(!n){if(!text)return;n=document.createElement('small');n.className='meta';n.dataset.postalNote='';n.setAttribute('role','status');el.after(n)}n.textContent=text}
 async function fill(el){const code=el.value,city=cityOf(el);note(el,'');if(!city||!/^\d{4}-\d{3}$/.test(code))return;let name='';try{name=find(await load(),code)}catch{note(el,'Não foi possível procurar a localidade. Escreva-a.');return}if(el.value!==code)return;if(!name){note(el,'Código não encontrado. Confirme-o ou escreva a localidade.');return}city.value=name;city.dispatchEvent(new Event('input',{bubbles:true}))}

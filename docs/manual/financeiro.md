@@ -10,6 +10,8 @@ Para quem tem a permissão «Gerir financeiro» (Administração e CEO).
 - **Registar venda do site** (Marketplace).
 - Nas faturas e recibos, a clínica e o colaborador estão em **Filtros**. A lista atualiza-se logo que muda um filtro.
 
+- **Vendas do site no bónus:** as encomendas do site feitas com o código de um técnico entram sozinhas no bónus quando são pagas. Saem se forem canceladas. Não as registe também à mão. O técnico vê o seu código e a ligação para partilhar junto do seu bónus, no separador **Faturas**.
+
 ## Faturas de fornecedores por email
 1. O fornecedor envia a fatura para gruposaude.documentos@gmail.com.
 2. O programa lê a fatura e descobre a clínica pelo NIF do cliente (e pelo nome ou morada, quando a empresa tem várias clínicas).

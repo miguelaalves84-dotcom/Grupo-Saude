@@ -58,6 +58,29 @@ Pedidos das clínicas e do site (origem «Website»). Ligue ao utente e registe 
 2. A Administração/CEO **Aprova**, **Recusa** (com motivo obrigatório) ou pede para **Corrigir**.
 3. Depois de aprovada, imprima a folha A4 numerada.
 
+## Encomendas do site
+**Operação › Encomendas do site**
+O CEO e a Administração veem todas. As administrativas veem as das suas clínicas; o separador só lhes aparece quando há encomendas.
+Cada encomenda nova avisa no sino.
+
+**Para levantar na clínica:**
+1. Abra a encomenda e prepare os produtos. Carregue em **Pronta a levantar**. O cliente recebe um email.
+2. Quando o cliente pagar, escolha como pagou e carregue em **Pagamento recebido**.
+3. Emita a fatura no programa de faturação. Escreva o número e carregue em **Guardar fatura**.
+4. Carregue em **Entregue ao cliente**.
+
+**Para enviar para casa:**
+1. Confirme na conta ou no MB WAY que o dinheiro chegou. Carregue em **Pagamento recebido**. Sem isto não se pode enviar.
+2. Registe a fatura.
+3. Envie a encomenda. Escreva a transportadora e o número para seguir o envio e carregue em **Encomenda enviada**. O cliente recebe um email.
+4. Quando chegar, carregue em **Entregue ao cliente**.
+
+**Saber que faturas estão emitidas:** carregue em **Filtros** e escolha **Faturadas** ou **Por faturar**. Também pode procurar pelo número da fatura.
+
+**Cancelar ou devolver** (só CEO e Administração): carregue em **Cancelar encomenda** ou **Devolvida** e escreva o motivo. Se já estava paga, devolva o dinheiro e carregue em **Dinheiro devolvido**. A venda deixa de contar no bónus. Se já havia fatura, emita a nota de crédito no programa de faturação.
+
+O programa não emite faturas: guarda o número e a data.
+
 ## Tabela de acordos
 **Operação › Tabela de acordos**
 Acordos de cada clínica: preços, condições e documentos.
@@ -98,4 +121,4 @@ Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a ent
 ## Alertas
 **Operação › Alertas** — avisos de prazos da Operação. Também chegam ao sino e ao telemóvel.
 
-Atualizado em: 27/12/2026
+Atualizado em: 01/01/2027

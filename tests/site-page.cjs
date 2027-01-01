@@ -7,7 +7,7 @@ T('sem restos do rascunho nem pedidos ao Google Fonts',()=>{for(const x of['thum
 T('sem link público para o Backoffice',()=>assert.ok(!s.includes('href="#admin"')));
 T('o seguro do pedido vai no campo do seguro',()=>{assert.ok(s.includes('insurance:bk.seg'));assert.ok(!s.includes('period:bk.seg'))});
 T('assistente sem envio para IA externa',()=>{assert.ok(!s.includes('class="aiok"'));assert.match(s,/\{ai\.res=kwMatch\(all\);ai\.how="kw";aiPaint\(\);return\}/)});
-T('marketplace escondido',()=>assert.match(s,/const SHOP=false;/));
+T('loja fechada até a gestão a abrir em Site › Loja',()=>{assert.match(s,/let SHOP=false;/);assert.ok(s.includes('SHOP=!!(c.shop&&c.shop.open)'));assert.equal((s.match(/\bSHOP=(?!=)/g)||[]).length,2)});
 T('marketplace na barra de cima, com endereço próprio',()=>{assert.match(s,/const MKT=true;/);assert.ok(s.includes('SHOP||MKT||k!=="marketplace"'));assert.ok(s.includes('k==="marketplace"||k==="consultas-online"?L(k)'));assert.ok(s.includes('class="ib mkt'))});
 T('sem a palavra protótipo na compra',()=>assert.ok(!s.includes('neste protótipo')));
 T('estatísticas próprias: conta a página vista sem cookies, sem a Vercel Web Analytics',()=>{assert.ok(s.includes('resource=site-hit')&&s.includes('sessionStorage'));assert.ok(!s.includes('/_vercel/insights')&&!/document\.cookie/.test(s))});

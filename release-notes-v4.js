@@ -7,6 +7,18 @@
 
   const NOTES = [
     {
+      id: '2027-01-01c',
+      date: '01/01/2027',
+      title: 'Loja do site: encomendas, envios e código do técnico',
+      items: [
+        'Gestão › Site › Loja: a Administração abre a loja quando quiser, com a empresa que fatura, os portes e as formas de pagamento. Os produtos podem ser editados e ter fotografia.',
+        'No site, o cliente encomenda e escolhe levantar na clínica ou receber em casa. Paga na clínica, por MB WAY ou por transferência.',
+        'Operação › Encomendas do site: confirmar o pagamento, registar a fatura, preparar, enviar e entregar. O filtro mostra as que estão por faturar e as já faturadas.',
+        'Cada técnico tem um código e uma ligação para partilhar. As vendas pagas com esse código contam sozinhas no bónus.',
+        'Site: os produtos publicados não apareciam no Marketplace. Está corrigido.'
+      ]
+    },
+    {
       id: '2027-01-01b',
       date: '01/01/2027',
       title: 'Recibos de conferência para médicos',

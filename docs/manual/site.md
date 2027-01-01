@@ -90,20 +90,38 @@ Contadas pelo próprio site, sem cookies e sem dados pessoais. Os robôs (como o
 Carregue em **Atualizar** para ver os números mais recentes.
 
 ### Loja
-Vendedores e produtos do Marketplace.
+Produtos à venda no Marketplace do site. Só o CEO e a Administração.
+Quem vende e fatura é sempre o Grupo Saúde. O fornecedor fica só no programa.
 
-**Pôr um produto à venda** (Gestão › Site › Loja):
-1. Preencha o **Vendedor** e marque **Aprovado**. Carregue em **Acrescentar vendedor**.
-2. Só depois aparece a parte **Produto**. Escreva nome, vendedor, categoria, preço com IVA, stock, marca, fotografia e descrição.
+**Abrir a loja** (Gestão › Site › Loja › Abrir a loja):
+1. Preencha a empresa que fatura: nome, NIF, morada e email de apoio.
+2. Escolha como o cliente recebe: **Levantar numa clínica**, **Envio para casa**, ou os dois.
+3. Para os envios, escreva os portes, o prazo e a clínica de onde saem. Se quiser, escreva a partir de que valor os portes são grátis.
+4. Os envios são para Portugal continental. Para enviar também para os Açores e a Madeira, marque essa opção. O preço dos portes é o mesmo.
+5. Escolha como se paga: na clínica, por MB WAY ou por transferência.
+6. Marque **Loja aberta** e carregue em **Guardar loja**. Se faltar alguma coisa, o programa diz o quê.
+
+Enquanto a loja estiver fechada, o site mostra os produtos mas não deixa encomendar.
+
+**Pôr um produto à venda:**
+1. Em **Fornecedores**, acrescente o fornecedor e marque **Aprovado**.
+2. Em **Produto novo**, escreva nome, categoria, preço com IVA, stock e descrição. Junte a fotografia.
 3. Carregue em **Acrescentar produto**.
 
-Para mudar um produto, retire-o e volte a criá-lo.
-- No site ainda não se paga nem se encomenda: a página diz para contactar o vendedor ou a clínica. Por isso o programa não emite faturas destas vendas.
-- O **Marketplace** só aparece no menu do site e no Google quando há pelo menos um produto publicado. Publique o primeiro produto e o menu volta sozinho. Sem produtos, a página gruposaude.website/marketplace continua a abrir para quem tiver a ligação.
-- Só aparecem produtos de vendedores **aprovados**.
-- Os dispositivos médicos precisam de **Marcação CE**.
+- Para mudar um produto, carregue em **Editar**.
+- **À venda** é o que ainda se pode encomendar. Cada encomenda desconta sozinha. Se cancelar a encomenda, as unidades voltam.
+- Quando escrever um número novo no stock, conte só as unidades livres, sem as que já estão encomendadas.
+- Os dispositivos médicos só se guardam com **Marcação CE**.
 - As descrições não podem prometer cura nem resultados.
-- **Levantamento nas clínicas** indica que o produto se pode levantar numa clínica.
+- O **Marketplace** só aparece no menu do site quando há pelo menos um produto de um fornecedor aprovado.
+
+**Códigos dos técnicos:**
+1. No fim do separador, carregue em **Criar códigos em falta**. Os códigos que já existem não mudam.
+2. Para mudar um código, abra a ficha do técnico em Recursos Humanos.
+
+O código não dá desconto ao cliente. Serve para a venda contar no bónus do técnico.
+
+As encomendas tratam-se em **Operação › Encomendas do site** (ver [Operação](operacao.md)).
 
 ### Ligação
 Informação técnica sobre a ligação entre o site e o programa (só para quem configura o servidor).
@@ -114,6 +132,7 @@ Informação técnica sobre a ligação entre o site e o programa (só para quem
   - Nas páginas de uma clínica (a da clínica, as das suas especialidades e as dos seus profissionais), aparece por baixo a cidade: Abrantes, Portimão, Loures ou Sobral de Monte Agraço.
   - No separador do navegador aparece o símbolo.
   - No telemóvel mais pequeno, o botão de pesquisa passa para dentro do menu (**Pesquisar**).
+- **Marketplace:** com a loja aberta, o visitante junta produtos ao carrinho, escolhe como recebe e como paga, e recebe um número de encomenda e um email. As condições de venda têm página própria.
 - **Início:**
   - quatro fotografias: consultas médicas, nutrição, enfermagem e reabilitação (só aparecem as áreas que as clínicas têm);
   - «Consultas e serviços de saúde perto de si»;

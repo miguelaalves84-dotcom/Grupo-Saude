@@ -46,3 +46,5 @@ for(const name of fs.readdirSync(output).filter(n=>n.endsWith('.html'))){
  if(next!==html)fs.writeFileSync(file,next);
 }
 console.log(`PASS static build: ${assets.length} assets retained in dist; ${tagged} script/style references fingerprinted; backend, secrets and documents excluded`);
+// Ensaio das consultas online: só na versão de testes da Cloudflare; nunca no programa real.
+if(process.env.CF_PAGES==='1'&&!['main','master'].includes(process.env.CF_PAGES_BRANCH||'main'))require('./build-rehearsal.cjs')(output);

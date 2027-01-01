@@ -1,0 +1,47 @@
+"""Ensaio das consultas online (só na versão de testes): exemplos prontos, mudar de perfil, página do utente ligada aos mesmos dados.
+Confirma também que a construção normal do programa não leva nada do ensaio."""
+import os,json,re,shutil,subprocess,tempfile,threading,functools,http.server
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parent.parent;K='grupo_saude_v4_demo_2';OUT=Path(os.environ.get('GS_TEST_ARTIFACTS','/tmp/online-rehearsal'));OUT.mkdir(parents=True,exist_ok=True)
+cases=[]
+def check(n,v,d=None):cases.append({'case':n,'passed':bool(v),'detail':d});print(json.dumps(cases[-1],ensure_ascii=False),flush=True);assert v,n
+class Q(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+with tempfile.TemporaryDirectory() as tmp:
+ d=Path(tmp)/'dist';shutil.copytree(ROOT/'dist',d)
+ check('a construção normal não leva o ensaio','ensaio-consultas' not in (d/'index.html').read_text() and not list(d.glob('ensaio-*')))
+ subprocess.run(['node','scripts/build-rehearsal.cjs',str(d)],cwd=ROOT,check=True)
+ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(d)));threading.Thread(target=srv.serve_forever,daemon=True).start();B=f'http://127.0.0.1:{srv.server_address[1]}/'
+ with sync_playwright() as pw:
+  b=pw.chromium.launch(args=['--no-sandbox'])
+  try:
+   for dev,w,h in [('desktop',1366,900),('mobile',390,844)]:
+    c=b.new_context(viewport={'width':w,'height':h},is_mobile=dev=='mobile',has_touch=dev=='mobile',service_workers='block',locale='pt-PT',timezone_id='Europe/Lisbon');c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(B) else r.abort())
+    p=c.new_page();p.set_default_timeout(15000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+    p.goto(B+'index.html');p.wait_for_function('window.App&&window.OnlineCareV4');p.wait_for_timeout(300);check(dev+': sem pedir, o programa de testes fica igual',p.locator('#gsEnsaio').count()==0)
+    p.goto(B+'index.html?ensaio=consultas-online');p.wait_for_selector('#gsEnsaio');p.wait_for_selector('#onlinecareContent [data-oc-sec="next"] .gs-cl-row')
+    st=lambda:json.loads(p.evaluate('k=>localStorage.getItem(k)',K))
+    check(dev+': clínicas ativas como se já houvesse registo',all(v['on'] and v['ers'] for v in st()['onlineSettings']['clinics'].values()) and len(st()['onlineSettings']['clinics'])>=4)
+    check(dev+': telemóveis que não pertencem a ninguém',all(re.match(r'^9000000\d\d$',x['phone']) for x in st()['onlineConsults']))
+    def who(r):
+     if p.locator('#gsEnsaio details:not([open])').count():p.click('#gsEnsaio summary')
+     p.click(f'#gsEnsaio [data-ensaio="{r}"]');p.wait_for_timeout(500)
+    rows=lambda:p.locator('#onlinecareContent .gs-cl-row').count()
+    who('call');check(dev+': Call Center marca',p.locator('#onlinecareContent [data-oc-act="new"]').is_visible())
+    who('medico');check(dev+': médico só as suas',p.locator('#onlinecareContent [data-oc-act="new"]').count()==0 and rows()>0)
+    who('adm');check(dev+': administrativa sem a área',not p.evaluate("()=>{const b=document.querySelector('#nav [data-view=\"onlinecare\"]');return !!b&&b.dataset.permissionVisible==='1'}"))
+    who('fora');check(dev+': médico de fora',rows()>0);p.screenshot(path=str(OUT/f'programa-{dev}.png'))
+    who('ceo');check(dev+': CEO ativa clínicas',p.locator('#onlinecareContent [data-oc-act="setup"]').is_visible())
+    # página do utente, com os mesmos dados
+    x=next(x for x in st()['onlineConsults'] if x['paid'] and not x.get('care') and x['status']=='Marcada');msg=p.evaluate("id=>{let u='';const o=window.open;window.open=v=>{u=decodeURIComponent(v)};OnlineCareV4.open(id);document.querySelector('#ocDialog [data-oc-act=\"whats\"]').click();window.open=o;return u}",x['id'])
+    link=re.search(r'http://\S+/consulta/\w+',msg).group(0);check(dev+': a mensagem leva à página de ensaio',link.startswith(B+'ensaio-utente'),link)
+    u=c.new_page();u.on('pageerror',lambda e:errs.append(str(e)));u.goto(link);u.wait_for_selector('#gsCare');u.screenshot(path=str(OUT/f'utente-{dev}.png'));u.check('#gsCare [name=consent]');u.click('#gsCare [type=submit]');u.wait_for_selector('#gsExams')
+    check(dev+': aceitar fica no programa',next(y for y in st()['onlineConsults'] if y['id']==x['id'])['care']['priceCents']==x['priceCents'])
+    u.set_input_files('#gsExams [name=files]',[{'name':'analises.pdf','mimeType':'application/pdf','buffer':b'%PDF-1.4 segredo'}]);u.check('#gsExams [name=consent]');u.click('#gsExams [type=submit]');u.wait_for_function("document.getElementById('gsExamsMsg').textContent.includes('1 ficheiro')")
+    y=next(y for y in st()['onlineConsults'] if y['id']==x['id']);check(dev+': exame aparece, sem guardar o conteúdo',y['files'][0]['name']=='analises.pdf' and 'segredo' not in json.dumps(st()) and 'data:application' not in json.dumps(y))
+    u.goto(B+'ensaio-utente.html?x=/consulta/'+'Z'*28);check(dev+': código errado',"não é válida" in u.locator('body').inner_text());u.close()
+    p.reload();p.wait_for_selector('#gsEnsaio');check(dev+': abrir de novo mantém o que se fez',next(y for y in st()['onlineConsults'] if y['id']==x['id']).get('files'))
+    check(dev+': sem erros nem sobreposição',not errs and p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),errs);c.close()
+  finally:b.close();srv.shutdown()
+print(json.dumps({'passed':len(cases),'total':len(cases)}))

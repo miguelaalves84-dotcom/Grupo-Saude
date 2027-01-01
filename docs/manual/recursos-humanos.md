@@ -24,7 +24,7 @@ As secções estão num só botão: **Outras áreas de RH ▾**. Carregue nele e
 2. Ou escolha em **Filtros**: clínica, perfil de acesso, estado, profissão / cargo e departamento.
 3. **Limpar pesquisa** volta a mostrar todos.
 
-Em **Profissão / cargo** aparece a «Função profissional confirmada» da ficha. Quem ainda não a tem preenchida aparece pela especialidade e pelo perfil (ex.: «Fisiatria (MFR)», «Médico/a», «Técnico/a»). Para separar, por exemplo, fisioterapeutas de auxiliares, preencha essa função na ficha de cada pessoa.
+Em **Profissão / cargo** aparece a «Função profissional confirmada» da ficha. Quem ainda não a tem preenchida aparece pelo perfil (ex.: «Médico/a», «Técnico/a»). As especialidades não aparecem nesta lista: os médicos estão todos em «Médico/a», com a enfermagem, a nutrição e a psicologia. Para encontrar uma especialidade, escreva-a em **Pesquisar** (ex.: «Ortopedia»). Para separar, por exemplo, fisioterapeutas de auxiliares, preencha essa função na ficha de cada pessoa.
 
 O número ao lado de **Colaboradores** no menu são os assuntos por tratar, não o número de pessoas.
 

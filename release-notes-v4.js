@@ -13,7 +13,7 @@
       items: [
         'Quando a Administração ou o CEO apaga uma ficha, a pessoa sai da lista e já não volta a aparecer como inativa.',
         'Site: o assistente deixa de dar Lagoa como exemplo, porque essa clínica não está ativa.',
-        'Recursos Humanos › Colaboradores: o filtro «Profissão / cargo» passa a mostrar os cargos de toda a equipa, e cada perfil aparece escrito sempre da mesma maneira.',
+        'Recursos Humanos › Colaboradores: o filtro «Profissão / cargo» passa a mostrar os cargos de toda a equipa, sem as especialidades dos médicos (essas procuram-se em «Pesquisar»), e cada perfil aparece escrito sempre da mesma maneira.',
         'Ficha dos médicos: há uma linha para o «Nome clínico», que é o nome que a equipa e os utentes veem. O nome completo continua nas contas e nos contratos.',
         'Ficha: quando a inscrição na ERS é necessária e ainda não está feita, a ficha guarda-se na mesma. Fica como tarefa em «Hoje» até estar completa.',
         'Ficha nova com percentagens: se não indicar o início da vigência, contam desde a data de admissão. Já não impede de guardar.',

@@ -29,7 +29,7 @@ Proteções que funcionam sozinhas (não é preciso fazer nada):
 ## Auditoria
 **Administração do sistema › Auditoria**
 Carregue em qualquer linha para ver o detalhe desse registo.
-- Registo de quem fez o quê.
+- Registo de quem fez o quê, escrito em português (por exemplo «Marcação cancelada» ou «Encomenda criada»).
 - **Erros do programa:** erros do servidor e dos ecrãs, agrupados por semana. O CEO recebe um email quando surgem erros novos.
 - **Email de apoio da caixa de documentos:** é o contacto que aparece nos emails automáticos («Para qualquer dúvida escreva para…»). Fica nas definições do servidor. Para o mudar, o CEO pede a quem trata do programa.
 
@@ -38,4 +38,4 @@ Carregue em qualquer linha para ver o detalhe desse registo.
 - As respostas vão para o endereço que o CEO ou a Administração indicar.
 - Ainda não há botão para isto: os envios são preparados a pedido do CEO.
 
-Atualizado em: 01/01/2027
+Atualizado em: 02/01/2027

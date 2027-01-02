@@ -29,7 +29,7 @@ Em **Profissão / cargo** aparece a «Função profissional confirmada» da fich
 O número ao lado de **Colaboradores** no menu são os assuntos por tratar, não o número de pessoas.
 
 ## Ficha do colaborador
-Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas e ausências; documentos; financeiro e conta corrente; permissões e histórico.
+Resumo; dados pessoais e contrato; assiduidade e banco de horas; férias, baixas e ausências; documentos; financeiro e conta corrente; permissões e histórico (o que foi feito, quando e por quem).
 
 **Fotografia:** escolha uma fotografia (JPEG ou PNG) e carregue em **Guardar**. O programa reduz sozinho as fotografias grandes. Quem o pode fazer: CEO e Administração.
 
@@ -192,4 +192,4 @@ Depois de ligada, corre uma vez por dia, de manhã cedo. O que for apagado não 
 
 Os pedidos de consulta já marcados são limpos 72 horas depois da marcação, como até aqui.
 
-Atualizado em: 01/01/2027
+Atualizado em: 02/01/2027

@@ -14,7 +14,10 @@
         'Stock: as janelas de entrada, saída, consumo, transferência, ajuste e reserva têm agora o título em português.',
         'Stock: na encomenda feita à mão os preços escrevem-se em euros (antes eram cêntimos). Quando o fornecedor tem preço em vigor, o preço vem preenchido e fechado.',
         'Auditoria e histórico da ficha do colaborador: cada registo diz em português o que foi feito.',
-        'Reclamações: se faltar escolher a clínica ou a etapa, o programa explica o que falta.'
+        'Reclamações: se faltar escolher a clínica ou a etapa, o programa explica o que falta.',
+        'Avisos: «Ver» num aviso de consulta online, encomenda do site ou credencial abre logo esse registo.',
+        'Os nomes de colegas e de clínicas só são ligação para quem pode abrir essa ficha.',
+        'Colaborador novo: «Arquivar ficha» só aparece depois de a ficha estar guardada.'
       ]
     },
     {

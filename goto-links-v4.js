@@ -31,8 +31,10 @@ function suggest(msg){const t=norm(msg),{s,list}=people(),out=[],who=list.filter
  const clinic=(s.clinics||[]).find(c=>c.name&&t.includes(norm(c.name)));if(clinic&&/ers|licenca|nif|telefone|morada|especialidade/.test(t))out.push(['clinic:'+clinic.id+(/ers|licenca/.test(t)?':ers':/nif/.test(t)?':nif':''),'Abrir a ficha de '+clinic.name]);
  return out}
 function enhance(el){if(!el)return;el.querySelectorAll?.('.gs-fix').forEach(x=>x.remove());const list=suggest(el.textContent);for(const [g,l] of list){el.insertAdjacentHTML('beforeend',' '+fixLink(g,l))}return list.length}
-const link=(text,target,cls='')=>`<a href="#" class="gs-link ${cls}" data-goto="${E(target)}" title="Abrir">${E(text)}</a>`;
-const fixLink=(target,text='Corrigir')=>`<button type="button" class="gs-fix" data-goto="${E(target)}">${E(text)} →</button>`;
+/* Só é ligação o que a pessoa pode abrir; o resto fica texto simples, em vez de um botão que recusa. */
+function allowed(target){const [kind,id]=String(target||'').split(':');try{if(kind==='employee')return !window.AccessScopeV4||!!window.AccessScopeV4.canEmployee(id);if(kind==='clinic')return !window.ClinicMasterV4?.canEdit||!!window.ClinicMasterV4.canEdit(id)}catch{return false}return true}
+const link=(text,target,cls='')=>!allowed(target)?E(text):`<a href="#" class="gs-link ${cls}" data-goto="${E(target)}" title="Abrir">${E(text)}</a>`;
+const fixLink=(target,text='Corrigir')=>!allowed(target)?'':`<button type="button" class="gs-fix" data-goto="${E(target)}">${E(text)} →</button>`;
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-goto]');if(!t)return;e.preventDefault();e.stopPropagation();const dlg=t.closest('dialog');if(dlg?.open)dlg.close();open(t.dataset.goto)},true);
 /* Operação e Stock: avisos de dados em falta ganham «Corrigir →» automaticamente. */
 const WATCH=['operationContent','stockContent','operation','stock'],SEL='[role=alert],.notice,.compliance-row,.op-pending,.pending-item,li,small,p';
@@ -47,9 +49,9 @@ function index(){let s;try{s=(window.GSStateView?window.GSStateView():JSON.parse
  for(const p of ppl)if(p?.name&&p.id!=null&&String(p.name).trim().length>=5&&/\s/.test(String(p.name).trim())&&!ROLES.test(p.name.trim()))m.set(p.name.trim(),'employee:'+p.id);
  IDX={sig,map:m};return m}
 const SKIP='a,button,select,option,label,input,textarea,[data-goto],[contenteditable],#nav,nav,.modal-head,#modalTitle,svg,[role=tab],[role=button],.gs-no-link,.toast,#toast,.mirrored-clinic-name,.sidebar,.bottom-nav,.today-item,.agenda-event,.portal-area,[data-search-item="myhr-area"]';
-function autolink(root){const m=index();if(!m.size)return;const L='td,b,strong,span,small,p,li,h3,h4,dd,dt';for(const el of [...(root.matches?.(L)?[root]:[]),...root.querySelectorAll(L)]){if(el.childElementCount||el.dataset.gsLinked)continue;const t=(el.textContent||'').trim();if(!t||t.length>120)continue;let name=t,g=m.get(t);if(!g){const pre=t.split(/\s[·—–]\s|:\s/)[0].trim();if(pre!==t){g=m.get(pre);name=pre}}if(!g||el.closest(SKIP))continue;el.dataset.gsLinked='1';const raw=el.textContent,i=raw.indexOf(name);el.innerHTML=E(raw.slice(0,i))+link(name,g)+E(raw.slice(i+name.length))}}
+function autolink(root){const m=index();if(!m.size)return;const seen=new Map(),may=g=>{if(!seen.has(g))seen.set(g,allowed(g));return seen.get(g)};const L='td,b,strong,span,small,p,li,h3,h4,dd,dt';for(const el of [...(root.matches?.(L)?[root]:[]),...root.querySelectorAll(L)]){if(el.childElementCount||el.dataset.gsLinked)continue;const t=(el.textContent||'').trim();if(!t||t.length>120)continue;let name=t,g=m.get(t);if(!g){const pre=t.split(/\s[·—–]\s|:\s/)[0].trim();if(pre!==t){g=m.get(pre);name=pre}}if(!g||el.closest(SKIP)||!may(g))continue;el.dataset.gsLinked='1';const raw=el.textContent,i=raw.indexOf(name);el.innerHTML=E(raw.slice(0,i))+link(name,g)+E(raw.slice(i+name.length))}}
 let busy=false;const mo=new MutationObserver(list=>{if(busy)return;busy=true;try{const roots=new Set();for(const m of list){if(m.type==='characterData'){if(m.target.parentElement)roots.add(m.target.parentElement.closest('tr,li,article,section,div')||m.target.parentElement)}else for(const n of m.addedNodes)if(n.nodeType===1)roots.add(n);else if(n.nodeType===3&&n.parentElement)roots.add(n.parentElement)}
  for(const r of roots){if(!r.isConnected)continue;try{scan(r)}catch{}try{autolink(r)}catch{}if(r.matches?.('td,b,strong,span,small,p,li,h3,h4,dd,dt')){try{autolink(r.parentElement||r)}catch{}}}}finally{mo.takeRecords();busy=false}});
 document.addEventListener('DOMContentLoaded',()=>{const r=document.querySelector('main')||document.body;mo.observe(r,{childList:true,subtree:true,characterData:true})});
-window.GSGoTo={open,link,fixLink,focus,suggest,enhance,scan,autolink,index};
+window.GSGoTo={open,allowed,link,fixLink,focus,suggest,enhance,scan,autolink,index};
 })();

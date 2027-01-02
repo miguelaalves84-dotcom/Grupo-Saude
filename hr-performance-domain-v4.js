@@ -60,7 +60,7 @@
     const s=read();if(!ceo(s))throw Error('Só o CEO pode validar ou recusar avaliações.');
     if(!['Validada','Recusada'].includes(action))throw Error('Decisão inválida.');reason=text(reason,'Motivo da decisão',1000,true);
     const x=(s.hrPerformance||[]).find(x=>x.id===id&&x.schemaVersion===1);if(!x||eventStatus(s,id)!=='Proposta')throw Error('A proposta já foi decidida ou não existe.');
-    const e={id:uid('perfevent'),evaluationId:id,action,reason,by:String(s.currentUser),at:now()};(s.hrPerformanceEvents||=[]).push(e);audit(s,'Avaliação '+action.toLowerCase(),id,x.employeeId);
+    const e={id:uid('perfevent'),evaluationId:id,employeeId:x.employeeId,action,reason,by:String(s.currentUser),at:now()};(s.hrPerformanceEvents||=[]).push(e);audit(s,'Avaliação '+action.toLowerCase(),id,x.employeeId);
     if(action==='Validada')(s.alerts||=[]).unshift({id:uid('alert'),to:x.employeeId,userId:x.employeeId,module:'RH',title:'Decisão sobre avaliação de desempenho',action:'performanceDetail',entityId:id,createdAt:now(),read:false,status:'Ativo'});
     write(s);return clone(e);
   }

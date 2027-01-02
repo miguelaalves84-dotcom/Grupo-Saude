@@ -1,4 +1,0 @@
-/* RH sincroniza áreas por identidade, sem substituir listas nem polling. */
-(()=>{'use strict';const K='grupo_saude_v4_demo_2',R=()=>JSON.parse(localStorage.getItem(K)||'{}');
-function sync(){const s=R();s.users||=[];s.employees||={};for(const [id,e] of Object.entries(s.employees)){if(!e||e._new)continue;const old=s.users.find(u=>String(u.id)===String(id));const area={...old,...e,id:String(id),employeeId:String(id),role:e.role||e.kind||old?.role||'BASICO',hr:{...old?.hr,...e.hr}};if(old)Object.assign(old,area);else s.users.push(area)}localStorage.setItem(K,JSON.stringify(s));window.dispatchEvent(new CustomEvent('gs:reserved-areas-updated'));return s.users}
-document.addEventListener('gs:employee-saved',sync);document.addEventListener('DOMContentLoaded',sync);window.HRReservedAccessLinkV4={sync};})();

@@ -11,3 +11,4 @@ dist/
 # Generated Python test caches
 __pycache__/
 *.pyc
+videos/

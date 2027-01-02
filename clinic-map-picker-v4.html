@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Escolher a localização da clínica</title>
+<style>
+html,body{margin:0;height:100%;font:14px system-ui,sans-serif;color:#1f2937;background:#f8fafc}
+#map{position:absolute;inset:0}
+#msg{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2}
+#msg[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="Mapa: arraste o pino até à porta da clínica"></div>
+<div id="msg" role="status" aria-live="polite">A carregar o mapa…</div>
+<script src="clinic-map-picker-v4.js"></script>
+</body>
+</html>

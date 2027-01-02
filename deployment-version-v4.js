@@ -2,6 +2,7 @@
 (function(){
  'use strict';
  if(document.getElementById('gsDeploymentVersion'))return;
+ if(/(^|\.)gruposaude\.online$/.test(location.hostname))return; /* etiqueta técnica só nas pré-visualizações; no programa a versão está em «Novidades» */
  fetch('/api/version',{cache:'no-store',credentials:'omit'}).then(function(response){if(!response.ok)return null;return response.json()}).then(function(version){
   if(!version||!version.commit||!version.branch)return;
   var badge=document.createElement('span');badge.id='gsDeploymentVersion';badge.textContent='V4 · '+version.commit.slice(0,7);badge.title='Branch: '+version.branch+' · Commit: '+version.commit;

@@ -66,6 +66,7 @@ Cada registo aparece numa linha curta. Ao carregar nele, a ficha completa abre �
 ## Sino (avisos)
 - No sino aparecem os pedidos à sua espera e as respostas aos seus pedidos («Pedido aprovado» ou «Pedido recusado — motivo»).
 - O aviso sai do sino quando o abre.
+- **Ver** abre logo o registo do aviso (por exemplo, a consulta online ou a credencial).
 - Também pode receber avisos no telemóvel.
 
 ## Novidades
@@ -99,4 +100,4 @@ Basta tocar no ecrã ou mexer no rato para atualizar. O que grava vai sempre log
 Serve só para consultar o que essa pessoa vê. Os botões que gravam ficam desligados.
 Para fazer pedidos ou aprovações, entre com a conta da própria pessoa.
 
-Atualizado em: 30/12/2026
+Atualizado em: 02/01/2027

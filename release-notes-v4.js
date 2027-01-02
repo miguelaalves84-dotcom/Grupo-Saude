@@ -7,6 +7,17 @@
 
   const NOTES = [
     {
+      id: '2027-01-02',
+      date: '02/01/2027',
+      title: 'Correções depois do teste a todos os botões',
+      items: [
+        'Stock: as janelas de entrada, saída, consumo, transferência, ajuste e reserva têm agora o título em português.',
+        'Stock: na encomenda feita à mão os preços escrevem-se em euros (antes eram cêntimos). Quando o fornecedor tem preço em vigor, o preço vem preenchido e fechado.',
+        'Auditoria e histórico da ficha do colaborador: cada registo diz em português o que foi feito.',
+        'Reclamações: se faltar escolher a clínica ou a etapa, o programa explica o que falta.'
+      ]
+    },
+    {
       id: '2027-01-01d',
       date: '01/01/2027',
       title: 'Emails para fornecedores pelo noreply',

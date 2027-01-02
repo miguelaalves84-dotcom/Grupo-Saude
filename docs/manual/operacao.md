@@ -86,6 +86,9 @@ Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a ent
 ### Administração e CEO
 - Uma só lista de produtos, categorias e fornecedores para todas as clínicas. Só as quantidades e os lotes são de cada clínica.
 - Aprovar a encomenda do mês (a partir do dia 10).
+- **Encomenda feita à mão** (separador **Encomendas › Nova encomenda**): os preços escrevem-se em euros, por exemplo 9,50.
+  Se o fornecedor já tem preço em vigor para o produto, o preço vem preenchido e fechado. Para o mudar, abra a ficha do produto.
+- **Movimentos:** escolha Entrada, Saída, Consumo, Transferência, Ajuste, Reservar ou Libertar reserva. O título da janela diz o que está a registar.
 - **Preços (dia 5):** todos os meses o programa procura na internet (Portugal e Espanha) o preço dos produtos das categorias marcadas e avisa no sino quando há mais barato. Nada muda sozinho.
   Para incluir uma categoria: **Stock › Configuração › Editar categoria › Pesquisa de preços na internet › Incluir os produtos desta categoria**.
 
@@ -98,4 +101,4 @@ Na ficha de cada acordo pode carregar o logótipo da entidade e marcar que a ent
 ## Alertas
 **Operação › Alertas** — avisos de prazos da Operação. Também chegam ao sino e ao telemóvel.
 
-Atualizado em: 27/12/2026
+Atualizado em: 02/01/2027

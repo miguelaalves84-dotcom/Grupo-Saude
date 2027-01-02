@@ -62,7 +62,9 @@ def punch(p, geo=INSIDE):  # botão grande → confirmação → registo
         print(json.dumps({'diagnostic': 'no confirmation', 'dialogs': DIALOGS[-3:], 'gps': p.locator('#attendanceGpsStatus').inner_text(), 'title': p.locator('.punch-button').get_attribute('title'), 'now': p.evaluate('new Date().toISOString()')}, ensure_ascii=False), flush=True)
         raise AssertionError('confirmation dialog')
     p.context.set_geolocation(geo); p.locator('[data-gs-action="AttendanceBookV4.confirm"]').click()
-    assert nudge_until(p, geo, "!document.getElementById('modal').open"), 'confirmation closed'
+    if not nudge_until(p, geo, "!document.getElementById('modal').open"):
+        print(json.dumps({'diagnostic': 'confirmation still open', 'dialogs': DIALOGS[-3:], 'notices': p.evaluate("[...document.querySelectorAll('dialog[open],#attendanceToast')].map(e=>e.innerText.slice(0,300))"), 'gps': p.locator('#attendanceGpsStatus').inner_text(), 'attempts': state(p).get('gpsAttempts', [])[-2:], 'now': p.evaluate('new Date().toISOString()')}, ensure_ascii=False), flush=True)
+        raise AssertionError('confirmation closed')
 
 
 OPEN = []; DIALOGS = []

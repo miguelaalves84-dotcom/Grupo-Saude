@@ -4,6 +4,7 @@ Só dados sintéticos e geolocalização simulada pelo Chromium; nenhum pedido e
 import os, json, datetime
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+import gps_sim
 
 URL = os.environ.get('GS_TEST_URL', 'http://127.0.0.1:8765/index.html'); ORIGIN = URL.split('/index.html')[0]
 K = 'grupo_saude_v4_demo_2'; OUT = Path(os.environ.get('GS_TEST_ARTIFACTS', '/tmp/gs-attendance-gps')); OUT.mkdir(parents=True, exist_ok=True)
@@ -32,6 +33,7 @@ def open_page(_browser, actor, device, theme, when, geo, schedule=True):
     browser = PW.chromium.launch(args=['--no-sandbox']); OPEN.append(browser)
     w, h = {'desktop': (1366, 1000), 'tablet': (820, 1180), 'mobile': (390, 844)}[device]
     ctx = browser.new_context(viewport={'width': w, 'height': h}, has_touch=device != 'desktop', is_mobile=device != 'desktop', permissions=['geolocation'], geolocation=geo, service_workers='block')
+    gps_sim.watch(ctx)
     ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(ORIGIN + '/') else r.abort())
     p = ctx.new_page(); p.set_default_timeout(9000); p.on('dialog', lambda d: (DIALOGS.append(d.message), d.dismiss()))
     p.clock.install(time=at(when)); p.goto(URL); p.wait_for_function('window.AttendanceBookV4&&window.GSAttendanceCore')
@@ -45,11 +47,14 @@ def state(p): return p.evaluate('(k)=>JSON.parse(localStorage.getItem(k))', K)
 
 
 def relocate(p, geo):  # o Chromium simulado só responde a nova leitura depois de redefinir a posição (como na suite antiga)
-    p.context.set_geolocation(geo); p.evaluate('AttendanceBookV4.locate()')
+    gps_sim.place(p, geo); p.evaluate('AttendanceBookV4.locate()')
     nudge_until(p, geo, "document.getElementById('attendanceGpsCard')?.dataset.state!=='checking'")
 
 
 def nudge_until(p, geo, condition):  # repõe a posição simulada até a condição se verificar (quirk do Chromium emulado)
+    for _ in range(30):  # primeiro só espera: trocar a posição a meio de uma leitura fá-la falhar
+        if p.evaluate(condition): return True
+        p.wait_for_timeout(50)
     for _ in range(24):
         if p.evaluate(condition): return True
         p.context.set_geolocation(geo); p.wait_for_timeout(500)
@@ -57,11 +62,11 @@ def nudge_until(p, geo, condition):  # repõe a posição simulada até a condi�
 
 
 def punch(p, geo=INSIDE):  # botão grande → confirmação → registo
-    p.context.set_geolocation(geo); p.locator('.punch-button').click()
+    gps_sim.place(p, geo); p.locator('.punch-button').click()
     if not nudge_until(p, geo, "!!document.querySelector('#modal[open] [data-gs-action=\"AttendanceBookV4.confirm\"]')"):
         print(json.dumps({'diagnostic': 'no confirmation', 'dialogs': DIALOGS[-3:], 'gps': p.locator('#attendanceGpsStatus').inner_text(), 'title': p.locator('.punch-button').get_attribute('title'), 'now': p.evaluate('new Date().toISOString()')}, ensure_ascii=False), flush=True)
         raise AssertionError('confirmation dialog')
-    p.context.set_geolocation(geo); p.locator('[data-gs-action="AttendanceBookV4.confirm"]').click()
+    gps_sim.place(p, geo); p.locator('[data-gs-action="AttendanceBookV4.confirm"]').click()
     if not nudge_until(p, geo, "!document.getElementById('modal').open"):
         print(json.dumps({'diagnostic': 'confirmation still open', 'dialogs': DIALOGS[-3:], 'notices': p.evaluate("[...document.querySelectorAll('dialog[open],#attendanceToast')].map(e=>e.innerText.slice(0,300))"), 'gps': p.locator('#attendanceGpsStatus').inner_text(), 'attempts': state(p).get('gpsAttempts', [])[-2:], 'now': p.evaluate('new Date().toISOString()')}, ensure_ascii=False), flush=True)
         raise AssertionError('confirmation closed')
@@ -99,7 +104,7 @@ with sync_playwright() as pw:
                 relocate(p, OUTSIDE)
                 check('automatic check does not log attempts', len(state(p).get('gpsAttempts', [])) == 0)
                 check('outside shows distance and tip', 'fora da clínica' in p.locator('#attendanceGpsStatus').inner_text() and p.locator('#attendanceGpsTip').is_visible())
-                ctx.set_geolocation(OUTSIDE); p.evaluate('AttendanceBookV4.locate(true)'); g = state(p)['gpsAttempts']
+                gps_sim.place(p, OUTSIDE); p.evaluate('AttendanceBookV4.locate(true)'); g = state(p)['gpsAttempts']
                 check('manual check logs reason and rounded distance only', len(g) == 1 and g[0]['reason'] == 'outside' and g[0]['distanceApproxM'] % 10 == 0 and 'latitude' not in json.dumps(g))
                 p.evaluate('AttendanceBookV4.attempts()')
                 check('own attempts list visible', 'Fora do raio' in p.locator('#modalBody').inner_text())
@@ -148,9 +153,9 @@ with sync_playwright() as pw:
                 check('clinic list flags missing GPS', p.locator('[data-gps-missing]').count() == 1 and p.locator('[data-gps-state="missing"]').count() == 1)
                 p.evaluate("ClinicMasterV4.edit('syn-gps')")
                 check('radius range 20-150', p.locator('#cmRadius').get_attribute('min') == '20' and p.locator('#cmRadius').get_attribute('max') == '150')
-                ctx.set_geolocation(INSIDE); p.locator('[data-cm-action="testGPS"]').click(); p.wait_for_function("document.getElementById('cmGpsResult')&&/Nada foi gravado/.test(document.getElementById('cmGpsResult').textContent)")
+                gps_sim.place(p, INSIDE); p.locator('[data-cm-action="testGPS"]').click(); p.wait_for_function("document.getElementById('cmGpsResult')&&/Nada foi gravado/.test(document.getElementById('cmGpsResult').textContent)")
                 check('test here reports inside without saving', 'seria aceite' in p.locator('#cmGpsResult').inner_text())
-                ctx.set_geolocation(INSIDE); p.locator('[data-cm-action="captureGPS"]').click(); p.wait_for_function("/Raio proposto/.test(document.getElementById('cmGpsResult').textContent)")
+                gps_sim.place(p, INSIDE); p.locator('[data-cm-action="captureGPS"]').click(); p.wait_for_function("/Raio proposto/.test(document.getElementById('cmGpsResult').textContent)")
                 r = int(p.locator('#cmRadius').input_value())
                 check('assistant proposes radius from precision', 20 <= r <= 150 and p.locator('#cmLat').input_value().startswith('39.466'))
                 ctx.close(); ctx.browser.close()
